@@ -1,0 +1,33 @@
+hero.png
+size: 128,128
+format: RGBA8888
+filter: Linear,Linear
+repeat: none
+body_blue
+  rotate: false
+  xy: 4, 4
+  size: 56, 56
+  orig: 56, 56
+  offset: 0, 0
+  index: -1
+body_crimson
+  rotate: false
+  xy: 68, 4
+  size: 56, 56
+  orig: 56, 56
+  offset: 0, 0
+  index: -1
+wing_blue
+  rotate: false
+  xy: 4, 68
+  size: 56, 56
+  orig: 56, 56
+  offset: 0, 0
+  index: -1
+wing_crimson
+  rotate: false
+  xy: 68, 68
+  size: 56, 56
+  orig: 56, 56
+  offset: 0, 0
+  index: -1

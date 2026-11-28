@@ -9,11 +9,15 @@ const UIFACTORY_DIR = path.join(ROOT_DIR, "TSCore", "src", "com", "uifactory");
 const SCHEMA_OUT = path.join(ROOT_DIR, "AIGuideKit", "uifactory-layout.schema.json");
 const DEMO_LAYOUT_DIR = path.join(ROOT_DIR, "demo", "uifactory", "res", "layout");
 
-// Collect all I*Config.ts files
+// Collect all I*Config.ts files + entity.d.ts for shared global types (e.g. ISkeletonPlay, PlaySkeletonFrame)
+const ENTITY_DTS = path.join(ROOT_DIR, "TSCore", "src", "entity.d.ts");
 const configFiles = fs
   .readdirSync(UIFACTORY_DIR)
   .filter((f) => /^I.*Config\.ts$/.test(f))
   .map((f) => path.join(UIFACTORY_DIR, f));
+if (fs.existsSync(ENTITY_DTS)) {
+  configFiles.push(ENTITY_DTS);
+}
 
 const program = ts.createProgram(configFiles, {
   target: ts.ScriptTarget.ES2020,
@@ -26,16 +30,29 @@ const checker = program.getTypeChecker();
 
 const interfaceMap = new Map();
 const typeAliasMap = new Map();
+const externalInterfaceMap = new Map();
+const externalTypeAliasMap = new Map();
+const referencedExternalTypes = new Set();
 
 for (const sf of program.getSourceFiles()) {
-  if (!sf.fileName.replace(/\\/g, "/").includes("/TSCore/src/com/uifactory/")) continue;
-  ts.forEachChild(sf, (node) => {
-    if (ts.isInterfaceDeclaration(node)) {
-      interfaceMap.set(node.name.text, node);
-    } else if (ts.isTypeAliasDeclaration(node)) {
-      typeAliasMap.set(node.name.text, node);
-    }
-  });
+  const norm = sf.fileName.replace(/\\/g, "/");
+  if (norm.includes("/TSCore/src/com/uifactory/")) {
+    ts.forEachChild(sf, (node) => {
+      if (ts.isInterfaceDeclaration(node)) {
+        interfaceMap.set(node.name.text, node);
+      } else if (ts.isTypeAliasDeclaration(node)) {
+        typeAliasMap.set(node.name.text, node);
+      }
+    });
+  } else if (norm.endsWith("/TSCore/src/entity.d.ts")) {
+    ts.forEachChild(sf, (node) => {
+      if (ts.isInterfaceDeclaration(node)) {
+        externalInterfaceMap.set(node.name.text, node);
+      } else if (ts.isTypeAliasDeclaration(node)) {
+        externalTypeAliasMap.set(node.name.text, node);
+      }
+    });
+  }
 }
 
 function getJsDocComment(node) {
@@ -105,15 +122,21 @@ function typeNodeToSchema(typeNode, depth = 0) {
     };
   }
 
+  if (ts.isFunctionTypeNode(typeNode)) {
+    return { $ignoreRuntime: true };
+  }
+
   if (ts.isUnionTypeNode(typeNode)) {
     const branches = typeNode.types
       .filter((t) => t.kind !== ts.SyntaxKind.UndefinedKeyword)
       .map((t) => typeNodeToSchema(t, depth + 1))
       .filter((s) => Object.keys(s).length > 0);
 
-    // Filter out runtime FGUI object references like fgui.Controller
+    // Filter out runtime FGUI/Laya/Callback object references
     const jsonBranches = branches.filter((b) => !b.$ignoreRuntime);
-    if (jsonBranches.length === 0) return {};
+    if (jsonBranches.length === 0) {
+      return branches.length > 0 ? { $ignoreRuntime: true } : {};
+    }
     if (jsonBranches.length === 1) return jsonBranches[0];
 
     // Collapse pure string/number const enums
@@ -141,10 +164,21 @@ function typeNodeToSchema(typeNode, depth = 0) {
         additionalProperties: typeNodeToSchema(typeNode.typeArguments[1], depth + 1)
       };
     }
-    if (name.startsWith("fgui.") || name.startsWith("Laya.")) {
+    if (
+      name.startsWith("fgui.") ||
+      name.startsWith("Laya.") ||
+      name === "ParamHandler" ||
+      name === "ProgressHandler" ||
+      name === "Map" ||
+      name === "Set"
+    ) {
       return { $ignoreRuntime: true };
     }
     if (interfaceMap.has(name) || typeAliasMap.has(name)) {
+      return { $ref: `#/$defs/${name}` };
+    }
+    if (externalInterfaceMap.has(name) || externalTypeAliasMap.has(name)) {
+      referencedExternalTypes.add(name);
       return { $ref: `#/$defs/${name}` };
     }
     return {};
@@ -234,7 +268,7 @@ function collectAllMembers(iface, visited = new Set()) {
       if (hc.token === ts.SyntaxKind.ExtendsKeyword) {
         for (const t of hc.types) {
           const baseName = t.expression.getText();
-          const baseIface = interfaceMap.get(baseName);
+          const baseIface = interfaceMap.get(baseName) || externalInterfaceMap.get(baseName);
           if (baseIface) {
             members = members.concat(collectAllMembers(baseIface, visited));
           }
@@ -263,6 +297,30 @@ for (const [name, iface] of interfaceMap.entries()) {
   const doc = getJsDocComment(iface);
   if (doc) obj.description = doc;
   defs[name] = obj;
+}
+
+// Iteratively resolve referenced external types from entity.d.ts (e.g. ISkeletonPlay, PlaySkeletonFrame)
+const processedExternal = new Set();
+while (true) {
+  const pending = Array.from(referencedExternalTypes).filter((n) => !processedExternal.has(n));
+  if (pending.length === 0) break;
+  for (const name of pending) {
+    processedExternal.add(name);
+    if (externalTypeAliasMap.has(name)) {
+      const aliasNode = externalTypeAliasMap.get(name);
+      const s = typeNodeToSchema(aliasNode.type, 0);
+      const doc = getJsDocComment(aliasNode);
+      if (doc) s.description = doc;
+      defs[name] = s;
+    } else if (externalInterfaceMap.has(name)) {
+      const iface = externalInterfaceMap.get(name);
+      const allMembers = collectAllMembers(iface);
+      const obj = membersToObjectSchema(allMembers, 0);
+      const doc = getJsDocComment(iface);
+      if (doc) obj.description = doc;
+      defs[name] = obj;
+    }
+  }
 }
 
 // Clean any temporary $ignoreRuntime markers recursively

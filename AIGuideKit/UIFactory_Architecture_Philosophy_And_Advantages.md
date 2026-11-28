@@ -89,7 +89,7 @@ FairyGUI 作为优秀的 2D UI 解决方案，其传统的“桌面编辑器客�
 - 容器与组织：`panel` (EPanel 容器)、`group` (GGroup 逻辑排版组)；
 - 复合组件：`button` (普通/Check/Radio 模式)、`label` (GLabel 标准标签)、`combobox` (下拉选框)；
 - 高级交互：`slider` (滑动条带手柄拖拽)、`progressbar` (进度条)、`scrollbar` (独立滚动条)、`list` (PureList 虚拟列表)、`tree` (GTree 目录树)；
-- 媒体与骨骼：`movieclip` (序列帧动画)、`loader3d` (3D 模型与 Spine 骨骼)。
+- 媒体与骨骼：`movieclip` (序列帧动画)、`spine` (`GSpineSkeleton` 骨骼动画)。
 
 ---
 

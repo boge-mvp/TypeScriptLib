@@ -26,7 +26,8 @@ import {IComboBoxConfig} from "./IComboBoxConfig";
 import {IScrollBarConfig} from "./IScrollBarConfig";
 import {ITreeConfig} from "./ITreeConfig";
 import {IMovieClipConfig} from "./IMovieClipConfig";
-import {ILoader3DConfig} from "./ILoader3DConfig";
+import {ISpineConfig} from "./ISpineConfig";
+import {GSpineSkeleton} from "../view/GSpineSkeleton";
 import {IImageConfig} from "./IImageConfig";
 import {IUILayoutBundle} from "./IUILayoutBundle";
 import {UIFactoryLoader} from "./UIFactoryLoader";
@@ -483,50 +484,55 @@ export class UIFactory {
      * 创建纯文本组件 (fgui.GBasicTextField)
      *
      * @param elData 文本声明式配置
+     * @param userClass 可选的用户自定义扩展类
      * @returns 实例化的 GBasicTextField 对象
      */
-    public static createText<T extends fgui.GTextField>(elData: ITextConfig): T {
-        return UIFactory.createElement<T>(elData, 0, 0)!;
+    public static createText<T extends fgui.GTextField = fgui.GTextField>(elData: ITextConfig, userClass?: new () => T): T {
+        return UIFactory.createElement<T>(elData, 0, 0, userClass)!;
     }
 
     /**
      * 创建 UBB 富文本组件 (fgui.GRichTextField)
      *
      * @param elData 富文本声明式配置
+     * @param userClass 可选的用户自定义扩展类
      * @returns 实例化的 GRichTextField 对象
      */
-    public static createRichTextField<T extends fgui.GRichTextField>(elData: ITextConfig): T {
-        return UIFactory.createElement<T>({...elData, isUbb: true}, 0, 0)!;
+    public static createRichTextField<T extends fgui.GRichTextField = fgui.GRichTextField>(elData: ITextConfig, userClass?: new () => T): T {
+        return UIFactory.createElement<T>({...elData, isUbb: true}, 0, 0, userClass)!;
     }
 
     /**
      * 创建交互式文本输入框 (fgui.GTextInput)
      *
      * @param elData 输入框声明式配置
+     * @param userClass 可选的用户自定义扩展类
      * @returns 实例化的 GTextInput 对象
      */
-    public static createTextInput<T extends fgui.GTextInput>(elData: ITextConfig): T {
-        return UIFactory.createElement<T>({...elData, isInput: true}, 0, 0)!;
+    public static createTextInput<T extends fgui.GTextInput = fgui.GTextInput>(elData: ITextConfig, userClass?: new () => T): T {
+        return UIFactory.createElement<T>({...elData, isInput: true}, 0, 0, userClass)!;
     }
 
     /**
      * 创建图像与装载器组件 (fgui.GLoader)
      *
      * @param elData 图像配置对象
+     * @param userClass 可选的用户自定义扩展类
      * @returns 实例化的 GLoader 对象
      */
-    public static createIcon<T extends fgui.GLoader>(elData: IIconConfig): T {
-        return UIFactory.createElement<T>(elData, 0, 0)!;
+    public static createIcon<T extends fgui.GLoader = fgui.GLoader>(elData: IIconConfig, userClass?: new () => T): T {
+        return UIFactory.createElement<T>(elData, 0, 0, userClass)!;
     }
 
     /**
      * 创建矢量图形组件 (fgui.GGraph)
      *
      * @param elData 图形配置对象（支持矩形、圆角矩形、圆、椭圆等）
+     * @param userClass 可选的用户自定义扩展类
      * @returns 实例化的 GGraph 对象
      */
-    public static createGraph<T extends fgui.GGraph>(elData: IGraphConfig): T {
-        return UIFactory.createElement<T>(elData, 0, 0)!;
+    public static createGraph<T extends fgui.GGraph = fgui.GGraph>(elData: IGraphConfig, userClass?: new () => T): T {
+        return UIFactory.createElement<T>(elData, 0, 0, userClass)!;
     }
 
     /**
@@ -535,10 +541,11 @@ export class UIFactory {
      * @param elData 列表配置对象
      * @param containerW 父容器宽度
      * @param containerH 父容器高度
+     * @param userClass 可选的用户自定义扩展类
      * @returns 实例化的列表对象
      */
-    public static createList<T extends fgui.GList>(elData: IListConfig, containerW: number = 0, containerH: number = 0): T {
-        return UIFactory.createElement<T>(elData, containerW, containerH)!;
+    public static createList<T extends fgui.GList = fgui.GList>(elData: IListConfig, containerW: number = 0, containerH: number = 0, userClass?: new () => T): T {
+        return UIFactory.createElement<T>(elData, containerW, containerH, userClass)!;
     }
 
     /**
@@ -547,50 +554,55 @@ export class UIFactory {
      * 支持普通按钮、多选复选框（Check）及单选按钮（Radio）模式。
      *
      * @param elData 按钮配置对象
+     * @param userClass 可选的用户自定义扩展类
      * @returns 实例化的 GButton 对象
      */
-    public static createButton<T extends fgui.GButton>(elData: IButtonConfig): T {
-        return UIFactory.createElement<T>(elData, 0, 0)!;
+    public static createButton<T extends fgui.GButton = fgui.GButton>(elData: IButtonConfig, userClass?: new () => T): T {
+        return UIFactory.createElement<T>(elData, 0, 0, userClass)!;
     }
 
     /**
      * 创建逻辑与排版组容器组件 (fgui.GGroup)
      *
      * @param elData 组配置对象 (含 layout、excludeInvisibles 等)
+     * @param userClass 可选的用户自定义扩展类
      * @returns 实例化的 GGroup 对象
      */
-    public static createGroup<T extends fgui.GGroup>(elData: IGroupConfig): T {
-        return UIFactory.createElement<T>(elData, 0, 0)!;
+    public static createGroup<T extends fgui.GGroup = fgui.GGroup>(elData: IGroupConfig, userClass?: new () => T): T {
+        return UIFactory.createElement<T>(elData, 0, 0, userClass)!;
     }
 
     /**
      * 创建标准复合标签组件 (fgui.GLabel)
      *
      * @param elData 标签配置对象 (含 title、icon、titleColor 等)
+     * @param userClass 可选的用户自定义扩展类
      * @returns 实例化的 GLabel 对象
      */
-    public static createLabel<T extends fgui.GLabel>(elData: ILabelConfig): T {
-        return UIFactory.createElement<T>(elData, 0, 0)!;
+    public static createLabel<T extends fgui.GLabel = fgui.GLabel>(elData: ILabelConfig, userClass?: new () => T): T {
+        return UIFactory.createElement<T>(elData, 0, 0, userClass)!;
     }
 
     /**
      * 创建原生下拉菜单组件 (fgui.GComboBox)
      *
      * @param elData 下拉选框配置对象 (含 items、values、selectionController 等)
+     * @param userClass 可选的用户自定义扩展类
      * @returns 实例化的 GComboBox 对象
      */
-    public static createComboBox<T extends fgui.GComboBox>(elData: IComboBoxConfig): T {
-        return UIFactory.createElement<T>(elData, 0, 0)!;
+    public static createComboBox<T extends fgui.GComboBox = fgui.GComboBox>(elData: IComboBoxConfig, userClass?: new () => T): T {
+        return UIFactory.createElement<T>(elData, 0, 0, userClass)!;
     }
 
     /**
      * 创建原生独立滚动条组件 (fgui.GScrollBar)
      *
      * @param elData 滚动条配置对象
+     * @param userClass 可选的用户自定义扩展类
      * @returns 实例化的 GScrollBar 对象
      */
-    public static createScrollBar<T extends fgui.GScrollBar>(elData: IScrollBarConfig): T {
-        return UIFactory.createElement<T>(elData, 0, 0)!;
+    public static createScrollBar<T extends fgui.GScrollBar = fgui.GScrollBar>(elData: IScrollBarConfig, userClass?: new () => T): T {
+        return UIFactory.createElement<T>(elData, 0, 0, userClass)!;
     }
 
     /**
@@ -599,60 +611,66 @@ export class UIFactory {
      * @param elData 树形配置对象
      * @param containerW 容器宽度
      * @param containerH 容器高度
+     * @param userClass 可选的用户自定义扩展类
      * @returns 实例化的 GTree 对象
      */
-    public static createTree<T extends fgui.GTree>(elData: ITreeConfig, containerW?: number, containerH?: number): T {
-        return UIFactory.createElement<T>(elData, containerW || 0, containerH || 0)!;
+    public static createTree<T extends fgui.GTree = fgui.GTree>(elData: ITreeConfig, containerW?: number, containerH?: number, userClass?: new () => T): T {
+        return UIFactory.createElement<T>(elData, containerW || 0, containerH || 0, userClass)!;
     }
 
     /**
      * 创建原生序列帧动画组件 (fgui.GMovieClip)
      *
      * @param elData 序列帧动画配置对象
+     * @param userClass 可选的用户自定义扩展类
      * @returns 实例化的 GMovieClip 对象
      */
-    public static createMovieClip<T extends fgui.GMovieClip>(elData: IMovieClipConfig): T {
-        return UIFactory.createElement<T>(elData, 0, 0)!;
+    public static createMovieClip<T extends fgui.GMovieClip = fgui.GMovieClip>(elData: IMovieClipConfig, userClass?: new () => T): T {
+        return UIFactory.createElement<T>(elData, 0, 0, userClass)!;
     }
 
     /**
-     * 创建原生 3D / Spine 渲染加载器 (fgui.GLoader3D)
+     * 创建 Spine 骨骼动画组件 (GSpineSkeleton)
      *
-     * @param elData 3D加载器配置对象
-     * @returns 实例化的 GLoader3D 对象
+     * @param elData Spine 骨骼动画配置对象
+     * @param userClass 可选的用户自定义扩展类
+     * @returns 实例化的 GSpineSkeleton 对象
      */
-    public static createLoader3D<T extends fgui.GLoader3D>(elData: ILoader3DConfig): T {
-        return UIFactory.createElement<T>(elData, 0, 0)!;
+    public static createSpine<T extends GSpineSkeleton = GSpineSkeleton>(elData: ISpineConfig, userClass?: new () => T): T {
+        return UIFactory.createElement<T>(elData, 0, 0, userClass)!;
     }
 
     /**
      * 创建原生轻量图片组件 (fgui.GImage)
      *
      * @param elData 图片配置对象
+     * @param userClass 可选的用户自定义扩展类
      * @returns 实例化的 GImage 对象
      */
-    public static createImage<T extends fgui.GImage>(elData: IImageConfig): T {
-        return UIFactory.createElement<T>(elData, 0, 0)!;
+    public static createImage<T extends fgui.GImage = fgui.GImage>(elData: IImageConfig, userClass?: new () => T): T {
+        return UIFactory.createElement<T>(elData, 0, 0, userClass)!;
     }
 
     /**
      * 创建进度条组件 (GProgressBar)
      *
      * @param elData 进度条配置对象
+     * @param userClass 可选的用户自定义扩展类
      * @returns 实例化的 GProgressBar 对象
      */
-    public static createProgressBar<T extends fgui.GProgressBar>(elData: IProgressBarConfig): T {
-        return UIFactory.createElement<T>(elData, 0, 0)!;
+    public static createProgressBar<T extends fgui.GProgressBar = fgui.GProgressBar>(elData: IProgressBarConfig, userClass?: new () => T): T {
+        return UIFactory.createElement<T>(elData, 0, 0, userClass)!;
     }
 
     /**
      * 创建滑动条组件 (GSlider)
      *
      * @param elData 滑动条配置对象
+     * @param userClass 可选的用户自定义扩展类
      * @returns 实例化的 GSlider 对象
      */
-    public static createSlider<T extends fgui.GSlider>(elData: ISliderConfig): T {
-        return UIFactory.createElement<T>(elData, 0, 0)!;
+    public static createSlider<T extends fgui.GSlider = fgui.GSlider>(elData: ISliderConfig, userClass?: new () => T): T {
+        return UIFactory.createElement<T>(elData, 0, 0, userClass)!;
     }
 
     /**
@@ -663,15 +681,10 @@ export class UIFactory {
      * @param elData 面板容器配置对象
      * @param containerW 可选容器基准宽度
      * @param containerH 可选容器基准高度
-     * @param userClass
+     * @param userClass 可选的用户自定义扩展类
      * @returns 实例化的 GComponent 对象
      */
-    public static createPanel<T extends fgui.GComponent>(
-        elData: IPanelConfig,
-        containerW?: number,
-        containerH?: number,
-        userClass?: new () => T
-    ): T {
+    public static createPanel<T extends fgui.GComponent = fgui.GComponent>(elData: IPanelConfig, containerW?: number, containerH?: number, userClass?: new () => T): T {
         UIFactory.validateLayoutConfig(elData, elData.name || "panel");
         const node = UIFactory.createElement<T>(elData, containerW || 0, containerH || 0, userClass)!;
         if (elData.x !== undefined) node.x = elData.x;

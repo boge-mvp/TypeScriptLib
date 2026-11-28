@@ -9,7 +9,7 @@ import { ILabelConfig } from "./ILabelConfig";
 import { IComboBoxConfig } from "./IComboBoxConfig";
 import { ITreeConfig } from "./ITreeConfig";
 import { IMovieClipConfig } from "./IMovieClipConfig";
-import { ILoader3DConfig } from "./ILoader3DConfig";
+import { ISpineConfig } from "./ISpineConfig";
 import { IImageConfig } from "./IImageConfig";
 import { EPanel } from "./EPanel";
 import { EFlexBox } from "./EFlexBox";
@@ -81,8 +81,11 @@ export class UIFactoryPipeline {
                 return new PureTree();
             case "movieclip":
                 return new fgui.GMovieClip();
-            case "loader3d":
-                return new GSpineSkeleton();
+            case "spine": {
+                const spineConf = elData as ISpineConfig;
+                const ver = spineConf.ver === "4.0" ? Laya.SpineVersion.v4_0 : Laya.SpineVersion.v3_8;
+                return new GSpineSkeleton(ver);
+            }
             case "image":
                 return new fgui.GImage();
             default:
@@ -248,14 +251,13 @@ export class UIFactoryPipeline {
                 if (mcConf.swing !== undefined) innerMc.swing = mcConf.swing;
                 if (mcConf.repeatDelay !== undefined) innerMc.repeatDelay = mcConf.repeatDelay;
             }
-        } else if (node instanceof fgui.GLoader3D) {
-            const l3dConf = elData as ILoader3DConfig;
-            if (l3dConf.color) node.color = l3dConf.color;
-            if (l3dConf.animationName) node.animationName = l3dConf.animationName;
-            if (l3dConf.skinName) node.skinName = l3dConf.skinName;
-            if (l3dConf.playing !== undefined) node.playing = l3dConf.playing;
-            if (l3dConf.loop !== undefined) node.loop = l3dConf.loop;
-            if (l3dConf.frame !== undefined) node.frame = l3dConf.frame;
+        } else if (node instanceof GSpineSkeleton) {
+            const spineConf = elData as ISpineConfig;
+            if (spineConf.ver !== undefined) {
+                node.ver = spineConf.ver === "4.0" ? Laya.SpineVersion.v4_0 : Laya.SpineVersion.v3_8;
+            }
+            if (spineConf.autoSize !== undefined) node.autoSize = spineConf.autoSize;
+            if (spineConf.playbackRate !== undefined) node.playbackRate = spineConf.playbackRate;
         } else if (node instanceof fgui.GTree) {
             const treeConf = elData as ITreeConfig;
             if (treeConf.defaultItem !== undefined) {
@@ -486,16 +488,40 @@ export class UIFactoryPipeline {
                 }));
             }
         }
-        // 8. GLoader3D 资源注入
-        else if (node instanceof fgui.GLoader3D) {
-            const l3dConf = elData as ILoader3DConfig;
-            if (l3dConf.url) {
-                node.url = UIFactory.formatResUrl(l3dConf.url);
+        // 8. GSpineSkeleton 骨骼资源与多态播放注入
+        else if (node instanceof GSpineSkeleton) {
+            const spineConf = elData as ISpineConfig;
+            if (spineConf.url) {
+                const formattedUrl = UIFactory.formatResUrl(spineConf.url);
+                const ver = spineConf.ver === "4.0" ? Laya.SpineVersion.v4_0 : Laya.SpineVersion.v3_8;
+                node.load(formattedUrl, () => {
+                    if (node.isDisposed) return;
+                    if (spineConf.skinName !== undefined) {
+                        node.showSkinByName(spineConf.skinName);
+                    } else if (spineConf.skinIndex !== undefined) {
+                        node.showSkinByIndex(spineConf.skinIndex);
+                    }
+                    if (spineConf.playbackRate !== undefined) {
+                        node.playbackRate = spineConf.playbackRate;
+                    }
+                    if (spineConf.playing === false) {
+                        node.paused();
+                        return;
+                    }
+                    const playTarget = spineConf.play !== undefined ? spineConf.play : spineConf.animationName;
+                    if (playTarget !== undefined) {
+                        node.play(
+                            playTarget,
+                            spineConf.loop ?? true,
+                            spineConf.force ?? true,
+                            spineConf.start ?? 0,
+                            spineConf.end ?? 0,
+                            spineConf.freshSkin ?? true,
+                            spineConf.playAudio ?? true
+                        );
+                    }
+                }, ver);
             }
-            if (l3dConf.animationName) node.animationName = l3dConf.animationName;
-            if (l3dConf.skinName) node.skinName = l3dConf.skinName;
-            if (l3dConf.loop !== undefined) node.loop = l3dConf.loop;
-            if (l3dConf.playing !== undefined) node.playing = l3dConf.playing;
         }
         // 9. GImage 资源注入
         else if (node instanceof fgui.GImage) {

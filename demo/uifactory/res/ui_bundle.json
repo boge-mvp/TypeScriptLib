@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "timestamp": 1795856831408,
+  "timestamp": 1795862781600,
   "layouts": {
     "res/layout/comboDropdown.json": {
       "type": "panel",
@@ -5378,7 +5378,7 @@
                 {
                   "type": "text",
                   "name": "title",
-                  "text": "3. 序列帧动画",
+                  "text": "3. 帧动画与 Spine",
                   "x": 16,
                   "y": 8,
                   "width": 148,
@@ -5409,7 +5409,7 @@
                 {
                   "type": "text",
                   "name": "subLabel",
-                  "text": "GMovieClip 播放控制",
+                  "text": "GMovieClip / Spine",
                   "x": 16,
                   "y": 30,
                   "width": 148,
@@ -6489,7 +6489,7 @@
           "y": 16,
           "width": 1004,
           "height": 28,
-          "text": "Tab 2 · 序列帧动画 (GMovieClip)",
+          "text": "Tab 2 · 序列帧与 Spine 骨骼动画",
           "fontSize": 18,
           "bold": true,
           "color": "#f8fafc"
@@ -6501,7 +6501,7 @@
           "y": 46,
           "width": 1004,
           "height": 20,
-          "text": "验证 GMovieClip 外部 frames 序列帧加载、变速与往返播放。",
+          "text": "左侧验证 GMovieClip 序列帧播放；右侧验证自研 GSpineSkeleton (type: \"spine\") 多格式播放、队列连播、换肤与变速。",
           "fontSize": 13,
           "color": "#94a3b8"
         },
@@ -6710,6 +6710,215 @@
               "type": "text",
               "name": "title",
               "width": 103,
+              "height": 44,
+              "align": "center",
+              "valign": "middle",
+              "fontSize": 13,
+              "color": "#f1f5f9"
+            }
+          ]
+        },
+        {
+          "type": "graph",
+          "name": "spineCardBg",
+          "x": 532,
+          "y": 80,
+          "width": 502,
+          "height": 496,
+          "shape": "rect",
+          "fillColor": "#0f172a",
+          "lineSize": 1,
+          "lineColor": "#334155",
+          "cornerRadius": 12
+        },
+        {
+          "type": "text",
+          "name": "spineHeader",
+          "x": 543,
+          "y": 96,
+          "width": 479,
+          "height": 24,
+          "text": "2.2 GSpineSkeleton (type: \"spine\" 骨骼动画)",
+          "fontSize": 15,
+          "bold": true,
+          "color": "#38bdf8"
+        },
+        {
+          "type": "graph",
+          "name": "spineStageBg",
+          "x": 543,
+          "y": 136,
+          "width": 479,
+          "height": 240,
+          "shape": "rect",
+          "fillColor": "#1e293b",
+          "lineSize": 1,
+          "lineColor": "#475569",
+          "cornerRadius": 8
+        },
+        {
+          "type": "spine",
+          "name": "demoSpine",
+          "x": 782,
+          "y": 256,
+          "ver": "3.8",
+          "url": "res/spine/hero.json",
+          "skinName": "default",
+          "playbackRate": 1,
+          "play": [
+            {
+              "nameOrIndex": "attack",
+              "loopCount": 1
+            },
+            "idle"
+          ]
+        },
+        {
+          "type": "text",
+          "name": "spineStatusText",
+          "x": 543,
+          "y": 388,
+          "width": 479,
+          "height": 24,
+          "text": "状态：播放中 | 动作: attack->idle | 皮肤: default | 倍速: 1.0x",
+          "fontSize": 13,
+          "color": "#cbd5e1"
+        },
+        {
+          "type": "group",
+          "name": "spineControlBar",
+          "x": 543,
+          "y": 428,
+          "width": 479,
+          "height": 44,
+          "groupLayout": "Horizontal",
+          "columnGap": 9
+        },
+        {
+          "type": "button",
+          "name": "btnSpineToggle",
+          "group": "spineControlBar",
+          "y": 428,
+          "width": 113,
+          "height": 44,
+          "title": "暂停 / 恢复",
+          "titleFontSize": 13,
+          "downEffect": 2,
+          "downEffectValue": 0.94,
+          "elements": [
+            {
+              "type": "graph",
+              "name": "bg",
+              "width": 113,
+              "height": 44,
+              "shape": "rect",
+              "fillColor": "#0284c7",
+              "cornerRadius": 8
+            },
+            {
+              "type": "text",
+              "name": "title",
+              "width": 113,
+              "height": 44,
+              "align": "center",
+              "valign": "middle",
+              "fontSize": 13,
+              "bold": true,
+              "color": "#ffffff"
+            }
+          ]
+        },
+        {
+          "type": "button",
+          "name": "btnSpineAnim",
+          "group": "spineControlBar",
+          "y": 428,
+          "width": 113,
+          "height": 44,
+          "title": "切换动作",
+          "titleFontSize": 13,
+          "downEffect": 2,
+          "downEffectValue": 0.94,
+          "elements": [
+            {
+              "type": "graph",
+              "name": "bg",
+              "width": 113,
+              "height": 44,
+              "shape": "rect",
+              "fillColor": "#334155",
+              "cornerRadius": 8
+            },
+            {
+              "type": "text",
+              "name": "title",
+              "width": 113,
+              "height": 44,
+              "align": "center",
+              "valign": "middle",
+              "fontSize": 13,
+              "color": "#f1f5f9"
+            }
+          ]
+        },
+        {
+          "type": "button",
+          "name": "btnSpineSkin",
+          "group": "spineControlBar",
+          "y": 428,
+          "width": 113,
+          "height": 44,
+          "title": "切换皮肤",
+          "titleFontSize": 13,
+          "downEffect": 2,
+          "downEffectValue": 0.94,
+          "elements": [
+            {
+              "type": "graph",
+              "name": "bg",
+              "width": 113,
+              "height": 44,
+              "shape": "rect",
+              "fillColor": "#334155",
+              "cornerRadius": 8
+            },
+            {
+              "type": "text",
+              "name": "title",
+              "width": 113,
+              "height": 44,
+              "align": "center",
+              "valign": "middle",
+              "fontSize": 13,
+              "color": "#f1f5f9"
+            }
+          ]
+        },
+        {
+          "type": "button",
+          "name": "btnSpineSpeed",
+          "group": "spineControlBar",
+          "y": 428,
+          "width": 113,
+          "height": 44,
+          "title": "倍速 (1x/2x)",
+          "titleFontSize": 13,
+          "downEffect": 2,
+          "downEffectValue": 0.94,
+          "elements": [
+            {
+              "type": "graph",
+              "name": "bg",
+              "width": 113,
+              "height": 44,
+              "shape": "rect",
+              "fillColor": "#334155",
+              "cornerRadius": 8
+            },
+            {
+              "type": "text",
+              "name": "title",
+              "width": 113,
               "height": 44,
               "align": "center",
               "valign": "middle",

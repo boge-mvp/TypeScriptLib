@@ -160,7 +160,7 @@
 | `"scrollbar"` | `fgui.GScrollBar` | `createScrollBar` | 原生独立滚动条 (grip + bar + arrow1/arrow2) |
 | `"tree"` | `fgui.GTree` | `createTree` | 原生树形组件 (继承 GList，支持多级缩进与展开折叠) |
 | `"movieclip"` | `fgui.GMovieClip` | `createMovieClip` | 原生序列帧动画播放组件 (frame/timeScale/playing) |
-| `"loader3d"` | `fgui.GLoader3D` | `createLoader3D` | 原生 3D 模型与 Spine 骨骼渲染装载器 |
+| `"spine"` | `GSpineSkeleton` | `createSpine` | Spine 骨骼动画渲染器（支持多格式 `play`、换肤与倍速控制） |
 | `"image"` | `fgui.GImage` | `createImage` | 原生静态图片组件 (支持翻转与多种 fillMethod 环形填充) |
 
 ### 3.2 原生扩展部件语义与运行时契约（字段详情见 `uifactory-layout.schema.json`）
@@ -257,9 +257,9 @@
 
 ---
 
-## 五、 Spine 3.8 骨骼动画与矢量特效挂载（黄金桥接法则）
+## 五、 Spine 骨骼动画与自定义原生对象挂载
 
-由于 Spine 动画和 2D 粒子系统属于底层原生渲染对象，不能直接 `addChild` 到舞台破坏 FGUI 适配。**必须使用 GGraph 矢量占位符作为宿主媒介**：
+> **首选声明式 `type: "spine"`（`GSpineSkeleton`）**：对于常规 Spine 3.8 / 4.0 骨骼动画，优先直接在布局 JSON 中使用 `type: "spine"`（支持 `url`、`ver`、`autoSize`、`skinName`/`skinIndex`、`playbackRate`、`playing` 及全部 `play` 入参格式）。仅当需要挂载 2D 粒子或自定义 `Laya.Sprite` 等非内置原生对象时，才使用下方 `GGraph` 黄金桥接法则。
 
 ### 1. 声明占位媒介
 ```typescript
@@ -437,3 +437,35 @@ fgui.GRoot.inst.addChild(settingDialog);
 ### 13. 🚨 铁律十三：JSON 优先配置与 TypeScript 运行期集成边界
 - **JSON 优先**：能在 JSON 中声明的能力（`list.selectionController`、`button.relatedController`、`mode: "Check"` + `title`/`selectedTitle`、`gearText` 等）一律在 JSON 中实现，禁止在 `.ts` 中编写重复的按钮绑定循环或手动文案切换代码。
 - **TypeScript 严格类型边界**：`GTextField.align` / `valign` 类型为字符串字面量 `"left" | "center" | "right"` 与 `"top" | "middle" | "bottom"`（禁止赋 `fgui.AlignType` 枚举值）；`GList.itemRenderer` 必须使用 `Laya.Handler.create(this, fn, undefined, false)`。
+
+---
+
+## 八、 自定义扩展类绑定 (`userClass` 与 `setExtension`)
+
+UIFactory 全系创建入口（`createFromConfig`、`createPanel`、`createFlexBox`、`createElement` 及全部 17 个 `create*` 快捷方法）均支持绑定自定义扩展类（等价于官方 `UIObjectFactory.setExtension`）。
+
+### 1. 两种绑定方式
+
+1. **单次显式传入 `userClass`（最高优先级）**：
+   ```typescript
+   class HeroButton extends fgui.GButton {
+       protected onConstruct(): void {
+           super.onConstruct();
+           // 此时子元件、控制器与扩展映射已全部就绪
+       }
+   }
+
+   // 适用于 createFromConfig / createPanel / createFlexBox / createButton / createList 等全部工厂方法
+   const btn = UIFactory.createButton(btnConfig, HeroButton);
+   const view = UIFactory.createFromConfig("res/layout/mainView.json", undefined, 0, 0, MainView);
+   const list = UIFactory.createList(listConfig, 0, 0, CustomList);
+   ```
+2. **全局映射注册 `UIFactory.setExtension(pathKeyOrName, ExtensionClass)`**：
+   - 按 `src` 相对路径（如 `"res/layout/header.json"`）或元素 `name` 自动匹配实例化类；
+   - 优先级顺序：`显式 userClass` > `UIFactory.setExtension` > `UIFactory.registerCreator` > `内置默认实例化`。
+
+### 2. 继承与生命周期约束
+
+- **基类匹配**：自定义类必须继承自对应组件类型的 FGUI 基类（如 `panel` 继承 `fgui.GComponent` / `EPanel`，`button` 继承 `fgui.GButton`，`list` 继承 `fgui.GList` / `PureList`，`spine` 继承 `GSpineSkeleton`），否则将无法触发对应的复合容器填充与扩展装配。
+- **`onConstruct()` 回调时机**：容器与复合组件会在全部子元件、控制器、关联（Relations）、齿轮（Gears）与扩展映射完成后自动触发 `onConstruct()`。
+- **`GSpineSkeleton` 兼容**：使用无参 `userClass` 继承 `GSpineSkeleton` 时，配置中的 `ver` 会在 `setup_afterAdd` 阶段调用 `node.load(..., ver)` 前自动设置生效，无需在构造函数中硬编码版本。

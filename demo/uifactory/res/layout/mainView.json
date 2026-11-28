@@ -405,7 +405,7 @@
             {
               "type": "text",
               "name": "title",
-              "text": "3. 序列帧动画",
+              "text": "3. 帧动画与 Spine",
               "x": 16,
               "y": 8,
               "width": 148,
@@ -436,7 +436,7 @@
             {
               "type": "text",
               "name": "subLabel",
-              "text": "GMovieClip 播放控制",
+              "text": "GMovieClip / Spine",
               "x": 16,
               "y": 30,
               "width": 148,

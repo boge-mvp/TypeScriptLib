@@ -1,0 +1,313 @@
+{
+  "skeleton": {
+    "hash": "uifactory-demo-hero-v1",
+    "spine": "3.8.99",
+    "x": -60,
+    "y": -60,
+    "width": 120,
+    "height": 120
+  },
+  "bones": [
+    {
+      "name": "root"
+    },
+    {
+      "name": "body",
+      "parent": "root",
+      "y": 0
+    },
+    {
+      "name": "wingL",
+      "parent": "body",
+      "x": -34,
+      "y": 4
+    },
+    {
+      "name": "wingR",
+      "parent": "body",
+      "x": 34,
+      "y": 4
+    }
+  ],
+  "slots": [
+    {
+      "name": "wingL",
+      "bone": "wingL",
+      "attachment": "wing"
+    },
+    {
+      "name": "wingR",
+      "bone": "wingR",
+      "attachment": "wing"
+    },
+    {
+      "name": "body",
+      "bone": "body",
+      "attachment": "body"
+    }
+  ],
+  "skins": [
+    {
+      "name": "default",
+      "attachments": {
+        "body": {
+          "body": {
+            "name": "body_blue",
+            "width": 64,
+            "height": 64
+          }
+        },
+        "wingL": {
+          "wing": {
+            "name": "wing_blue",
+            "width": 52,
+            "height": 48
+          }
+        },
+        "wingR": {
+          "wing": {
+            "name": "wing_blue",
+            "scaleX": -1,
+            "width": 52,
+            "height": 48
+          }
+        }
+      }
+    },
+    {
+      "name": "crimson",
+      "attachments": {
+        "body": {
+          "body": {
+            "name": "body_crimson",
+            "width": 64,
+            "height": 64
+          }
+        },
+        "wingL": {
+          "wing": {
+            "name": "wing_crimson",
+            "width": 52,
+            "height": 48
+          }
+        },
+        "wingR": {
+          "wing": {
+            "name": "wing_crimson",
+            "scaleX": -1,
+            "width": 52,
+            "height": 48
+          }
+        }
+      }
+    }
+  ],
+  "animations": {
+    "idle": {
+      "bones": {
+        "body": {
+          "translate": [
+            {
+              "time": 0,
+              "y": 0
+            },
+            {
+              "time": 0.6,
+              "y": 12
+            },
+            {
+              "time": 1.2,
+              "y": 0
+            }
+          ],
+          "scale": [
+            {
+              "time": 0,
+              "x": 1,
+              "y": 1
+            },
+            {
+              "time": 0.6,
+              "x": 1.06,
+              "y": 0.95
+            },
+            {
+              "time": 1.2,
+              "x": 1,
+              "y": 1
+            }
+          ]
+        },
+        "wingL": {
+          "rotate": [
+            {
+              "time": 0,
+              "angle": 0
+            },
+            {
+              "time": 0.6,
+              "angle": 22
+            },
+            {
+              "time": 1.2,
+              "angle": 0
+            }
+          ]
+        },
+        "wingR": {
+          "rotate": [
+            {
+              "time": 0,
+              "angle": 0
+            },
+            {
+              "time": 0.6,
+              "angle": -22
+            },
+            {
+              "time": 1.2,
+              "angle": 0
+            }
+          ]
+        }
+      }
+    },
+    "attack": {
+      "bones": {
+        "body": {
+          "translate": [
+            {
+              "time": 0,
+              "x": 0,
+              "y": 0
+            },
+            {
+              "time": 0.15,
+              "x": -18,
+              "y": -4
+            },
+            {
+              "time": 0.35,
+              "x": 36,
+              "y": 8
+            },
+            {
+              "time": 0.65,
+              "x": 0,
+              "y": 0
+            }
+          ],
+          "rotate": [
+            {
+              "time": 0,
+              "angle": 0
+            },
+            {
+              "time": 0.15,
+              "angle": 14
+            },
+            {
+              "time": 0.35,
+              "angle": -22
+            },
+            {
+              "time": 0.65,
+              "angle": 0
+            }
+          ],
+          "scale": [
+            {
+              "time": 0,
+              "x": 1,
+              "y": 1
+            },
+            {
+              "time": 0.35,
+              "x": 1.24,
+              "y": 1.24
+            },
+            {
+              "time": 0.65,
+              "x": 1,
+              "y": 1
+            }
+          ]
+        },
+        "wingL": {
+          "rotate": [
+            {
+              "time": 0,
+              "angle": 0
+            },
+            {
+              "time": 0.35,
+              "angle": 48
+            },
+            {
+              "time": 0.65,
+              "angle": 0
+            }
+          ]
+        },
+        "wingR": {
+          "rotate": [
+            {
+              "time": 0,
+              "angle": 0
+            },
+            {
+              "time": 0.35,
+              "angle": -48
+            },
+            {
+              "time": 0.65,
+              "angle": 0
+            }
+          ]
+        }
+      }
+    },
+    "victory": {
+      "bones": {
+        "body": {
+          "translate": [
+            {
+              "time": 0,
+              "y": 0
+            },
+            {
+              "time": 0.25,
+              "y": 28
+            },
+            {
+              "time": 0.5,
+              "y": 0
+            },
+            {
+              "time": 0.75,
+              "y": 28
+            },
+            {
+              "time": 1,
+              "y": 0
+            }
+          ],
+          "rotate": [
+            {
+              "time": 0,
+              "angle": 0
+            },
+            {
+              "time": 0.5,
+              "angle": 180
+            },
+            {
+              "time": 1,
+              "angle": 360
+            }
+          ]
+        }
+      }
+    }
+  }
+}

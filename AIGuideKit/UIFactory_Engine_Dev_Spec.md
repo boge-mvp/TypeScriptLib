@@ -11,7 +11,7 @@
 
 ```text
 ========================================================================================
-[Phase 1: 纯实例化] ─── UIFactoryPipeline.instantiateNode(elData)
+[Phase 1: 纯实例化] ─── 优先级路由: userClass > UIFactory.extensions (setExtension) > customCreators > UIFactoryPipeline.instantiateNode(elData)
                      仅调用 new 具体空类（复合组件先完成内部 fillPanel，再进入外部 setup_beforeAdd）
         │
 [Phase 2: 前置初始化] ─── UIFactoryPipeline.setup_beforeAdd(node, elData)
@@ -47,7 +47,7 @@
 
 | 子模块文件名 | 职责边界与规范 |
 |---|---|
-| **`UIFactory.ts`** | 主门面入口与协调器：负责 `createElement` 路由、19 种 `create*` 快捷方法暴露及委派协调 |
+| **`UIFactory.ts`** | 主门面入口与协调器：负责 `createElement` 路由、`userClass` / `setExtension` 扩展绑定、19 种 `create*` 快捷方法暴露及委派协调 |
 | **`UIFactoryPanelBuilder.ts`** | 标准复合容器构建器：负责标准 FGUI 容器的单遍 `fillPanel` 生命周期、关系装配、溢出裁剪与扩展收尾（不含流式排版） |
 | **`UIFactoryFlexBoxBuilder.ts`** | 独立 Flexbox 容器构建器：专职负责 `type: "flexbox"`（`EFlexBox`）的两遍测量、流式折行与对齐排版 |
 | **`UIFactoryLoader.ts`** | 布局配置校验与合包加载器：负责 `validateLayoutConfig`、`loadBundle` (AES-GCM/Deflate) 与级联依赖收集 |
