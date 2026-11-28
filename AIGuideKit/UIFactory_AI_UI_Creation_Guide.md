@@ -387,7 +387,7 @@ fgui.GRoot.inst.addChild(settingDialog);
 为确保代码生成与纯代码配置在任何运行环境下 100% 稳定运行、杜绝黑屏/拉伸/死锁，必须严格遵守以下十三大物理红线：
 
 ### 1. 🚨 铁律一：滚动容器（overflow: 2）的直接子级禁止使用相对居中（layout: alignX/alignY）
-- **现象与根因**：ScrollPane 视口滚动会高频修改视口偏移，而 `layout: { alignX: "center", alignY: "middle" }` 会在底层建立 `Center_Center` 关联。一旦滚动或容器尺寸变动，两者相互拉扯，导致内容在视口中**剧烈抖动、闪烁甚至瞬间跳回屏幕中央**！
+- **现象与根因**：ScrollPane 视口滚动会高频修改视口偏移，而 `layout: { alignX: "center", alignY: "middle" }` 会在底层通过 `validateLayoutConfig` 预处理建立 `Center_Center` 关联（注：普通 Panel 中使用 `layout` 依赖父宽高时，父容器必须显式定义 `width` / `height`，否则校验阶段直接报错，且转换仅在 `validateLayoutConfig` 中执行）。一旦滚动或容器尺寸变动，两者相互拉扯，导致内容在视口中**剧烈抖动、闪烁甚至瞬间跳回屏幕中央**！
 - **正确规范**：滚动视口的直接子节点**必须使用常规流式布局（`type: "flexbox"` 配合 `layoutType: "vertical"`）或纯绝对坐标（x/y）**；若局部模块确需居中，必须包裹在内层定宽定高容器中，由内层容器居中子节点。
 
 ### 2. 🚨 铁律二：多行流式换行（flexWrap: true）容器必须显式声明宽度

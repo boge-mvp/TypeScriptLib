@@ -66,7 +66,18 @@ export class UIFactoryPanelBuilder {
                 }
             }
 
-            const childElements = (elData.elements || []).map(el => UIFactory.resolveElementConfig(el));
+            const rawElements = elData.elements || [];
+            for (let i = 0; i < rawElements.length; i++) {
+                const rawChild = rawElements[i];
+                if (rawChild && rawChild.layout) {
+                    throw new Error(
+                        `[UIFactory] Unconverted "layout" found on element "${rawChild.name || `elements[${i}]`}" in panel "${elData.name || "panel"}". ` +
+                        `Call UIFactory.validateLayoutConfig() before creating panel elements.`
+                    );
+                }
+            }
+
+            const childElements = rawElements.map(el => UIFactory.resolveElementConfig(el));
             const childNodes: Nullable<fgui.GObject>[] = [];
             const isList = panelNode instanceof fgui.GList;
 

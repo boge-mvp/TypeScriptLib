@@ -4,6 +4,7 @@ import { IFlexBoxConfig } from "./IFlexBoxConfig";
 import { IPanelConfig } from "./IPanelConfig";
 import { IUILayoutBundle } from "./IUILayoutBundle";
 import { UIFactory } from "./UIFactory";
+import { UIFactoryLayout } from "./UIFactoryLayout";
 
 /**
  * UIFactory 布局配置校验与资源合包加载器 (从 UIFactory 抽离以保持门面精简)
@@ -82,6 +83,10 @@ export class UIFactoryLoader {
         for (let i = 0; i < config.elements.length; i++) {
             const rootChild = config.elements[i];
             checkChild(rootChild, `elements[${i}](${rootChild.name || rootChild.type})`, validControllers);
+        }
+
+        if (config.type !== "flexbox") {
+            UIFactoryLayout.transformPanelChildrenLayout(config, pagePath, (src) => UIFactory.getConfig(src));
         }
     }
 

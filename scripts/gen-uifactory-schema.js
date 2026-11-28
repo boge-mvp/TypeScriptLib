@@ -448,6 +448,43 @@ function validateValue(val, schema, root, pathStr, errors) {
   }
 }
 
+function validatePanelLayoutSemantics(node, pathStr, errors) {
+  if (!node || typeof node !== "object") return;
+  if (node.type !== "flexbox" && Array.isArray(node.elements)) {
+    for (let i = 0; i < node.elements.length; i++) {
+      const child = node.elements[i];
+      if (!child || typeof child !== "object") continue;
+      const childPath = `${pathStr}.elements[${i}](${child.name || child.type || "unknown"})`;
+      if (child.layout && typeof child.layout === "object") {
+        const l = child.layout;
+        const hasLeftPct = l.leftPercent !== undefined;
+        const hasRightPct = l.rightPercent !== undefined;
+        const hasAlignX = l.alignX !== undefined;
+        if ((hasLeftPct || hasRightPct) && hasAlignX) {
+          errors.push(`${childPath}.layout: horizontal percentage positioning and alignX cannot be used together`);
+        }
+        const hasTopPct = l.topPercent !== undefined;
+        const hasBottomPct = l.bottomPercent !== undefined;
+        const hasAlignY = l.alignY !== undefined;
+        if ((hasTopPct || hasBottomPct) && hasAlignY) {
+          errors.push(`${childPath}.layout: vertical percentage positioning and alignY cannot be used together`);
+        }
+        const needsParentW = hasLeftPct || hasRightPct || l.alignX === "center" || l.alignX === "right";
+        if (needsParentW && node.width === undefined) {
+          errors.push(`${childPath}.layout: requires parent width, but parent container at ${pathStr} has undefined width`);
+        }
+        const needsParentH = hasTopPct || hasBottomPct || l.alignY === "middle" || l.alignY === "bottom";
+        if (needsParentH && node.height === undefined) {
+          errors.push(`${childPath}.layout: requires parent height, but parent container at ${pathStr} has undefined height`);
+        }
+      }
+      if (Array.isArray(child.elements)) {
+        validatePanelLayoutSemantics(child, childPath, errors);
+      }
+    }
+  }
+}
+
 const layoutFiles = fs.readdirSync(DEMO_LAYOUT_DIR).filter((f) => f.endsWith(".json"));
 let failedCount = 0;
 for (const file of layoutFiles) {
@@ -455,6 +492,7 @@ for (const file of layoutFiles) {
   const data = JSON.parse(fs.readFileSync(fullPath, "utf8"));
   const errs = [];
   validateValue(data, rootSchema, rootSchema, file, errs);
+  validatePanelLayoutSemantics(data, file, errs);
   if (errs.length > 0) {
     failedCount++;
     console.error(`[FAIL] ${file}:\n  - ${errs.slice(0, 10).join("\n  - ")}`);

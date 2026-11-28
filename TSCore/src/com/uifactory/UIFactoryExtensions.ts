@@ -176,68 +176,26 @@ export class UIFactoryExtensions {
                 if (bCtrl) cb["_buttonController"] = bCtrl;
             }
 
-            // 装配弹出下拉面板 (dropdown)
+            // 装配弹出下拉面板 (dropdown，对齐官方 GComboBox：未配置模板时不生成内置默认样式)
             if (!cb.dropdown) {
-                let dropdownComp: Nullable<fgui.GComponent> = null;
                 if (cbConf.dropdown) {
-                    dropdownComp = UIFactory.createFromConfig<fgui.GComponent>(cbConf.dropdown);
-                } else {
-                    // 兜底生成轻量纯代码弹出容器，保证无外部模板时也能正常展开选择
-                    dropdownComp = UIFactory.createPanel({
-                        type: "panel",
-                        name: "defaultComboDropdown",
-                        width: cb.width || 200,
-                        height: 160,
-                        background: { type: "graph", shape: "rect", fillColor: "#1e293b", lineSize: 1, lineColor: "#38bdf8", cornerRadius: 8 },
-                        elements: [
-                            {
-                                type: "list",
-                                name: "list",
-                                x: 4,
-                                y: 4,
-                                width: (cb.width || 200) - 8,
-                                height: 152,
-                                lineGap: 2
-                            }
-                        ]
-                    });
-                }
-                if (dropdownComp) {
-                    dropdownComp.name = "this._dropdownObject";
-                    cb.dropdown = dropdownComp;
-                    const listObj = dropdownComp.getChild("list") as Nullable<fgui.GList>;
-                    if (listObj) {
-                        cb["_list"] = listObj;
-                        listObj.on(fgui.Events.CLICK_ITEM, cb, cb["__clickItem"]);
-                        listObj.addRelation(dropdownComp, fgui.RelationType.Width);
-                        listObj.removeRelation(dropdownComp, fgui.RelationType.Height);
-                        dropdownComp.addRelation(listObj, fgui.RelationType.Height);
-                        dropdownComp.removeRelation(listObj, fgui.RelationType.Width);
-                        dropdownComp.displayObject.on(Laya.Event.UNDISPLAY, cb, cb["__popupWinClosed"]);
-
-                        // 若列表无模板且子项为默认 GComponent，包装 showDropdown 以自动填充选项文本按钮
-                        if (!listObj.defaultItem && !cb["_hasDefaultDropdownRender"]) {
-                            cb["_hasDefaultDropdownRender"] = true;
-                            const origShowDropdown = cb["showDropdown"];
-                            cb["showDropdown"] = function (this: fgui.GComboBox) {
-                                origShowDropdown.call(this);
-                                const l = this["_list"] as Nullable<fgui.GList>;
-                                if (l && !l.defaultItem) {
-                                    for (let i = 0; i < l.numChildren; i++) {
-                                        const child = l.getChildAt(i) as fgui.GComponent;
-                                        if (child && child.numChildren === 0) {
-                                            child.setSize(l.width, 32);
-                                            const bg = UIFactory.createGraph({ type: "graph", name: "bg", width: l.width, height: 32, fillColor: "#1e293b" });
-                                            const tf = UIFactory.createText({ type: "text", name: "title", x: 10, y: 6, width: l.width - 20, height: 20, fontSize: 13, color: "#f8fafc", text: this.items[i] || "" });
-                                            child.addChild(bg);
-                                            child.addChild(tf);
-                                        }
-                                    }
-                                    l.resizeToFit(this.visibleItemCount);
-                                }
-                            };
+                    const dropdownComp = UIFactory.createFromConfig<fgui.GComponent>(cbConf.dropdown);
+                    if (dropdownComp) {
+                        dropdownComp.name = "this._dropdownObject";
+                        cb.dropdown = dropdownComp;
+                        const listObj = dropdownComp.getChild("list") as Nullable<fgui.GList>;
+                        if (listObj) {
+                            cb["_list"] = listObj;
+                            listObj.on(fgui.Events.CLICK_ITEM, cb, cb["__clickItem"]);
+                            listObj.addRelation(dropdownComp, fgui.RelationType.Width);
+                            listObj.removeRelation(dropdownComp, fgui.RelationType.Height);
+                            dropdownComp.addRelation(listObj, fgui.RelationType.Height);
+                            dropdownComp.removeRelation(listObj, fgui.RelationType.Width);
+                            dropdownComp.displayObject.on(Laya.Event.UNDISPLAY, cb, cb["__popupWinClosed"]);
                         }
                     }
+                } else {
+                    console.warn(`[UIFactory] GComboBox "${cb.name || "unnamed"}" has no 'dropdown' template configured; dropdown popup is disabled.`);
                 }
             }
 

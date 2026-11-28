@@ -110,7 +110,7 @@ export class UIFactory {
      */
     public static registerConfig(pathKey: string, config: IElementConfig): void {
         const normalized = pathKey.replace(/\\/g, "/");
-        if (config.type === "panel" || config.type === "flexbox" || !config.type) {
+        if (config.type === "panel" || config.type === "flexbox" || !config.type || ("elements" in config && Array.isArray(config.elements))) {
             UIFactory.validateLayoutConfig(config as IPanelConfig | IFlexBoxConfig, normalized);
         }
         UIFactory.registeredConfigs[normalized] = config;
@@ -128,9 +128,17 @@ export class UIFactory {
     public static registerBundle(bundle: IUILayoutBundle | Record<string, IElementConfig>): void {
         if (!bundle) return;
         const dict = ("layouts" in bundle && typeof bundle.layouts === "object") ? bundle.layouts : (bundle as Record<string, IElementConfig>);
+        const entries: [string, IElementConfig][] = [];
         for (const [key, conf] of Object.entries(dict)) {
             if (!conf) continue;
-            UIFactory.registerConfig(key, conf);
+            const normalized = key.replace(/\\/g, "/");
+            UIFactory.registeredConfigs[normalized] = conf;
+            entries.push([normalized, conf]);
+        }
+        for (const [normalized, conf] of entries) {
+            if (conf.type === "panel" || conf.type === "flexbox" || !conf.type || ("elements" in conf && Array.isArray(conf.elements))) {
+                UIFactory.validateLayoutConfig(conf as IPanelConfig | IFlexBoxConfig, normalized);
+            }
         }
     }
 
@@ -197,7 +205,7 @@ export class UIFactory {
         const normalized = nameOrUrl.replace(/\\/g, "/");
         const customClass = userClass || (UIFactory.extensions[normalized] as new() => T);
 
-        if (finalConfig.type === "panel" || finalConfig.type === "flexbox" || !finalConfig.type) {
+        if (finalConfig.type === "panel" || finalConfig.type === "flexbox" || !finalConfig.type || ("elements" in finalConfig && Array.isArray(finalConfig.elements))) {
             UIFactory.validateLayoutConfig(finalConfig as IPanelConfig | IFlexBoxConfig, normalized);
         }
 

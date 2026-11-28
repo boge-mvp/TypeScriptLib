@@ -3,6 +3,8 @@ import { IBaseElementConfig } from "./IBaseElementConfig";
 import { IViewConfig } from "./IViewConfig";
 import { IFlexBoxConfig } from "./IFlexBoxConfig";
 import { IFlowLayoutState } from "./IFlowLayoutState";
+import { IPanelConfig } from "./IPanelConfig";
+import { ILayoutConfig } from "./ILayoutConfig";
 
 /**
  * UIFactory 两遍测量排版与物理定位引擎
@@ -200,5 +202,206 @@ export class UIFactoryLayout {
 
         node.setXY(targetX, targetY);
         return { targetX, targetY, elW, elH };
+    }
+
+    /**
+     * 【普通 Panel 专属前置数据预处理】
+     *
+     * 仅在校验阶段（validateLayoutConfig）调用：将普通 Panel（非 flexbox）子配置中的 `layout`
+     * 直接转换为标准 FGUI `x` / `y` / `width` / `height` 与 `relations` 数组，并移除 `layout` 字段保证幂等。
+     */
+    public static transformPanelChildrenLayout(
+        panelData: IPanelConfig | IFlexBoxConfig,
+        pagePath: string = "root",
+        resolveTemplate?: (src: string) => Nullable<IElementConfig>
+    ): void {
+        if (!panelData || panelData.type === "flexbox" || !Array.isArray(panelData.elements)) return;
+
+        const pad = panelData.padding;
+        const padLeft = pad?.left ?? 0;
+        const padRight = pad?.right ?? 0;
+        const padTop = pad?.top ?? 0;
+        const padBottom = pad?.bottom ?? 0;
+
+        let elementsMutated = false;
+        const elements = [...panelData.elements];
+        type IRelationItem = NonNullable<IBaseElementConfig["relations"]>[number];
+        type IContainerChild = IElementConfig & {
+            elements?: IElementConfig[];
+            relations?: IRelationItem[];
+            width?: number;
+            height?: number;
+            x?: number;
+            y?: number;
+            layout?: ILayoutConfig;
+        };
+
+        for (let i = 0; i < elements.length; i++) {
+            const rawChild = elements[i];
+            if (!rawChild) continue;
+
+            if (rawChild.layout) {
+                let effective: IElementConfig = rawChild;
+                if (rawChild.src) {
+                    if (!resolveTemplate) {
+                        throw new Error(`[UIFactory] Missing template resolver for src "${rawChild.src}" in "${pagePath}".`);
+                    }
+                    const tpl = resolveTemplate(rawChild.src);
+                    if (!tpl) {
+                        throw new Error(
+                            `[UIFactory] Layout conversion failed in "${pagePath}": element "${rawChild.name || `elements[${i}]`}" ` +
+                            `references missing src template "${rawChild.src}".`
+                        );
+                    }
+                    effective = { ...tpl, ...rawChild } as IElementConfig;
+                }
+
+                const layout = effective.layout!;
+                const elName = effective.name || `elements[${i}]`;
+                const hasLeftPct = layout.leftPercent !== undefined;
+                const hasRightPct = layout.rightPercent !== undefined;
+                const hasAlignX = layout.alignX !== undefined;
+                if ((hasLeftPct || hasRightPct) && hasAlignX) {
+                    throw new Error(`[LayoutError] Element '${elName}' in '${pagePath}' has conflicting layout properties! Horizontal percentage positioning and alignX cannot be configured at the same time!`);
+                }
+
+                const hasTopPct = layout.topPercent !== undefined;
+                const hasBottomPct = layout.bottomPercent !== undefined;
+                const hasAlignY = layout.alignY !== undefined;
+                if ((hasTopPct || hasBottomPct) && hasAlignY) {
+                    throw new Error(`[LayoutError] Element '${elName}' in '${pagePath}' has conflicting layout properties! Vertical percentage positioning and alignY cannot be configured at the same time!`);
+                }
+
+                const needsParentW = hasLeftPct || hasRightPct || layout.alignX === "center" || layout.alignX === "right";
+                if (needsParentW && panelData.width === undefined) {
+                    throw new Error(
+                        `[UIFactory] Layout error in "${pagePath}": element "${elName}" uses parent-width-dependent layout, ` +
+                        `but parent container has undefined width.`
+                    );
+                }
+
+                const needsParentH = hasTopPct || hasBottomPct || layout.alignY === "middle" || layout.alignY === "bottom";
+                if (needsParentH && panelData.height === undefined) {
+                    throw new Error(
+                        `[UIFactory] Layout error in "${pagePath}": element "${elName}" uses parent-height-dependent layout, ` +
+                        `but parent container has undefined height.`
+                    );
+                }
+
+                const viewW = Math.max(0, (panelData.width ?? 0) - padLeft - padRight);
+                const viewH = Math.max(0, (panelData.height ?? 0) - padTop - padBottom);
+
+                const sx = effective.scaleX !== undefined ? Math.abs(effective.scaleX) : (effective.scale !== undefined ? Math.abs(effective.scale) : 1);
+                const sy = effective.scaleY !== undefined ? Math.abs(effective.scaleY) : (effective.scale !== undefined ? Math.abs(effective.scale) : 1);
+                const elW = (effective.width ?? 0) * sx;
+                const elH = (effective.height ?? 0) * sy;
+
+                const converted: IContainerChild = { ...(rawChild as IContainerChild) };
+                const relations: IRelationItem[] = Array.isArray(rawChild.relations)
+                    ? [...rawChild.relations]
+                    : (Array.isArray(effective.relations) ? [...effective.relations] : []);
+
+                const appendRel = (type: IRelationItem["type"], usePercent: boolean = false) => {
+                    const exists = relations.some(r => (!r.target || r.target === "parent") && r.type === type);
+                    if (!exists) {
+                        relations.push({ target: "parent", type, usePercent });
+                    }
+                };
+
+                const hasHorizontal = hasLeftPct || hasRightPct || hasAlignX || layout.offsetX !== undefined;
+                if (rawChild.x !== undefined) {
+                    if (hasHorizontal) {
+                        console.warn(`[UIFactory] Element "${elName}" in "${pagePath}" defines both explicit "x" and horizontal "layout"; explicit "x" takes precedence.`);
+                    }
+                } else if (hasHorizontal) {
+                    const offsetX = layout.offsetX ?? 0;
+                    let left = 0;
+                    if (hasLeftPct && hasRightPct) {
+                        left = viewW * layout.leftPercent! + offsetX;
+                        const right = viewW * (1 - layout.rightPercent!);
+                        converted.width = Math.max(0, right - left) / (sx || 1);
+                        appendRel("Left_Left", true);
+                        appendRel("RightExt_Right", true);
+                    } else if (hasLeftPct) {
+                        left = viewW * layout.leftPercent! + offsetX;
+                        appendRel("Left_Left", true);
+                    } else if (hasRightPct) {
+                        left = viewW * (1 - layout.rightPercent!) - elW + offsetX;
+                        appendRel("Right_Right", true);
+                    } else if (layout.alignX === "center") {
+                        left = (viewW - elW) * 0.5 + offsetX;
+                        appendRel("Center_Center", false);
+                    } else if (layout.alignX === "right") {
+                        left = viewW - elW + offsetX;
+                        appendRel("Right_Right", false);
+                    } else {
+                        left = offsetX;
+                    }
+                    if (effective.asAnchor) {
+                        const px = effective.pivotX ?? 0;
+                        const finalW = converted.width !== undefined ? converted.width * sx : elW;
+                        left += px * finalW;
+                    }
+                    converted.x = left;
+                }
+
+                const hasVertical = hasTopPct || hasBottomPct || hasAlignY || layout.offsetY !== undefined;
+                if (rawChild.y !== undefined) {
+                    if (hasVertical) {
+                        console.warn(`[UIFactory] Element "${elName}" in "${pagePath}" defines both explicit "y" and vertical "layout"; explicit "y" takes precedence.`);
+                    }
+                } else if (hasVertical) {
+                    const offsetY = layout.offsetY ?? 0;
+                    let top = 0;
+                    if (hasTopPct && hasBottomPct) {
+                        top = viewH * layout.topPercent! + offsetY;
+                        const bottom = viewH * (1 - layout.bottomPercent!);
+                        converted.height = Math.max(0, bottom - top) / (sy || 1);
+                        appendRel("Top_Top", true);
+                        appendRel("BottomExt_Bottom", true);
+                    } else if (hasTopPct) {
+                        top = viewH * layout.topPercent! + offsetY;
+                        appendRel("Top_Top", true);
+                    } else if (hasBottomPct) {
+                        top = viewH * (1 - layout.bottomPercent!) - elH + offsetY;
+                        appendRel("Bottom_Bottom", true);
+                    } else if (layout.alignY === "middle") {
+                        top = (viewH - elH) * 0.5 + offsetY;
+                        appendRel("Middle_Middle", false);
+                    } else if (layout.alignY === "bottom") {
+                        top = viewH - elH + offsetY;
+                        appendRel("Bottom_Bottom", false);
+                    } else {
+                        top = offsetY;
+                    }
+                    if (effective.asAnchor) {
+                        const py = effective.pivotY ?? 0;
+                        const finalH = converted.height !== undefined ? converted.height * sy : elH;
+                        top += py * finalH;
+                    }
+                    converted.y = top;
+                }
+
+                if (relations.length > 0) {
+                    converted.relations = relations;
+                }
+                delete converted.layout;
+                elements[i] = converted as IElementConfig;
+                elementsMutated = true;
+            }
+
+            const currentChild = elements[i] as IContainerChild;
+            if (currentChild.type !== "flexbox" && Array.isArray(currentChild.elements) && currentChild.elements.length > 0) {
+                UIFactoryLayout.transformPanelChildrenLayout(
+                    currentChild as IPanelConfig,
+                    `${pagePath} -> elements[${i}](${currentChild.name || currentChild.type})`,
+                    resolveTemplate
+                );
+            }
+        }
+
+        if (elementsMutated) {
+            panelData.elements = elements;
+        }
     }
 }

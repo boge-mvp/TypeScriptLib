@@ -50,9 +50,9 @@
 | **`UIFactory.ts`** | 主门面入口与协调器：负责 `createElement` 路由、`userClass` / `setExtension` 扩展绑定、19 种 `create*` 快捷方法暴露及委派协调 |
 | **`UIFactoryPanelBuilder.ts`** | 标准复合容器构建器：负责标准 FGUI 容器的单遍 `fillPanel` 生命周期、关系装配、溢出裁剪与扩展收尾（不含流式排版） |
 | **`UIFactoryFlexBoxBuilder.ts`** | 独立 Flexbox 容器构建器：专职负责 `type: "flexbox"`（`EFlexBox`）的两遍测量、流式折行与对齐排版 |
-| **`UIFactoryLoader.ts`** | 布局配置校验与合包加载器：负责 `validateLayoutConfig`、`loadBundle` (AES-GCM/Deflate) 与级联依赖收集 |
+| **`UIFactoryLoader.ts`** | 布局配置校验与合包加载器：负责 `validateLayoutConfig`（含普通 Panel `layout` 预校验与转换）、`loadBundle` (AES-GCM/Deflate) 与级联依赖收集 |
 | **`UIFactoryPipeline.ts`** | 官方原子生命周期执行器：专职负责 `instantiateNode`、`setup_beforeAdd`（含 `setXY`）与 `setup_afterAdd` 的类分流属性映射 |
-| **`UIFactoryLayout.ts`** | Flexbox 排版计算引擎：为 `UIFactoryFlexBoxBuilder` 提供流式累计、`flexWrap` 弹性折行、主轴/交叉轴测量及坐标计算 |
+| **`UIFactoryLayout.ts`** | 排版计算与预处理引擎：为 `UIFactoryFlexBoxBuilder` 提供流式折行与坐标计算，并在 `validateLayoutConfig` 中为普通 Panel 提供 `layout -> x/y/size + relations` 纯数据转换 |
 | **`UIFactoryGears.ts`** | 全系 10 大 Gears 状态机装配器：专职负责 GearDisplay、GearXY、GearSize 等齿轮数据写入 `_storage` |
 | **`UIFactoryExtensions.ts`** | 扩展组件内部映射装配器：对齐 `constructExtension`，完成 GButton、GComboBox（含 `dropdown`）、GProgressBar、GSlider、GScrollBar（含同级 `target` 绑定）、GTree 声明式节点构建 |
 | **`UIFactoryTransitions.ts`** | 动效过渡引擎：声明式 Transition 构建、补间动作映射与 `PlayTransitionAction` 切页自动执行 |
@@ -82,7 +82,8 @@
 - **校验防御壳**：引擎在 `UIFactory.validateLayoutConfig` 与构建工具 `bundleLayouts` 中内置了自动验证逻辑：
   1. 若在非 Root 子节点（且未标记 `src` 外部组件）中检测到 `controllers` 或 `transitions`，统一输出标准英文警告或阻断异常；
   2. 若检测到非根 Panel 包含内联 `elements`（未标记 `src`），触发标准规范警告（Rule 2），提示开发者使用 `type: "group"` (GGroup) 拍平或抽离为 `src` 独立文件；
-  3. 校验齿轮是否合法绑定到所属控制器的有效页面。
+  3. 校验齿轮是否合法绑定到所属控制器的有效页面；
+  4. 普通 Panel 子元素配置了 `layout`（`ILayoutConfig`）时，**仅在 `validateLayoutConfig` 阶段**将其预校验并直接转换为标准 FGUI `x / y / width / height + relations`（`src` 节点优先采用节点自身宽高/缩放等覆盖属性）；若依赖父宽/高但父节点对应维度为 `undefined`，或绕过 `validateLayoutConfig` 直接进入 `fillPanel` 实例化，一律直接 `throw new Error` 报错阻断。
 
 ### 6. 统一资产加载与进程安全红线
 - **单一加载驱动**：`UIFactory.requestData` 与 `UIFactory.loadBundle` 必须 100% 独家委托 TSCore 内置的 `ELoader.loader.load` 发起资源请求，严禁私自绕过 ELoader 调用底层 `Laya.HttpRequest` 或浏览器 `fetch`；
