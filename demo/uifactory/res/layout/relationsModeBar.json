@@ -1,5 +1,5 @@
 {
-  "type": "panel",
+  "type": "flexbox",
   "name": "relationsModeBar",
   "width": 576,
   "height": 36,

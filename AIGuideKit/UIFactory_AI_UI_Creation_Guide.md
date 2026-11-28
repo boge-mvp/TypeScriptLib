@@ -14,12 +14,12 @@
                             需要创建 UI 元素 / 组件
                                        │
           ┌───────────────────────────┴───────────────────────────┐
-  ① 优先命中：属于 text/icon/graph/panel/list/button？     ② 兜底：属于进度条/滑条/输入框/动效/控制器？
+  ① 优先命中：属于 text/icon/graph/panel/flexbox/list/button？     ② 兜底：属于进度条/滑条/输入框/动效/控制器？
           │                                                       │
           ▼                                                       ▼
    【使用 UIFactory 工厂配置化创建】                          【使用 fgui 原生组件类实例化并挂载】
-   UIFactory.createElement / createPanel                     new fgui.GProgressBar() / GSlider / Controller
-   （自动执行两遍测量排版、响应式自适应布局）                       （保持在 FGUI 命名空间，与工厂产物无缝混排）
+   UIFactory.createElement / createPanel / createFlexBox     new fgui.GProgressBar() / GSlider / Controller
+   （标准容器单遍定位；flexbox 自动执行两遍流式排版）              （保持在 FGUI 命名空间，与工厂产物无缝混排）
           │                                                       │
           └───────────────────────────┬───────────────────────────┘
                                        │
@@ -139,7 +139,7 @@
 
 ## 三、 声明式配置驱动与组件模型 (Declarative Component Model)
 
-### 3.1 元素多态路由表 (官方 18 大原生组件对齐)
+### 3.1 元素多态路由表 (官方 18 大原生组件 + Flexbox 弹性容器)
 
 | type 配置值 | 产出 FGUI 对象 | 创建函数 | 典型适用场景 |
 |---|---|---|---|
@@ -148,7 +148,8 @@
 | `"text"` + `isInput: true` | `fgui.GTextInput` | `createTextInput` | 交互式单行/多行文本输入框 |
 | `"icon"` | `fgui.GLoader` | `createIcon` | 远程/本地图片与图标装载 |
 | `"graph"` | `fgui.GGraph` | `createGraph` | 矩形/圆角底板、装饰线条与几何图形 |
-| `"panel"` | `EPanel` (GComponent) | `createPanel` | 弹性容器面板（支持递归嵌套子元素） |
+| `"panel"` | `EPanel` (GComponent) | `createPanel` | 标准 FGUI 容器面板（单遍绝对定位与 Relations 关联） |
+| `"flexbox"` | `EFlexBox` (GComponent) | `createFlexBox` | 独立弹性流式布局容器（支持 `layoutType` / `flexWrap` / `alignItems` / `justifyContent` / `gap`） |
 | `"list"` | `PureList` (GList) | `createList` | 虚拟化无限循环滚动列表/网格 (支持 selectionController) |
 | `"button"` | `fgui.GButton` | `createButton` | 具有按压反馈、Checkbox 勾选或 Radio 单选能力的按钮 |
 | `"slider"` | `fgui.GSlider` | `createSlider` | 原生滑动条 (bar + grip 拖拽手柄 + title) |
@@ -295,8 +296,8 @@ spineAnim.y = holder.height;
 以下是一套兼具多端弹性自适应、控制器分页、多选复选、单选互斥与动效的通用界面配置范例。控制器严格遵循 **Root-Only 声明规则**，已通过 `validateLayoutConfig` 静态校验：
 
 ```typescript
-const settingDialogConfig: IPanelConfig = {
-    type: "panel",
+const settingDialogConfig: IFlexBoxConfig = {
+    type: "flexbox",
     name: "settingDialog",
     width: 0.85,  // 占屏幕宽 85%，多端自适应
     height: 0.75, // 占屏幕高 75%
@@ -375,7 +376,7 @@ const settingDialogConfig: IPanelConfig = {
 };
 
 // 创建并挂载到全局 GRoot
-const settingDialog = UIFactory.createPanel(settingDialogConfig, 0, 0);
+const settingDialog = UIFactory.createFlexBox(settingDialogConfig, 0, 0);
 fgui.GRoot.inst.addChild(settingDialog);
 ```
 
@@ -387,11 +388,11 @@ fgui.GRoot.inst.addChild(settingDialog);
 
 ### 1. 🚨 铁律一：滚动容器（overflow: 2）的直接子级禁止使用相对居中（layout: alignX/alignY）
 - **现象与根因**：ScrollPane 视口滚动会高频修改视口偏移，而 `layout: { alignX: "center", alignY: "middle" }` 会在底层建立 `Center_Center` 关联。一旦滚动或容器尺寸变动，两者相互拉扯，导致内容在视口中**剧烈抖动、闪烁甚至瞬间跳回屏幕中央**！
-- **正确规范**：滚动视口的直接子节点**必须使用常规流式布局（如 layoutType: "vertical"）或纯绝对坐标（x/y）**；若局部模块确需居中，必须包裹在内层定宽定高容器中，由内层容器居中子节点。
+- **正确规范**：滚动视口的直接子节点**必须使用常规流式布局（`type: "flexbox"` 配合 `layoutType: "vertical"`）或纯绝对坐标（x/y）**；若局部模块确需居中，必须包裹在内层定宽定高容器中，由内层容器居中子节点。
 
 ### 2. 🚨 铁律二：多行流式换行（flexWrap: true）容器必须显式声明宽度
 - **现象与根因**：引擎计算折行换行阈值完全依赖容器可用宽度（`width - padding.left - padding.right`）。若容器未显式设置 `width`，引擎无法推导单行折行终点，会导致**所有子节点全挤在第一行单行溢出，或容器高度推算失真为 0**！
-- **正确规范**：凡配置 `layoutType: "horizontal"` 且 `flexWrap: true` 的容器，**父容器必须提供显式的 width**（可以是百分比如 `0.9`，也可以是物理宽度如 `600`）；高度无需指定，引擎会自动虚拟推演所有折行并自适应撑开总高度。
+- **正确规范**：凡配置 `type: "flexbox"` 且 `layoutType: "horizontal"`、`flexWrap: true` 的容器，**父容器必须提供显式的 width**（可以是百分比如 `0.9`，也可以是物理宽度如 `600`）；高度无需指定，引擎会自动虚拟推演所有折行并自适应撑开总高度。
 
 ### 3. 🚨 铁律三：动态文案与段落文本必须配置显式 width 边界
 - **现象与根因**：FGUI 文本在未配置 `width` 时默认为 `AutoSizeType.Both`（单行向右无限延展）。虽然 UIFactory 会自动将 `\n` 转义为 `<br/>`，但如果文本缺失宽度限制，普通长文案永远不会自然换行，甚至直接冲出屏幕！

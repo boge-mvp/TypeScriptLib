@@ -1,6 +1,7 @@
 import GComponent = fgui.GComponent;
 import GButton = fgui.GButton;
 import IPanelConfig = tsCore.IPanelConfig;
+import IFlexBoxConfig = tsCore.IFlexBoxConfig;
 import UIFactory = tsCore.UIFactory;
 
 /**
@@ -12,7 +13,7 @@ export class FlexboxWorkbench extends GComponent {
 
     private _flexPreviewBox!: GComponent;
     private _dynamicFlex!: GComponent;
-    private _baseFlexConfig!: IPanelConfig;
+    private _baseFlexConfig!: IFlexBoxConfig;
     private _subButtons: GButton[] = [];
 
     private _flexState = {
@@ -39,7 +40,7 @@ export class FlexboxWorkbench extends GComponent {
         if (tabConfig && tabConfig.elements) {
             const previewBoxConf = tabConfig.elements.find(e => e.name === "flexPreviewBox") as IPanelConfig;
             if (previewBoxConf && previewBoxConf.elements) {
-                const found = previewBoxConf.elements.find(e => e.name === "dynamicFlex") as IPanelConfig;
+                const found = previewBoxConf.elements.find(e => e.name === "dynamicFlex") as IFlexBoxConfig;
                 if (found) {
                     this._baseFlexConfig = found;
                 }
@@ -117,12 +118,15 @@ export class FlexboxWorkbench extends GComponent {
     private _reapplyFlexLayout(): void {
         if (!this._baseFlexConfig || !this._dynamicFlex) return;
 
-        const dynamicConfig: IPanelConfig = {
+        const dynamicConfig: IFlexBoxConfig = {
             ...this._baseFlexConfig,
             flexWrap: this._flexState.flexWrap,
             justifyContent: this._flexState.flexWrap ? "flex-start" : this._flexState.justifyContent,
             alignItems: this._flexState.flexWrap ? "center" : this._flexState.alignItems,
-            gap: this._flexState.flexWrap ? 12 : this._flexState.gap
+            gap: this._flexState.flexWrap ? 12 : this._flexState.gap,
+            elements: this._flexState.flexWrap
+                ? this._baseFlexConfig.elements
+                : (this._baseFlexConfig.elements || []).slice(0, 4)
         };
 
         const oldX = this._dynamicFlex.x;
@@ -130,7 +134,7 @@ export class FlexboxWorkbench extends GComponent {
         this._dynamicFlex.removeFromParent();
         this._dynamicFlex.dispose();
 
-        this._dynamicFlex = UIFactory.createPanel(dynamicConfig, this._flexPreviewBox.width - 32, this._flexPreviewBox.height - 32);
+        this._dynamicFlex = UIFactory.createFlexBox(dynamicConfig, this._flexPreviewBox.width - 32, this._flexPreviewBox.height - 32);
         this._dynamicFlex.x = oldX;
         this._dynamicFlex.y = oldY;
         this._flexPreviewBox.addChild(this._dynamicFlex);

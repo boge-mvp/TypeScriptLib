@@ -17,6 +17,7 @@ import {UIFactoryPipeline} from "./UIFactoryPipeline";
 import {IGraphicsCmdConfig} from "./IGraphicsCmdConfig";
 import {ITransitionConfig, TransitionActionType} from "./ITransitionConfig";
 import {IPanelConfig} from "./IPanelConfig";
+import {IFlexBoxConfig} from "./IFlexBoxConfig";
 import {ISliderConfig} from "./ISliderConfig";
 import {IProgressBarConfig} from "./IProgressBarConfig";
 import {IGroupConfig} from "./IGroupConfig";
@@ -30,6 +31,7 @@ import {IImageConfig} from "./IImageConfig";
 import {IUILayoutBundle} from "./IUILayoutBundle";
 import {UIFactoryLoader} from "./UIFactoryLoader";
 import {UIFactoryPanelBuilder} from "./UIFactoryPanelBuilder";
+import {UIFactoryFlexBoxBuilder} from "./UIFactoryFlexBoxBuilder";
 
 /**
  * 自定义组件创建器函数类型
@@ -95,7 +97,7 @@ export class UIFactory {
      * @param config The layout panel configuration (IPanelConfig)
      * @param pagePath The path or identifier of the layout being validated
      */
-    public static validateLayoutConfig(config: IPanelConfig, pagePath: string = "root"): void {
+    public static validateLayoutConfig(config: IPanelConfig | IFlexBoxConfig, pagePath: string = "root"): void {
         UIFactoryLoader.validateLayoutConfig(config, pagePath);
     }
 
@@ -107,8 +109,8 @@ export class UIFactory {
      */
     public static registerConfig(pathKey: string, config: IElementConfig): void {
         const normalized = pathKey.replace(/\\/g, "/");
-        if (config.type === "panel" || !config.type) {
-            UIFactory.validateLayoutConfig(config as IPanelConfig, normalized);
+        if (config.type === "panel" || config.type === "flexbox" || !config.type) {
+            UIFactory.validateLayoutConfig(config as IPanelConfig | IFlexBoxConfig, normalized);
         }
         UIFactory.registeredConfigs[normalized] = config;
     }
@@ -194,8 +196,8 @@ export class UIFactory {
         const normalized = nameOrUrl.replace(/\\/g, "/");
         const customClass = userClass || (UIFactory.extensions[normalized] as new() => T);
 
-        if (finalConfig.type === "panel" || !finalConfig.type) {
-            UIFactory.validateLayoutConfig(finalConfig as IPanelConfig, normalized);
+        if (finalConfig.type === "panel" || finalConfig.type === "flexbox" || !finalConfig.type) {
+            UIFactory.validateLayoutConfig(finalConfig as IPanelConfig | IFlexBoxConfig, normalized);
         }
 
         const node = UIFactory.createElement<T>(finalConfig, containerW || 0, containerH || 0, customClass);
@@ -246,8 +248,8 @@ export class UIFactory {
         if (!elData.src) return elData;
         const templateConf = UIFactory.getConfig(elData.src);
         if (!templateConf) return elData;
-        const elView = elData as Partial<IPanelConfig>;
-        const tmplView = templateConf as Partial<IPanelConfig>;
+        const elView = elData as Partial<IFlexBoxConfig>;
+        const tmplView = templateConf as Partial<IFlexBoxConfig>;
         return {
             ...templateConf,
             ...elData,
@@ -334,8 +336,8 @@ export class UIFactory {
             }
             const templateConf = UIFactory.getConfig(elData.src);
             if (templateConf) {
-                const elView = elData as Partial<IPanelConfig>;
-                const tmplView = templateConf as Partial<IPanelConfig>;
+                const elView = elData as Partial<IFlexBoxConfig>;
+                const tmplView = templateConf as Partial<IFlexBoxConfig>;
                 finalData = {
                     ...templateConf,
                     ...elData,
@@ -374,6 +376,7 @@ export class UIFactory {
         if (node) {
             const isComposite =
                 (finalData.type === "panel" && (node instanceof fgui.GComponent)) ||
+                (finalData.type === "flexbox" && (node instanceof fgui.GComponent)) ||
                 (finalData.type === "button" && (node instanceof fgui.GButton)) ||
                 (finalData.type === "slider" && (node instanceof fgui.GSlider)) ||
                 (finalData.type === "progressbar" && (node instanceof fgui.GProgressBar)) ||
@@ -413,7 +416,11 @@ export class UIFactory {
                     if (lConf.autoResizeItem !== undefined) node.autoResizeItem = lConf.autoResizeItem;
                 }
 
-                UIFactory.fillPanel(node as fgui.GComponent, finalData as IBaseElementConfig & IViewConfig);
+                if (finalData.type === "flexbox") {
+                    UIFactoryFlexBoxBuilder.fillFlexBox(node as fgui.GComponent, finalData as IBaseElementConfig & Partial<IFlexBoxConfig>);
+                } else {
+                    UIFactory.fillPanel(node as fgui.GComponent, finalData as IBaseElementConfig & IViewConfig);
+                }
                 UIFactoryPipeline.setup_beforeAdd(node, finalData);
 
                 if (finalData.type === "list" && (node instanceof fgui.GList)) {
@@ -649,9 +656,9 @@ export class UIFactory {
     }
 
     /**
-     * 创建容器面板 (EPanel / fgui.GComponent)
+     * 创建标准容器面板 (EPanel / fgui.GComponent)
      *
-     * 支持绝对定位、单向流式排版、Flexbox 弹性自适应折行、控制器及滚动视口挂载。
+     * 支持绝对定位、Relations 关联、控制器与滚动视口挂载；流式布局请使用 `createFlexBox`。
      *
      * @param elData 面板容器配置对象
      * @param containerW 可选容器基准宽度
@@ -666,6 +673,21 @@ export class UIFactory {
         userClass?: new () => T
     ): T {
         UIFactory.validateLayoutConfig(elData, elData.name || "panel");
+        const node = UIFactory.createElement<T>(elData, containerW || 0, containerH || 0, userClass)!;
+        if (elData.x !== undefined) node.x = elData.x;
+        if (elData.y !== undefined) node.y = elData.y;
+        return node;
+    }
+
+    /**
+     * 创建独立的弹性流式布局容器 (`type: "flexbox"`)
+     */
+    public static createFlexBox<T extends fgui.GComponent = fgui.GComponent>(
+        elData: IFlexBoxConfig,
+        containerW?: number,
+        containerH?: number,
+        userClass?: new () => T
+    ): T {
         const node = UIFactory.createElement<T>(elData, containerW || 0, containerH || 0, userClass)!;
         if (elData.x !== undefined) node.x = elData.x;
         if (elData.y !== undefined) node.y = elData.y;
@@ -907,16 +929,14 @@ export class UIFactory {
      * 核心时序：
      * 1. 视口与尺寸初始化：设置 sourceWidth/Height，解析 overflow 与 scrollType（滚动容器挂载）；
      * 2. 控制器装配：遍历并挂载当前容器所有的 Controller 页面状态机；
-     * 3. 【官方 Phase 1: setup_beforeAdd 离散化构建】：实例化子元件并开启 `_underConstruct = true` 锁；
-     * 4. 两遍测量排版引擎：第一遍主轴与交叉轴虚拟推演容器自适应尺寸，第二遍通过 `addChild` 确立层级树；
-     * 5. 【官方 Phase 2: 排版定位】：计算子元件 targetX、targetY，处理 Flexbox 流式与换行；
-     * 6. 【官方 Phase 2.5: setupRelations 独立关系装配】：在所有子元件完成定位后统一建立 RelationType 跟随；
-     * 7. 【官方 Phase 3: setup_afterAdd 统一内容注入】：灌入真实内容 text/url、装配 Gears 并解除构建锁；
-     * 8. 【官方 Phase 4: constructExtension 扩展装配】：模拟官方扩展组件映射（GButton、GProgressBar、GSlider 等）；
-     * 9. 【官方 Phase 5: finalize 终态激活】：解除 `_buildingDisplayList` 锁，应用控制器并提交显示树。
+     * 3. 【官方 Phase 1: setup_beforeAdd 离散化构建】：实例化子元件并按官方顺序设置 x/y 与尺寸；
+     * 4. 【官方 Phase 2: setupRelations 独立关系装配】：统一建立 RelationType 跟随；
+     * 5. 【官方 Phase 3: setup_afterAdd 统一内容注入】：灌入真实内容 text/url、装配 Gears 并解除构建锁；
+     * 6. 【官方 Phase 4: constructExtension 扩展装配】：模拟官方扩展组件映射（GButton、GProgressBar、GSlider 等）；
+     * 7. 【官方 Phase 5: finalize 终态激活】：解除 `_buildingDisplayList` 锁，应用控制器并提交显示树。
      *
      * @param panelNode 待填充初始化的目标 GComponent 容器
-     * @param elData 声明式容器配置（包含 elements、controllers、layoutType、padding、background 等）
+     * @param elData 声明式容器配置（包含 elements、controllers、padding、background 等）
      */
     public static fillPanel(panelNode: fgui.GComponent, elData: IBaseElementConfig & IViewConfig): void {
         UIFactoryPanelBuilder.fillPanel(panelNode, elData);

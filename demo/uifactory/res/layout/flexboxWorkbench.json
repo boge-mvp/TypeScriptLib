@@ -36,7 +36,7 @@
       "width": 1004
     },
     {
-      "type": "panel",
+      "type": "flexbox",
       "name": "controlToolbar",
       "x": 21,
       "y": 56,
@@ -212,7 +212,7 @@
       },
       "elements": [
         {
-          "type": "panel",
+          "type": "flexbox",
           "name": "dynamicFlex",
           "x": 17,
           "y": 20,

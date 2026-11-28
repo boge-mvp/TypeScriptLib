@@ -48,14 +48,15 @@
 | 子模块文件名 | 职责边界与规范 |
 |---|---|
 | **`UIFactory.ts`** | 主门面入口与协调器：负责 `createElement` 路由、19 种 `create*` 快捷方法暴露及委派协调 |
-| **`UIFactoryPanelBuilder.ts`** | 复合容器填充构建器：负责 `fillPanel` 6 阶段生命周期、测量排版、关系装配与扩展收尾 |
+| **`UIFactoryPanelBuilder.ts`** | 标准复合容器构建器：负责标准 FGUI 容器的单遍 `fillPanel` 生命周期、关系装配、溢出裁剪与扩展收尾（不含流式排版） |
+| **`UIFactoryFlexBoxBuilder.ts`** | 独立 Flexbox 容器构建器：专职负责 `type: "flexbox"`（`EFlexBox`）的两遍测量、流式折行与对齐排版 |
 | **`UIFactoryLoader.ts`** | 布局配置校验与合包加载器：负责 `validateLayoutConfig`、`loadBundle` (AES-GCM/Deflate) 与级联依赖收集 |
-| **`UIFactoryPipeline.ts`** | 官方原子生命周期执行器：专职负责 `instantiateNode`、`setup_beforeAdd` 与 `setup_afterAdd` 的类分流属性映射 |
-| **`UIFactoryLayout.ts`** | 两遍测量排版引擎：负责 Flexbox 流式排布、`flexWrap` 弹性折行、主轴与交叉轴测量及像素定位计算 |
+| **`UIFactoryPipeline.ts`** | 官方原子生命周期执行器：专职负责 `instantiateNode`、`setup_beforeAdd`（含 `setXY`）与 `setup_afterAdd` 的类分流属性映射 |
+| **`UIFactoryLayout.ts`** | Flexbox 排版计算引擎：为 `UIFactoryFlexBoxBuilder` 提供流式累计、`flexWrap` 弹性折行、主轴/交叉轴测量及坐标计算 |
 | **`UIFactoryGears.ts`** | 全系 10 大 Gears 状态机装配器：专职负责 GearDisplay、GearXY、GearSize 等齿轮数据写入 `_storage` |
 | **`UIFactoryExtensions.ts`** | 扩展组件内部映射装配器：对齐 `constructExtension`，完成 GButton、GComboBox（含 `dropdown`）、GProgressBar、GSlider、GScrollBar（含同级 `target` 绑定）、GTree 声明式节点构建 |
 | **`UIFactoryTransitions.ts`** | 动效过渡引擎：声明式 Transition 构建、补间动作映射与 `PlayTransitionAction` 切页自动执行 |
-| **`EPanel.ts` / `PureList.ts`** | 容器载体扩展：提供背景绘制、滚动视口装配（`ScrollPane`）、`PureCodeItemPool`（支持命中 `UIFactory` 模板分桶实例化）、`PureList` 与 `PureTree` |
+| **`EPanel.ts` / `EFlexBox.ts` / `PureList.ts`** | 容器载体扩展：分别承载标准容器、独立 Flexbox 弹性容器与纯代码虚拟列表/树（`PureList` / `PureTree` / `PureCodeItemPool`） |
 
 ---
 

@@ -535,7 +535,7 @@
           ]
         },
         {
-          "type": "panel",
+          "type": "flexbox",
           "name": "layoutModeRow",
           "src": "res/layout/relationsModeBar.json",
           "x": 0,
@@ -570,7 +570,7 @@
           "width": 480
         },
         {
-          "type": "panel",
+          "type": "flexbox",
           "name": "presetRow1",
           "x": 14,
           "y": 32,

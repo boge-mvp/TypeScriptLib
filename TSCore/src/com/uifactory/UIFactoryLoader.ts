@@ -1,5 +1,6 @@
 import { ELoader } from "../extends/ELoader";
 import { IElementConfig } from "./IElementConfig";
+import { IFlexBoxConfig } from "./IFlexBoxConfig";
 import { IPanelConfig } from "./IPanelConfig";
 import { IUILayoutBundle } from "./IUILayoutBundle";
 import { UIFactory } from "./UIFactory";
@@ -12,7 +13,7 @@ export class UIFactoryLoader {
     /**
      * 校验声明式布局配置的架构规范性与控制器/齿轮引用合法性
      */
-    public static validateLayoutConfig(config: IPanelConfig, pagePath: string = "root"): void {
+    public static validateLayoutConfig(config: IPanelConfig | IFlexBoxConfig, pagePath: string = "root"): void {
         if (!config || !config.elements || !Array.isArray(config.elements)) return;
 
         const validControllers = new Set<string>((config.controllers || []).map(c => c && c.name).filter(Boolean));

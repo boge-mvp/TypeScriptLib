@@ -12,6 +12,7 @@ import { IMovieClipConfig } from "./IMovieClipConfig";
 import { ILoader3DConfig } from "./ILoader3DConfig";
 import { IImageConfig } from "./IImageConfig";
 import { EPanel } from "./EPanel";
+import { EFlexBox } from "./EFlexBox";
 import { PureList, PureTree } from "./PureList";
 import { UIFactoryExtensions } from "./UIFactoryExtensions";
 import { UIFactory } from "./UIFactory";
@@ -60,6 +61,8 @@ export class UIFactoryPipeline {
                 }
             case "panel":
                 return new EPanel();
+            case "flexbox":
+                return new EFlexBox();
             case "list":
                 return new PureList();
             case "slider":
@@ -102,15 +105,19 @@ export class UIFactoryPipeline {
     public static setup_beforeAdd(node: fgui.GObject, elData: IElementConfig): void {
         node["_underConstruct"] = true;
 
-        // 1. 全组件通用基础属性 (对齐 GObject.setup_beforeAdd)
+        // 1. 全组件通用基础属性 (严格对齐官方 GObject.setup_beforeAdd 顺序：setXY -> setSize(..., true) -> setScale -> setPivot -> alpha/rotation/...)
         if (elData.name) node.name = elData.name;
-        if (elData.alpha !== undefined) node.alpha = elData.alpha;
-        if (elData.rotation !== undefined) node.rotation = elData.rotation;
-        if (elData.visible !== undefined) node.visible = elData.visible;
-        if (elData.touchable !== undefined) node.touchable = elData.touchable;
-        if (elData.grayed !== undefined) node.grayed = elData.grayed;
-        if (elData.data !== undefined) node.data = elData.data;
-        if (elData.blendMode) node.blendMode = elData.blendMode;
+        if (elData.x !== undefined || elData.y !== undefined) {
+            node.setXY(elData.x ?? 0, elData.y ?? 0);
+        }
+
+        if (elData.width !== undefined && elData.height !== undefined) {
+            node.setSize(elData.width, elData.height, true);
+        } else if (elData.width !== undefined) {
+            node.setSize(elData.width, node.height, true);
+        } else if (elData.height !== undefined) {
+            node.setSize(node.width, elData.height, true);
+        }
 
         if (elData.scaleX !== undefined || elData.scaleY !== undefined || elData.scale !== undefined) {
             const sx = elData.scaleX !== undefined ? elData.scaleX : (elData.scale !== undefined ? elData.scale : 1);
@@ -122,13 +129,13 @@ export class UIFactoryPipeline {
             node.setPivot(elData.pivotX || 0, elData.pivotY || 0, elData.asAnchor || false);
         }
 
-        if (elData.width !== undefined && elData.height !== undefined) {
-            node.setSize(elData.width, elData.height);
-        } else if (elData.width !== undefined) {
-            node.width = elData.width;
-        } else if (elData.height !== undefined) {
-            node.height = elData.height;
-        }
+        if (elData.alpha !== undefined) node.alpha = elData.alpha;
+        if (elData.rotation !== undefined) node.rotation = elData.rotation;
+        if (elData.visible !== undefined) node.visible = elData.visible;
+        if (elData.touchable !== undefined) node.touchable = elData.touchable;
+        if (elData.grayed !== undefined) node.grayed = elData.grayed;
+        if (elData.data !== undefined) node.data = elData.data;
+        if (elData.blendMode) node.blendMode = elData.blendMode;
 
         // 2. 根据组件类型执行各自的 setup_beforeAdd (完全对齐官方子类 setup_beforeAdd 源码)
         if (node instanceof fgui.GTextField) {
@@ -159,17 +166,25 @@ export class UIFactoryPipeline {
             if (tConf.strokeColor) node.strokeColor = tConf.strokeColor;
         } else if (node instanceof fgui.GGraph) {
             const gConf = elData as IGraphConfig;
-            const lineSize = gConf.lineSize || 0;
-            const lineColor = gConf.lineColor || "#000000";
-            const fillColor = (gConf.fillColor ?? null) as unknown as string;
-            const cornerRadius = gConf.cornerRadius;
-            if (gConf.shape === "ellipse" || gConf.shape === "circle") {
-                node.drawEllipse(lineSize, lineColor, fillColor);
-            } else if (cornerRadius !== undefined) {
-                const arr = Array.isArray(cornerRadius) ? cornerRadius : [cornerRadius, cornerRadius, cornerRadius, cornerRadius];
-                node.drawRect(lineSize, lineColor, fillColor, arr);
+            if (gConf.shape === "none") {
+                // _type = 0: 空白占位，不绘制任何矢量图元
             } else {
-                node.drawRect(lineSize, lineColor, fillColor);
+                const lineSize = gConf.lineSize || 0;
+                const lineColor = gConf.lineColor || "#000000";
+                const fillColor = (gConf.fillColor ?? null) as unknown as string;
+                const cornerRadius = gConf.cornerRadius;
+                if (gConf.shape === "ellipse" || gConf.shape === "circle") {
+                    node.drawEllipse(lineSize, lineColor, fillColor);
+                } else if (gConf.shape === "polygon") {
+                    node.drawPolygon(lineSize, lineColor, fillColor, gConf.points || []);
+                } else if (gConf.shape === "regularPolygon") {
+                    node.drawRegularPolygon(lineSize, lineColor, fillColor, gConf.sides ?? 3, gConf.startAngle ?? 0, gConf.distances);
+                } else if (cornerRadius !== undefined) {
+                    const arr = Array.isArray(cornerRadius) ? cornerRadius : [cornerRadius, cornerRadius, cornerRadius, cornerRadius];
+                    node.drawRect(lineSize, lineColor, fillColor, arr);
+                } else {
+                    node.drawRect(lineSize, lineColor, fillColor);
+                }
             }
         } else if (node instanceof fgui.GLoader) {
             const iConf = elData as IIconConfig;

@@ -780,11 +780,14 @@
             "shape": {
               "type": "string",
               "enum": [
+                "none",
                 "rect",
                 "ellipse",
-                "circle"
+                "circle",
+                "polygon",
+                "regularPolygon"
               ],
-              "description": "图形类型：0-无, 1-矩形/圆角矩形, 2-圆/椭圆, 3-多边形, 4-正多边形 (对应 FGUI 原生 GGraph)"
+              "description": "图形类型：none(0-无), rect(1-矩形/圆角矩形), ellipse/circle(2-圆/椭圆), polygon(3-多边形), regularPolygon(4-正多边形) (对应 FGUI 原生 GGraph)"
             },
             "lineSize": {
               "type": "number",
@@ -811,6 +814,28 @@
                 }
               ],
               "description": "圆角半径：单一数值(4角相同) 或 4 个圆角组成的数组 [左上,右上,右下,左下]"
+            },
+            "points": {
+              "type": "array",
+              "items": {
+                "type": "number"
+              },
+              "description": "自定义多边形顶点坐标数组 [x0, y0, x1, y1, ...] (仅 shape=\"polygon\" 时生效)"
+            },
+            "sides": {
+              "type": "number",
+              "description": "正多边形边数，默认 3 (仅 shape=\"regularPolygon\" 时生效)"
+            },
+            "startAngle": {
+              "type": "number",
+              "description": "正多边形起始角度，默认 0 (仅 shape=\"regularPolygon\" 时生效)"
+            },
+            "distances": {
+              "type": "array",
+              "items": {
+                "type": "number"
+              },
+              "description": "正多边形各顶点半径比例数组，可用于绘制星形等 (仅 shape=\"regularPolygon\" 时生效)"
             }
           },
           "required": [
@@ -1146,6 +1171,69 @@
       ],
       "description": "文本元素配置"
     },
+    "IFlexBoxConfig": {
+      "allOf": [
+        {
+          "$ref": "#/$defs/IBaseElementConfig"
+        },
+        {
+          "$ref": "#/$defs/IViewConfig"
+        },
+        {
+          "type": "object",
+          "properties": {
+            "type": {
+              "type": "string",
+              "const": "flexbox",
+              "description": "组件类型标识"
+            },
+            "layoutType": {
+              "type": "string",
+              "enum": [
+                "none",
+                "vertical",
+                "horizontal"
+              ],
+              "description": "子级元件的流式排版方向： - \"none\": 传统绝对定位（默认） - \"vertical\": 纵向流式自动向下累加排布 - \"horizontal\": 横向流式自动向右累加排布"
+            },
+            "gap": {
+              "type": "number",
+              "description": "流式布局子元件固定像素间距"
+            },
+            "flexWrap": {
+              "type": "boolean",
+              "description": "是否在 layoutType 为 \"horizontal\" 时启用弹性自适应折行 (Flex Wrap)"
+            },
+            "alignItems": {
+              "type": "string",
+              "enum": [
+                "flex-start",
+                "center",
+                "flex-end",
+                "stretch"
+              ],
+              "description": "交叉轴子元件对齐方式"
+            },
+            "justifyContent": {
+              "type": "string",
+              "enum": [
+                "flex-start",
+                "center",
+                "flex-end",
+                "space-between",
+                "space-around",
+                "space-evenly"
+              ],
+              "description": "主轴子元件排列对齐方式"
+            }
+          },
+          "required": [
+            "type"
+          ]
+        }
+      ],
+      "description": "独立弹性流式布局容器配置协议 (`type: \"flexbox\"`)"
+    },
     "IElementConfig": {
       "anyOf": [
         {
@@ -1159,6 +1247,9 @@
         },
         {
           "$ref": "#/$defs/IPanelConfig"
+        },
+        {
+          "$ref": "#/$defs/IFlexBoxConfig"
         },
         {
           "$ref": "#/$defs/IListConfig"
@@ -1197,7 +1288,7 @@
           "$ref": "#/$defs/IImageConfig"
         }
       ],
-      "description": "页面所有组件配置的多态联合类型 (对齐官方 19 大原生组件体系)"
+      "description": "页面所有组件配置的多态联合类型 (对齐官方 19 大原生组件体系 + 独立 Flexbox 弹性容器)"
     },
     "IPaddingConfig": {
       "type": "object",
@@ -1385,45 +1476,6 @@
         "maskInverted": {
           "type": "boolean",
           "description": "遮罩是否反向（反向遮罩/镂空效果）"
-        },
-        "layoutType": {
-          "type": "string",
-          "enum": [
-            "none",
-            "vertical",
-            "horizontal"
-          ],
-          "description": "面板子级元件的定位排版方式： - \"none\": 传统绝对定位，子元件按各自 x/y 坐标独立排布 (默认) - \"vertical\": 纵向流式自动向下累加排布，忽略子级写死的绝对 Y 坐标 - \"horizontal\": 横向流式自动向右累加排布，忽略子级写死的绝对 X 坐标"
-        },
-        "gap": {
-          "type": "number",
-          "description": "子代一维流动布局排版时的子元件固定像素间距"
-        },
-        "flexWrap": {
-          "type": "boolean",
-          "description": "是否在 layoutType 为 \"horizontal\" 时启用弹性自适应折行 (Flex Wrap)"
-        },
-        "alignItems": {
-          "type": "string",
-          "enum": [
-            "flex-start",
-            "center",
-            "flex-end",
-            "stretch"
-          ],
-          "description": "父容器对交叉轴子元件对齐的统一约束 (Align Items) \"stretch\" 暂未实现完全物理拉伸，先按 flex-start 对齐表现"
-        },
-        "justifyContent": {
-          "type": "string",
-          "enum": [
-            "flex-start",
-            "center",
-            "flex-end",
-            "space-between",
-            "space-around",
-            "space-evenly"
-          ],
-          "description": "父容器对主轴方向上所有子元件排列对齐的统一约束 (Justify Content)"
         }
       },
       "description": "容器视图通用配置（背景、子级、滚动、流式布局、控制器与动效）"

@@ -47,22 +47,4 @@ export type IViewConfig = {
     mask?: string;
     /** 遮罩是否反向（反向遮罩/镂空效果） */
     maskInverted?: boolean;
-    /**
-     * 面板子级元件的定位排版方式：
-     *  - "none": 传统绝对定位，子元件按各自 x/y 坐标独立排布 (默认)
-     *  - "vertical": 纵向流式自动向下累加排布，忽略子级写死的绝对 Y 坐标
-     *  - "horizontal": 横向流式自动向右累加排布，忽略子级写死的绝对 X 坐标
-     */
-    layoutType?: "none" | "vertical" | "horizontal";
-    /** 子代一维流动布局排版时的子元件固定像素间距 */
-    gap?: number;
-    /** 是否在 layoutType 为 "horizontal" 时启用弹性自适应折行 (Flex Wrap) */
-    flexWrap?: boolean;
-    /**
-     * 父容器对交叉轴子元件对齐的统一约束 (Align Items)
-     * "stretch" 暂未实现完全物理拉伸，先按 flex-start 对齐表现
-     */
-    alignItems?: "flex-start" | "center" | "flex-end" | "stretch";
-    /** 父容器对主轴方向上所有子元件排列对齐的统一约束 (Justify Content) */
-    justifyContent?: "flex-start" | "center" | "flex-end" | "space-between" | "space-around" | "space-evenly";
 };

@@ -1,6 +1,7 @@
 import { IElementConfig } from "./IElementConfig";
 import { IBaseElementConfig } from "./IBaseElementConfig";
 import { IViewConfig } from "./IViewConfig";
+import { IFlexBoxConfig } from "./IFlexBoxConfig";
 import { IFlowLayoutState } from "./IFlowLayoutState";
 
 /**
@@ -36,7 +37,7 @@ export class UIFactoryLayout {
         elData: IElementConfig,
         containerW: number,
         containerH: number,
-        parentData?: IBaseElementConfig & IViewConfig,
+        parentData?: IBaseElementConfig & IViewConfig & Partial<IFlexBoxConfig>,
         flowState?: IFlowLayoutState
     ): { targetX: number; targetY: number; elW: number; elH: number; } {
         const layout = elData.layout || {};
