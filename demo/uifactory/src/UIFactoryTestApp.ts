@@ -5,6 +5,8 @@ import DefineConfig = tsCore.DefineConfig;
 
 import { MainView } from "./MainView";
 import { TextGraphView } from "./tabs/TextGraphView";
+import { ImagePropsView } from "./tabs/ImagePropsView";
+import { Scale9SandboxView } from "./tabs/Scale9SandboxView";
 import { LoaderImageView } from "./tabs/LoaderImageView";
 import { MediaView } from "./tabs/MediaView";
 import { FormView } from "./tabs/FormView";
@@ -42,8 +44,9 @@ export class UIFactoryTestApp {
 
         console.log("[UIFactoryTestApp] 初始化 LayaAir 2.x 画布与 FGUI 底座...");
 
-        // 2. 初始化 1280x720 纯 WebGL 画布
+        // 2. 初始化 1280x720 纯 WebGL 画布并挂载统一资源代理
         Laya.init(1280, 720, Laya.WebGL);
+        fgui.AssetProxy.inst.setAsset(tsCore.ELoader.loader);
         Laya.stage.scaleMode = Laya.Stage.SCALE_SHOWALL;
         Laya.stage.alignH = Laya.Stage.ALIGN_CENTER;
         Laya.stage.alignV = Laya.Stage.ALIGN_MIDDLE;
@@ -55,9 +58,11 @@ export class UIFactoryTestApp {
         }
 
         // 3. 全场景类映射注册 (100% 对齐官方 fgui.UIObjectFactory.setExtension)
-        //    主页面与 10 个正交测试 Tab 视图均映射为继承自 fgui.GComponent 的实体类
+        //    主页面与 11 个正交测试 Tab 视图均映射为继承自 fgui.GComponent 的实体类
         UIFactory.setExtension("res/layout/mainView.json", MainView);
         UIFactory.setExtension("res/layout/textGraphPanel.json", TextGraphView);
+        UIFactory.setExtension("res/layout/imagePanel.json", ImagePropsView);
+        UIFactory.setExtension("res/layout/imageScale9Sandbox.json", Scale9SandboxView);
         UIFactory.setExtension("res/layout/loaderImagePanel.json", LoaderImageView);
         UIFactory.setExtension("res/layout/mediaPanel.json", MediaView);
         UIFactory.setExtension("res/layout/formPanel.json", FormView);

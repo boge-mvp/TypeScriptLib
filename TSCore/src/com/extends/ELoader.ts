@@ -3,12 +3,14 @@ import Loader = Laya.Loader;
 import URL = Laya.URL;
 import {StringUtil} from "../utils/StringUtil"
 import {Log} from "../Log";
+import {EResInfo} from "./EResInfo";
 
 export class ELoader {
 
     /** 加载域名备用 */
     baseUrls: string[] = []
-    private _infoPool: ResInfo[] = []
+    private _infoPool: EResInfo[] = []
+    private _inflightStreamImages: Map<string, Array<{ complete?: Handler; progress?: Handler }>> = new Map()
     static isWebp = false
 
     static loader = new ELoader()
@@ -40,8 +42,10 @@ export class ELoader {
                 progress && progress.runWith(1)
                 complete && complete.runWith(Array.isArray(content) ? [content] : content)
             })
+        } else if (!ignoreCache && !useWorkerLoader && this.canUseStreamImage({ url, type, priority })) {
+            this.loadStreamImage({ url, type, priority }, complete, progress, cache)
         } else {
-            let resInfo = this._infoPool.length ? this._infoPool.pop()! : new ResInfo()
+            let resInfo = this._infoPool.length ? this._infoPool.pop()! : new EResInfo()
             resInfo.url = url
             resInfo.type = type
             resInfo.cache = cache
@@ -84,7 +88,7 @@ export class ELoader {
                 complete && complete.runWith(Array.isArray(content) ? [content] : content)
             })
         } else {
-            let resInfo = this._infoPool.length ? this._infoPool.pop()! : new ResInfo()
+            let resInfo = this._infoPool.length ? this._infoPool.pop()! : new EResInfo()
             resInfo.url = url
             resInfo.type = type
             resInfo.cache = false
@@ -188,7 +192,7 @@ export class ELoader {
      */
     canUseStreamImage(item: LoadRes): boolean {
         // ConchApp (Android 官方 C++ 运行时) 不支持 Web Blob / URL.createObjectURL，直通原生加载管线
-        if (typeof Laya !== "undefined" && (Laya as any).Render && (Laya as any).Render.isConchApp) {
+        if (typeof Laya !== "undefined" && Laya.Render && Laya.Render.isConchApp) {
             return false
         }
         if (typeof window === "undefined" || typeof XMLHttpRequest === "undefined" || typeof Blob === "undefined" || !window.URL || !window.URL.createObjectURL) {
@@ -207,8 +211,8 @@ export class ELoader {
     /**
      * Web 环境下使用 XMLHttpRequest (Blob) 流式加载图片以捕获实时分包进度，并注入 Laya 缓存
      */
-    private loadStreamImage(item: LoadRes, complete: Handler, progress?: Handler, cache = true) {
-        let resInfo = this._infoPool.length ? this._infoPool.pop()! : new ResInfo()
+    private loadStreamImage(item: LoadRes, complete?: Handler, progress?: Handler, cache = true) {
+        let resInfo = this._infoPool.length ? this._infoPool.pop()! : new EResInfo()
         resInfo.url = item.url
         resInfo.type = item.type || Loader.IMAGE
         resInfo.cache = cache
@@ -226,10 +230,19 @@ export class ELoader {
         let cached = Loader.getRes(finalUrl) || Loader.getRes(requestUrl) || (item.url ? Loader.getRes(item.url) : null)
         if (cached) {
             progress?.runWith([1, 0, 0])
-            complete.runWith(cached)
+            complete?.runWith(cached)
             this._infoPool.push(resInfo)
             return
         }
+
+        const inflightWaiters = this._inflightStreamImages.get(requestUrl)
+        if (inflightWaiters) {
+            inflightWaiters.push({ complete, progress })
+            this._infoPool.push(resInfo)
+            return
+        }
+        const waiters: Array<{ complete?: Handler; progress?: Handler }> = [{ complete, progress }]
+        this._inflightStreamImages.set(requestUrl, waiters)
 
         let xhr = new XMLHttpRequest()
         xhr.open("GET", requestUrl, true)
@@ -238,7 +251,9 @@ export class ELoader {
         xhr.onprogress = (event: ProgressEvent) => {
             if (event.lengthComputable && event.total > 0) {
                 let ratio = event.loaded / event.total
-                progress?.runWith([ratio, event.loaded, event.total])
+                for (let w of waiters) {
+                    w.progress?.runWith([ratio, event.loaded, event.total])
+                }
             }
         }
 
@@ -246,8 +261,11 @@ export class ELoader {
         let fallbackToLaya = () => {
             if (hasHandled) return
             hasHandled = true
+            this._inflightStreamImages.delete(requestUrl)
             this._infoPool.push(resInfo)
-            this.load(item.url, complete, progress, item.type, item.priority || 1, cache, item.group, true, item.useWorkerLoader)
+            for (let w of waiters) {
+                this.load(item.url, w.complete, w.progress, item.type, item.priority || 1, cache, item.group, true, item.useWorkerLoader)
+            }
         }
 
         xhr.onload = () => {
@@ -265,6 +283,7 @@ export class ELoader {
                     window.URL.revokeObjectURL(blobUrl)
                     if (hasHandled) return
                     hasHandled = true
+                    this._inflightStreamImages.delete(requestUrl)
                     try {
                         let tex2d = new Laya.Texture2D(htmlImg.width, htmlImg.height, 1, false, false)
                         tex2d.loadImageSource(htmlImg, true)
@@ -284,13 +303,15 @@ export class ELoader {
                                 }
                             }
                         }
-                        progress?.runWith([1, blob.size, blob.size])
-                        complete.runWith(texture)
+                        for (let w of waiters) {
+                            w.progress?.runWith([1, blob.size, blob.size])
+                            w.complete?.runWith(texture)
+                        }
+                        this._infoPool.push(resInfo)
                     } catch (e) {
                         Log.debug("StreamImage create Texture failed, fallback: " + e)
+                        hasHandled = false
                         fallbackToLaya()
-                    } finally {
-                        this._infoPool.push(resInfo)
                     }
                 }
                 htmlImg.onerror = () => {
@@ -314,14 +335,14 @@ export class ELoader {
         xhr.send()
     }
 
-    private _load(resInfo: ResInfo) {
+    private _load(resInfo: EResInfo) {
         ELoader.loader.formatURL(resInfo)
         const url = resInfo.url.replace(/\{host}/g, window.location.host)
         if (resInfo.createCache) {
             Laya.loader.create(url, Handler.create(this, this.onSingleComplete, [resInfo]), resInfo.progress, resInfo.type, resInfo.createConstructParams, resInfo.createPropertyParams, resInfo.priority, resInfo.cache)
         } else Laya.loader.load(url, Handler.create(this, this.onSingleComplete, [resInfo]), resInfo.progress, resInfo.type, resInfo.priority, resInfo.cache, resInfo.group, resInfo.ignoreCache, resInfo.useWorkerLoader)
     }
-    private onSingleComplete(resInfo: ResInfo, content?: any) {
+    private onSingleComplete(resInfo: EResInfo, content?: any) {
 
         if (!content) {
             // 只要进入加载失败重试/降级阶段，强制将该资源标记为忽略加载器缓存，保障 Laya 100% 实打实发起物理网络请求
@@ -396,7 +417,7 @@ export class ELoader {
         Laya.loader.clearUnLoaded()
     }
 
-    private formatURL(resInfo: ResInfo) {
+    private formatURL(resInfo: EResInfo) {
         if (ELoader.checkBaseUrl) {
             // 剥离 url 中的查询参数(如 ?nowebp=1)，避免由于 nowebp=1 的加入导致项目自带的根据后缀(如.png)判断并分配 CDN 域名的逻辑失效
             let cleanUrl = resInfo.url;
@@ -418,25 +439,4 @@ export class ELoader {
         }
     }
 
-}
-
-
-class ResInfo {
-    /** 当前单次加载文件使用的域名下标 */
-    useIndex!: number
-
-    url!: string
-    type?: string
-    cache!: boolean
-    ignoreCache?: boolean
-    originalUrl?: string
-    group?: string
-    createCache!: boolean
-    complete?: Laya.Handler
-    progress?: Laya.Handler
-    priority!: number
-    useWorkerLoader?: boolean
-
-    createConstructParams: any
-    createPropertyParams: any
 }

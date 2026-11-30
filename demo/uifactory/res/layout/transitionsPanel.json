@@ -158,6 +158,7 @@
     {
       "type": "panel",
       "name": "goldChest",
+      "src": "res/layout/goldChestItem.json",
       "x": 176,
       "y": 220,
       "width": 160,
@@ -165,37 +166,7 @@
       "pivotX": 0.5,
       "pivotY": 0.5,
       "asAnchor": true,
-      "group": "stageGroup",
-      "elements": [
-        {
-          "type": "graph",
-          "width": 154,
-          "height": 130,
-          "fillColor": "#eab308",
-          "lineSize": 3,
-          "lineColor": "#fef08a",
-          "cornerRadius": 16
-        },
-        {
-          "type": "graph",
-          "x": 60,
-          "y": 45,
-          "width": 34,
-          "height": 40,
-          "fillColor": "#713f12",
-          "cornerRadius": 8
-        },
-        {
-          "type": "text",
-          "y": 140,
-          "width": 154,
-          "text": "🎁 3A 动效宝箱",
-          "fontSize": 13,
-          "bold": true,
-          "color": "#fde047",
-          "align": "center"
-        }
-      ]
+      "group": "stageGroup"
     },
     {
       "type": "graph",

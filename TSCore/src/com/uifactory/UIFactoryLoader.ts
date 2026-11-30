@@ -212,8 +212,10 @@ export class UIFactoryLoader {
             return null;
         }
 
+        Laya.Loader.clearRes(finalUrl);
         Laya.Loader.cacheRes(finalUrl, resultData);
-        if (finalUrl !== bundleUrl) {
+        if (finalUrl !== bundleUrl && Laya.URL.formatURL(finalUrl) !== Laya.URL.formatURL(bundleUrl)) {
+            Laya.Loader.clearRes(bundleUrl);
             Laya.Loader.cacheRes(bundleUrl, resultData);
         }
 

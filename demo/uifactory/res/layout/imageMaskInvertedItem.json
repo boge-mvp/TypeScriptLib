@@ -1,0 +1,37 @@
+{
+  "type": "panel",
+  "name": "invertedMaskPanel",
+  "width": 56,
+  "height": 56,
+  "touchable": false,
+  "overflow": "hidden",
+  "mask": "centerPunchHole",
+  "maskInverted": true,
+  "elements": [
+    {
+      "type": "image",
+      "name": "imgRingBase",
+      "url": "res/symbols/scale9_frame.png",
+      "x": 0,
+      "y": 0,
+      "width": 56,
+      "height": 56,
+      "scale9Grid": [
+        12,
+        12,
+        24,
+        24
+      ]
+    },
+    {
+      "type": "graph",
+      "name": "centerPunchHole",
+      "x": 14,
+      "y": 14,
+      "width": 28,
+      "height": 28,
+      "shape": "ellipse",
+      "fillColor": "#ffffff"
+    }
+  ]
+}

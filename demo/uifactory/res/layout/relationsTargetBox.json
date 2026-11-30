@@ -1,0 +1,364 @@
+{
+  "type": "panel",
+  "name": "targetBox",
+  "width": 160,
+  "height": 100,
+  "background": {
+    "color": "#1e3a8a",
+    "cornerRadius": 6,
+    "lineSize": 2,
+    "lineColor": "#38bdf8"
+  },
+  "elements": [
+    {
+      "type": "graph",
+      "name": "midLineH",
+      "x": 0,
+      "y": 49,
+      "width": 160,
+      "height": 1,
+      "fillColor": "#38bdf8",
+      "alpha": 0.4,
+      "relations": [
+        {
+          "target": "parent",
+          "type": "Width"
+        },
+        {
+          "target": "parent",
+          "type": "Middle_Middle"
+        }
+      ]
+    },
+    {
+      "type": "graph",
+      "name": "midLineV",
+      "x": 79,
+      "y": 0,
+      "width": 1,
+      "height": 100,
+      "fillColor": "#38bdf8",
+      "alpha": 0.4,
+      "relations": [
+        {
+          "target": "parent",
+          "type": "Height"
+        },
+        {
+          "target": "parent",
+          "type": "Center_Center"
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "name": "targetLabel",
+      "x": 0,
+      "y": 0,
+      "width": 160,
+      "height": 100,
+      "text": "Target B (参照物)\nX:70 Y:70 W:160 H:100",
+      "align": "center",
+      "valign": "middle",
+      "fontSize": 11,
+      "bold": true,
+      "color": "#bae6fd",
+      "relations": [
+        {
+          "target": "parent",
+          "type": "Width"
+        },
+        {
+          "target": "parent",
+          "type": "Height"
+        }
+      ]
+    },
+    {
+      "type": "group",
+      "name": "handlesGroup",
+      "visible": false
+    },
+    {
+      "type": "graph",
+      "name": "selectionBorder",
+      "group": "handlesGroup",
+      "x": -2,
+      "y": -2,
+      "width": 164,
+      "height": 104,
+      "touchable": false,
+      "shape": "rect",
+      "fillColor": "",
+      "cornerRadius": 8,
+      "lineSize": 2,
+      "lineColor": "#facc15",
+      "relations": [
+        {
+          "target": "parent",
+          "type": "Width"
+        },
+        {
+          "target": "parent",
+          "type": "Height"
+        }
+      ]
+    },
+    {
+      "type": "button",
+      "name": "handle_nw",
+      "group": "handlesGroup",
+      "x": -10,
+      "y": -10,
+      "width": 20,
+      "height": 20,
+      "relations": [
+        {
+          "target": "parent",
+          "type": "Left_Left"
+        },
+        {
+          "target": "parent",
+          "type": "Top_Top"
+        }
+      ],
+      "elements": [
+        {
+          "type": "graph",
+          "x": 5,
+          "y": 5,
+          "width": 10,
+          "height": 10,
+          "fillColor": "#ffffff",
+          "cornerRadius": 2,
+          "lineSize": 1.5,
+          "lineColor": "#0284c7"
+        }
+      ]
+    },
+    {
+      "type": "button",
+      "name": "handle_n",
+      "group": "handlesGroup",
+      "x": 70,
+      "y": -10,
+      "width": 20,
+      "height": 20,
+      "relations": [
+        {
+          "target": "parent",
+          "type": "Center_Center"
+        },
+        {
+          "target": "parent",
+          "type": "Top_Top"
+        }
+      ],
+      "elements": [
+        {
+          "type": "graph",
+          "x": 5,
+          "y": 5,
+          "width": 10,
+          "height": 10,
+          "fillColor": "#ffffff",
+          "cornerRadius": 2,
+          "lineSize": 1.5,
+          "lineColor": "#0284c7"
+        }
+      ]
+    },
+    {
+      "type": "button",
+      "name": "handle_ne",
+      "group": "handlesGroup",
+      "x": 150,
+      "y": -10,
+      "width": 20,
+      "height": 20,
+      "relations": [
+        {
+          "target": "parent",
+          "type": "Right_Right"
+        },
+        {
+          "target": "parent",
+          "type": "Top_Top"
+        }
+      ],
+      "elements": [
+        {
+          "type": "graph",
+          "x": 5,
+          "y": 5,
+          "width": 10,
+          "height": 10,
+          "fillColor": "#ffffff",
+          "cornerRadius": 2,
+          "lineSize": 1.5,
+          "lineColor": "#0284c7"
+        }
+      ]
+    },
+    {
+      "type": "button",
+      "name": "handle_e",
+      "group": "handlesGroup",
+      "x": 150,
+      "y": 40,
+      "width": 20,
+      "height": 20,
+      "relations": [
+        {
+          "target": "parent",
+          "type": "Right_Right"
+        },
+        {
+          "target": "parent",
+          "type": "Middle_Middle"
+        }
+      ],
+      "elements": [
+        {
+          "type": "graph",
+          "x": 5,
+          "y": 5,
+          "width": 10,
+          "height": 10,
+          "fillColor": "#ffffff",
+          "cornerRadius": 2,
+          "lineSize": 1.5,
+          "lineColor": "#0284c7"
+        }
+      ]
+    },
+    {
+      "type": "button",
+      "name": "handle_se",
+      "group": "handlesGroup",
+      "x": 150,
+      "y": 90,
+      "width": 20,
+      "height": 20,
+      "relations": [
+        {
+          "target": "parent",
+          "type": "Right_Right"
+        },
+        {
+          "target": "parent",
+          "type": "Bottom_Bottom"
+        }
+      ],
+      "elements": [
+        {
+          "type": "graph",
+          "x": 5,
+          "y": 5,
+          "width": 10,
+          "height": 10,
+          "fillColor": "#ffffff",
+          "cornerRadius": 2,
+          "lineSize": 1.5,
+          "lineColor": "#0284c7"
+        }
+      ]
+    },
+    {
+      "type": "button",
+      "name": "handle_s",
+      "group": "handlesGroup",
+      "x": 70,
+      "y": 90,
+      "width": 20,
+      "height": 20,
+      "relations": [
+        {
+          "target": "parent",
+          "type": "Center_Center"
+        },
+        {
+          "target": "parent",
+          "type": "Bottom_Bottom"
+        }
+      ],
+      "elements": [
+        {
+          "type": "graph",
+          "x": 5,
+          "y": 5,
+          "width": 10,
+          "height": 10,
+          "fillColor": "#ffffff",
+          "cornerRadius": 2,
+          "lineSize": 1.5,
+          "lineColor": "#0284c7"
+        }
+      ]
+    },
+    {
+      "type": "button",
+      "name": "handle_sw",
+      "group": "handlesGroup",
+      "x": -10,
+      "y": 90,
+      "width": 20,
+      "height": 20,
+      "relations": [
+        {
+          "target": "parent",
+          "type": "Left_Left"
+        },
+        {
+          "target": "parent",
+          "type": "Bottom_Bottom"
+        }
+      ],
+      "elements": [
+        {
+          "type": "graph",
+          "x": 5,
+          "y": 5,
+          "width": 10,
+          "height": 10,
+          "fillColor": "#ffffff",
+          "cornerRadius": 2,
+          "lineSize": 1.5,
+          "lineColor": "#0284c7"
+        }
+      ]
+    },
+    {
+      "type": "button",
+      "name": "handle_w",
+      "group": "handlesGroup",
+      "x": -10,
+      "y": 40,
+      "width": 20,
+      "height": 20,
+      "relations": [
+        {
+          "target": "parent",
+          "type": "Left_Left"
+        },
+        {
+          "target": "parent",
+          "type": "Middle_Middle"
+        }
+      ],
+      "elements": [
+        {
+          "type": "graph",
+          "x": 5,
+          "y": 5,
+          "width": 10,
+          "height": 10,
+          "fillColor": "#ffffff",
+          "cornerRadius": 2,
+          "lineSize": 1.5,
+          "lineColor": "#0284c7"
+        }
+      ]
+    }
+  ]
+}

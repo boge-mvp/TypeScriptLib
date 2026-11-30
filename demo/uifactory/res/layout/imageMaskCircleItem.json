@@ -1,0 +1,39 @@
+{
+  "type": "panel",
+  "name": "circleMaskPanel",
+  "width": 56,
+  "height": 56,
+  "touchable": false,
+  "mask": "avatarCircleMask",
+  "elements": [
+    {
+      "type": "image",
+      "name": "imgMaskedAvatar",
+      "url": "res/symbols/tile_pattern.png",
+      "x": 0,
+      "y": 0,
+      "width": 56,
+      "height": 56,
+      "scaleByTile": true
+    },
+    {
+      "type": "image",
+      "name": "imgMaskedHero",
+      "url": "res/symbols/item_5.png",
+      "x": 4,
+      "y": 4,
+      "width": 48,
+      "height": 48
+    },
+    {
+      "type": "graph",
+      "name": "avatarCircleMask",
+      "x": 0,
+      "y": 0,
+      "width": 56,
+      "height": 56,
+      "shape": "ellipse",
+      "fillColor": "#ffffff"
+    }
+  ]
+}

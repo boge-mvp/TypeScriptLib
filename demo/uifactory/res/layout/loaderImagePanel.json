@@ -6,419 +6,1524 @@
   "background": {
     "type": "graph",
     "shape": "rect",
-    "fillColor": "#131b2e",
+    "fillColor": "#0b1120",
     "lineSize": 1,
     "lineColor": "#1e293b",
     "cornerRadius": 16
   },
+  "controllers": [
+    {
+      "name": "alignCtrl",
+      "pages": [
+        "lt",
+        "ct",
+        "rt",
+        "lm",
+        "cm",
+        "rm",
+        "lb",
+        "cb",
+        "rb"
+      ],
+      "selectedIndex": 4
+    }
+  ],
   "elements": [
     {
       "type": "text",
       "name": "pageTitle",
       "x": 20,
-      "y": 16,
-      "width": 1012,
-      "height": 28,
-      "text": "2. 图标与图片裁剪 (GLoader / GImage)",
+      "y": 12,
+      "width": 720,
+      "height": 24,
+      "text": "3. 装载器与填充对齐工作台 (fgui.GLoader Full Spec)",
       "fontSize": 18,
       "bold": true,
       "color": "#f8fafc"
     },
     {
       "type": "text",
-      "name": "pageSub",
+      "name": "pageSubtitle",
       "x": 20,
-      "y": 46,
+      "y": 36,
       "width": 1012,
-      "height": 20,
-      "text": "独立展示 GLoader 的 4 种填充模式与动态切图，以及 GImage 镜像翻转与扇形/水平/垂直裁剪进度。",
-      "fontSize": 13,
+      "height": 16,
+      "text": "专注验证 GLoader 外部动态 URL 装载、全 6 种 fill 填充模式、shrinkOnly 防放大模糊、9 宫方位对齐及 autoSize 自适应（原生图片已独立至第 2 页）",
+      "fontSize": 12,
       "color": "#94a3b8"
     },
     {
       "type": "graph",
-      "name": "cardLoaderBg",
-      "x": 20,
-      "y": 80,
-      "width": 498,
-      "height": 544,
+      "name": "cardFillModes",
+      "x": 16,
+      "y": 56,
+      "width": 616,
+      "height": 576,
       "shape": "rect",
-      "fillColor": "#0f172a",
+      "fillColor": "#131b2e",
       "lineSize": 1,
       "lineColor": "#334155",
       "cornerRadius": 12
     },
     {
       "type": "text",
-      "name": "cardLoaderHeader",
-      "x": 36,
-      "y": 96,
-      "width": 466,
-      "height": 24,
-      "text": "2.1 GLoader 图标填充模式与动态切图",
+      "name": "titleCard31",
+      "x": 32,
+      "y": 68,
+      "width": 584,
+      "height": 20,
+      "text": "3.1 全量 6 种填充模式对比 (160×96 宽扁容器观测比例缩放与裁剪)",
       "fontSize": 14,
+      "bold": true,
+      "color": "#f8fafc"
+    },
+    {
+      "type": "graph",
+      "name": "loaderNoneSlot",
+      "x": 32,
+      "y": 100,
+      "width": 184,
+      "height": 152,
+      "shape": "rect",
+      "fillColor": "#0f172a",
+      "lineSize": 1,
+      "lineColor": "#1e293b",
+      "cornerRadius": 8
+    },
+    {
+      "type": "text",
+      "name": "loaderNoneLbl",
+      "x": 40,
+      "y": 108,
+      "width": 168,
+      "height": 16,
+      "text": "1. fill: none (原尺寸)",
+      "fontSize": 11,
+      "bold": true,
+      "color": "#cbd5e1"
+    },
+    {
+      "type": "graph",
+      "name": "loaderNoneFrame",
+      "x": 44,
+      "y": 132,
+      "width": 160,
+      "height": 96,
+      "shape": "rect",
+      "fillColor": "#090d16",
+      "lineSize": 1,
+      "lineColor": "#334155",
+      "cornerRadius": 4
+    },
+    {
+      "type": "icon",
+      "name": "loaderNone",
+      "x": 44,
+      "y": 132,
+      "width": 160,
+      "height": 96,
+      "url": "res/symbols/item_1.png",
+      "fill": "none",
+      "align": "center",
+      "valign": "middle"
+    },
+    {
+      "type": "graph",
+      "name": "loaderScaleSlot",
+      "x": 232,
+      "y": 100,
+      "width": 184,
+      "height": 152,
+      "shape": "rect",
+      "fillColor": "#0f172a",
+      "lineSize": 1,
+      "lineColor": "#1e293b",
+      "cornerRadius": 8
+    },
+    {
+      "type": "text",
+      "name": "loaderScaleLbl",
+      "x": 240,
+      "y": 108,
+      "width": 168,
+      "height": 16,
+      "text": "2. fill: scale (等比内接)",
+      "fontSize": 11,
+      "bold": true,
+      "color": "#cbd5e1"
+    },
+    {
+      "type": "graph",
+      "name": "loaderScaleFrame",
+      "x": 244,
+      "y": 132,
+      "width": 160,
+      "height": 96,
+      "shape": "rect",
+      "fillColor": "#090d16",
+      "lineSize": 1,
+      "lineColor": "#334155",
+      "cornerRadius": 4
+    },
+    {
+      "type": "icon",
+      "name": "loaderScale",
+      "x": 244,
+      "y": 132,
+      "width": 160,
+      "height": 96,
+      "url": "res/symbols/item_1.png",
+      "fill": "scale",
+      "align": "center",
+      "valign": "middle"
+    },
+    {
+      "type": "graph",
+      "name": "loaderScaleFreeSlot",
+      "x": 432,
+      "y": 100,
+      "width": 184,
+      "height": 152,
+      "shape": "rect",
+      "fillColor": "#0f172a",
+      "lineSize": 1,
+      "lineColor": "#1e293b",
+      "cornerRadius": 8
+    },
+    {
+      "type": "text",
+      "name": "loaderScaleFreeLbl",
+      "x": 440,
+      "y": 108,
+      "width": 168,
+      "height": 16,
+      "text": "3. fill: scaleFree (自由拉伸)",
+      "fontSize": 11,
+      "bold": true,
+      "color": "#cbd5e1"
+    },
+    {
+      "type": "graph",
+      "name": "loaderScaleFreeFrame",
+      "x": 444,
+      "y": 132,
+      "width": 160,
+      "height": 96,
+      "shape": "rect",
+      "fillColor": "#090d16",
+      "lineSize": 1,
+      "lineColor": "#334155",
+      "cornerRadius": 4
+    },
+    {
+      "type": "icon",
+      "name": "loaderScaleFree",
+      "x": 444,
+      "y": 132,
+      "width": 160,
+      "height": 96,
+      "url": "res/symbols/item_1.png",
+      "fill": "scaleFree",
+      "align": "center",
+      "valign": "middle"
+    },
+    {
+      "type": "graph",
+      "name": "loaderMatchHSlot",
+      "x": 32,
+      "y": 268,
+      "width": 184,
+      "height": 152,
+      "shape": "rect",
+      "fillColor": "#0f172a",
+      "lineSize": 1,
+      "lineColor": "#1e293b",
+      "cornerRadius": 8
+    },
+    {
+      "type": "text",
+      "name": "loaderMatchHLbl",
+      "x": 40,
+      "y": 276,
+      "width": 168,
+      "height": 16,
+      "text": "4. fill: scaleMatchHeight",
+      "fontSize": 11,
+      "bold": true,
+      "color": "#cbd5e1"
+    },
+    {
+      "type": "graph",
+      "name": "loaderMatchHFrame",
+      "x": 44,
+      "y": 300,
+      "width": 160,
+      "height": 96,
+      "shape": "rect",
+      "fillColor": "#090d16",
+      "lineSize": 1,
+      "lineColor": "#334155",
+      "cornerRadius": 4
+    },
+    {
+      "type": "icon",
+      "name": "loaderMatchH",
+      "x": 44,
+      "y": 300,
+      "width": 160,
+      "height": 96,
+      "url": "res/symbols/item_1.png",
+      "fill": "scaleMatchHeight",
+      "align": "center",
+      "valign": "middle"
+    },
+    {
+      "type": "graph",
+      "name": "loaderMatchWSlot",
+      "x": 232,
+      "y": 268,
+      "width": 184,
+      "height": 152,
+      "shape": "rect",
+      "fillColor": "#0f172a",
+      "lineSize": 1,
+      "lineColor": "#1e293b",
+      "cornerRadius": 8
+    },
+    {
+      "type": "text",
+      "name": "loaderMatchWLbl",
+      "x": 240,
+      "y": 276,
+      "width": 168,
+      "height": 16,
+      "text": "5. fill: scaleMatchWidth",
+      "fontSize": 11,
+      "bold": true,
+      "color": "#cbd5e1"
+    },
+    {
+      "type": "graph",
+      "name": "loaderMatchWFrame",
+      "x": 244,
+      "y": 300,
+      "width": 160,
+      "height": 96,
+      "shape": "rect",
+      "fillColor": "#090d16",
+      "lineSize": 1,
+      "lineColor": "#334155",
+      "cornerRadius": 4
+    },
+    {
+      "type": "icon",
+      "name": "loaderMatchW",
+      "x": 244,
+      "y": 300,
+      "width": 160,
+      "height": 96,
+      "url": "res/symbols/item_1.png",
+      "fill": "scaleMatchWidth",
+      "align": "center",
+      "valign": "middle"
+    },
+    {
+      "type": "graph",
+      "name": "loaderNoBorderSlot",
+      "x": 432,
+      "y": 268,
+      "width": 184,
+      "height": 152,
+      "shape": "rect",
+      "fillColor": "#0f172a",
+      "lineSize": 1,
+      "lineColor": "#1e293b",
+      "cornerRadius": 8
+    },
+    {
+      "type": "text",
+      "name": "loaderNoBorderLbl",
+      "x": 440,
+      "y": 276,
+      "width": 168,
+      "height": 16,
+      "text": "6. fill: scaleNoBorder",
+      "fontSize": 11,
       "bold": true,
       "color": "#38bdf8"
     },
     {
+      "type": "panel",
+      "name": "noBorderClipBox",
+      "src": "res/layout/loaderNoBorderItem.json",
+      "x": 444,
+      "y": 300,
+      "width": 160,
+      "height": 96
+    },
+    {
       "type": "graph",
-      "name": "boxScale",
-      "x": 44,
-      "y": 140,
-      "width": 180,
-      "height": 140,
+      "name": "slotShrinkAndTint",
+      "x": 32,
+      "y": 436,
+      "width": 584,
+      "height": 124,
       "shape": "rect",
-      "fillColor": "#1e293b",
+      "fillColor": "#0f172a",
       "lineSize": 1,
-      "lineColor": "#334155",
+      "lineColor": "#1e293b",
       "cornerRadius": 8
     },
     {
-      "type": "icon",
-      "name": "iconScale",
-      "x": 74,
-      "y": 156,
-      "width": 120,
-      "height": 108,
-      "fill": "scale",
-      "url": "res/symbols/item_1.png"
-    },
-    {
       "type": "text",
-      "name": "lblScale",
-      "x": 44,
-      "y": 288,
-      "width": 180,
-      "height": 24,
-      "text": "fill: scale (等比缩放)",
+      "name": "lblShrinkDesc",
+      "x": 48,
+      "y": 446,
+      "width": 340,
+      "height": 18,
+      "text": "大容器 (180×84) shrinkOnly 防放大失真对比 & 着色滤镜:",
       "fontSize": 12,
-      "align": "center",
+      "bold": true,
       "color": "#cbd5e1"
     },
     {
       "type": "graph",
-      "name": "boxScaleFree",
-      "x": 264,
-      "y": 140,
-      "width": 220,
-      "height": 140,
-      "shape": "rect",
-      "fillColor": "#1e293b",
-      "lineSize": 1,
-      "lineColor": "#334155",
-      "cornerRadius": 8
-    },
-    {
-      "type": "icon",
-      "name": "iconScaleFree",
-      "x": 280,
-      "y": 156,
-      "width": 188,
-      "height": 108,
-      "fill": "scaleFree",
-      "url": "res/symbols/item_2.png"
-    },
-    {
-      "type": "text",
-      "name": "lblScaleFree",
-      "x": 264,
-      "y": 288,
-      "width": 220,
-      "height": 24,
-      "text": "fill: scaleFree (自由拉伸)",
-      "fontSize": 12,
-      "align": "center",
-      "color": "#cbd5e1"
-    },
-    {
-      "type": "graph",
-      "name": "boxTinted",
-      "x": 44,
-      "y": 336,
+      "name": "shrinkFrame",
+      "x": 48,
+      "y": 468,
       "width": 180,
-      "height": 140,
+      "height": 80,
       "shape": "rect",
-      "fillColor": "#1e293b",
+      "fillColor": "#090d16",
       "lineSize": 1,
       "lineColor": "#334155",
-      "cornerRadius": 8
+      "cornerRadius": 4
     },
     {
       "type": "icon",
-      "name": "iconTinted",
-      "x": 74,
-      "y": 352,
-      "width": 120,
-      "height": 108,
+      "name": "loaderShrinkTest",
+      "x": 48,
+      "y": 468,
+      "width": 180,
+      "height": 80,
+      "url": "res/symbols/tile_pattern.png",
       "fill": "scale",
-      "color": "#38bdf8",
-      "url": "res/symbols/item_3.png"
+      "shrinkOnly": true,
+      "align": "center",
+      "valign": "middle"
     },
     {
-      "type": "text",
-      "name": "lblTinted",
-      "x": 44,
-      "y": 484,
-      "width": 180,
-      "height": 24,
-      "text": "color: #38bdf8 (着色)",
-      "fontSize": 12,
-      "align": "center",
+      "type": "icon",
+      "name": "loaderTintSample",
+      "x": 264,
+      "y": 472,
+      "width": 72,
+      "height": 72,
+      "url": "res/symbols/item_3.png",
+      "fill": "scale",
       "color": "#38bdf8"
     },
     {
-      "type": "graph",
-      "name": "boxOriginal",
-      "x": 264,
-      "y": 336,
-      "width": 220,
-      "height": 140,
-      "shape": "rect",
-      "fillColor": "#1e293b",
-      "lineSize": 1,
-      "lineColor": "#334155",
-      "cornerRadius": 8
-    },
-    {
-      "type": "icon",
-      "name": "iconOriginal",
-      "x": 274,
-      "y": 346,
-      "width": 200,
-      "height": 120,
-      "fill": "none",
-      "align": "center",
-      "valign": "middle",
-      "url": "res/symbols/item_4.png"
-    },
-    {
       "type": "text",
-      "name": "lblOriginal",
-      "x": 264,
-      "y": 484,
-      "width": 220,
-      "height": 24,
-      "text": "fill: none (原尺寸居中)",
-      "fontSize": 12,
-      "align": "center",
-      "color": "#cbd5e1"
+      "name": "txtLoaderStatus",
+      "x": 356,
+      "y": 476,
+      "width": 244,
+      "height": 64,
+      "text": "当前资源: item_1.png\nshrinkOnly: true (32×32 小图不强行放大)",
+      "fontSize": 11,
+      "color": "#38bdf8"
     },
     {
       "type": "button",
       "name": "btnSwapIcon",
-      "x": 44,
-      "y": 532,
-      "width": 200,
-      "height": 40,
-      "title": "切换图标资源 (item_1~8)",
+      "x": 32,
+      "y": 576,
+      "width": 196,
+      "height": 36,
+      "title": "动态切换 URL 资源 (1~8)",
+      "titleColor": "#f8fafc",
+      "titleFontSize": 12,
       "downEffect": 2,
       "downEffectValue": 0.94,
+      "controllers": [
+        {
+          "name": "button",
+          "pages": [
+            "up",
+            "down",
+            "over",
+            "selectedOver"
+          ]
+        }
+      ],
       "elements": [
-        { "type": "graph", "name": "bg", "width": 200, "height": 40, "shape": "rect", "fillColor": "#0284c7", "cornerRadius": 8 },
-        { "type": "text", "name": "title", "width": 200, "height": 40, "align": "center", "valign": "middle", "fontSize": 13, "bold": true, "color": "#ffffff" }
+        {
+          "type": "graph",
+          "name": "bg",
+          "x": 0,
+          "y": 0,
+          "width": 196,
+          "height": 36,
+          "shape": "rect",
+          "fillColor": "#0284c7",
+          "lineSize": 1,
+          "lineColor": "#38bdf8",
+          "cornerRadius": 8,
+          "relations": [
+            {
+              "target": "",
+              "type": "Size"
+            }
+          ],
+          "gearColor": {
+            "controller": "button",
+            "pages": {
+              "up": {
+                "color": "#0284c7",
+                "strokeColor": "#38bdf8"
+              },
+              "down": {
+                "color": "#0369a1",
+                "strokeColor": "#7dd3fc"
+              },
+              "over": {
+                "color": "#0ea5e9",
+                "strokeColor": "#bae6fd"
+              },
+              "selectedOver": {
+                "color": "#0ea5e9",
+                "strokeColor": "#bae6fd"
+              }
+            }
+          }
+        },
+        {
+          "type": "text",
+          "name": "title",
+          "x": 4,
+          "y": 0,
+          "width": 188,
+          "height": 36,
+          "text": "动态切换 URL 资源 (1~8)",
+          "fontSize": 12,
+          "bold": true,
+          "color": "#f8fafc",
+          "align": "center",
+          "valign": "middle",
+          "relations": [
+            {
+              "target": "",
+              "type": "Size"
+            }
+          ]
+        }
       ]
     },
     {
-      "type": "text",
-      "name": "loaderStatusText",
-      "x": 260,
-      "y": 540,
-      "width": 230,
-      "height": 24,
-      "text": "当前图集：item_1.png",
-      "fontSize": 12,
-      "color": "#94a3b8",
-      "valign": "middle"
+      "type": "button",
+      "name": "btnToggleShrink",
+      "x": 240,
+      "y": 576,
+      "width": 204,
+      "height": 36,
+      "mode": "Check",
+      "selected": true,
+      "title": "shrinkOnly: OFF (放大铺满)",
+      "selectedTitle": "shrinkOnly: ON (保持锐利)",
+      "titleColor": "#cbd5e1",
+      "titleFontSize": 12,
+      "downEffect": 2,
+      "downEffectValue": 0.94,
+      "controllers": [
+        {
+          "name": "button",
+          "pages": [
+            "up",
+            "down",
+            "over",
+            "selectedOver"
+          ]
+        }
+      ],
+      "elements": [
+        {
+          "type": "graph",
+          "name": "bg",
+          "x": 0,
+          "y": 0,
+          "width": 204,
+          "height": 36,
+          "shape": "rect",
+          "fillColor": "#1e293b",
+          "lineSize": 1,
+          "lineColor": "#475569",
+          "cornerRadius": 8,
+          "relations": [
+            {
+              "target": "",
+              "type": "Size"
+            }
+          ],
+          "gearColor": {
+            "controller": "button",
+            "pages": {
+              "up": {
+                "color": "#1e293b",
+                "strokeColor": "#475569"
+              },
+              "down": {
+                "color": "#0284c7",
+                "strokeColor": "#38bdf8"
+              },
+              "over": {
+                "color": "#334155",
+                "strokeColor": "#94a3b8"
+              },
+              "selectedOver": {
+                "color": "#0369a1",
+                "strokeColor": "#7dd3fc"
+              }
+            }
+          }
+        },
+        {
+          "type": "text",
+          "name": "title",
+          "x": 4,
+          "y": 0,
+          "width": 196,
+          "height": 36,
+          "text": "shrinkOnly: ON (保持锐利)",
+          "fontSize": 12,
+          "bold": true,
+          "color": "#f8fafc",
+          "align": "center",
+          "valign": "middle",
+          "relations": [
+            {
+              "target": "",
+              "type": "Size"
+            }
+          ]
+        }
+      ]
     },
     {
       "type": "graph",
-      "name": "cardImageBg",
-      "x": 534,
-      "y": 80,
-      "width": 498,
-      "height": 544,
+      "name": "cardAlignMatrix",
+      "x": 648,
+      "y": 56,
+      "width": 388,
+      "height": 576,
       "shape": "rect",
-      "fillColor": "#0f172a",
+      "fillColor": "#131b2e",
       "lineSize": 1,
       "lineColor": "#334155",
       "cornerRadius": 12
     },
     {
       "type": "text",
-      "name": "cardImageHeader",
-      "x": 550,
-      "y": 96,
-      "width": 466,
-      "height": 24,
-      "text": "2.2 GImage 镜像翻转与扇形/方向裁剪",
+      "name": "titleCard32",
+      "x": 664,
+      "y": 68,
+      "width": 356,
+      "height": 20,
+      "text": "3.2 9 宫方位对齐与 autoSize 容器自适应",
       "fontSize": 14,
       "bold": true,
-      "color": "#38bdf8"
+      "color": "#f8fafc"
     },
     {
-      "type": "image",
-      "name": "imgFlipX",
-      "x": 558,
-      "y": 148,
-      "width": 116,
-      "height": 116,
+      "type": "graph",
+      "name": "alignPreviewSlot",
+      "x": 664,
+      "y": 100,
+      "width": 356,
+      "height": 196,
+      "shape": "rect",
+      "fillColor": "#0f172a",
+      "lineSize": 1,
+      "lineColor": "#38bdf8",
+      "cornerRadius": 8
+    },
+    {
+      "type": "icon",
+      "name": "loaderAlignTarget",
+      "x": 664,
+      "y": 100,
+      "width": 356,
+      "height": 196,
       "url": "res/symbols/item_5.png",
-      "flip": 1
+      "fill": "none",
+      "align": "center",
+      "valign": "middle"
     },
     {
       "type": "text",
-      "name": "lblFlipX",
-      "x": 550,
-      "y": 274,
-      "width": 132,
-      "height": 24,
-      "text": "flip: horizontal (1)",
+      "name": "txtAlignCurrent",
+      "x": 664,
+      "y": 304,
+      "width": 356,
+      "height": 18,
+      "text": "当前对齐: align=\"center\" | valign=\"middle\"",
       "fontSize": 12,
-      "align": "center",
-      "color": "#cbd5e1"
-    },
-    {
-      "type": "image",
-      "name": "imgFlipY",
-      "x": 724,
-      "y": 148,
-      "width": 116,
-      "height": 116,
-      "url": "res/symbols/item_5.png",
-      "flip": 2
-    },
-    {
-      "type": "text",
-      "name": "lblFlipY",
-      "x": 716,
-      "y": 274,
-      "width": 132,
-      "height": 24,
-      "text": "flip: vertical (2)",
-      "fontSize": 12,
-      "align": "center",
-      "color": "#cbd5e1"
-    },
-    {
-      "type": "image",
-      "name": "imgFlipBoth",
-      "x": 890,
-      "y": 148,
-      "width": 116,
-      "height": 116,
-      "url": "res/symbols/item_5.png",
-      "flip": 3
-    },
-    {
-      "type": "text",
-      "name": "lblFlipBoth",
-      "x": 882,
-      "y": 274,
-      "width": 132,
-      "height": 24,
-      "text": "flip: both (3)",
-      "fontSize": 12,
-      "align": "center",
-      "color": "#cbd5e1"
-    },
-    {
-      "type": "image",
-      "name": "imgRadial",
-      "x": 558,
-      "y": 336,
-      "width": 116,
-      "height": 116,
-      "url": "res/symbols/item_6.png",
-      "fillMethod": 5,
-      "fillOrigin": 0,
-      "fillAmount": 0.65
-    },
-    {
-      "type": "text",
-      "name": "lblRadial",
-      "x": 550,
-      "y": 462,
-      "width": 132,
-      "height": 24,
-      "text": "Radial360 (0.65)",
-      "fontSize": 12,
-      "align": "center",
-      "color": "#38bdf8"
-    },
-    {
-      "type": "image",
-      "name": "imgHorz",
-      "x": 724,
-      "y": 336,
-      "width": 116,
-      "height": 116,
-      "url": "res/symbols/item_7.png",
-      "fillMethod": 1,
-      "fillOrigin": 0,
-      "fillAmount": 0.65
-    },
-    {
-      "type": "text",
-      "name": "lblHorz",
-      "x": 716,
-      "y": 462,
-      "width": 132,
-      "height": 24,
-      "text": "Horizontal (0.65)",
-      "fontSize": 12,
-      "align": "center",
-      "color": "#38bdf8"
-    },
-    {
-      "type": "image",
-      "name": "imgVert",
-      "x": 890,
-      "y": 336,
-      "width": 116,
-      "height": 116,
-      "url": "res/symbols/item_8.png",
-      "fillMethod": 2,
-      "fillOrigin": 0,
-      "fillAmount": 0.65
-    },
-    {
-      "type": "text",
-      "name": "lblVert",
-      "x": 882,
-      "y": 462,
-      "width": 132,
-      "height": 24,
-      "text": "Vertical (0.65)",
-      "fontSize": 12,
-      "align": "center",
-      "color": "#38bdf8"
+      "color": "#38bdf8",
+      "align": "center"
     },
     {
       "type": "button",
-      "name": "btnAnimateFill",
-      "x": 558,
-      "y": 532,
-      "width": 200,
-      "height": 40,
-      "title": "步进裁剪 fillAmount (+0.2)",
+      "name": "btnAlign_lt",
+      "x": 664,
+      "y": 332,
+      "width": 108,
+      "height": 32,
+      "mode": "Radio",
+      "selected": false,
+      "title": "左上 (LT)",
+      "titleColor": "#cbd5e1",
+      "titleFontSize": 11,
+      "relatedController": "alignCtrl",
+      "pageId": "lt",
       "downEffect": 2,
       "downEffectValue": 0.94,
+      "controllers": [
+        {
+          "name": "button",
+          "pages": [
+            "up",
+            "down",
+            "over",
+            "selectedOver"
+          ]
+        }
+      ],
       "elements": [
-        { "type": "graph", "name": "bg", "width": 200, "height": 40, "shape": "rect", "fillColor": "#0284c7", "cornerRadius": 8 },
-        { "type": "text", "name": "title", "width": 200, "height": 40, "align": "center", "valign": "middle", "fontSize": 13, "bold": true, "color": "#ffffff" }
+        {
+          "type": "graph",
+          "name": "bg",
+          "x": 0,
+          "y": 0,
+          "width": 108,
+          "height": 32,
+          "shape": "rect",
+          "fillColor": "#1e293b",
+          "lineSize": 1,
+          "lineColor": "#475569",
+          "cornerRadius": 8,
+          "relations": [
+            {
+              "target": "",
+              "type": "Size"
+            }
+          ],
+          "gearColor": {
+            "controller": "button",
+            "pages": {
+              "up": {
+                "color": "#1e293b",
+                "strokeColor": "#475569"
+              },
+              "down": {
+                "color": "#0284c7",
+                "strokeColor": "#38bdf8"
+              },
+              "over": {
+                "color": "#334155",
+                "strokeColor": "#94a3b8"
+              },
+              "selectedOver": {
+                "color": "#0369a1",
+                "strokeColor": "#7dd3fc"
+              }
+            }
+          }
+        },
+        {
+          "type": "text",
+          "name": "title",
+          "x": 2,
+          "y": 0,
+          "width": 104,
+          "height": 32,
+          "text": "左上 (LT)",
+          "fontSize": 11,
+          "bold": true,
+          "color": "#f8fafc",
+          "align": "center",
+          "valign": "middle",
+          "relations": [
+            {
+              "target": "",
+              "type": "Size"
+            }
+          ]
+        }
       ]
     },
     {
+      "type": "button",
+      "name": "btnAlign_ct",
+      "x": 788,
+      "y": 332,
+      "width": 108,
+      "height": 32,
+      "mode": "Radio",
+      "selected": false,
+      "title": "中上 (CT)",
+      "titleColor": "#cbd5e1",
+      "titleFontSize": 11,
+      "relatedController": "alignCtrl",
+      "pageId": "ct",
+      "downEffect": 2,
+      "downEffectValue": 0.94,
+      "controllers": [
+        {
+          "name": "button",
+          "pages": [
+            "up",
+            "down",
+            "over",
+            "selectedOver"
+          ]
+        }
+      ],
+      "elements": [
+        {
+          "type": "graph",
+          "name": "bg",
+          "x": 0,
+          "y": 0,
+          "width": 108,
+          "height": 32,
+          "shape": "rect",
+          "fillColor": "#1e293b",
+          "lineSize": 1,
+          "lineColor": "#475569",
+          "cornerRadius": 8,
+          "relations": [
+            {
+              "target": "",
+              "type": "Size"
+            }
+          ],
+          "gearColor": {
+            "controller": "button",
+            "pages": {
+              "up": {
+                "color": "#1e293b",
+                "strokeColor": "#475569"
+              },
+              "down": {
+                "color": "#0284c7",
+                "strokeColor": "#38bdf8"
+              },
+              "over": {
+                "color": "#334155",
+                "strokeColor": "#94a3b8"
+              },
+              "selectedOver": {
+                "color": "#0369a1",
+                "strokeColor": "#7dd3fc"
+              }
+            }
+          }
+        },
+        {
+          "type": "text",
+          "name": "title",
+          "x": 2,
+          "y": 0,
+          "width": 104,
+          "height": 32,
+          "text": "中上 (CT)",
+          "fontSize": 11,
+          "bold": true,
+          "color": "#f8fafc",
+          "align": "center",
+          "valign": "middle",
+          "relations": [
+            {
+              "target": "",
+              "type": "Size"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "button",
+      "name": "btnAlign_rt",
+      "x": 912,
+      "y": 332,
+      "width": 108,
+      "height": 32,
+      "mode": "Radio",
+      "selected": false,
+      "title": "右上 (RT)",
+      "titleColor": "#cbd5e1",
+      "titleFontSize": 11,
+      "relatedController": "alignCtrl",
+      "pageId": "rt",
+      "downEffect": 2,
+      "downEffectValue": 0.94,
+      "controllers": [
+        {
+          "name": "button",
+          "pages": [
+            "up",
+            "down",
+            "over",
+            "selectedOver"
+          ]
+        }
+      ],
+      "elements": [
+        {
+          "type": "graph",
+          "name": "bg",
+          "x": 0,
+          "y": 0,
+          "width": 108,
+          "height": 32,
+          "shape": "rect",
+          "fillColor": "#1e293b",
+          "lineSize": 1,
+          "lineColor": "#475569",
+          "cornerRadius": 8,
+          "relations": [
+            {
+              "target": "",
+              "type": "Size"
+            }
+          ],
+          "gearColor": {
+            "controller": "button",
+            "pages": {
+              "up": {
+                "color": "#1e293b",
+                "strokeColor": "#475569"
+              },
+              "down": {
+                "color": "#0284c7",
+                "strokeColor": "#38bdf8"
+              },
+              "over": {
+                "color": "#334155",
+                "strokeColor": "#94a3b8"
+              },
+              "selectedOver": {
+                "color": "#0369a1",
+                "strokeColor": "#7dd3fc"
+              }
+            }
+          }
+        },
+        {
+          "type": "text",
+          "name": "title",
+          "x": 2,
+          "y": 0,
+          "width": 104,
+          "height": 32,
+          "text": "右上 (RT)",
+          "fontSize": 11,
+          "bold": true,
+          "color": "#f8fafc",
+          "align": "center",
+          "valign": "middle",
+          "relations": [
+            {
+              "target": "",
+              "type": "Size"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "button",
+      "name": "btnAlign_lm",
+      "x": 664,
+      "y": 372,
+      "width": 108,
+      "height": 32,
+      "mode": "Radio",
+      "selected": false,
+      "title": "左中 (LM)",
+      "titleColor": "#cbd5e1",
+      "titleFontSize": 11,
+      "relatedController": "alignCtrl",
+      "pageId": "lm",
+      "downEffect": 2,
+      "downEffectValue": 0.94,
+      "controllers": [
+        {
+          "name": "button",
+          "pages": [
+            "up",
+            "down",
+            "over",
+            "selectedOver"
+          ]
+        }
+      ],
+      "elements": [
+        {
+          "type": "graph",
+          "name": "bg",
+          "x": 0,
+          "y": 0,
+          "width": 108,
+          "height": 32,
+          "shape": "rect",
+          "fillColor": "#1e293b",
+          "lineSize": 1,
+          "lineColor": "#475569",
+          "cornerRadius": 8,
+          "relations": [
+            {
+              "target": "",
+              "type": "Size"
+            }
+          ],
+          "gearColor": {
+            "controller": "button",
+            "pages": {
+              "up": {
+                "color": "#1e293b",
+                "strokeColor": "#475569"
+              },
+              "down": {
+                "color": "#0284c7",
+                "strokeColor": "#38bdf8"
+              },
+              "over": {
+                "color": "#334155",
+                "strokeColor": "#94a3b8"
+              },
+              "selectedOver": {
+                "color": "#0369a1",
+                "strokeColor": "#7dd3fc"
+              }
+            }
+          }
+        },
+        {
+          "type": "text",
+          "name": "title",
+          "x": 2,
+          "y": 0,
+          "width": 104,
+          "height": 32,
+          "text": "左中 (LM)",
+          "fontSize": 11,
+          "bold": true,
+          "color": "#f8fafc",
+          "align": "center",
+          "valign": "middle",
+          "relations": [
+            {
+              "target": "",
+              "type": "Size"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "button",
+      "name": "btnAlign_cm",
+      "x": 788,
+      "y": 372,
+      "width": 108,
+      "height": 32,
+      "mode": "Radio",
+      "selected": true,
+      "title": "正中 (CM)",
+      "titleColor": "#cbd5e1",
+      "titleFontSize": 11,
+      "relatedController": "alignCtrl",
+      "pageId": "cm",
+      "downEffect": 2,
+      "downEffectValue": 0.94,
+      "controllers": [
+        {
+          "name": "button",
+          "pages": [
+            "up",
+            "down",
+            "over",
+            "selectedOver"
+          ]
+        }
+      ],
+      "elements": [
+        {
+          "type": "graph",
+          "name": "bg",
+          "x": 0,
+          "y": 0,
+          "width": 108,
+          "height": 32,
+          "shape": "rect",
+          "fillColor": "#1e293b",
+          "lineSize": 1,
+          "lineColor": "#475569",
+          "cornerRadius": 8,
+          "relations": [
+            {
+              "target": "",
+              "type": "Size"
+            }
+          ],
+          "gearColor": {
+            "controller": "button",
+            "pages": {
+              "up": {
+                "color": "#1e293b",
+                "strokeColor": "#475569"
+              },
+              "down": {
+                "color": "#0284c7",
+                "strokeColor": "#38bdf8"
+              },
+              "over": {
+                "color": "#334155",
+                "strokeColor": "#94a3b8"
+              },
+              "selectedOver": {
+                "color": "#0369a1",
+                "strokeColor": "#7dd3fc"
+              }
+            }
+          }
+        },
+        {
+          "type": "text",
+          "name": "title",
+          "x": 2,
+          "y": 0,
+          "width": 104,
+          "height": 32,
+          "text": "正中 (CM)",
+          "fontSize": 11,
+          "bold": true,
+          "color": "#f8fafc",
+          "align": "center",
+          "valign": "middle",
+          "relations": [
+            {
+              "target": "",
+              "type": "Size"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "button",
+      "name": "btnAlign_rm",
+      "x": 912,
+      "y": 372,
+      "width": 108,
+      "height": 32,
+      "mode": "Radio",
+      "selected": false,
+      "title": "右中 (RM)",
+      "titleColor": "#cbd5e1",
+      "titleFontSize": 11,
+      "relatedController": "alignCtrl",
+      "pageId": "rm",
+      "downEffect": 2,
+      "downEffectValue": 0.94,
+      "controllers": [
+        {
+          "name": "button",
+          "pages": [
+            "up",
+            "down",
+            "over",
+            "selectedOver"
+          ]
+        }
+      ],
+      "elements": [
+        {
+          "type": "graph",
+          "name": "bg",
+          "x": 0,
+          "y": 0,
+          "width": 108,
+          "height": 32,
+          "shape": "rect",
+          "fillColor": "#1e293b",
+          "lineSize": 1,
+          "lineColor": "#475569",
+          "cornerRadius": 8,
+          "relations": [
+            {
+              "target": "",
+              "type": "Size"
+            }
+          ],
+          "gearColor": {
+            "controller": "button",
+            "pages": {
+              "up": {
+                "color": "#1e293b",
+                "strokeColor": "#475569"
+              },
+              "down": {
+                "color": "#0284c7",
+                "strokeColor": "#38bdf8"
+              },
+              "over": {
+                "color": "#334155",
+                "strokeColor": "#94a3b8"
+              },
+              "selectedOver": {
+                "color": "#0369a1",
+                "strokeColor": "#7dd3fc"
+              }
+            }
+          }
+        },
+        {
+          "type": "text",
+          "name": "title",
+          "x": 2,
+          "y": 0,
+          "width": 104,
+          "height": 32,
+          "text": "右中 (RM)",
+          "fontSize": 11,
+          "bold": true,
+          "color": "#f8fafc",
+          "align": "center",
+          "valign": "middle",
+          "relations": [
+            {
+              "target": "",
+              "type": "Size"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "button",
+      "name": "btnAlign_lb",
+      "x": 664,
+      "y": 412,
+      "width": 108,
+      "height": 32,
+      "mode": "Radio",
+      "selected": false,
+      "title": "左下 (LB)",
+      "titleColor": "#cbd5e1",
+      "titleFontSize": 11,
+      "relatedController": "alignCtrl",
+      "pageId": "lb",
+      "downEffect": 2,
+      "downEffectValue": 0.94,
+      "controllers": [
+        {
+          "name": "button",
+          "pages": [
+            "up",
+            "down",
+            "over",
+            "selectedOver"
+          ]
+        }
+      ],
+      "elements": [
+        {
+          "type": "graph",
+          "name": "bg",
+          "x": 0,
+          "y": 0,
+          "width": 108,
+          "height": 32,
+          "shape": "rect",
+          "fillColor": "#1e293b",
+          "lineSize": 1,
+          "lineColor": "#475569",
+          "cornerRadius": 8,
+          "relations": [
+            {
+              "target": "",
+              "type": "Size"
+            }
+          ],
+          "gearColor": {
+            "controller": "button",
+            "pages": {
+              "up": {
+                "color": "#1e293b",
+                "strokeColor": "#475569"
+              },
+              "down": {
+                "color": "#0284c7",
+                "strokeColor": "#38bdf8"
+              },
+              "over": {
+                "color": "#334155",
+                "strokeColor": "#94a3b8"
+              },
+              "selectedOver": {
+                "color": "#0369a1",
+                "strokeColor": "#7dd3fc"
+              }
+            }
+          }
+        },
+        {
+          "type": "text",
+          "name": "title",
+          "x": 2,
+          "y": 0,
+          "width": 104,
+          "height": 32,
+          "text": "左下 (LB)",
+          "fontSize": 11,
+          "bold": true,
+          "color": "#f8fafc",
+          "align": "center",
+          "valign": "middle",
+          "relations": [
+            {
+              "target": "",
+              "type": "Size"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "button",
+      "name": "btnAlign_cb",
+      "x": 788,
+      "y": 412,
+      "width": 108,
+      "height": 32,
+      "mode": "Radio",
+      "selected": false,
+      "title": "中下 (CB)",
+      "titleColor": "#cbd5e1",
+      "titleFontSize": 11,
+      "relatedController": "alignCtrl",
+      "pageId": "cb",
+      "downEffect": 2,
+      "downEffectValue": 0.94,
+      "controllers": [
+        {
+          "name": "button",
+          "pages": [
+            "up",
+            "down",
+            "over",
+            "selectedOver"
+          ]
+        }
+      ],
+      "elements": [
+        {
+          "type": "graph",
+          "name": "bg",
+          "x": 0,
+          "y": 0,
+          "width": 108,
+          "height": 32,
+          "shape": "rect",
+          "fillColor": "#1e293b",
+          "lineSize": 1,
+          "lineColor": "#475569",
+          "cornerRadius": 8,
+          "relations": [
+            {
+              "target": "",
+              "type": "Size"
+            }
+          ],
+          "gearColor": {
+            "controller": "button",
+            "pages": {
+              "up": {
+                "color": "#1e293b",
+                "strokeColor": "#475569"
+              },
+              "down": {
+                "color": "#0284c7",
+                "strokeColor": "#38bdf8"
+              },
+              "over": {
+                "color": "#334155",
+                "strokeColor": "#94a3b8"
+              },
+              "selectedOver": {
+                "color": "#0369a1",
+                "strokeColor": "#7dd3fc"
+              }
+            }
+          }
+        },
+        {
+          "type": "text",
+          "name": "title",
+          "x": 2,
+          "y": 0,
+          "width": 104,
+          "height": 32,
+          "text": "中下 (CB)",
+          "fontSize": 11,
+          "bold": true,
+          "color": "#f8fafc",
+          "align": "center",
+          "valign": "middle",
+          "relations": [
+            {
+              "target": "",
+              "type": "Size"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "button",
+      "name": "btnAlign_rb",
+      "x": 912,
+      "y": 412,
+      "width": 108,
+      "height": 32,
+      "mode": "Radio",
+      "selected": false,
+      "title": "右下 (RB)",
+      "titleColor": "#cbd5e1",
+      "titleFontSize": 11,
+      "relatedController": "alignCtrl",
+      "pageId": "rb",
+      "downEffect": 2,
+      "downEffectValue": 0.94,
+      "controllers": [
+        {
+          "name": "button",
+          "pages": [
+            "up",
+            "down",
+            "over",
+            "selectedOver"
+          ]
+        }
+      ],
+      "elements": [
+        {
+          "type": "graph",
+          "name": "bg",
+          "x": 0,
+          "y": 0,
+          "width": 108,
+          "height": 32,
+          "shape": "rect",
+          "fillColor": "#1e293b",
+          "lineSize": 1,
+          "lineColor": "#475569",
+          "cornerRadius": 8,
+          "relations": [
+            {
+              "target": "",
+              "type": "Size"
+            }
+          ],
+          "gearColor": {
+            "controller": "button",
+            "pages": {
+              "up": {
+                "color": "#1e293b",
+                "strokeColor": "#475569"
+              },
+              "down": {
+                "color": "#0284c7",
+                "strokeColor": "#38bdf8"
+              },
+              "over": {
+                "color": "#334155",
+                "strokeColor": "#94a3b8"
+              },
+              "selectedOver": {
+                "color": "#0369a1",
+                "strokeColor": "#7dd3fc"
+              }
+            }
+          }
+        },
+        {
+          "type": "text",
+          "name": "title",
+          "x": 2,
+          "y": 0,
+          "width": 104,
+          "height": 32,
+          "text": "右下 (RB)",
+          "fontSize": 11,
+          "bold": true,
+          "color": "#f8fafc",
+          "align": "center",
+          "valign": "middle",
+          "relations": [
+            {
+              "target": "",
+              "type": "Size"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "graph",
+      "name": "slotLoaderAutoSize",
+      "x": 664,
+      "y": 464,
+      "width": 356,
+      "height": 152,
+      "shape": "rect",
+      "fillColor": "#0f172a",
+      "lineSize": 1,
+      "lineColor": "#1e293b",
+      "cornerRadius": 8
+    },
+    {
       "type": "text",
-      "name": "imgStatusText",
-      "x": 774,
-      "y": 540,
-      "width": 240,
-      "height": 24,
-      "text": "当前裁剪进度：65%",
-      "fontSize": 12,
-      "color": "#4ade80",
-      "valign": "middle"
+      "name": "lblAutoSizeLoader",
+      "x": 680,
+      "y": 474,
+      "width": 324,
+      "height": 18,
+      "text": "autoSize: true (装载完成后外框自动包裹内容尺寸):",
+      "fontSize": 11,
+      "bold": true,
+      "color": "#cbd5e1"
+    },
+    {
+      "type": "icon",
+      "name": "loaderAutoSizeSample",
+      "x": 684,
+      "y": 500,
+      "url": "res/symbols/scale9_frame.png",
+      "autoSize": true
+    },
+    {
+      "type": "text",
+      "name": "txtAutoSizeLoaderInfo",
+      "x": 752,
+      "y": 512,
+      "width": 252,
+      "height": 48,
+      "text": "url: scale9_frame.png\nautoSize: true -> 组件自动收缩为纹理真实宽高",
+      "fontSize": 11,
+      "color": "#4ade80"
     }
   ]
 }

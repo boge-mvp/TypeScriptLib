@@ -47,6 +47,12 @@ LayaAir 游戏开发框架（npm 包 `@boge-mvp/game-lib`，发布于 GitHub Pac
 - `template/` — LayaAir/FGUI/Spine 引擎运行时模板库（随包分发）
 - `webp/` — libwebp v1.3.0 多平台二进制
 
+## 按需必读规范索引（命中触发条件时强制 `read`）
+
+| 触发场景 | 必读规范文件 | 执行要求 |
+|---|---|---|
+| 使用 `UIFactory` 创建、重构或修改任何 UI 界面（含布局 JSON 与视图控制器 `.ts`） | `AIGuideKit/UIFactory_AI_UI_Creation_Guide.md` & `AIGuideKit/uifactory-layout.schema.json` | 动手设计或编写代码前**必须先完整读取**，严格遵守 JSON 声明式优先与 FGUI 能力最大化原则 |
+
 ## UIFactory 模块维护约定
 
 - **管辖目录与文档**：

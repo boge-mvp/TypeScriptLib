@@ -65,10 +65,7 @@ export class RelationsWorkbench extends GComponent {
     protected override onConstruct(): void {
         super.onConstruct();
 
-        const leftWorkbench = this.getChild("leftWorkbench") as GComponent;
-        if (!leftWorkbench) return;
-
-        this._sandboxStage = leftWorkbench.getChild("sandboxStage") as GComponent;
+        this._sandboxStage = this.getChild("sandboxStage") as GComponent;
         if (!this._sandboxStage) return;
 
         this._targetBox = this._sandboxStage.getChild("targetBox") as GComponent;
@@ -78,81 +75,70 @@ export class RelationsWorkbench extends GComponent {
         this._targetLabel = this._targetBox.getChild("targetLabel") as GTextField;
         this._followerLabel = this._followerBox.getChild("followerLabel") as GTextField;
 
-        const telemetryBar = leftWorkbench.getChild("telemetryBar") as GComponent;
-        if (telemetryBar) {
-            this._telemetryText = telemetryBar.getChild("telemetryText") as GTextField;
-        }
+        this._telemetryText = this.getChild("telemetryText") as GTextField;
 
-        const rightMatrixPanel = this.getChild("rightMatrixPanel") as GComponent;
-        if (rightMatrixPanel) {
-            const fguiInspectorBox = rightMatrixPanel.getChild("fguiInspectorBox") as GComponent;
-            const configPreviewBox = rightMatrixPanel.getChild("configPreviewBox") as GComponent;
-            if (configPreviewBox) {
-                this._configPreviewText = configPreviewBox.getChild("configPreviewText") as GTextField;
-            }
+        const fguiInspectorBox = this.getChild("fguiInspectorBox") as GComponent;
+        this._configPreviewText = this.getChild("configPreviewText") as GTextField;
 
-            if (fguiInspectorBox) {
-                for (const meta of RelationsWorkbench.ALL_RELATIONS) {
-                    const cell = fguiInspectorBox.getChild(`cell_${meta.type}`) as GComponent;
-                    if (!cell) continue;
-                    const relBtn = cell.getChild(`relBtn_${meta.type}`) as GButton;
-                    const pctBtn = cell.getChild(`pctBtn_${meta.type}`) as GButton;
-                    if (!relBtn || !pctBtn) continue;
+        if (fguiInspectorBox) {
+            for (const meta of RelationsWorkbench.ALL_RELATIONS) {
+                const relBtn = fguiInspectorBox.getChild(`relBtn_${meta.type}`) as GButton;
+                const pctBtn = fguiInspectorBox.getChild(`pctBtn_${meta.type}`) as GButton;
+                if (!relBtn || !pctBtn) continue;
 
-                    this._relButtons[meta.type] = relBtn;
-                    this._pctButtons[meta.type] = pctBtn;
+                this._relButtons[meta.type] = relBtn;
+                this._pctButtons[meta.type] = pctBtn;
 
-                    relBtn.on(fgui.Events.STATE_CHANGED, this, () => {
-                        if (relBtn.selected) {
-                            this._activeRelations.set(meta.type, pctBtn.selected);
-                        } else {
-                            this._activeRelations.delete(meta.type);
-                        }
+                relBtn.on(fgui.Events.STATE_CHANGED, this, () => {
+                    if (relBtn.selected) {
+                        this._activeRelations.set(meta.type, pctBtn.selected);
+                    } else {
+                        this._activeRelations.delete(meta.type);
+                    }
+                    this._rebuildRelationsFromCurrentBaseline();
+                });
+
+                pctBtn.on(fgui.Events.STATE_CHANGED, this, () => {
+                    if (pctBtn.selected && !relBtn.selected) {
+                        relBtn.selected = true;
+                    }
+                    if (relBtn.selected) {
+                        this._activeRelations.set(meta.type, pctBtn.selected);
                         this._rebuildRelationsFromCurrentBaseline();
-                    });
-
-                    pctBtn.on(fgui.Events.STATE_CHANGED, this, () => {
-                        if (pctBtn.selected && !relBtn.selected) {
-                            relBtn.selected = true;
-                        }
-                        if (relBtn.selected) {
-                            this._activeRelations.set(meta.type, pctBtn.selected);
-                            this._rebuildRelationsFromCurrentBaseline();
-                        }
-                    });
-                }
-            }
-
-            const presetRow1 = rightMatrixPanel.getChild("presetRow1") as GComponent;
-            if (presetRow1) {
-                this._bindPresetBtn(presetRow1, "btnPresetFollowRight", [
-                    { type: "Left_Right", percent: false },
-                    { type: "Middle_Middle", percent: false }
-                ]);
-                this._bindPresetBtn(presetRow1, "btnPresetSize", [
-                    { type: "Width", percent: false },
-                    { type: "Height", percent: false }
-                ]);
-                this._bindPresetBtn(presetRow1, "btnPresetCenter", [
-                    { type: "Center_Center", percent: false },
-                    { type: "Middle_Middle", percent: false }
-                ]);
-                this._bindPresetBtn(presetRow1, "btnPresetExtH", [
-                    { type: "LeftExt_Left", percent: false },
-                    { type: "RightExt_Right", percent: false }
-                ]);
-                this._bindPresetBtn(presetRow1, "btnPresetExtV", [
-                    { type: "TopExt_Top", percent: false },
-                    { type: "BottomExt_Bottom", percent: false }
-                ]);
-                const btnClear = presetRow1.getChild("btnClearRelations") as GButton;
-                if (btnClear) {
-                    btnClear.onClick(this, () => this._clearAllRelations());
-                }
+                    }
+                });
             }
         }
 
-        const layoutModeRow = leftWorkbench.getChild("layoutModeRow") as GComponent;
+        const presetRow1 = this.getChild("presetRow1") as GComponent;
+        if (presetRow1) {
+            this._bindPresetBtn(presetRow1, "btnPresetFollowRight", [
+                { type: "Left_Right", percent: false },
+                { type: "Middle_Middle", percent: false }
+            ]);
+            this._bindPresetBtn(presetRow1, "btnPresetSize", [
+                { type: "Width", percent: false },
+                { type: "Height", percent: false }
+            ]);
+            this._bindPresetBtn(presetRow1, "btnPresetCenter", [
+                { type: "Center_Center", percent: false },
+                { type: "Middle_Middle", percent: false }
+            ]);
+            this._bindPresetBtn(presetRow1, "btnPresetExtH", [
+                { type: "LeftExt_Left", percent: false },
+                { type: "RightExt_Right", percent: false }
+            ]);
+            this._bindPresetBtn(presetRow1, "btnPresetExtV", [
+                { type: "TopExt_Top", percent: false },
+                { type: "BottomExt_Bottom", percent: false }
+            ]);
+            const btnClear = presetRow1.getChild("btnClearRelations") as GButton;
+            if (btnClear) {
+                btnClear.onClick(this, () => this._clearAllRelations());
+            }
+        }
+
+        const layoutModeRow = this.getChild("layoutModeRow") as GComponent;
         if (layoutModeRow) {
             const modeCtrl = layoutModeRow.getController("modeCtrl");
             if (modeCtrl) {
@@ -165,7 +151,6 @@ export class RelationsWorkbench extends GComponent {
                 btnTogglePivot.on(fgui.Events.STATE_CHANGED, this, () => {
                     const useCenter = btnTogglePivot.selected;
                     this._targetBox.setPivot(useCenter ? 0.5 : 0, useCenter ? 0.5 : 0);
-                    btnTogglePivot.title = useCenter ? "B轴心: (0.5,0.5)" : "B轴心: (0,0)";
                     this._updateTelemetryAndLabels();
                 });
             }

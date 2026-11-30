@@ -198,6 +198,8 @@
       "width": 130,
       "height": 34,
       "mode": "Check",
+      "title": "B轴心: (0,0)",
+      "selectedTitle": "B轴心: (0.5,0.5)",
       "controllers": [
         {
           "name": "button",

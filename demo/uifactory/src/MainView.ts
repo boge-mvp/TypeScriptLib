@@ -17,7 +17,7 @@ export class MainView extends GComponent {
         const statusHint = header ? header.getChild("statusHint") : null;
         if (tabCtrl && statusHint) {
             const syncStatus = () => {
-                statusHint.text = `TAB ${tabCtrl.selectedIndex + 1}/10 ACTIVE (1280×720)`;
+                statusHint.text = `TAB ${tabCtrl.selectedIndex + 1}/${tabCtrl.pageCount} ACTIVE (1280×720)`;
             };
             tabCtrl.on(fgui.Events.STATE_CHANGED, this, syncStatus);
             syncStatus();

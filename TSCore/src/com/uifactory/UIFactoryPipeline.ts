@@ -234,11 +234,46 @@ export class UIFactoryPipeline {
         } else if (node instanceof fgui.GImage) {
             const imgConf = elData as IImageConfig;
             if (imgConf.color) node.color = imgConf.color;
-            if (imgConf.flip !== undefined) node.flip = imgConf.flip;
-            if (imgConf.fillMethod !== undefined) node.fillMethod = imgConf.fillMethod;
+            if (imgConf.flip !== undefined) {
+                node.flip = UIFactoryPipeline.parseImageFlip(imgConf.flip);
+            }
+            if (imgConf.fillMethod !== undefined) {
+                node.fillMethod = UIFactoryPipeline.parseImageFillMethod(imgConf.fillMethod);
+            }
             if (imgConf.fillOrigin !== undefined) node.fillOrigin = imgConf.fillOrigin;
             if (imgConf.fillClockwise !== undefined) node.fillClockwise = imgConf.fillClockwise;
             if (imgConf.fillAmount !== undefined) node.fillAmount = imgConf.fillAmount;
+            if (node.image) {
+                if (imgConf.tileGridIndice !== undefined) {
+                    node.image.tileGridIndice = imgConf.tileGridIndice;
+                }
+                if (imgConf.scale9Grid !== undefined) {
+                    const rect = UIFactoryPipeline.parseScale9Grid(imgConf.scale9Grid);
+                    if (rect) node.image.scale9Grid = rect;
+                }
+                if (imgConf.scaleByTile !== undefined) {
+                    node.image.scaleByTile = imgConf.scaleByTile;
+                }
+            }
+            if (imgConf.url) {
+                const tex = UIFactory.getFguiTexture(imgConf.url);
+                if (tex && node.image) {
+                    UIFactoryPipeline.applyImageTexture(node, tex, imgConf);
+                } else {
+                    const formattedUrl = UIFactory.formatResUrl(imgConf.url);
+                    const cached = (fgui.AssetProxy.inst.getRes(formattedUrl) || Laya.loader.getRes(Laya.URL.formatURL(formattedUrl))) as Nullable<Laya.Texture>;
+                    if (cached && node.image) {
+                        UIFactoryPipeline.applyImageTexture(node, cached, imgConf);
+                    } else {
+                        fgui.AssetProxy.inst.load(formattedUrl, Laya.Handler.create(null, (loadedTex: Nullable<Laya.Texture>) => {
+                            const finalTex = loadedTex || (fgui.AssetProxy.inst.getRes(formattedUrl) as Nullable<Laya.Texture>);
+                            if (finalTex && node.image && !node.isDisposed) {
+                                UIFactoryPipeline.applyImageTexture(node, finalTex, imgConf);
+                            }
+                        }), undefined, Laya.Loader.IMAGE);
+                    }
+                }
+            }
         } else if (node instanceof fgui.GMovieClip) {
             const mcConf = elData as IMovieClipConfig;
             if (mcConf.color) node.color = mcConf.color;
@@ -451,18 +486,18 @@ export class UIFactoryPipeline {
             if (mcConf.url) {
                 node.url = UIFactory.formatResUrl(mcConf.url);
             } else if (mcConf.frames && mcConf.frames.length > 0) {
-                const formattedUrls = mcConf.frames.map(f => Laya.URL.formatURL(UIFactory.formatResUrl(f)));
+                const frameUrls = mcConf.frames.map(f => UIFactory.formatResUrl(f));
                 const targetW = mcConf.width;
                 const targetH = mcConf.height;
-                Laya.loader.load(formattedUrls, Laya.Handler.create(null, () => {
+                fgui.AssetProxy.inst.load(frameUrls, Laya.Handler.create(null, () => {
                     if (node.isDisposed) return;
                     const innerMc = node["_movieClip"] as fgui.MovieClip;
                     if (!innerMc) return;
                     const fguiFrames: fgui.Frame[] = [];
                     let maxW = 0;
                     let maxH = 0;
-                    for (const u of formattedUrls) {
-                        const tex = Laya.loader.getRes(u) as Nullable<Laya.Texture>;
+                    for (const u of frameUrls) {
+                        const tex = (fgui.AssetProxy.inst.getRes(u) || Laya.loader.getRes(Laya.URL.formatURL(u))) as Nullable<Laya.Texture>;
                         if (tex) {
                             const frame = { addDelay: 0, texture: tex } as fgui.Frame;
                             fguiFrames.push(frame);
@@ -523,30 +558,7 @@ export class UIFactoryPipeline {
                 }, ver);
             }
         }
-        // 9. GImage 资源注入
-        else if (node instanceof fgui.GImage) {
-            const imgConf = elData as IImageConfig;
-            if (imgConf.url) {
-                const tex = UIFactory.getFguiTexture(imgConf.url);
-                if (tex && node.image) {
-                    node.image.texture = tex;
-                } else {
-                    const formattedUrl = UIFactory.formatResUrl(imgConf.url);
-                    const cached = Laya.loader.getRes(formattedUrl) as Nullable<Laya.Texture>;
-                    if (cached && node.image) {
-                        node.image.texture = cached;
-                    } else {
-                        Laya.loader.load(formattedUrl, Laya.Handler.create(null, (loadedTex: Nullable<Laya.Texture>) => {
-                            if (loadedTex && node.image && !node.isDisposed) {
-                                node.image.texture = loadedTex;
-                            }
-                        }), null, Laya.Loader.IMAGE);
-                    }
-                }
-            }
-        }
-
-        // 10. 组关联与通用后置属性绑定 (对齐 GObject.setup_afterAdd 第 1558~1564 行)
+        // 9. 组关联与通用后置属性绑定 (对齐 GObject.setup_afterAdd 第 1558~1564 行)
         if (elData.tooltips) node.tooltips = elData.tooltips;
         if (elData.group && parentNode) {
             const grp = parentNode.getChild(elData.group);
@@ -555,10 +567,52 @@ export class UIFactoryPipeline {
             }
         }
 
-        // 11. 集中装配齿轮 Gears
+        // 10. 集中装配齿轮 Gears
         setupGearsFunc(node, elData, parentNode, index);
 
-        // 12. 官方生命周期保护期结束，解除锁定
+        // 11. 官方生命周期保护期结束，解除锁定
         node["_underConstruct"] = false;
+    }
+
+    private static parseImageFlip(flip: NonNullable<IImageConfig["flip"]>): number {
+        if (typeof flip === "number") return flip;
+        if (flip === "horizontal") return fgui.FlipType.Horizontal;
+        if (flip === "vertical") return fgui.FlipType.Vertical;
+        if (flip === "both") return fgui.FlipType.Both;
+        return fgui.FlipType.None;
+    }
+
+    private static parseImageFillMethod(method: NonNullable<IImageConfig["fillMethod"]>): number {
+        if (typeof method === "number") return method;
+        if (method === "horizontal") return fgui.FillMethod.Horizontal;
+        if (method === "vertical") return fgui.FillMethod.Vertical;
+        if (method === "radial90") return fgui.FillMethod.Radial90;
+        if (method === "radial180") return fgui.FillMethod.Radial180;
+        if (method === "radial360") return fgui.FillMethod.Radial360;
+        return fgui.FillMethod.None;
+    }
+
+    private static parseScale9Grid(grid: NonNullable<IImageConfig["scale9Grid"]>): Nullable<Laya.Rectangle> {
+        const parts = Array.isArray(grid) ? grid : grid.split(",").map(s => Number(s.trim()));
+        if (parts.length < 4 || parts.some(n => Number.isNaN(n))) return null;
+        return new Laya.Rectangle(parts[0], parts[1], parts[2], parts[3]);
+    }
+
+    private static applyImageTexture(node: fgui.GImage, tex: Laya.Texture, imgConf: IImageConfig): void {
+        node.sourceWidth = tex.width;
+        node.sourceHeight = tex.height;
+        node.image.texture = tex;
+        if (imgConf.width === undefined || imgConf.height === undefined) {
+            const targetW = imgConf.width ?? tex.width;
+            const targetH = imgConf.height ?? tex.height;
+            if (imgConf.width === undefined) node.initWidth = targetW;
+            if (imgConf.height === undefined) node.initHeight = targetH;
+            node.setSize(targetW, targetH, true);
+            if (node.flip !== fgui.FlipType.None) {
+                const curFlip = node.flip;
+                node.flip = fgui.FlipType.None;
+                node.flip = curFlip;
+            }
+        }
     }
 }

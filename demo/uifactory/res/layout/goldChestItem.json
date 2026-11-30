@@ -1,0 +1,36 @@
+{
+  "type": "panel",
+  "name": "goldChestItem",
+  "width": 160,
+  "height": 160,
+  "elements": [
+    {
+      "type": "graph",
+      "width": 154,
+      "height": 130,
+      "fillColor": "#eab308",
+      "lineSize": 3,
+      "lineColor": "#fef08a",
+      "cornerRadius": 16
+    },
+    {
+      "type": "graph",
+      "x": 60,
+      "y": 45,
+      "width": 34,
+      "height": 40,
+      "fillColor": "#713f12",
+      "cornerRadius": 8
+    },
+    {
+      "type": "text",
+      "y": 140,
+      "width": 154,
+      "text": "🎁 3A 动效宝箱",
+      "fontSize": 13,
+      "bold": true,
+      "color": "#fde047",
+      "align": "center"
+    }
+  ]
+}

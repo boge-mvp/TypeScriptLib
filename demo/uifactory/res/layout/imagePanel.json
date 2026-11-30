@@ -1,0 +1,1453 @@
+{
+  "type": "panel",
+  "name": "imagePanel",
+  "width": 1052,
+  "height": 648,
+  "background": {
+    "type": "graph",
+    "shape": "rect",
+    "fillColor": "#0b1120",
+    "lineSize": 1,
+    "lineColor": "#1e293b",
+    "cornerRadius": 16
+  },
+  "controllers": [
+    {
+      "name": "imgStateCtrl",
+      "pages": [
+        "normal",
+        "highlight",
+        "disabled"
+      ],
+      "selectedIndex": 0
+    }
+  ],
+  "elements": [
+    {
+      "type": "text",
+      "name": "pageTitle",
+      "x": 20,
+      "y": 12,
+      "width": 680,
+      "height": 24,
+      "text": "2. 原生图片全属性工作台 (fgui.GImage Full Spec)",
+      "fontSize": 18,
+      "bold": true,
+      "color": "#f8fafc"
+    },
+    {
+      "type": "text",
+      "name": "pageSubtitle",
+      "x": 20,
+      "y": 36,
+      "width": 1012,
+      "height": 16,
+      "text": "覆盖交互式九宫格 / 区块与整图平铺 / 原尺寸同步 / 4 态镜像 / 5 种扇形与线性裁剪 / 异形与反向遮罩 / 发光混合 / 默认锚点自旋 / 控制器联动",
+      "fontSize": 12,
+      "color": "#94a3b8"
+    },
+    {
+      "type": "panel",
+      "name": "scale9Sandbox",
+      "src": "res/layout/imageScale9Sandbox.json",
+      "x": 16,
+      "y": 56,
+      "width": 1020,
+      "height": 268
+    },
+    {
+      "type": "graph",
+      "name": "cardBgB",
+      "x": 16,
+      "y": 336,
+      "width": 504,
+      "height": 296,
+      "shape": "rect",
+      "fillColor": "#131b2e",
+      "lineSize": 1,
+      "lineColor": "#334155",
+      "cornerRadius": 12
+    },
+    {
+      "type": "text",
+      "name": "titleCardB",
+      "x": 32,
+      "y": 348,
+      "width": 472,
+      "height": 20,
+      "text": "2.2 4 态镜像翻转与全向裁剪矩阵 (flip / fillMethod / Origin / Clockwise)",
+      "fontSize": 14,
+      "bold": true,
+      "color": "#f8fafc"
+    },
+    {
+      "type": "graph",
+      "name": "slotFlipRow",
+      "x": 32,
+      "y": 372,
+      "width": 472,
+      "height": 88,
+      "shape": "rect",
+      "fillColor": "#0f172a",
+      "lineSize": 1,
+      "lineColor": "#1e293b",
+      "cornerRadius": 8
+    },
+    {
+      "type": "image",
+      "name": "imgFlip_0",
+      "x": 56,
+      "y": 380,
+      "width": 52,
+      "height": 52,
+      "url": "res/symbols/item_2.png",
+      "flip": "none"
+    },
+    {
+      "type": "text",
+      "name": "lblFlip_0",
+      "x": 42,
+      "y": 436,
+      "width": 80,
+      "height": 16,
+      "text": "None (0)",
+      "fontSize": 11,
+      "color": "#cbd5e1",
+      "align": "center"
+    },
+    {
+      "type": "image",
+      "name": "imgFlip_1",
+      "x": 172,
+      "y": 380,
+      "width": 52,
+      "height": 52,
+      "url": "res/symbols/item_2.png",
+      "flip": "horizontal"
+    },
+    {
+      "type": "text",
+      "name": "lblFlip_1",
+      "x": 158,
+      "y": 436,
+      "width": 80,
+      "height": 16,
+      "text": "Horiz (1)",
+      "fontSize": 11,
+      "color": "#cbd5e1",
+      "align": "center"
+    },
+    {
+      "type": "image",
+      "name": "imgFlip_2",
+      "x": 288,
+      "y": 380,
+      "width": 52,
+      "height": 52,
+      "url": "res/symbols/item_2.png",
+      "flip": "vertical"
+    },
+    {
+      "type": "text",
+      "name": "lblFlip_2",
+      "x": 274,
+      "y": 436,
+      "width": 80,
+      "height": 16,
+      "text": "Vert (2)",
+      "fontSize": 11,
+      "color": "#cbd5e1",
+      "align": "center"
+    },
+    {
+      "type": "image",
+      "name": "imgFlip_3",
+      "x": 404,
+      "y": 380,
+      "width": 52,
+      "height": 52,
+      "url": "res/symbols/item_2.png",
+      "flip": "both"
+    },
+    {
+      "type": "text",
+      "name": "lblFlip_3",
+      "x": 390,
+      "y": 436,
+      "width": 80,
+      "height": 16,
+      "text": "Both (3)",
+      "fontSize": 11,
+      "color": "#cbd5e1",
+      "align": "center"
+    },
+    {
+      "type": "graph",
+      "name": "slotFillMatrix",
+      "x": 32,
+      "y": 468,
+      "width": 472,
+      "height": 116,
+      "shape": "rect",
+      "fillColor": "#0f172a",
+      "lineSize": 1,
+      "lineColor": "#1e293b",
+      "cornerRadius": 8
+    },
+    {
+      "type": "text",
+      "name": "txtFillStatus",
+      "x": 44,
+      "y": 474,
+      "width": 448,
+      "height": 16,
+      "text": "fillAmount: 0.65 | Origin: 0 (Top/Left) | 顺时针: true",
+      "fontSize": 11,
+      "color": "#38bdf8"
+    },
+    {
+      "type": "image",
+      "name": "imgFillHoriz",
+      "x": 52,
+      "y": 496,
+      "width": 56,
+      "height": 56,
+      "url": "res/symbols/item_4.png",
+      "fillMethod": "horizontal",
+      "fillOrigin": 0,
+      "fillClockwise": true,
+      "fillAmount": 0.65
+    },
+    {
+      "type": "text",
+      "name": "imgFillHoriz_lbl",
+      "x": 42,
+      "y": 556,
+      "width": 76,
+      "height": 16,
+      "text": "Horiz(1)",
+      "fontSize": 10,
+      "color": "#94a3b8",
+      "align": "center"
+    },
+    {
+      "type": "image",
+      "name": "imgFillVert",
+      "x": 144,
+      "y": 496,
+      "width": 56,
+      "height": 56,
+      "url": "res/symbols/item_4.png",
+      "fillMethod": "vertical",
+      "fillOrigin": 0,
+      "fillClockwise": true,
+      "fillAmount": 0.65
+    },
+    {
+      "type": "text",
+      "name": "imgFillVert_lbl",
+      "x": 134,
+      "y": 556,
+      "width": 76,
+      "height": 16,
+      "text": "Vert(2)",
+      "fontSize": 10,
+      "color": "#94a3b8",
+      "align": "center"
+    },
+    {
+      "type": "image",
+      "name": "imgFillR90",
+      "x": 236,
+      "y": 496,
+      "width": 56,
+      "height": 56,
+      "url": "res/symbols/item_4.png",
+      "fillMethod": "radial90",
+      "fillOrigin": 0,
+      "fillClockwise": true,
+      "fillAmount": 0.65
+    },
+    {
+      "type": "text",
+      "name": "imgFillR90_lbl",
+      "x": 226,
+      "y": 556,
+      "width": 76,
+      "height": 16,
+      "text": "Rad90(3)",
+      "fontSize": 10,
+      "color": "#94a3b8",
+      "align": "center"
+    },
+    {
+      "type": "image",
+      "name": "imgFillR180",
+      "x": 328,
+      "y": 496,
+      "width": 56,
+      "height": 56,
+      "url": "res/symbols/item_4.png",
+      "fillMethod": "radial180",
+      "fillOrigin": 0,
+      "fillClockwise": true,
+      "fillAmount": 0.65
+    },
+    {
+      "type": "text",
+      "name": "imgFillR180_lbl",
+      "x": 318,
+      "y": 556,
+      "width": 76,
+      "height": 16,
+      "text": "Rad180(4)",
+      "fontSize": 10,
+      "color": "#94a3b8",
+      "align": "center"
+    },
+    {
+      "type": "image",
+      "name": "imgFillR360",
+      "x": 420,
+      "y": 496,
+      "width": 56,
+      "height": 56,
+      "url": "res/symbols/item_4.png",
+      "fillMethod": "radial360",
+      "fillOrigin": 0,
+      "fillClockwise": true,
+      "fillAmount": 0.65
+    },
+    {
+      "type": "text",
+      "name": "imgFillR360_lbl",
+      "x": 410,
+      "y": 556,
+      "width": 76,
+      "height": 16,
+      "text": "Rad360(5)",
+      "fontSize": 10,
+      "color": "#94a3b8",
+      "align": "center"
+    },
+    {
+      "type": "button",
+      "name": "btnStepFillAmount",
+      "x": 32,
+      "y": 592,
+      "width": 112,
+      "height": 28,
+      "title": "步进进度 +15%",
+      "titleColor": "#f8fafc",
+      "titleFontSize": 12,
+      "downEffect": 2,
+      "downEffectValue": 0.94,
+      "controllers": [
+        {
+          "name": "button",
+          "pages": [
+            "up",
+            "down",
+            "over",
+            "selectedOver"
+          ]
+        }
+      ],
+      "elements": [
+        {
+          "type": "graph",
+          "name": "bg",
+          "x": 0,
+          "y": 0,
+          "width": 112,
+          "height": 28,
+          "shape": "rect",
+          "fillColor": "#0284c7",
+          "lineSize": 1,
+          "lineColor": "#38bdf8",
+          "cornerRadius": 8,
+          "relations": [
+            {
+              "target": "",
+              "type": "Size"
+            }
+          ],
+          "gearColor": {
+            "controller": "button",
+            "pages": {
+              "up": {
+                "color": "#0284c7",
+                "strokeColor": "#38bdf8"
+              },
+              "down": {
+                "color": "#0369a1",
+                "strokeColor": "#7dd3fc"
+              },
+              "over": {
+                "color": "#0ea5e9",
+                "strokeColor": "#bae6fd"
+              },
+              "selectedOver": {
+                "color": "#0ea5e9",
+                "strokeColor": "#bae6fd"
+              }
+            }
+          }
+        },
+        {
+          "type": "text",
+          "name": "title",
+          "x": 4,
+          "y": 0,
+          "width": 104,
+          "height": 28,
+          "text": "步进进度 +15%",
+          "fontSize": 12,
+          "bold": true,
+          "color": "#f8fafc",
+          "align": "center",
+          "valign": "middle",
+          "relations": [
+            {
+              "target": "",
+              "type": "Size"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "button",
+      "name": "btnCycleOrigin",
+      "x": 152,
+      "y": 592,
+      "width": 112,
+      "height": 28,
+      "title": "切换起点 (0~3)",
+      "titleColor": "#f8fafc",
+      "titleFontSize": 12,
+      "downEffect": 2,
+      "downEffectValue": 0.94,
+      "controllers": [
+        {
+          "name": "button",
+          "pages": [
+            "up",
+            "down",
+            "over",
+            "selectedOver"
+          ]
+        }
+      ],
+      "elements": [
+        {
+          "type": "graph",
+          "name": "bg",
+          "x": 0,
+          "y": 0,
+          "width": 112,
+          "height": 28,
+          "shape": "rect",
+          "fillColor": "#334155",
+          "lineSize": 1,
+          "lineColor": "#38bdf8",
+          "cornerRadius": 8,
+          "relations": [
+            {
+              "target": "",
+              "type": "Size"
+            }
+          ],
+          "gearColor": {
+            "controller": "button",
+            "pages": {
+              "up": {
+                "color": "#334155",
+                "strokeColor": "#38bdf8"
+              },
+              "down": {
+                "color": "#0369a1",
+                "strokeColor": "#7dd3fc"
+              },
+              "over": {
+                "color": "#0ea5e9",
+                "strokeColor": "#bae6fd"
+              },
+              "selectedOver": {
+                "color": "#0ea5e9",
+                "strokeColor": "#bae6fd"
+              }
+            }
+          }
+        },
+        {
+          "type": "text",
+          "name": "title",
+          "x": 4,
+          "y": 0,
+          "width": 104,
+          "height": 28,
+          "text": "切换起点 (0~3)",
+          "fontSize": 12,
+          "bold": true,
+          "color": "#f8fafc",
+          "align": "center",
+          "valign": "middle",
+          "relations": [
+            {
+              "target": "",
+              "type": "Size"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "button",
+      "name": "btnToggleCw",
+      "x": 272,
+      "y": 592,
+      "width": 112,
+      "height": 28,
+      "mode": "Check",
+      "selected": true,
+      "title": "逆时针",
+      "selectedTitle": "顺时针",
+      "titleColor": "#cbd5e1",
+      "titleFontSize": 12,
+      "downEffect": 2,
+      "downEffectValue": 0.94,
+      "controllers": [
+        {
+          "name": "button",
+          "pages": [
+            "up",
+            "down",
+            "over",
+            "selectedOver"
+          ]
+        }
+      ],
+      "elements": [
+        {
+          "type": "graph",
+          "name": "bg",
+          "x": 0,
+          "y": 0,
+          "width": 112,
+          "height": 28,
+          "shape": "rect",
+          "fillColor": "#1e293b",
+          "lineSize": 1,
+          "lineColor": "#475569",
+          "cornerRadius": 8,
+          "relations": [
+            {
+              "target": "",
+              "type": "Size"
+            }
+          ],
+          "gearColor": {
+            "controller": "button",
+            "pages": {
+              "up": {
+                "color": "#1e293b",
+                "strokeColor": "#475569"
+              },
+              "down": {
+                "color": "#0284c7",
+                "strokeColor": "#38bdf8"
+              },
+              "over": {
+                "color": "#334155",
+                "strokeColor": "#94a3b8"
+              },
+              "selectedOver": {
+                "color": "#0369a1",
+                "strokeColor": "#7dd3fc"
+              }
+            }
+          }
+        },
+        {
+          "type": "text",
+          "name": "title",
+          "x": 4,
+          "y": 0,
+          "width": 104,
+          "height": 28,
+          "text": "顺时针",
+          "fontSize": 12,
+          "bold": true,
+          "color": "#f8fafc",
+          "align": "center",
+          "valign": "middle",
+          "relations": [
+            {
+              "target": "",
+              "type": "Size"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "button",
+      "name": "btnAutoSweep",
+      "x": 392,
+      "y": 592,
+      "width": 112,
+      "height": 28,
+      "mode": "Check",
+      "selected": false,
+      "title": "扫描: OFF",
+      "selectedTitle": "扫描: ON",
+      "titleColor": "#cbd5e1",
+      "titleFontSize": 12,
+      "downEffect": 2,
+      "downEffectValue": 0.94,
+      "controllers": [
+        {
+          "name": "button",
+          "pages": [
+            "up",
+            "down",
+            "over",
+            "selectedOver"
+          ]
+        }
+      ],
+      "elements": [
+        {
+          "type": "graph",
+          "name": "bg",
+          "x": 0,
+          "y": 0,
+          "width": 112,
+          "height": 28,
+          "shape": "rect",
+          "fillColor": "#1e293b",
+          "lineSize": 1,
+          "lineColor": "#475569",
+          "cornerRadius": 8,
+          "relations": [
+            {
+              "target": "",
+              "type": "Size"
+            }
+          ],
+          "gearColor": {
+            "controller": "button",
+            "pages": {
+              "up": {
+                "color": "#1e293b",
+                "strokeColor": "#475569"
+              },
+              "down": {
+                "color": "#0284c7",
+                "strokeColor": "#38bdf8"
+              },
+              "over": {
+                "color": "#334155",
+                "strokeColor": "#94a3b8"
+              },
+              "selectedOver": {
+                "color": "#0369a1",
+                "strokeColor": "#7dd3fc"
+              }
+            }
+          }
+        },
+        {
+          "type": "text",
+          "name": "title",
+          "x": 4,
+          "y": 0,
+          "width": 104,
+          "height": 28,
+          "text": "扫描: OFF",
+          "fontSize": 12,
+          "bold": true,
+          "color": "#f8fafc",
+          "align": "center",
+          "valign": "middle",
+          "relations": [
+            {
+              "target": "",
+              "type": "Size"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "graph",
+      "name": "cardBgC",
+      "x": 532,
+      "y": 336,
+      "width": 504,
+      "height": 296,
+      "shape": "rect",
+      "fillColor": "#131b2e",
+      "lineSize": 1,
+      "lineColor": "#334155",
+      "cornerRadius": 12
+    },
+    {
+      "type": "text",
+      "name": "titleCardC",
+      "x": 548,
+      "y": 348,
+      "width": 472,
+      "height": 20,
+      "text": "2.3 遮罩裁剪、发光混合、默认锚点自旋与控制器联动",
+      "fontSize": 14,
+      "bold": true,
+      "color": "#f8fafc"
+    },
+    {
+      "type": "graph",
+      "name": "slotMaskBlend",
+      "x": 548,
+      "y": 372,
+      "width": 232,
+      "height": 116,
+      "shape": "rect",
+      "fillColor": "#0f172a",
+      "lineSize": 1,
+      "lineColor": "#1e293b",
+      "cornerRadius": 8
+    },
+    {
+      "type": "panel",
+      "name": "circleMaskRef",
+      "src": "res/layout/imageMaskCircleItem.json",
+      "x": 560,
+      "y": 384,
+      "width": 56,
+      "height": 56
+    },
+    {
+      "type": "text",
+      "name": "lblMaskCircle",
+      "x": 552,
+      "y": 446,
+      "width": 72,
+      "height": 16,
+      "text": "圆形遮罩",
+      "fontSize": 10,
+      "color": "#cbd5e1",
+      "align": "center"
+    },
+    {
+      "type": "panel",
+      "name": "invertedMaskRef",
+      "src": "res/layout/imageMaskInvertedItem.json",
+      "x": 636,
+      "y": 384,
+      "width": 56,
+      "height": 56
+    },
+    {
+      "type": "text",
+      "name": "lblMaskInv",
+      "x": 628,
+      "y": 446,
+      "width": 72,
+      "height": 16,
+      "text": "反向镂空",
+      "fontSize": 10,
+      "color": "#cbd5e1",
+      "align": "center"
+    },
+    {
+      "type": "image",
+      "name": "imgBlendBase",
+      "x": 712,
+      "y": 384,
+      "width": 56,
+      "height": 56,
+      "url": "res/symbols/item_6.png"
+    },
+    {
+      "type": "image",
+      "name": "imgBlendAdd",
+      "x": 712,
+      "y": 384,
+      "width": 56,
+      "height": 56,
+      "url": "res/symbols/item_6.png",
+      "blendMode": "add",
+      "color": "#38bdf8"
+    },
+    {
+      "type": "text",
+      "name": "lblBlendAdd",
+      "x": 704,
+      "y": 446,
+      "width": 72,
+      "height": 16,
+      "text": "blend: add",
+      "fontSize": 10,
+      "color": "#38bdf8",
+      "align": "center"
+    },
+    {
+      "type": "graph",
+      "name": "slotGearStage",
+      "x": 548,
+      "y": 496,
+      "width": 232,
+      "height": 124,
+      "shape": "rect",
+      "fillColor": "#0f172a",
+      "lineSize": 1,
+      "lineColor": "#1e293b",
+      "cornerRadius": 8
+    },
+    {
+      "type": "text",
+      "name": "lblGearTitle",
+      "x": 560,
+      "y": 504,
+      "width": 140,
+      "height": 16,
+      "text": "GearColor + Look + Size",
+      "fontSize": 11,
+      "bold": true,
+      "color": "#cbd5e1"
+    },
+    {
+      "type": "image",
+      "name": "imgGearTarget",
+      "x": 664,
+      "y": 548,
+      "width": 48,
+      "height": 48,
+      "pivotX": 0.5,
+      "pivotY": 0.5,
+      "asAnchor": true,
+      "url": "res/symbols/item_8.png",
+      "gearColor": {
+        "controller": "imgStateCtrl",
+        "pages": {
+          "normal": {
+            "color": "#ffffff"
+          },
+          "highlight": {
+            "color": "#facc15"
+          },
+          "disabled": {
+            "color": "#94a3b8"
+          }
+        }
+      },
+      "gearLook": {
+        "controller": "imgStateCtrl",
+        "tween": true,
+        "duration": 0.25,
+        "pages": {
+          "normal": {
+            "alpha": 1,
+            "rotation": 0,
+            "grayed": false
+          },
+          "highlight": {
+            "alpha": 1,
+            "rotation": 15,
+            "grayed": false
+          },
+          "disabled": {
+            "alpha": 0.45,
+            "rotation": 0,
+            "grayed": true
+          }
+        }
+      },
+      "gearSize": {
+        "controller": "imgStateCtrl",
+        "tween": true,
+        "duration": 0.25,
+        "pages": {
+          "normal": {
+            "width": 48,
+            "height": 48
+          },
+          "highlight": {
+            "width": 58,
+            "height": 58
+          },
+          "disabled": {
+            "width": 44,
+            "height": 44
+          }
+        }
+      }
+    },
+    {
+      "type": "button",
+      "name": "btnGear0",
+      "x": 556,
+      "y": 584,
+      "width": 68,
+      "height": 28,
+      "mode": "Radio",
+      "selected": true,
+      "title": "正常态",
+      "titleColor": "#cbd5e1",
+      "titleFontSize": 11,
+      "relatedController": "imgStateCtrl",
+      "pageId": "normal",
+      "downEffect": 2,
+      "downEffectValue": 0.94,
+      "controllers": [
+        {
+          "name": "button",
+          "pages": [
+            "up",
+            "down",
+            "over",
+            "selectedOver"
+          ]
+        }
+      ],
+      "elements": [
+        {
+          "type": "graph",
+          "name": "bg",
+          "x": 0,
+          "y": 0,
+          "width": 68,
+          "height": 28,
+          "shape": "rect",
+          "fillColor": "#1e293b",
+          "lineSize": 1,
+          "lineColor": "#475569",
+          "cornerRadius": 4,
+          "relations": [
+            {
+              "target": "",
+              "type": "Size"
+            }
+          ],
+          "gearColor": {
+            "controller": "button",
+            "pages": {
+              "up": {
+                "color": "#1e293b",
+                "strokeColor": "#475569"
+              },
+              "down": {
+                "color": "#0284c7",
+                "strokeColor": "#38bdf8"
+              },
+              "over": {
+                "color": "#334155",
+                "strokeColor": "#94a3b8"
+              },
+              "selectedOver": {
+                "color": "#0369a1",
+                "strokeColor": "#7dd3fc"
+              }
+            }
+          }
+        },
+        {
+          "type": "text",
+          "name": "title",
+          "x": 2,
+          "y": 0,
+          "width": 64,
+          "height": 28,
+          "text": "正常态",
+          "fontSize": 11,
+          "bold": true,
+          "color": "#f8fafc",
+          "align": "center",
+          "valign": "middle",
+          "relations": [
+            {
+              "target": "",
+              "type": "Size"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "button",
+      "name": "btnGear1",
+      "x": 630,
+      "y": 584,
+      "width": 68,
+      "height": 28,
+      "mode": "Radio",
+      "selected": false,
+      "title": "高亮态",
+      "titleColor": "#cbd5e1",
+      "titleFontSize": 11,
+      "relatedController": "imgStateCtrl",
+      "pageId": "highlight",
+      "downEffect": 2,
+      "downEffectValue": 0.94,
+      "controllers": [
+        {
+          "name": "button",
+          "pages": [
+            "up",
+            "down",
+            "over",
+            "selectedOver"
+          ]
+        }
+      ],
+      "elements": [
+        {
+          "type": "graph",
+          "name": "bg",
+          "x": 0,
+          "y": 0,
+          "width": 68,
+          "height": 28,
+          "shape": "rect",
+          "fillColor": "#1e293b",
+          "lineSize": 1,
+          "lineColor": "#475569",
+          "cornerRadius": 4,
+          "relations": [
+            {
+              "target": "",
+              "type": "Size"
+            }
+          ],
+          "gearColor": {
+            "controller": "button",
+            "pages": {
+              "up": {
+                "color": "#1e293b",
+                "strokeColor": "#475569"
+              },
+              "down": {
+                "color": "#0284c7",
+                "strokeColor": "#38bdf8"
+              },
+              "over": {
+                "color": "#334155",
+                "strokeColor": "#94a3b8"
+              },
+              "selectedOver": {
+                "color": "#0369a1",
+                "strokeColor": "#7dd3fc"
+              }
+            }
+          }
+        },
+        {
+          "type": "text",
+          "name": "title",
+          "x": 2,
+          "y": 0,
+          "width": 64,
+          "height": 28,
+          "text": "高亮态",
+          "fontSize": 11,
+          "bold": true,
+          "color": "#f8fafc",
+          "align": "center",
+          "valign": "middle",
+          "relations": [
+            {
+              "target": "",
+              "type": "Size"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "button",
+      "name": "btnGear2",
+      "x": 704,
+      "y": 584,
+      "width": 68,
+      "height": 28,
+      "mode": "Radio",
+      "selected": false,
+      "title": "置灰态",
+      "titleColor": "#cbd5e1",
+      "titleFontSize": 11,
+      "relatedController": "imgStateCtrl",
+      "pageId": "disabled",
+      "downEffect": 2,
+      "downEffectValue": 0.94,
+      "controllers": [
+        {
+          "name": "button",
+          "pages": [
+            "up",
+            "down",
+            "over",
+            "selectedOver"
+          ]
+        }
+      ],
+      "elements": [
+        {
+          "type": "graph",
+          "name": "bg",
+          "x": 0,
+          "y": 0,
+          "width": 68,
+          "height": 28,
+          "shape": "rect",
+          "fillColor": "#1e293b",
+          "lineSize": 1,
+          "lineColor": "#475569",
+          "cornerRadius": 4,
+          "relations": [
+            {
+              "target": "",
+              "type": "Size"
+            }
+          ],
+          "gearColor": {
+            "controller": "button",
+            "pages": {
+              "up": {
+                "color": "#1e293b",
+                "strokeColor": "#475569"
+              },
+              "down": {
+                "color": "#0284c7",
+                "strokeColor": "#38bdf8"
+              },
+              "over": {
+                "color": "#334155",
+                "strokeColor": "#94a3b8"
+              },
+              "selectedOver": {
+                "color": "#0369a1",
+                "strokeColor": "#7dd3fc"
+              }
+            }
+          }
+        },
+        {
+          "type": "text",
+          "name": "title",
+          "x": 2,
+          "y": 0,
+          "width": 64,
+          "height": 28,
+          "text": "置灰态",
+          "fontSize": 11,
+          "bold": true,
+          "color": "#f8fafc",
+          "align": "center",
+          "valign": "middle",
+          "relations": [
+            {
+              "target": "",
+              "type": "Size"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "graph",
+      "name": "slotPivotStage",
+      "x": 788,
+      "y": 372,
+      "width": 232,
+      "height": 248,
+      "shape": "rect",
+      "fillColor": "#0f172a",
+      "lineSize": 1,
+      "lineColor": "#1e293b",
+      "cornerRadius": 8
+    },
+    {
+      "type": "text",
+      "name": "lblPivotHeader",
+      "x": 796,
+      "y": 380,
+      "width": 216,
+      "height": 16,
+      "text": "锚点旋转对比 (进入页面默认自转)",
+      "fontSize": 11,
+      "bold": true,
+      "color": "#4ade80",
+      "align": "center"
+    },
+    {
+      "type": "graph",
+      "name": "crossCenterH",
+      "x": 828,
+      "y": 472,
+      "width": 40,
+      "height": 2,
+      "shape": "rect",
+      "fillColor": "#38bdf8",
+      "alpha": 0.5,
+      "touchable": false
+    },
+    {
+      "type": "graph",
+      "name": "crossCenterV",
+      "x": 847,
+      "y": 453,
+      "width": 2,
+      "height": 40,
+      "shape": "rect",
+      "fillColor": "#38bdf8",
+      "alpha": 0.5,
+      "touchable": false
+    },
+    {
+      "type": "image",
+      "name": "imgPivotCenter",
+      "x": 848,
+      "y": 473,
+      "width": 52,
+      "height": 52,
+      "pivotX": 0.5,
+      "pivotY": 0.5,
+      "asAnchor": true,
+      "url": "res/symbols/item_5.png"
+    },
+    {
+      "type": "text",
+      "name": "lblPivotCenter",
+      "x": 796,
+      "y": 536,
+      "width": 104,
+      "height": 16,
+      "text": "pivot(0.5,0.5)自转",
+      "fontSize": 10,
+      "color": "#38bdf8",
+      "align": "center"
+    },
+    {
+      "type": "graph",
+      "name": "dotOriginPin",
+      "x": 952,
+      "y": 469,
+      "width": 8,
+      "height": 8,
+      "shape": "ellipse",
+      "fillColor": "#facc15",
+      "touchable": false
+    },
+    {
+      "type": "image",
+      "name": "imgPivotTopLeft",
+      "x": 956,
+      "y": 473,
+      "width": 44,
+      "height": 44,
+      "pivotX": 0,
+      "pivotY": 0,
+      "url": "res/symbols/item_7.png"
+    },
+    {
+      "type": "text",
+      "name": "lblPivotTopLeft",
+      "x": 908,
+      "y": 536,
+      "width": 104,
+      "height": 16,
+      "text": "pivot(0,0)公转",
+      "fontSize": 10,
+      "color": "#facc15",
+      "align": "center"
+    },
+    {
+      "type": "text",
+      "name": "txtPivotAngle",
+      "x": 796,
+      "y": 560,
+      "width": 216,
+      "height": 16,
+      "text": "当前旋转角: 0° (默认自动旋转中)",
+      "fontSize": 10,
+      "color": "#94a3b8",
+      "align": "center"
+    },
+    {
+      "type": "button",
+      "name": "btnSpinStep",
+      "x": 800,
+      "y": 584,
+      "width": 100,
+      "height": 28,
+      "title": "步进 +45°",
+      "titleColor": "#f8fafc",
+      "titleFontSize": 12,
+      "downEffect": 2,
+      "downEffectValue": 0.94,
+      "controllers": [
+        {
+          "name": "button",
+          "pages": [
+            "up",
+            "down",
+            "over",
+            "selectedOver"
+          ]
+        }
+      ],
+      "elements": [
+        {
+          "type": "graph",
+          "name": "bg",
+          "x": 0,
+          "y": 0,
+          "width": 100,
+          "height": 28,
+          "shape": "rect",
+          "fillColor": "#334155",
+          "lineSize": 1,
+          "lineColor": "#38bdf8",
+          "cornerRadius": 4,
+          "relations": [
+            {
+              "target": "",
+              "type": "Size"
+            }
+          ],
+          "gearColor": {
+            "controller": "button",
+            "pages": {
+              "up": {
+                "color": "#334155",
+                "strokeColor": "#38bdf8"
+              },
+              "down": {
+                "color": "#0369a1",
+                "strokeColor": "#7dd3fc"
+              },
+              "over": {
+                "color": "#0ea5e9",
+                "strokeColor": "#bae6fd"
+              },
+              "selectedOver": {
+                "color": "#0ea5e9",
+                "strokeColor": "#bae6fd"
+              }
+            }
+          }
+        },
+        {
+          "type": "text",
+          "name": "title",
+          "x": 4,
+          "y": 0,
+          "width": 92,
+          "height": 28,
+          "text": "步进 +45°",
+          "fontSize": 12,
+          "bold": true,
+          "color": "#f8fafc",
+          "align": "center",
+          "valign": "middle",
+          "relations": [
+            {
+              "target": "",
+              "type": "Size"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "button",
+      "name": "btnAutoSpin",
+      "x": 908,
+      "y": 584,
+      "width": 100,
+      "height": 28,
+      "mode": "Check",
+      "selected": true,
+      "title": "自转: OFF",
+      "selectedTitle": "自转: ON",
+      "titleColor": "#cbd5e1",
+      "titleFontSize": 12,
+      "downEffect": 2,
+      "downEffectValue": 0.94,
+      "controllers": [
+        {
+          "name": "button",
+          "pages": [
+            "up",
+            "down",
+            "over",
+            "selectedOver"
+          ]
+        }
+      ],
+      "elements": [
+        {
+          "type": "graph",
+          "name": "bg",
+          "x": 0,
+          "y": 0,
+          "width": 100,
+          "height": 28,
+          "shape": "rect",
+          "fillColor": "#1e293b",
+          "lineSize": 1,
+          "lineColor": "#475569",
+          "cornerRadius": 4,
+          "relations": [
+            {
+              "target": "",
+              "type": "Size"
+            }
+          ],
+          "gearColor": {
+            "controller": "button",
+            "pages": {
+              "up": {
+                "color": "#1e293b",
+                "strokeColor": "#475569"
+              },
+              "down": {
+                "color": "#0284c7",
+                "strokeColor": "#38bdf8"
+              },
+              "over": {
+                "color": "#334155",
+                "strokeColor": "#94a3b8"
+              },
+              "selectedOver": {
+                "color": "#0369a1",
+                "strokeColor": "#7dd3fc"
+              }
+            }
+          }
+        },
+        {
+          "type": "text",
+          "name": "title",
+          "x": 4,
+          "y": 0,
+          "width": 92,
+          "height": 28,
+          "text": "自转: ON",
+          "fontSize": 12,
+          "bold": true,
+          "color": "#f8fafc",
+          "align": "center",
+          "valign": "middle",
+          "relations": [
+            {
+              "target": "",
+              "type": "Size"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

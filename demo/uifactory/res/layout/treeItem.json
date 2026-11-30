@@ -46,12 +46,16 @@
       "width": 24,
       "height": 24,
       "mode": "Check",
+      "relatedController": "expanded",
+      "pageId": "1",
+      "title": "▸",
+      "selectedTitle": "▾",
       "gearDisplay": { "controller": "leaf", "pages": ["0"] },
       "elements": [
         { "type": "graph", "name": "hitArea", "width": 24, "height": 24, "shape": "rect", "fillColor": "#00000000" },
         {
           "type": "text",
-          "name": "arrow",
+          "name": "title",
           "width": 24,
           "height": 24,
           "text": "▸",
@@ -59,8 +63,7 @@
           "bold": true,
           "color": "#34d399",
           "align": "center",
-          "valign": "middle",
-          "gearText": { "controller": "expanded", "pages": { "0": "▸", "1": "▾" } }
+          "valign": "middle"
         }
       ]
     },

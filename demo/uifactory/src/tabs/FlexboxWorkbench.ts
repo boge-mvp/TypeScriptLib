@@ -35,15 +35,12 @@ export class FlexboxWorkbench extends GComponent {
 
         this._dynamicFlex = this._flexPreviewBox.getChild("dynamicFlex") as GComponent;
 
-        // 1. 精确定位 dynamicFlex 的原始配置结构模板（源自纯静态 flexboxWorkbench.json）
-        const tabConfig = UIFactory.getConfig<IPanelConfig>("res/layout/flexboxWorkbench.json");
-        if (tabConfig && tabConfig.elements) {
-            const previewBoxConf = tabConfig.elements.find(e => e.name === "flexPreviewBox") as IPanelConfig;
-            if (previewBoxConf && previewBoxConf.elements) {
-                const found = previewBoxConf.elements.find(e => e.name === "dynamicFlex") as IFlexBoxConfig;
-                if (found) {
-                    this._baseFlexConfig = found;
-                }
+        // 1. 精确定位 dynamicFlex 的原始配置结构模板（源自独立子布局 flexPreviewBox.json）
+        const previewBoxConf = UIFactory.getConfig<IPanelConfig>("res/layout/flexPreviewBox.json");
+        if (previewBoxConf && previewBoxConf.elements) {
+            const found = previewBoxConf.elements.find(e => e.name === "dynamicFlex") as IFlexBoxConfig;
+            if (found) {
+                this._baseFlexConfig = found;
             }
         }
 

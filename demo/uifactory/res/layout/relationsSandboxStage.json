@@ -1,0 +1,110 @@
+{
+  "type": "panel",
+  "name": "sandboxStage",
+  "width": 480,
+  "height": 480,
+  "overflow": 1,
+  "background": {
+    "color": "#090d16",
+    "cornerRadius": 8,
+    "lineSize": 1,
+    "lineColor": "#334155"
+  },
+  "elements": [
+    {
+      "type": "text",
+      "x": 10,
+      "y": 8,
+      "text": "🟦 参照物 Target B: 🖱️点击选中显示 8 点位手柄 | 按住自由位移 | 拖拽四周 8 个手柄自由缩放",
+      "fontSize": 11,
+      "color": "#64748b",
+      "width": 473
+    },
+    {
+      "type": "label",
+      "name": "ghostBox",
+      "x": 250,
+      "y": 85,
+      "width": 120,
+      "height": 60,
+      "background": {
+        "color": "#1e293b",
+        "cornerRadius": 4,
+        "lineSize": 1,
+        "lineColor": "#475569"
+      },
+      "alpha": 0.45,
+      "elements": [
+        {
+          "type": "text",
+          "text": "A 初始基准位",
+          "width": 120,
+          "height": 60,
+          "align": "center",
+          "valign": "middle",
+          "fontSize": 10,
+          "color": "#94a3b8",
+          "relations": [
+            {
+              "target": "parent",
+              "type": "Width"
+            },
+            {
+              "target": "parent",
+              "type": "Height"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "panel",
+      "name": "targetBox",
+      "src": "res/layout/relationsTargetBox.json",
+      "x": 70,
+      "y": 70,
+      "width": 160,
+      "height": 100
+    },
+    {
+      "type": "label",
+      "name": "followerBox",
+      "x": 250,
+      "y": 85,
+      "width": 120,
+      "height": 60,
+      "background": {
+        "color": "#065f46",
+        "cornerRadius": 6,
+        "lineSize": 2,
+        "lineColor": "#34d399"
+      },
+      "elements": [
+        {
+          "type": "text",
+          "name": "followerLabel",
+          "x": 0,
+          "y": 0,
+          "width": 120,
+          "height": 60,
+          "text": "Follower A\nX:250 Y:85\nW:120 H:60",
+          "align": "center",
+          "valign": "middle",
+          "fontSize": 11,
+          "bold": true,
+          "color": "#ecfdf5",
+          "relations": [
+            {
+              "target": "parent",
+              "type": "Width"
+            },
+            {
+              "target": "parent",
+              "type": "Height"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

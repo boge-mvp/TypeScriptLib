@@ -21,7 +21,8 @@
         "6",
         "7",
         "8",
-        "9"
+        "9",
+        "10"
       ],
       "selectedIndex": 0
     }
@@ -47,7 +48,7 @@
       "height": 648,
       "shape": "rect",
       "fillColor": "#1e293b",
-      "cornerRadius": 8,
+      "cornerRadius": 16,
       "lineSize": 1,
       "lineColor": "#334155",
       "group": "sidebarGroup"
@@ -88,7 +89,7 @@
       "listLayout": "SingleColumn",
       "selectionMode": "Single",
       "selectionController": "tabCtrl",
-      "lineGap": 0,
+      "lineGap": 8,
       "selectedIndex": 0,
       "group": "sidebarGroup",
       "elements": [
@@ -96,7 +97,7 @@
           "type": "button",
           "name": "tabBtn_0",
           "width": 176,
-          "height": 56,
+          "height": 44,
           "mode": "Radio",
           "selected": true,
           "elements": [
@@ -104,11 +105,11 @@
               "type": "graph",
               "name": "bg",
               "width": 176,
-              "height": 56,
+              "height": 44,
               "shape": "rect",
               "fillColor": "#1e293b",
               "lineSize": 0,
-              "cornerRadius": 0,
+              "cornerRadius": 8,
               "gearColor": {
                 "controller": "button",
                 "pages": {
@@ -133,7 +134,7 @@
               "x": 0,
               "y": 8,
               "width": 4,
-              "height": 40,
+              "height": 28,
               "shape": "rect",
               "fillColor": "#38bdf8",
               "lineSize": 0,
@@ -151,8 +152,8 @@
               "name": "title",
               "text": "1. 文本与矢量图元",
               "x": 16,
-              "y": 8,
-              "width": 148,
+              "y": 4,
+              "width": 152,
               "height": 20,
               "fontSize": 13,
               "bold": true,
@@ -182,8 +183,8 @@
               "name": "subLabel",
               "text": "Text / RichText / Graph",
               "x": 16,
-              "y": 30,
-              "width": 148,
+              "y": 24,
+              "width": 152,
               "height": 16,
               "fontSize": 11,
               "color": "#64748b",
@@ -206,17 +207,6 @@
                   }
                 }
               }
-            },
-            {
-              "type": "graph",
-              "name": "divider",
-              "x": 16,
-              "y": 55,
-              "width": 144,
-              "height": 1,
-              "shape": "rect",
-              "fillColor": "#293548",
-              "lineSize": 0
             }
           ]
         },
@@ -224,7 +214,7 @@
           "type": "button",
           "name": "tabBtn_1",
           "width": 176,
-          "height": 56,
+          "height": 44,
           "mode": "Radio",
           "selected": false,
           "elements": [
@@ -232,11 +222,11 @@
               "type": "graph",
               "name": "bg",
               "width": 176,
-              "height": 56,
+              "height": 44,
               "shape": "rect",
               "fillColor": "#1e293b",
               "lineSize": 0,
-              "cornerRadius": 0,
+              "cornerRadius": 8,
               "gearColor": {
                 "controller": "button",
                 "pages": {
@@ -261,7 +251,7 @@
               "x": 0,
               "y": 8,
               "width": 4,
-              "height": 40,
+              "height": 28,
               "shape": "rect",
               "fillColor": "#38bdf8",
               "lineSize": 0,
@@ -277,10 +267,10 @@
             {
               "type": "text",
               "name": "title",
-              "text": "2. 图标与图片裁剪",
+              "text": "2. 原生图片全属性",
               "x": 16,
-              "y": 8,
-              "width": 148,
+              "y": 4,
+              "width": 152,
               "height": 20,
               "fontSize": 13,
               "bold": true,
@@ -308,10 +298,10 @@
             {
               "type": "text",
               "name": "subLabel",
-              "text": "GLoader / GImage",
+              "text": "GImage 九宫/平铺/裁剪",
               "x": 16,
-              "y": 30,
-              "width": 148,
+              "y": 24,
+              "width": 152,
               "height": 16,
               "fontSize": 11,
               "color": "#64748b",
@@ -334,17 +324,6 @@
                   }
                 }
               }
-            },
-            {
-              "type": "graph",
-              "name": "divider",
-              "x": 16,
-              "y": 55,
-              "width": 144,
-              "height": 1,
-              "shape": "rect",
-              "fillColor": "#293548",
-              "lineSize": 0
             }
           ]
         },
@@ -352,7 +331,7 @@
           "type": "button",
           "name": "tabBtn_2",
           "width": 176,
-          "height": 56,
+          "height": 44,
           "mode": "Radio",
           "selected": false,
           "elements": [
@@ -360,11 +339,11 @@
               "type": "graph",
               "name": "bg",
               "width": 176,
-              "height": 56,
+              "height": 44,
               "shape": "rect",
               "fillColor": "#1e293b",
               "lineSize": 0,
-              "cornerRadius": 0,
+              "cornerRadius": 8,
               "gearColor": {
                 "controller": "button",
                 "pages": {
@@ -389,7 +368,7 @@
               "x": 0,
               "y": 8,
               "width": 4,
-              "height": 40,
+              "height": 28,
               "shape": "rect",
               "fillColor": "#38bdf8",
               "lineSize": 0,
@@ -405,10 +384,128 @@
             {
               "type": "text",
               "name": "title",
-              "text": "3. 帧动画与 Spine",
+              "text": "3. 装载器与填充对齐",
               "x": 16,
+              "y": 4,
+              "width": 152,
+              "height": 20,
+              "fontSize": 13,
+              "bold": true,
+              "color": "#cbd5e1",
+              "align": "left",
+              "valign": "middle",
+              "gearColor": {
+                "controller": "button",
+                "pages": {
+                  "up": {
+                    "color": "#cbd5e1"
+                  },
+                  "down": {
+                    "color": "#38bdf8"
+                  },
+                  "over": {
+                    "color": "#f8fafc"
+                  },
+                  "selectedOver": {
+                    "color": "#38bdf8"
+                  }
+                }
+              }
+            },
+            {
+              "type": "text",
+              "name": "subLabel",
+              "text": "GLoader Full Spec",
+              "x": 16,
+              "y": 24,
+              "width": 152,
+              "height": 16,
+              "fontSize": 11,
+              "color": "#64748b",
+              "align": "left",
+              "valign": "middle",
+              "gearColor": {
+                "controller": "button",
+                "pages": {
+                  "up": {
+                    "color": "#64748b"
+                  },
+                  "down": {
+                    "color": "#94a3b8"
+                  },
+                  "over": {
+                    "color": "#94a3b8"
+                  },
+                  "selectedOver": {
+                    "color": "#94a3b8"
+                  }
+                }
+              }
+            }
+          ],
+          "title": "3. 装载器与填充对齐"
+        },
+        {
+          "type": "button",
+          "name": "tabBtn_3",
+          "width": 176,
+          "height": 44,
+          "mode": "Radio",
+          "selected": false,
+          "elements": [
+            {
+              "type": "graph",
+              "name": "bg",
+              "width": 176,
+              "height": 44,
+              "shape": "rect",
+              "fillColor": "#1e293b",
+              "lineSize": 0,
+              "cornerRadius": 8,
+              "gearColor": {
+                "controller": "button",
+                "pages": {
+                  "up": {
+                    "color": "#1e293b"
+                  },
+                  "down": {
+                    "color": "#0f3a5c"
+                  },
+                  "over": {
+                    "color": "#283548"
+                  },
+                  "selectedOver": {
+                    "color": "#0f3a5c"
+                  }
+                }
+              }
+            },
+            {
+              "type": "graph",
+              "name": "indicator",
+              "x": 0,
               "y": 8,
-              "width": 148,
+              "width": 4,
+              "height": 28,
+              "shape": "rect",
+              "fillColor": "#38bdf8",
+              "lineSize": 0,
+              "cornerRadius": 2,
+              "gearDisplay": {
+                "controller": "button",
+                "pages": [
+                  "down",
+                  "selectedOver"
+                ]
+              }
+            },
+            {
+              "type": "text",
+              "name": "title",
+              "text": "4. 帧动画与 Spine",
+              "x": 16,
+              "y": 4,
+              "width": 152,
               "height": 20,
               "fontSize": 13,
               "bold": true,
@@ -438,8 +535,8 @@
               "name": "subLabel",
               "text": "GMovieClip / Spine",
               "x": 16,
-              "y": 30,
-              "width": 148,
+              "y": 24,
+              "width": 152,
               "height": 16,
               "fontSize": 11,
               "color": "#64748b",
@@ -462,25 +559,14 @@
                   }
                 }
               }
-            },
-            {
-              "type": "graph",
-              "name": "divider",
-              "x": 16,
-              "y": 55,
-              "width": 144,
-              "height": 1,
-              "shape": "rect",
-              "fillColor": "#293548",
-              "lineSize": 0
             }
           ]
         },
         {
           "type": "button",
-          "name": "tabBtn_3",
+          "name": "tabBtn_4",
           "width": 176,
-          "height": 56,
+          "height": 44,
           "mode": "Radio",
           "selected": false,
           "elements": [
@@ -488,11 +574,11 @@
               "type": "graph",
               "name": "bg",
               "width": 176,
-              "height": 56,
+              "height": 44,
               "shape": "rect",
               "fillColor": "#1e293b",
               "lineSize": 0,
-              "cornerRadius": 0,
+              "cornerRadius": 8,
               "gearColor": {
                 "controller": "button",
                 "pages": {
@@ -517,7 +603,7 @@
               "x": 0,
               "y": 8,
               "width": 4,
-              "height": 40,
+              "height": 28,
               "shape": "rect",
               "fillColor": "#38bdf8",
               "lineSize": 0,
@@ -533,10 +619,10 @@
             {
               "type": "text",
               "name": "title",
-              "text": "4. 表单基础交互",
+              "text": "5. 表单基础交互",
               "x": 16,
-              "y": 8,
-              "width": 148,
+              "y": 4,
+              "width": 152,
               "height": 20,
               "fontSize": 13,
               "bold": true,
@@ -566,8 +652,8 @@
               "name": "subLabel",
               "text": "Button / Slider / Bar",
               "x": 16,
-              "y": 30,
-              "width": 148,
+              "y": 24,
+              "width": 152,
               "height": 16,
               "fontSize": 11,
               "color": "#64748b",
@@ -590,25 +676,14 @@
                   }
                 }
               }
-            },
-            {
-              "type": "graph",
-              "name": "divider",
-              "x": 16,
-              "y": 55,
-              "width": 144,
-              "height": 1,
-              "shape": "rect",
-              "fillColor": "#293548",
-              "lineSize": 0
             }
           ]
         },
         {
           "type": "button",
-          "name": "tabBtn_4",
+          "name": "tabBtn_5",
           "width": 176,
-          "height": 56,
+          "height": 44,
           "mode": "Radio",
           "selected": false,
           "elements": [
@@ -616,11 +691,11 @@
               "type": "graph",
               "name": "bg",
               "width": 176,
-              "height": 56,
+              "height": 44,
               "shape": "rect",
               "fillColor": "#1e293b",
               "lineSize": 0,
-              "cornerRadius": 0,
+              "cornerRadius": 8,
               "gearColor": {
                 "controller": "button",
                 "pages": {
@@ -645,7 +720,7 @@
               "x": 0,
               "y": 8,
               "width": 4,
-              "height": 40,
+              "height": 28,
               "shape": "rect",
               "fillColor": "#38bdf8",
               "lineSize": 0,
@@ -661,10 +736,10 @@
             {
               "type": "text",
               "name": "title",
-              "text": "5. 复合导航容器",
+              "text": "6. 复合导航容器",
               "x": 16,
-              "y": 8,
-              "width": 148,
+              "y": 4,
+              "width": 152,
               "height": 20,
               "fontSize": 13,
               "bold": true,
@@ -694,8 +769,8 @@
               "name": "subLabel",
               "text": "List / Tree / ScrollBar",
               "x": 16,
-              "y": 30,
-              "width": 148,
+              "y": 24,
+              "width": 152,
               "height": 16,
               "fontSize": 11,
               "color": "#64748b",
@@ -718,25 +793,14 @@
                   }
                 }
               }
-            },
-            {
-              "type": "graph",
-              "name": "divider",
-              "x": 16,
-              "y": 55,
-              "width": 144,
-              "height": 1,
-              "shape": "rect",
-              "fillColor": "#293548",
-              "lineSize": 0
             }
           ]
         },
         {
           "type": "button",
-          "name": "tabBtn_5",
+          "name": "tabBtn_6",
           "width": 176,
-          "height": 56,
+          "height": 44,
           "mode": "Radio",
           "selected": false,
           "elements": [
@@ -744,11 +808,11 @@
               "type": "graph",
               "name": "bg",
               "width": 176,
-              "height": 56,
+              "height": 44,
               "shape": "rect",
               "fillColor": "#1e293b",
               "lineSize": 0,
-              "cornerRadius": 0,
+              "cornerRadius": 8,
               "gearColor": {
                 "controller": "button",
                 "pages": {
@@ -773,7 +837,7 @@
               "x": 0,
               "y": 8,
               "width": 4,
-              "height": 40,
+              "height": 28,
               "shape": "rect",
               "fillColor": "#38bdf8",
               "lineSize": 0,
@@ -789,10 +853,10 @@
             {
               "type": "text",
               "name": "title",
-              "text": "6. Flexbox 排版",
+              "text": "7. Flexbox 排版",
               "x": 16,
-              "y": 8,
-              "width": 148,
+              "y": 4,
+              "width": 152,
               "height": 20,
               "fontSize": 13,
               "bold": true,
@@ -822,8 +886,8 @@
               "name": "subLabel",
               "text": "流式测量与对齐工作台",
               "x": 16,
-              "y": 30,
-              "width": 148,
+              "y": 24,
+              "width": 152,
               "height": 16,
               "fontSize": 11,
               "color": "#64748b",
@@ -846,25 +910,14 @@
                   }
                 }
               }
-            },
-            {
-              "type": "graph",
-              "name": "divider",
-              "x": 16,
-              "y": 55,
-              "width": 144,
-              "height": 1,
-              "shape": "rect",
-              "fillColor": "#293548",
-              "lineSize": 0
             }
           ]
         },
         {
           "type": "button",
-          "name": "tabBtn_6",
+          "name": "tabBtn_7",
           "width": 176,
-          "height": 56,
+          "height": 44,
           "mode": "Radio",
           "selected": false,
           "elements": [
@@ -872,11 +925,11 @@
               "type": "graph",
               "name": "bg",
               "width": 176,
-              "height": 56,
+              "height": 44,
               "shape": "rect",
               "fillColor": "#1e293b",
               "lineSize": 0,
-              "cornerRadius": 0,
+              "cornerRadius": 8,
               "gearColor": {
                 "controller": "button",
                 "pages": {
@@ -901,7 +954,7 @@
               "x": 0,
               "y": 8,
               "width": 4,
-              "height": 40,
+              "height": 28,
               "shape": "rect",
               "fillColor": "#38bdf8",
               "lineSize": 0,
@@ -917,10 +970,10 @@
             {
               "type": "text",
               "name": "title",
-              "text": "7. Relations 关联",
+              "text": "8. Relations 关联",
               "x": 16,
-              "y": 8,
-              "width": 148,
+              "y": 4,
+              "width": 152,
               "height": 20,
               "fontSize": 13,
               "bold": true,
@@ -950,8 +1003,8 @@
               "name": "subLabel",
               "text": "25 项全矩阵交互检视",
               "x": 16,
-              "y": 30,
-              "width": 148,
+              "y": 24,
+              "width": 152,
               "height": 16,
               "fontSize": 11,
               "color": "#64748b",
@@ -974,25 +1027,14 @@
                   }
                 }
               }
-            },
-            {
-              "type": "graph",
-              "name": "divider",
-              "x": 16,
-              "y": 55,
-              "width": 144,
-              "height": 1,
-              "shape": "rect",
-              "fillColor": "#293548",
-              "lineSize": 0
             }
           ]
         },
         {
           "type": "button",
-          "name": "tabBtn_7",
+          "name": "tabBtn_8",
           "width": 176,
-          "height": 56,
+          "height": 44,
           "mode": "Radio",
           "selected": false,
           "elements": [
@@ -1000,11 +1042,11 @@
               "type": "graph",
               "name": "bg",
               "width": 176,
-              "height": 56,
+              "height": 44,
               "shape": "rect",
               "fillColor": "#1e293b",
               "lineSize": 0,
-              "cornerRadius": 0,
+              "cornerRadius": 8,
               "gearColor": {
                 "controller": "button",
                 "pages": {
@@ -1029,7 +1071,7 @@
               "x": 0,
               "y": 8,
               "width": 4,
-              "height": 40,
+              "height": 28,
               "shape": "rect",
               "fillColor": "#38bdf8",
               "lineSize": 0,
@@ -1045,10 +1087,10 @@
             {
               "type": "text",
               "name": "title",
-              "text": "8. 状态齿轮系统",
+              "text": "9. 状态齿轮系统",
               "x": 16,
-              "y": 8,
-              "width": 148,
+              "y": 4,
+              "width": 152,
               "height": 20,
               "fontSize": 13,
               "bold": true,
@@ -1078,8 +1120,8 @@
               "name": "subLabel",
               "text": "10 大 Gears 与属性检视",
               "x": 16,
-              "y": 30,
-              "width": 148,
+              "y": 24,
+              "width": 152,
               "height": 16,
               "fontSize": 11,
               "color": "#64748b",
@@ -1102,25 +1144,14 @@
                   }
                 }
               }
-            },
-            {
-              "type": "graph",
-              "name": "divider",
-              "x": 16,
-              "y": 55,
-              "width": 144,
-              "height": 1,
-              "shape": "rect",
-              "fillColor": "#293548",
-              "lineSize": 0
             }
           ]
         },
         {
           "type": "button",
-          "name": "tabBtn_8",
+          "name": "tabBtn_9",
           "width": 176,
-          "height": 56,
+          "height": 44,
           "mode": "Radio",
           "selected": false,
           "elements": [
@@ -1128,11 +1159,11 @@
               "type": "graph",
               "name": "bg",
               "width": 176,
-              "height": 56,
+              "height": 44,
               "shape": "rect",
               "fillColor": "#1e293b",
               "lineSize": 0,
-              "cornerRadius": 0,
+              "cornerRadius": 8,
               "gearColor": {
                 "controller": "button",
                 "pages": {
@@ -1157,7 +1188,7 @@
               "x": 0,
               "y": 8,
               "width": 4,
-              "height": 40,
+              "height": 28,
               "shape": "rect",
               "fillColor": "#38bdf8",
               "lineSize": 0,
@@ -1173,10 +1204,10 @@
             {
               "type": "text",
               "name": "title",
-              "text": "9. 动效时间轴",
+              "text": "10. 动效时间轴",
               "x": 16,
-              "y": 8,
-              "width": 148,
+              "y": 4,
+              "width": 152,
               "height": 20,
               "fontSize": 13,
               "bold": true,
@@ -1206,8 +1237,8 @@
               "name": "subLabel",
               "text": "Transition 与缓动曲线",
               "x": 16,
-              "y": 30,
-              "width": 148,
+              "y": 24,
+              "width": 152,
               "height": 16,
               "fontSize": 11,
               "color": "#64748b",
@@ -1230,25 +1261,14 @@
                   }
                 }
               }
-            },
-            {
-              "type": "graph",
-              "name": "divider",
-              "x": 16,
-              "y": 55,
-              "width": 144,
-              "height": 1,
-              "shape": "rect",
-              "fillColor": "#293548",
-              "lineSize": 0
             }
           ]
         },
         {
           "type": "button",
-          "name": "tabBtn_9",
+          "name": "tabBtn_10",
           "width": 176,
-          "height": 56,
+          "height": 44,
           "mode": "Radio",
           "selected": false,
           "elements": [
@@ -1256,11 +1276,11 @@
               "type": "graph",
               "name": "bg",
               "width": 176,
-              "height": 56,
+              "height": 44,
               "shape": "rect",
               "fillColor": "#1e293b",
               "lineSize": 0,
-              "cornerRadius": 0,
+              "cornerRadius": 8,
               "gearColor": {
                 "controller": "button",
                 "pages": {
@@ -1285,7 +1305,7 @@
               "x": 0,
               "y": 8,
               "width": 4,
-              "height": 40,
+              "height": 28,
               "shape": "rect",
               "fillColor": "#38bdf8",
               "lineSize": 0,
@@ -1301,10 +1321,10 @@
             {
               "type": "text",
               "name": "title",
-              "text": "10. 实战与扩展 API",
+              "text": "11. 实战与扩展 API",
               "x": 16,
-              "y": 8,
-              "width": 148,
+              "y": 4,
+              "width": 152,
               "height": 20,
               "fontSize": 13,
               "bold": true,
@@ -1334,8 +1354,8 @@
               "name": "subLabel",
               "text": "Slot / 18 API / 扩展",
               "x": 16,
-              "y": 30,
-              "width": 148,
+              "y": 24,
+              "width": 152,
               "height": 16,
               "fontSize": 11,
               "color": "#64748b",
@@ -1379,7 +1399,7 @@
     {
       "type": "panel",
       "name": "tab1",
-      "src": "res/layout/loaderImagePanel.json",
+      "src": "res/layout/imagePanel.json",
       "x": 216,
       "y": 60,
       "gearDisplay": {
@@ -1392,7 +1412,7 @@
     {
       "type": "panel",
       "name": "tab2",
-      "src": "res/layout/mediaPanel.json",
+      "src": "res/layout/loaderImagePanel.json",
       "x": 216,
       "y": 60,
       "gearDisplay": {
@@ -1405,7 +1425,7 @@
     {
       "type": "panel",
       "name": "tab3",
-      "src": "res/layout/formPanel.json",
+      "src": "res/layout/mediaPanel.json",
       "x": 216,
       "y": 60,
       "gearDisplay": {
@@ -1418,7 +1438,7 @@
     {
       "type": "panel",
       "name": "tab4",
-      "src": "res/layout/containersPanel.json",
+      "src": "res/layout/formPanel.json",
       "x": 216,
       "y": 60,
       "gearDisplay": {
@@ -1431,7 +1451,7 @@
     {
       "type": "panel",
       "name": "tab5",
-      "src": "res/layout/flexboxWorkbench.json",
+      "src": "res/layout/containersPanel.json",
       "x": 216,
       "y": 60,
       "gearDisplay": {
@@ -1444,7 +1464,7 @@
     {
       "type": "panel",
       "name": "tab6",
-      "src": "res/layout/relationsWorkbench.json",
+      "src": "res/layout/flexboxWorkbench.json",
       "x": 216,
       "y": 60,
       "gearDisplay": {
@@ -1457,7 +1477,7 @@
     {
       "type": "panel",
       "name": "tab7",
-      "src": "res/layout/gearsPanel.json",
+      "src": "res/layout/relationsWorkbench.json",
       "x": 216,
       "y": 60,
       "gearDisplay": {
@@ -1470,7 +1490,7 @@
     {
       "type": "panel",
       "name": "tab8",
-      "src": "res/layout/transitionsPanel.json",
+      "src": "res/layout/gearsPanel.json",
       "x": 216,
       "y": 60,
       "gearDisplay": {
@@ -1483,13 +1503,26 @@
     {
       "type": "panel",
       "name": "tab9",
-      "src": "res/layout/showcaseExtensionPanel.json",
+      "src": "res/layout/transitionsPanel.json",
       "x": 216,
       "y": 60,
       "gearDisplay": {
         "controller": "tabCtrl",
         "pages": [
           "9"
+        ]
+      }
+    },
+    {
+      "type": "panel",
+      "name": "tab10",
+      "src": "res/layout/showcaseExtensionPanel.json",
+      "x": 216,
+      "y": 60,
+      "gearDisplay": {
+        "controller": "tabCtrl",
+        "pages": [
+          "10"
         ]
       }
     }

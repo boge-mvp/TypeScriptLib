@@ -8,6 +8,19 @@
 
 ## 一、 技术选型与职责边界 (Scope & Responsibilities)
 
+### 1.1 核心开发原则：JSON 声明式优先与 FGUI 能力最大化
+
+> **唯一总则**：使用 `UIFactory` 构建或修改任何界面时，**凡是 FGUI 与 UIFactory 声明式 JSON 原生支持的能力，必须 100% 在 JSON 配置中实现，严禁在 TypeScript 代码中手写逻辑替代**。全面发挥 FGUI 代码库原生机制，将 TS 视图代码量压至极简（仅保留纯交互事件绑定、动态业务数据填充如 `itemRenderer`，以及官方无动态 API 时的 JSON 克隆重建）。
+
+1. **状态联动与属性切换（10 大 Gears）**：使用 `gearText`、`gearColor`、`gearDisplay` / `gearDisplay2`、`gearXY` / `gearSize`、`gearLook`、`gearAnimation`、`gearIcon`、`gearFontSize` 随控制器切页自动驱动；严禁在 `.ts` 中手写 `btn.title = ...`、`graph.fillColor = ...`、`panel.visible = ...` 等状态同步代码。
+2. **交互组件原生状态与互斥**：使用 `GButton` 的 `mode: "Check" / "Radio"`、`title` / `selectedTitle`、`relatedController` + `pageId`、`downEffect`；严禁在 `.ts` 中手写按钮文案切换或单选互斥循环。
+3. **控制器双向联动**：在 `GList` / `GComboBox` 声明 `selectionController`，在滚动容器声明 `pageController`，由 FGUI 底层自动同步选中状态与控制器切页，消除手动事件监听胶水代码。
+4. **自适应排版与相对约束**：使用 `relations` 相对关联、`flexbox` 流式布局、`layout` 百分比对齐；严禁在 `.ts` 中手写窗口尺寸变化后的坐标重算逻辑。
+5. **补间与切页动效**：使用 `transitions` 与控制器 `actions`（`playTransition`）声明式配置动效，替代手写 `Laya.Tween` 补间代码。
+6. **静态数据驱动边界**：所有 UI 布局树必须存放于独立的纯静态 JSON 文件（如 `res/layout/*.json`）；严禁在 `.ts` 中硬编码大段 UI 对象字面量，或通过 `_createCard()`、`.map(...)` 等辅助函数在运行时动态拼装配置。
+
+### 1.2 三级技术选型决策与职责边界
+
 在构建游戏 UI 界面与交互逻辑时，严格遵循以下三级优先级决策模型，确保整个应用界面位于统一的自适应视口与事件树内：
 
 ```
@@ -161,7 +174,7 @@
 | `"tree"` | `fgui.GTree` | `createTree` | 原生树形组件 (继承 GList，支持多级缩进与展开折叠) |
 | `"movieclip"` | `fgui.GMovieClip` | `createMovieClip` | 原生序列帧动画播放组件 (frame/timeScale/playing) |
 | `"spine"` | `GSpineSkeleton` | `createSpine` | Spine 骨骼动画渲染器（支持多格式 `play`、换肤与倍速控制） |
-| `"image"` | `fgui.GImage` | `createImage` | 原生静态图片组件 (支持翻转与多种 fillMethod 环形填充) |
+| `"image"` | `fgui.GImage` | `createImage` | 原生静态图片组件 (支持九宫格 `scale9Grid` / 平铺 `scaleByTile` / 翻转 / 裁剪填充) |
 
 ### 3.2 原生扩展部件语义与运行时契约（字段详情见 `uifactory-layout.schema.json`）
 
@@ -175,12 +188,17 @@
    - **`GSlider` 初始位置因果约束**：正向滑块 `grip` 初始必须置于 `bar` **右/底端**；`reverse: true` 时 `grip` 初始必须置于 `bar` **左/顶端**（由引擎绑定 `Left_Left` / `Top_Top`）。
    - **`GProgressBar` 动效**：运行期通过原生 `progress.tweenValue(val, duration)` 触发平滑过渡。
 3. **GImage vs GLoader**：
-   - **`GImage` (`"image"`)** 与 **`GLoader` (`"icon"`)** 均使用 **`url`**（非 `src`），字段类型见 Schema：`GImage` 的 `flip`（`0:None, 1:Horizontal, 2:Vertical, 3:Both`）与 `fillMethod`（`0:None, 1:Horz, 2:Vert, 3:R90, 4:R180, 5:R360`）为数字枚举；`GLoader` 的 `fill` 为字符串枚举（`"none" | "scale" | "scaleMatchHeight" | "scaleMatchWidth" | "scaleFree" | "scaleNoBorder"`，亦兼容 `0..5`）且 `UIFactory.createIcon` 必填 `url`。
+   - **`GImage` (`"image"`)** 与 **`GLoader` (`"icon"`)** 均使用 **`url`**（非 `src`），合法枚举以 `uifactory-layout.schema.json` 为准（`GImage` 的 `flip` 与 `fillMethod` 同时兼容数字与语义字符串；`GLoader` 必填 `url`）。
+   - **`GImage` 九宫格与平铺跨字段契约**：`scale9Grid` 对齐官方 `PackageItem.scale9Grid`（`Laya.Rectangle`），语义为 **`[x, y, width, height]` 中心可拉伸区域**（`x/y` 为左/上保留角宽，`width/height` 为中间可拉伸宽高，而非四边距！）；`tileGridIndice`（非 `0` 时将边/心由拉伸切换为重复平铺）依赖 `scale9Grid` 生效；整图无缝重复平铺使用 `scaleByTile: true`。
+   - **`GImage` 原尺寸同步与运行期边界**：省略 `width` 或 `height` 时，管线在纹理就绪后自动同步 `sourceWidth / sourceHeight / initWidth / initHeight` 并按纹理原始尺寸补齐；因原生 `GImage` 无运行期 `url` / `icon` 属性，**不支持 `gearIcon`**（支持 `gearDisplay / gearXY / gearSize / gearLook / gearColor`），运行期需动态更换贴图或构造期网格参数时，要么改用 `GLoader` (`"icon"`)，要么克隆修改 `IImageConfig` 后调用 `UIFactory.createImage` 重建替换。
 4. **GList / GComboBox / ScrollPane / GScrollBar / GTree**：
    - **`GList` (`"list"`)**：行卡片需随滚动条占位/悬浮自适应宽度时，必须用 `type: "list"` + `autoResizeItem: true`，且行模板内部配合合法 `relations`；虚拟列表 `itemRenderer` 必须使用 `Laya.Handler.create(this, fn, undefined, false)`。
    - **`GComboBox` (`"combobox"`)**：`dropdown` 内 `list` 与 `defaultItem` 宽度须与主按钮一致，避免右侧留白。
    - **`ScrollPane` 与 `GScrollBar`**：滚动容器可直接配置 `vtScrollBar` / `hzScrollBar` / `scrollBarDisplay`（`visible` 常显 / `auto` 滚动时显现 0.5s 淡出 / `hidden` 隐藏）/ `scrollBarFloating`（`true` 悬浮不占 `viewWidth`）/ `scrollBarDisplayOnLeft` / `scrollBarMargin`，亦可用独立 `scrollbar` + `target` 同级绑定。
    - 全部 18 种内置类型均提供 `UIFactory.create*` 静态工厂方法。
+5. **自定义形状遮罩 (`mask`) 与反向镂空 (`maskInverted`) 点击吞噬红线**：
+   - 容器（`panel` / `flexbox`）配置 `"mask": "childGraphName"` 时，底层调用 `fgui.GComponent.setMask(maskObj.displayObject, !!maskInverted)`；
+   - **关键交互边界**：当开启 `"maskInverted": true`（反向镂空遮罩）时，FGUI 原生会为容器注册 `ChildHitArea(reversed = true)`，使**镂空区域以外的全舞台无穷大平面 `(-∞, +∞)` 全部返回鼠标命中 `true`**！因此，除全屏模态新手引导聚光灯外，任何局部反向镂空展示组件**必须显式声明 `"touchable": false`（以及建议配合 `"overflow": "hidden"`）**，否则一旦组件可见便会吞噬全屏下层所有点击交互。
 
 ---
 
@@ -215,17 +233,7 @@
 | `gearDisplay2` | GearDisplay2 (8) | 复合多条件布尔逻辑求值（AND 且 / OR 或） | `gearDisplay2: { controller: "subCtrl", pages: ["page1"], condition: 1 }` (1=OR, 0=AND) |
 | `gearFontSize` | GearFontSize (9) | 文本字号跨阶跳变 | `gearFontSize: { controller: "modeCtrl", pages: { viewA: 14, viewB: 20 } }` |
 
-### 4.4 声明式属性控制 (Gears) 优先契约
-
-> **设计准则**：在控制器切页驱动界面内容变化时，**避免在业务代码中手写循环或事件回调去手动修改组件属性**（如手动 `btn.title = "xxx"`、`graph.fillColor = "#..."`、`panel.visible = false` 等）。
-> **推荐 100% 使用官方属性控制 (Gears)**：
-> 1. **文案切换**：使用 `gearText`，由控制器自动替换文本；
-> 2. **颜色切换**：使用 `gearColor`，由控制器自动切换矢量填充色与描边色；
-> 3. **显隐排版**：使用 `gearDisplay` / `gearDisplay2`，由控制器自动管理渲染树节点的挂载与剔除；
-> 4. **位移与缩放**：使用 `gearXY` / `gearSize`，由控制器自动执行平滑补间动画；
-> 5. **列表与下拉双向绑定**：在 `GList` 与 `GComboBox` 上直接声明 `selectionController` 与 `pageController`，选中项切换与控制器状态双向自动联动，零手写胶水代码。
-
-### 4.5 相对关联 (`relations`) 与动效 (`transitions`)
+### 4.4 相对关联 (`relations`) 与动效 (`transitions`)
 
 - **`relations`**：格式为 `"relations": [{ "target": "目标名或空字符串", "type": "枚举名", "usePercent"?: true }]`（结构定义见 Schema `IBaseElementConfig.relations`）。`type` 必须使用合法 FGUI `RelationType` 枚举名（如 `"Left_Left"`, `"Right_Right"`, `"Center_Center"`, `"Middle_Middle"`, `"Width"`, `"Height"`, `"Size"`, `"LeftExt_Left"` 等，严禁编造 `"Width_Width"`）。
 - **`transitions` 与 `PlayTransitionAction`**：在根面板配置 `"transitions"` 数组，并通过 `this.getTransition("name").play(...)` 或控制器 `actions`（`type: "playTransition"`）触发；完整 `items[].type` 枚举由 Schema（`ITransitionItemConfig`）约束：
@@ -384,7 +392,7 @@ fgui.GRoot.inst.addChild(settingDialog);
 
 ## 七、 架构物理红线与避坑清单 (Physical Invariants & Redlines)
 
-为确保代码生成与纯代码配置在任何运行环境下 100% 稳定运行、杜绝黑屏/拉伸/死锁，必须严格遵守以下十三大物理红线：
+为确保代码生成与纯代码配置在任何运行环境下 100% 稳定运行、杜绝黑屏/拉伸/死锁，必须严格遵守以下十二项物理红线与类型边界：
 
 ### 1. 🚨 铁律一：滚动容器（overflow: 2）的直接子级禁止使用相对居中（layout: alignX/alignY）
 - **现象与根因**：ScrollPane 视口滚动会高频修改视口偏移，而 `layout: { alignX: "center", alignY: "middle" }` 会在底层通过 `validateLayoutConfig` 预处理建立 `Center_Center` 关联（注：普通 Panel 中使用 `layout` 依赖父宽高时，父容器必须显式定义 `width` / `height`，否则校验阶段直接报错，且转换仅在 `validateLayoutConfig` 中执行）。一旦滚动或容器尺寸变动，两者相互拉扯，导致内容在视口中**剧烈抖动、闪烁甚至瞬间跳回屏幕中央**！
@@ -418,24 +426,19 @@ fgui.GRoot.inst.addChild(settingDialog);
 - **现象与根因**：大量密集型微小图元（如点阵网格、散落金币粒子、掉落物碎片）若全部平铺在根面板，会导致根面板的 DisplayList 和坐标脏标记计算极度繁重，引发丢帧卡顿。
 - **正确规范**：必须将其封装为独立的“原子级微容器（Sub-Panel）”，让微图元在独立面板内部完成局部排布，根面板仅持有一个轻量级的子容器句柄。
 
-### 9. 🚨 铁律九：UI 布局配置必须 100% 静态数据驱动，严禁在业务代码中动态拼装配置
-- **现象与根因**：在 TypeScript 代码中硬编码大段 UI 对象字面量，或使用 `_createCard`、`_createOptionBtn`、`_createSliderRow`、`.map(...)` 等辅助函数在运行时“动态填值、拼接配置”，会导致 UI 结构与业务逻辑高度耦合，无法独立审阅、调试、热更或被可视化工具与转译器逆向解析，严重违背数据驱动设计。
-- **正确规范**：所有 UI 布局树必须作为独立的纯静态声明式 JSON 文件（如 `res/layout/*.json`）存放；业务代码仅负责通过加载器拉取 JSON、调用 `UIFactory.createPanel(config)` 实例化，并通过 `container.getChild("...")` 绑定交互事件与状态更新。
-
-### 10. 🚨 铁律十：原生滑块 (GSlider) 手柄关联必须在初始满宽状态下建立
+### 9. 🚨 铁律九：原生滑块 (GSlider) 手柄关联必须在初始满宽状态下建立
 - **现象与根因**：GSlider 的拖拽手柄 `grip` 依托 FGUI 官方关联系统（Relations）通过 `Right_Right`/`Bottom_Bottom`（正向）或 `Left_Left`/`Top_Top`（`reverse: true` 反向）跟随 `bar` 位移。如果在 `bar` 被当前值提前缩窄后再建立关联，关联系统会记录错误的初始相对偏移，导致滑块手柄大幅跑偏或冲出轨道。
 - **正确规范**：扩展装配管线必须在 `bar` 处于设计满宽（`_barMaxWidth`）状态下完成 `grip` 与 `bar` 的 `addRelation`（正向放右/底端，反向放左/顶端），随后再设置 `value` 并触发 `update()` 驱动手柄同步至目标位置。
 
-### 11. 🚨 铁律十一：独立工厂 `create*` 显式定位与禁止对面板使用 `scale` 适配
+### 10. 🚨 铁律十：独立工厂 `create*` 显式定位与禁止对面板使用 `scale` 适配
 - **现象与根因**：独立调用 `UIFactory.createSlider`、`createProgressBar`、`createPanel` 等返回的对象坐标默认为 `(0, 0)`（因为 `x`/`y` 通常由父容器管线应用）；同时，若对包含 `GComboBox` 等弹窗组件的父面板使用 `scaleX/scaleY` 缩放适配，挂载于未缩放 `GRoot` 上的下拉弹窗将无法继承父级缩放而出现宽度错位。
 - **正确规范**：独立调用 `UIFactory.create*` 后挂载到父容器前必须显式 `inst.setXY(conf.x ?? 0, conf.y ?? 0)`；除非专门测试缩放功能（如 `GearSize`/缩放动效靶子），否则严禁对面板容器使用 `scaleX`/`scaleY` 缩放适配，应直接按目标视口 `1:1` 布局。
 
-### 12. 🚨 铁律十二：官方无动态 API 时「改 JSON 重构组件」测试原则
+### 11. 🚨 铁律十一：官方无动态 API 时「改 JSON 重构组件」原则
 - **现象与根因**：FGUI 官方部分属性仅在构造期读取（如 `GProgressBar._reverse`、`GSlider._reverse`、`ScrollPane._scrollBarDisplay`），运行期无动态 setter/getter；直接修改私有字段会引发几何关联状态不一致。
 - **正确规范**：需要动态切换此类属性时，在视图控制器中克隆原始配置 JSON、修改目标字段（如 `reverse`、反向 `grip.x`、`scrollBarDisplay`），销毁旧实例（`dispose()`）后通过 `UIFactory.create*` 重新走完整创建流程并 `addChildAt` 放回原位。
 
-### 13. 🚨 铁律十三：JSON 优先配置与 TypeScript 运行期集成边界
-- **JSON 优先**：能在 JSON 中声明的能力（`list.selectionController`、`button.relatedController`、`mode: "Check"` + `title`/`selectedTitle`、`gearText` 等）一律在 JSON 中实现，禁止在 `.ts` 中编写重复的按钮绑定循环或手动文案切换代码。
+### 12. 🚨 铁律十二：TypeScript 运行期严格类型边界
 - **TypeScript 严格类型边界**：`GTextField.align` / `valign` 类型为字符串字面量 `"left" | "center" | "right"` 与 `"top" | "middle" | "bottom"`（禁止赋 `fgui.AlignType` 枚举值）；`GList.itemRenderer` 必须使用 `Laya.Handler.create(this, fn, undefined, false)`。
 
 ---

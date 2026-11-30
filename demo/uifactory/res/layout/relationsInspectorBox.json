@@ -1,0 +1,3352 @@
+{
+  "type": "panel",
+  "name": "fguiInspectorBox",
+  "width": 480,
+  "height": 392,
+  "background": {
+    "color": "#1e2430",
+    "cornerRadius": 6,
+    "lineSize": 1,
+    "lineColor": "#334155"
+  },
+  "elements": [
+    {
+      "type": "button",
+      "name": "relBtn_Width",
+      "x": 21,
+      "y": 10,
+      "width": 82,
+      "height": 28,
+      "mode": "Check",
+      "elements": [
+        {
+          "type": "graph",
+          "width": 82,
+          "height": 28,
+          "fillColor": "#2b3445",
+          "lineSize": 1,
+          "lineColor": "#475569",
+          "cornerRadius": 4
+        },
+        {
+          "type": "graph",
+          "width": 82,
+          "height": 28,
+          "fillColor": "#2563eb",
+          "lineSize": 1,
+          "lineColor": "#60a5fa",
+          "cornerRadius": 4,
+          "gearDisplay": {
+            "controller": "button",
+            "pages": [
+              "down",
+              "selectedOver"
+            ]
+          }
+        },
+        {
+          "type": "text",
+          "name": "title",
+          "text": "宽 -> 宽",
+          "width": 82,
+          "height": 28,
+          "align": "center",
+          "valign": "middle",
+          "fontSize": 12,
+          "bold": true,
+          "color": "#e2e8f0"
+        }
+      ],
+      "controllers": [
+        {
+          "name": "button",
+          "pages": [
+            "up",
+            "down",
+            "over",
+            "selectedOver"
+          ],
+          "selectedIndex": 0
+        }
+      ],
+      "group": "cell_Width"
+    },
+    {
+      "type": "button",
+      "name": "pctBtn_Width",
+      "x": 107,
+      "y": 10,
+      "width": 26,
+      "height": 28,
+      "mode": "Check",
+      "elements": [
+        {
+          "type": "graph",
+          "width": 26,
+          "height": 28,
+          "fillColor": "#1e293b",
+          "lineSize": 1,
+          "lineColor": "#334155",
+          "cornerRadius": 4
+        },
+        {
+          "type": "graph",
+          "width": 26,
+          "height": 28,
+          "fillColor": "#0284c7",
+          "lineSize": 1,
+          "lineColor": "#38bdf8",
+          "cornerRadius": 4,
+          "gearDisplay": {
+            "controller": "button",
+            "pages": [
+              "down",
+              "selectedOver"
+            ]
+          }
+        },
+        {
+          "type": "text",
+          "name": "title",
+          "text": "%",
+          "width": 26,
+          "height": 28,
+          "align": "center",
+          "valign": "middle",
+          "fontSize": 12,
+          "bold": true,
+          "color": "#64748b"
+        }
+      ],
+      "controllers": [
+        {
+          "name": "button",
+          "pages": [
+            "up",
+            "down",
+            "over",
+            "selectedOver"
+          ],
+          "selectedIndex": 0
+        }
+      ],
+      "group": "cell_Width"
+    },
+    {
+      "type": "group",
+      "name": "cell_Width",
+      "x": 21,
+      "y": 10,
+      "width": 115,
+      "height": 30
+    },
+    {
+      "type": "button",
+      "name": "relBtn_Height",
+      "x": 175,
+      "y": 10,
+      "width": 82,
+      "height": 28,
+      "mode": "Check",
+      "elements": [
+        {
+          "type": "graph",
+          "width": 82,
+          "height": 28,
+          "fillColor": "#2b3445",
+          "lineSize": 1,
+          "lineColor": "#475569",
+          "cornerRadius": 4
+        },
+        {
+          "type": "graph",
+          "width": 82,
+          "height": 28,
+          "fillColor": "#2563eb",
+          "lineSize": 1,
+          "lineColor": "#60a5fa",
+          "cornerRadius": 4,
+          "gearDisplay": {
+            "controller": "button",
+            "pages": [
+              "down",
+              "selectedOver"
+            ]
+          }
+        },
+        {
+          "type": "text",
+          "name": "title",
+          "text": "高 -> 高",
+          "width": 82,
+          "height": 28,
+          "align": "center",
+          "valign": "middle",
+          "fontSize": 12,
+          "bold": true,
+          "color": "#e2e8f0"
+        }
+      ],
+      "controllers": [
+        {
+          "name": "button",
+          "pages": [
+            "up",
+            "down",
+            "over",
+            "selectedOver"
+          ],
+          "selectedIndex": 0
+        }
+      ],
+      "group": "cell_Height"
+    },
+    {
+      "type": "button",
+      "name": "pctBtn_Height",
+      "x": 261,
+      "y": 10,
+      "width": 26,
+      "height": 28,
+      "mode": "Check",
+      "elements": [
+        {
+          "type": "graph",
+          "width": 26,
+          "height": 28,
+          "fillColor": "#1e293b",
+          "lineSize": 1,
+          "lineColor": "#334155",
+          "cornerRadius": 4
+        },
+        {
+          "type": "graph",
+          "width": 26,
+          "height": 28,
+          "fillColor": "#0284c7",
+          "lineSize": 1,
+          "lineColor": "#38bdf8",
+          "cornerRadius": 4,
+          "gearDisplay": {
+            "controller": "button",
+            "pages": [
+              "down",
+              "selectedOver"
+            ]
+          }
+        },
+        {
+          "type": "text",
+          "name": "title",
+          "text": "%",
+          "width": 26,
+          "height": 28,
+          "align": "center",
+          "valign": "middle",
+          "fontSize": 12,
+          "bold": true,
+          "color": "#64748b"
+        }
+      ],
+      "controllers": [
+        {
+          "name": "button",
+          "pages": [
+            "up",
+            "down",
+            "over",
+            "selectedOver"
+          ],
+          "selectedIndex": 0
+        }
+      ],
+      "group": "cell_Height"
+    },
+    {
+      "type": "group",
+      "name": "cell_Height",
+      "x": 175,
+      "y": 10,
+      "width": 115,
+      "height": 30
+    },
+    {
+      "type": "button",
+      "name": "relBtn_Size",
+      "x": 326,
+      "y": 10,
+      "width": 89,
+      "height": 28,
+      "mode": "Check",
+      "elements": [
+        {
+          "type": "graph",
+          "width": 89,
+          "height": 28,
+          "fillColor": "#2b3445",
+          "lineSize": 1,
+          "lineColor": "#475569",
+          "cornerRadius": 4
+        },
+        {
+          "type": "graph",
+          "width": 89,
+          "height": 28,
+          "fillColor": "#2563eb",
+          "lineSize": 1,
+          "lineColor": "#60a5fa",
+          "cornerRadius": 4,
+          "gearDisplay": {
+            "controller": "button",
+            "pages": [
+              "down",
+              "selectedOver"
+            ]
+          }
+        },
+        {
+          "type": "text",
+          "name": "title",
+          "text": "宽+高(Size)",
+          "width": 89,
+          "height": 28,
+          "align": "center",
+          "valign": "middle",
+          "fontSize": 12,
+          "bold": true,
+          "color": "#e2e8f0"
+        }
+      ],
+      "controllers": [
+        {
+          "name": "button",
+          "pages": [
+            "up",
+            "down",
+            "over",
+            "selectedOver"
+          ],
+          "selectedIndex": 0
+        }
+      ],
+      "group": "cell_Size"
+    },
+    {
+      "type": "button",
+      "name": "pctBtn_Size",
+      "x": 419,
+      "y": 10,
+      "width": 26,
+      "height": 28,
+      "mode": "Check",
+      "elements": [
+        {
+          "type": "graph",
+          "width": 26,
+          "height": 28,
+          "fillColor": "#1e293b",
+          "lineSize": 1,
+          "lineColor": "#334155",
+          "cornerRadius": 4
+        },
+        {
+          "type": "graph",
+          "width": 26,
+          "height": 28,
+          "fillColor": "#0284c7",
+          "lineSize": 1,
+          "lineColor": "#38bdf8",
+          "cornerRadius": 4,
+          "gearDisplay": {
+            "controller": "button",
+            "pages": [
+              "down",
+              "selectedOver"
+            ]
+          }
+        },
+        {
+          "type": "text",
+          "name": "title",
+          "text": "%",
+          "width": 26,
+          "height": 28,
+          "align": "center",
+          "valign": "middle",
+          "fontSize": 12,
+          "bold": true,
+          "color": "#64748b"
+        }
+      ],
+      "controllers": [
+        {
+          "name": "button",
+          "pages": [
+            "up",
+            "down",
+            "over",
+            "selectedOver"
+          ],
+          "selectedIndex": 0
+        }
+      ],
+      "group": "cell_Size"
+    },
+    {
+      "type": "group",
+      "name": "cell_Size",
+      "x": 326,
+      "y": 10,
+      "width": 122,
+      "height": 30
+    },
+    {
+      "type": "button",
+      "name": "relBtn_Center_Center",
+      "x": 21,
+      "y": 48,
+      "width": 82,
+      "height": 28,
+      "mode": "Check",
+      "elements": [
+        {
+          "type": "graph",
+          "width": 82,
+          "height": 28,
+          "fillColor": "#2b3445",
+          "lineSize": 1,
+          "lineColor": "#475569",
+          "cornerRadius": 4
+        },
+        {
+          "type": "graph",
+          "width": 82,
+          "height": 28,
+          "fillColor": "#2563eb",
+          "lineSize": 1,
+          "lineColor": "#60a5fa",
+          "cornerRadius": 4,
+          "gearDisplay": {
+            "controller": "button",
+            "pages": [
+              "down",
+              "selectedOver"
+            ]
+          }
+        },
+        {
+          "type": "text",
+          "name": "title",
+          "text": "左右居中",
+          "width": 82,
+          "height": 28,
+          "align": "center",
+          "valign": "middle",
+          "fontSize": 12,
+          "bold": true,
+          "color": "#e2e8f0"
+        }
+      ],
+      "controllers": [
+        {
+          "name": "button",
+          "pages": [
+            "up",
+            "down",
+            "over",
+            "selectedOver"
+          ],
+          "selectedIndex": 0
+        }
+      ],
+      "group": "cell_Center_Center"
+    },
+    {
+      "type": "button",
+      "name": "pctBtn_Center_Center",
+      "x": 107,
+      "y": 48,
+      "width": 26,
+      "height": 28,
+      "mode": "Check",
+      "elements": [
+        {
+          "type": "graph",
+          "width": 26,
+          "height": 28,
+          "fillColor": "#1e293b",
+          "lineSize": 1,
+          "lineColor": "#334155",
+          "cornerRadius": 4
+        },
+        {
+          "type": "graph",
+          "width": 26,
+          "height": 28,
+          "fillColor": "#0284c7",
+          "lineSize": 1,
+          "lineColor": "#38bdf8",
+          "cornerRadius": 4,
+          "gearDisplay": {
+            "controller": "button",
+            "pages": [
+              "down",
+              "selectedOver"
+            ]
+          }
+        },
+        {
+          "type": "text",
+          "name": "title",
+          "text": "%",
+          "width": 26,
+          "height": 28,
+          "align": "center",
+          "valign": "middle",
+          "fontSize": 12,
+          "bold": true,
+          "color": "#64748b"
+        }
+      ],
+      "controllers": [
+        {
+          "name": "button",
+          "pages": [
+            "up",
+            "down",
+            "over",
+            "selectedOver"
+          ],
+          "selectedIndex": 0
+        }
+      ],
+      "group": "cell_Center_Center"
+    },
+    {
+      "type": "group",
+      "name": "cell_Center_Center",
+      "x": 21,
+      "y": 48,
+      "width": 115,
+      "height": 30
+    },
+    {
+      "type": "button",
+      "name": "relBtn_Middle_Middle",
+      "x": 175,
+      "y": 48,
+      "width": 82,
+      "height": 28,
+      "mode": "Check",
+      "elements": [
+        {
+          "type": "graph",
+          "width": 82,
+          "height": 28,
+          "fillColor": "#2b3445",
+          "lineSize": 1,
+          "lineColor": "#475569",
+          "cornerRadius": 4
+        },
+        {
+          "type": "graph",
+          "width": 82,
+          "height": 28,
+          "fillColor": "#2563eb",
+          "lineSize": 1,
+          "lineColor": "#60a5fa",
+          "cornerRadius": 4,
+          "gearDisplay": {
+            "controller": "button",
+            "pages": [
+              "down",
+              "selectedOver"
+            ]
+          }
+        },
+        {
+          "type": "text",
+          "name": "title",
+          "text": "上下居中",
+          "width": 82,
+          "height": 28,
+          "align": "center",
+          "valign": "middle",
+          "fontSize": 12,
+          "bold": true,
+          "color": "#e2e8f0"
+        }
+      ],
+      "controllers": [
+        {
+          "name": "button",
+          "pages": [
+            "up",
+            "down",
+            "over",
+            "selectedOver"
+          ],
+          "selectedIndex": 0
+        }
+      ],
+      "group": "cell_Middle_Middle"
+    },
+    {
+      "type": "button",
+      "name": "pctBtn_Middle_Middle",
+      "x": 261,
+      "y": 48,
+      "width": 26,
+      "height": 28,
+      "mode": "Check",
+      "elements": [
+        {
+          "type": "graph",
+          "width": 26,
+          "height": 28,
+          "fillColor": "#1e293b",
+          "lineSize": 1,
+          "lineColor": "#334155",
+          "cornerRadius": 4
+        },
+        {
+          "type": "graph",
+          "width": 26,
+          "height": 28,
+          "fillColor": "#0284c7",
+          "lineSize": 1,
+          "lineColor": "#38bdf8",
+          "cornerRadius": 4,
+          "gearDisplay": {
+            "controller": "button",
+            "pages": [
+              "down",
+              "selectedOver"
+            ]
+          }
+        },
+        {
+          "type": "text",
+          "name": "title",
+          "text": "%",
+          "width": 26,
+          "height": 28,
+          "align": "center",
+          "valign": "middle",
+          "fontSize": 12,
+          "bold": true,
+          "color": "#64748b"
+        }
+      ],
+      "controllers": [
+        {
+          "name": "button",
+          "pages": [
+            "up",
+            "down",
+            "over",
+            "selectedOver"
+          ],
+          "selectedIndex": 0
+        }
+      ],
+      "group": "cell_Middle_Middle"
+    },
+    {
+      "type": "group",
+      "name": "cell_Middle_Middle",
+      "x": 175,
+      "y": 48,
+      "width": 115,
+      "height": 30
+    },
+    {
+      "type": "text",
+      "x": 15,
+      "y": 92,
+      "width": 72,
+      "text": "左 ->",
+      "align": "right",
+      "fontSize": 13,
+      "bold": true,
+      "color": "#cbd5e1"
+    },
+    {
+      "type": "button",
+      "name": "relBtn_Left_Left",
+      "x": 98,
+      "y": 86,
+      "width": 48,
+      "height": 28,
+      "mode": "Check",
+      "elements": [
+        {
+          "type": "graph",
+          "width": 48,
+          "height": 28,
+          "fillColor": "#2b3445",
+          "lineSize": 1,
+          "lineColor": "#475569",
+          "cornerRadius": 4
+        },
+        {
+          "type": "graph",
+          "width": 48,
+          "height": 28,
+          "fillColor": "#2563eb",
+          "lineSize": 1,
+          "lineColor": "#60a5fa",
+          "cornerRadius": 4,
+          "gearDisplay": {
+            "controller": "button",
+            "pages": [
+              "down",
+              "selectedOver"
+            ]
+          }
+        },
+        {
+          "type": "text",
+          "name": "title",
+          "text": "左",
+          "width": 48,
+          "height": 28,
+          "align": "center",
+          "valign": "middle",
+          "fontSize": 12,
+          "bold": true,
+          "color": "#e2e8f0"
+        }
+      ],
+      "controllers": [
+        {
+          "name": "button",
+          "pages": [
+            "up",
+            "down",
+            "over",
+            "selectedOver"
+          ],
+          "selectedIndex": 0
+        }
+      ],
+      "group": "cell_Left_Left"
+    },
+    {
+      "type": "button",
+      "name": "pctBtn_Left_Left",
+      "x": 149,
+      "y": 86,
+      "width": 26,
+      "height": 28,
+      "mode": "Check",
+      "elements": [
+        {
+          "type": "graph",
+          "width": 26,
+          "height": 28,
+          "fillColor": "#1e293b",
+          "lineSize": 1,
+          "lineColor": "#334155",
+          "cornerRadius": 4
+        },
+        {
+          "type": "graph",
+          "width": 26,
+          "height": 28,
+          "fillColor": "#0284c7",
+          "lineSize": 1,
+          "lineColor": "#38bdf8",
+          "cornerRadius": 4,
+          "gearDisplay": {
+            "controller": "button",
+            "pages": [
+              "down",
+              "selectedOver"
+            ]
+          }
+        },
+        {
+          "type": "text",
+          "name": "title",
+          "text": "%",
+          "width": 26,
+          "height": 28,
+          "align": "center",
+          "valign": "middle",
+          "fontSize": 12,
+          "bold": true,
+          "color": "#64748b"
+        }
+      ],
+      "controllers": [
+        {
+          "name": "button",
+          "pages": [
+            "up",
+            "down",
+            "over",
+            "selectedOver"
+          ],
+          "selectedIndex": 0
+        }
+      ],
+      "group": "cell_Left_Left"
+    },
+    {
+      "type": "group",
+      "name": "cell_Left_Left",
+      "x": 98,
+      "y": 86,
+      "width": 81,
+      "height": 30
+    },
+    {
+      "type": "button",
+      "name": "relBtn_Left_Center",
+      "x": 226,
+      "y": 86,
+      "width": 48,
+      "height": 28,
+      "mode": "Check",
+      "elements": [
+        {
+          "type": "graph",
+          "width": 48,
+          "height": 28,
+          "fillColor": "#2b3445",
+          "lineSize": 1,
+          "lineColor": "#475569",
+          "cornerRadius": 4
+        },
+        {
+          "type": "graph",
+          "width": 48,
+          "height": 28,
+          "fillColor": "#2563eb",
+          "lineSize": 1,
+          "lineColor": "#60a5fa",
+          "cornerRadius": 4,
+          "gearDisplay": {
+            "controller": "button",
+            "pages": [
+              "down",
+              "selectedOver"
+            ]
+          }
+        },
+        {
+          "type": "text",
+          "name": "title",
+          "text": "中",
+          "width": 48,
+          "height": 28,
+          "align": "center",
+          "valign": "middle",
+          "fontSize": 12,
+          "bold": true,
+          "color": "#e2e8f0"
+        }
+      ],
+      "controllers": [
+        {
+          "name": "button",
+          "pages": [
+            "up",
+            "down",
+            "over",
+            "selectedOver"
+          ],
+          "selectedIndex": 0
+        }
+      ],
+      "group": "cell_Left_Center"
+    },
+    {
+      "type": "button",
+      "name": "pctBtn_Left_Center",
+      "x": 277,
+      "y": 86,
+      "width": 26,
+      "height": 28,
+      "mode": "Check",
+      "elements": [
+        {
+          "type": "graph",
+          "width": 26,
+          "height": 28,
+          "fillColor": "#1e293b",
+          "lineSize": 1,
+          "lineColor": "#334155",
+          "cornerRadius": 4
+        },
+        {
+          "type": "graph",
+          "width": 26,
+          "height": 28,
+          "fillColor": "#0284c7",
+          "lineSize": 1,
+          "lineColor": "#38bdf8",
+          "cornerRadius": 4,
+          "gearDisplay": {
+            "controller": "button",
+            "pages": [
+              "down",
+              "selectedOver"
+            ]
+          }
+        },
+        {
+          "type": "text",
+          "name": "title",
+          "text": "%",
+          "width": 26,
+          "height": 28,
+          "align": "center",
+          "valign": "middle",
+          "fontSize": 12,
+          "bold": true,
+          "color": "#64748b"
+        }
+      ],
+      "controllers": [
+        {
+          "name": "button",
+          "pages": [
+            "up",
+            "down",
+            "over",
+            "selectedOver"
+          ],
+          "selectedIndex": 0
+        }
+      ],
+      "group": "cell_Left_Center"
+    },
+    {
+      "type": "group",
+      "name": "cell_Left_Center",
+      "x": 226,
+      "y": 86,
+      "width": 81,
+      "height": 30
+    },
+    {
+      "type": "button",
+      "name": "relBtn_Left_Right",
+      "x": 355,
+      "y": 86,
+      "width": 48,
+      "height": 28,
+      "mode": "Check",
+      "elements": [
+        {
+          "type": "graph",
+          "width": 48,
+          "height": 28,
+          "fillColor": "#2b3445",
+          "lineSize": 1,
+          "lineColor": "#475569",
+          "cornerRadius": 4
+        },
+        {
+          "type": "graph",
+          "width": 48,
+          "height": 28,
+          "fillColor": "#2563eb",
+          "lineSize": 1,
+          "lineColor": "#60a5fa",
+          "cornerRadius": 4,
+          "gearDisplay": {
+            "controller": "button",
+            "pages": [
+              "down",
+              "selectedOver"
+            ]
+          }
+        },
+        {
+          "type": "text",
+          "name": "title",
+          "text": "右",
+          "width": 48,
+          "height": 28,
+          "align": "center",
+          "valign": "middle",
+          "fontSize": 12,
+          "bold": true,
+          "color": "#e2e8f0"
+        }
+      ],
+      "controllers": [
+        {
+          "name": "button",
+          "pages": [
+            "up",
+            "down",
+            "over",
+            "selectedOver"
+          ],
+          "selectedIndex": 0
+        }
+      ],
+      "group": "cell_Left_Right"
+    },
+    {
+      "type": "button",
+      "name": "pctBtn_Left_Right",
+      "x": 406,
+      "y": 86,
+      "width": 26,
+      "height": 28,
+      "mode": "Check",
+      "elements": [
+        {
+          "type": "graph",
+          "width": 26,
+          "height": 28,
+          "fillColor": "#1e293b",
+          "lineSize": 1,
+          "lineColor": "#334155",
+          "cornerRadius": 4
+        },
+        {
+          "type": "graph",
+          "width": 26,
+          "height": 28,
+          "fillColor": "#0284c7",
+          "lineSize": 1,
+          "lineColor": "#38bdf8",
+          "cornerRadius": 4,
+          "gearDisplay": {
+            "controller": "button",
+            "pages": [
+              "down",
+              "selectedOver"
+            ]
+          }
+        },
+        {
+          "type": "text",
+          "name": "title",
+          "text": "%",
+          "width": 26,
+          "height": 28,
+          "align": "center",
+          "valign": "middle",
+          "fontSize": 12,
+          "bold": true,
+          "color": "#64748b"
+        }
+      ],
+      "controllers": [
+        {
+          "name": "button",
+          "pages": [
+            "up",
+            "down",
+            "over",
+            "selectedOver"
+          ],
+          "selectedIndex": 0
+        }
+      ],
+      "group": "cell_Left_Right"
+    },
+    {
+      "type": "group",
+      "name": "cell_Left_Right",
+      "x": 355,
+      "y": 86,
+      "width": 81,
+      "height": 30
+    },
+    {
+      "type": "text",
+      "x": 15,
+      "y": 128,
+      "width": 72,
+      "text": "右 ->",
+      "align": "right",
+      "fontSize": 13,
+      "bold": true,
+      "color": "#cbd5e1"
+    },
+    {
+      "type": "button",
+      "name": "relBtn_Right_Left",
+      "x": 98,
+      "y": 122,
+      "width": 48,
+      "height": 28,
+      "mode": "Check",
+      "elements": [
+        {
+          "type": "graph",
+          "width": 48,
+          "height": 28,
+          "fillColor": "#2b3445",
+          "lineSize": 1,
+          "lineColor": "#475569",
+          "cornerRadius": 4
+        },
+        {
+          "type": "graph",
+          "width": 48,
+          "height": 28,
+          "fillColor": "#2563eb",
+          "lineSize": 1,
+          "lineColor": "#60a5fa",
+          "cornerRadius": 4,
+          "gearDisplay": {
+            "controller": "button",
+            "pages": [
+              "down",
+              "selectedOver"
+            ]
+          }
+        },
+        {
+          "type": "text",
+          "name": "title",
+          "text": "左",
+          "width": 48,
+          "height": 28,
+          "align": "center",
+          "valign": "middle",
+          "fontSize": 12,
+          "bold": true,
+          "color": "#e2e8f0"
+        }
+      ],
+      "controllers": [
+        {
+          "name": "button",
+          "pages": [
+            "up",
+            "down",
+            "over",
+            "selectedOver"
+          ],
+          "selectedIndex": 0
+        }
+      ],
+      "group": "cell_Right_Left"
+    },
+    {
+      "type": "button",
+      "name": "pctBtn_Right_Left",
+      "x": 149,
+      "y": 122,
+      "width": 26,
+      "height": 28,
+      "mode": "Check",
+      "elements": [
+        {
+          "type": "graph",
+          "width": 26,
+          "height": 28,
+          "fillColor": "#1e293b",
+          "lineSize": 1,
+          "lineColor": "#334155",
+          "cornerRadius": 4
+        },
+        {
+          "type": "graph",
+          "width": 26,
+          "height": 28,
+          "fillColor": "#0284c7",
+          "lineSize": 1,
+          "lineColor": "#38bdf8",
+          "cornerRadius": 4,
+          "gearDisplay": {
+            "controller": "button",
+            "pages": [
+              "down",
+              "selectedOver"
+            ]
+          }
+        },
+        {
+          "type": "text",
+          "name": "title",
+          "text": "%",
+          "width": 26,
+          "height": 28,
+          "align": "center",
+          "valign": "middle",
+          "fontSize": 12,
+          "bold": true,
+          "color": "#64748b"
+        }
+      ],
+      "controllers": [
+        {
+          "name": "button",
+          "pages": [
+            "up",
+            "down",
+            "over",
+            "selectedOver"
+          ],
+          "selectedIndex": 0
+        }
+      ],
+      "group": "cell_Right_Left"
+    },
+    {
+      "type": "group",
+      "name": "cell_Right_Left",
+      "x": 98,
+      "y": 122,
+      "width": 81,
+      "height": 30
+    },
+    {
+      "type": "button",
+      "name": "relBtn_Right_Center",
+      "x": 226,
+      "y": 122,
+      "width": 48,
+      "height": 28,
+      "mode": "Check",
+      "elements": [
+        {
+          "type": "graph",
+          "width": 48,
+          "height": 28,
+          "fillColor": "#2b3445",
+          "lineSize": 1,
+          "lineColor": "#475569",
+          "cornerRadius": 4
+        },
+        {
+          "type": "graph",
+          "width": 48,
+          "height": 28,
+          "fillColor": "#2563eb",
+          "lineSize": 1,
+          "lineColor": "#60a5fa",
+          "cornerRadius": 4,
+          "gearDisplay": {
+            "controller": "button",
+            "pages": [
+              "down",
+              "selectedOver"
+            ]
+          }
+        },
+        {
+          "type": "text",
+          "name": "title",
+          "text": "中",
+          "width": 48,
+          "height": 28,
+          "align": "center",
+          "valign": "middle",
+          "fontSize": 12,
+          "bold": true,
+          "color": "#e2e8f0"
+        }
+      ],
+      "controllers": [
+        {
+          "name": "button",
+          "pages": [
+            "up",
+            "down",
+            "over",
+            "selectedOver"
+          ],
+          "selectedIndex": 0
+        }
+      ],
+      "group": "cell_Right_Center"
+    },
+    {
+      "type": "button",
+      "name": "pctBtn_Right_Center",
+      "x": 277,
+      "y": 122,
+      "width": 26,
+      "height": 28,
+      "mode": "Check",
+      "elements": [
+        {
+          "type": "graph",
+          "width": 26,
+          "height": 28,
+          "fillColor": "#1e293b",
+          "lineSize": 1,
+          "lineColor": "#334155",
+          "cornerRadius": 4
+        },
+        {
+          "type": "graph",
+          "width": 26,
+          "height": 28,
+          "fillColor": "#0284c7",
+          "lineSize": 1,
+          "lineColor": "#38bdf8",
+          "cornerRadius": 4,
+          "gearDisplay": {
+            "controller": "button",
+            "pages": [
+              "down",
+              "selectedOver"
+            ]
+          }
+        },
+        {
+          "type": "text",
+          "name": "title",
+          "text": "%",
+          "width": 26,
+          "height": 28,
+          "align": "center",
+          "valign": "middle",
+          "fontSize": 12,
+          "bold": true,
+          "color": "#64748b"
+        }
+      ],
+      "controllers": [
+        {
+          "name": "button",
+          "pages": [
+            "up",
+            "down",
+            "over",
+            "selectedOver"
+          ],
+          "selectedIndex": 0
+        }
+      ],
+      "group": "cell_Right_Center"
+    },
+    {
+      "type": "group",
+      "name": "cell_Right_Center",
+      "x": 226,
+      "y": 122,
+      "width": 81,
+      "height": 30
+    },
+    {
+      "type": "button",
+      "name": "relBtn_Right_Right",
+      "x": 355,
+      "y": 122,
+      "width": 48,
+      "height": 28,
+      "mode": "Check",
+      "elements": [
+        {
+          "type": "graph",
+          "width": 48,
+          "height": 28,
+          "fillColor": "#2b3445",
+          "lineSize": 1,
+          "lineColor": "#475569",
+          "cornerRadius": 4
+        },
+        {
+          "type": "graph",
+          "width": 48,
+          "height": 28,
+          "fillColor": "#2563eb",
+          "lineSize": 1,
+          "lineColor": "#60a5fa",
+          "cornerRadius": 4,
+          "gearDisplay": {
+            "controller": "button",
+            "pages": [
+              "down",
+              "selectedOver"
+            ]
+          }
+        },
+        {
+          "type": "text",
+          "name": "title",
+          "text": "右",
+          "width": 48,
+          "height": 28,
+          "align": "center",
+          "valign": "middle",
+          "fontSize": 12,
+          "bold": true,
+          "color": "#e2e8f0"
+        }
+      ],
+      "controllers": [
+        {
+          "name": "button",
+          "pages": [
+            "up",
+            "down",
+            "over",
+            "selectedOver"
+          ],
+          "selectedIndex": 0
+        }
+      ],
+      "group": "cell_Right_Right"
+    },
+    {
+      "type": "button",
+      "name": "pctBtn_Right_Right",
+      "x": 406,
+      "y": 122,
+      "width": 26,
+      "height": 28,
+      "mode": "Check",
+      "elements": [
+        {
+          "type": "graph",
+          "width": 26,
+          "height": 28,
+          "fillColor": "#1e293b",
+          "lineSize": 1,
+          "lineColor": "#334155",
+          "cornerRadius": 4
+        },
+        {
+          "type": "graph",
+          "width": 26,
+          "height": 28,
+          "fillColor": "#0284c7",
+          "lineSize": 1,
+          "lineColor": "#38bdf8",
+          "cornerRadius": 4,
+          "gearDisplay": {
+            "controller": "button",
+            "pages": [
+              "down",
+              "selectedOver"
+            ]
+          }
+        },
+        {
+          "type": "text",
+          "name": "title",
+          "text": "%",
+          "width": 26,
+          "height": 28,
+          "align": "center",
+          "valign": "middle",
+          "fontSize": 12,
+          "bold": true,
+          "color": "#64748b"
+        }
+      ],
+      "controllers": [
+        {
+          "name": "button",
+          "pages": [
+            "up",
+            "down",
+            "over",
+            "selectedOver"
+          ],
+          "selectedIndex": 0
+        }
+      ],
+      "group": "cell_Right_Right"
+    },
+    {
+      "type": "group",
+      "name": "cell_Right_Right",
+      "x": 355,
+      "y": 122,
+      "width": 81,
+      "height": 30
+    },
+    {
+      "type": "text",
+      "x": 15,
+      "y": 164,
+      "width": 72,
+      "text": "顶 ->",
+      "align": "right",
+      "fontSize": 13,
+      "bold": true,
+      "color": "#cbd5e1"
+    },
+    {
+      "type": "button",
+      "name": "relBtn_Top_Top",
+      "x": 98,
+      "y": 158,
+      "width": 48,
+      "height": 28,
+      "mode": "Check",
+      "elements": [
+        {
+          "type": "graph",
+          "width": 48,
+          "height": 28,
+          "fillColor": "#2b3445",
+          "lineSize": 1,
+          "lineColor": "#475569",
+          "cornerRadius": 4
+        },
+        {
+          "type": "graph",
+          "width": 48,
+          "height": 28,
+          "fillColor": "#2563eb",
+          "lineSize": 1,
+          "lineColor": "#60a5fa",
+          "cornerRadius": 4,
+          "gearDisplay": {
+            "controller": "button",
+            "pages": [
+              "down",
+              "selectedOver"
+            ]
+          }
+        },
+        {
+          "type": "text",
+          "name": "title",
+          "text": "顶",
+          "width": 48,
+          "height": 28,
+          "align": "center",
+          "valign": "middle",
+          "fontSize": 12,
+          "bold": true,
+          "color": "#e2e8f0"
+        }
+      ],
+      "controllers": [
+        {
+          "name": "button",
+          "pages": [
+            "up",
+            "down",
+            "over",
+            "selectedOver"
+          ],
+          "selectedIndex": 0
+        }
+      ],
+      "group": "cell_Top_Top"
+    },
+    {
+      "type": "button",
+      "name": "pctBtn_Top_Top",
+      "x": 149,
+      "y": 158,
+      "width": 26,
+      "height": 28,
+      "mode": "Check",
+      "elements": [
+        {
+          "type": "graph",
+          "width": 26,
+          "height": 28,
+          "fillColor": "#1e293b",
+          "lineSize": 1,
+          "lineColor": "#334155",
+          "cornerRadius": 4
+        },
+        {
+          "type": "graph",
+          "width": 26,
+          "height": 28,
+          "fillColor": "#0284c7",
+          "lineSize": 1,
+          "lineColor": "#38bdf8",
+          "cornerRadius": 4,
+          "gearDisplay": {
+            "controller": "button",
+            "pages": [
+              "down",
+              "selectedOver"
+            ]
+          }
+        },
+        {
+          "type": "text",
+          "name": "title",
+          "text": "%",
+          "width": 26,
+          "height": 28,
+          "align": "center",
+          "valign": "middle",
+          "fontSize": 12,
+          "bold": true,
+          "color": "#64748b"
+        }
+      ],
+      "controllers": [
+        {
+          "name": "button",
+          "pages": [
+            "up",
+            "down",
+            "over",
+            "selectedOver"
+          ],
+          "selectedIndex": 0
+        }
+      ],
+      "group": "cell_Top_Top"
+    },
+    {
+      "type": "group",
+      "name": "cell_Top_Top",
+      "x": 98,
+      "y": 158,
+      "width": 81,
+      "height": 30
+    },
+    {
+      "type": "button",
+      "name": "relBtn_Top_Middle",
+      "x": 226,
+      "y": 158,
+      "width": 48,
+      "height": 28,
+      "mode": "Check",
+      "elements": [
+        {
+          "type": "graph",
+          "width": 48,
+          "height": 28,
+          "fillColor": "#2b3445",
+          "lineSize": 1,
+          "lineColor": "#475569",
+          "cornerRadius": 4
+        },
+        {
+          "type": "graph",
+          "width": 48,
+          "height": 28,
+          "fillColor": "#2563eb",
+          "lineSize": 1,
+          "lineColor": "#60a5fa",
+          "cornerRadius": 4,
+          "gearDisplay": {
+            "controller": "button",
+            "pages": [
+              "down",
+              "selectedOver"
+            ]
+          }
+        },
+        {
+          "type": "text",
+          "name": "title",
+          "text": "中",
+          "width": 48,
+          "height": 28,
+          "align": "center",
+          "valign": "middle",
+          "fontSize": 12,
+          "bold": true,
+          "color": "#e2e8f0"
+        }
+      ],
+      "controllers": [
+        {
+          "name": "button",
+          "pages": [
+            "up",
+            "down",
+            "over",
+            "selectedOver"
+          ],
+          "selectedIndex": 0
+        }
+      ],
+      "group": "cell_Top_Middle"
+    },
+    {
+      "type": "button",
+      "name": "pctBtn_Top_Middle",
+      "x": 277,
+      "y": 158,
+      "width": 26,
+      "height": 28,
+      "mode": "Check",
+      "elements": [
+        {
+          "type": "graph",
+          "width": 26,
+          "height": 28,
+          "fillColor": "#1e293b",
+          "lineSize": 1,
+          "lineColor": "#334155",
+          "cornerRadius": 4
+        },
+        {
+          "type": "graph",
+          "width": 26,
+          "height": 28,
+          "fillColor": "#0284c7",
+          "lineSize": 1,
+          "lineColor": "#38bdf8",
+          "cornerRadius": 4,
+          "gearDisplay": {
+            "controller": "button",
+            "pages": [
+              "down",
+              "selectedOver"
+            ]
+          }
+        },
+        {
+          "type": "text",
+          "name": "title",
+          "text": "%",
+          "width": 26,
+          "height": 28,
+          "align": "center",
+          "valign": "middle",
+          "fontSize": 12,
+          "bold": true,
+          "color": "#64748b"
+        }
+      ],
+      "controllers": [
+        {
+          "name": "button",
+          "pages": [
+            "up",
+            "down",
+            "over",
+            "selectedOver"
+          ],
+          "selectedIndex": 0
+        }
+      ],
+      "group": "cell_Top_Middle"
+    },
+    {
+      "type": "group",
+      "name": "cell_Top_Middle",
+      "x": 226,
+      "y": 158,
+      "width": 81,
+      "height": 30
+    },
+    {
+      "type": "button",
+      "name": "relBtn_Top_Bottom",
+      "x": 355,
+      "y": 158,
+      "width": 48,
+      "height": 28,
+      "mode": "Check",
+      "elements": [
+        {
+          "type": "graph",
+          "width": 48,
+          "height": 28,
+          "fillColor": "#2b3445",
+          "lineSize": 1,
+          "lineColor": "#475569",
+          "cornerRadius": 4
+        },
+        {
+          "type": "graph",
+          "width": 48,
+          "height": 28,
+          "fillColor": "#2563eb",
+          "lineSize": 1,
+          "lineColor": "#60a5fa",
+          "cornerRadius": 4,
+          "gearDisplay": {
+            "controller": "button",
+            "pages": [
+              "down",
+              "selectedOver"
+            ]
+          }
+        },
+        {
+          "type": "text",
+          "name": "title",
+          "text": "底",
+          "width": 48,
+          "height": 28,
+          "align": "center",
+          "valign": "middle",
+          "fontSize": 12,
+          "bold": true,
+          "color": "#e2e8f0"
+        }
+      ],
+      "controllers": [
+        {
+          "name": "button",
+          "pages": [
+            "up",
+            "down",
+            "over",
+            "selectedOver"
+          ],
+          "selectedIndex": 0
+        }
+      ],
+      "group": "cell_Top_Bottom"
+    },
+    {
+      "type": "button",
+      "name": "pctBtn_Top_Bottom",
+      "x": 406,
+      "y": 158,
+      "width": 26,
+      "height": 28,
+      "mode": "Check",
+      "elements": [
+        {
+          "type": "graph",
+          "width": 26,
+          "height": 28,
+          "fillColor": "#1e293b",
+          "lineSize": 1,
+          "lineColor": "#334155",
+          "cornerRadius": 4
+        },
+        {
+          "type": "graph",
+          "width": 26,
+          "height": 28,
+          "fillColor": "#0284c7",
+          "lineSize": 1,
+          "lineColor": "#38bdf8",
+          "cornerRadius": 4,
+          "gearDisplay": {
+            "controller": "button",
+            "pages": [
+              "down",
+              "selectedOver"
+            ]
+          }
+        },
+        {
+          "type": "text",
+          "name": "title",
+          "text": "%",
+          "width": 26,
+          "height": 28,
+          "align": "center",
+          "valign": "middle",
+          "fontSize": 12,
+          "bold": true,
+          "color": "#64748b"
+        }
+      ],
+      "controllers": [
+        {
+          "name": "button",
+          "pages": [
+            "up",
+            "down",
+            "over",
+            "selectedOver"
+          ],
+          "selectedIndex": 0
+        }
+      ],
+      "group": "cell_Top_Bottom"
+    },
+    {
+      "type": "group",
+      "name": "cell_Top_Bottom",
+      "x": 355,
+      "y": 158,
+      "width": 81,
+      "height": 30
+    },
+    {
+      "type": "text",
+      "x": 15,
+      "y": 200,
+      "width": 72,
+      "text": "底 ->",
+      "align": "right",
+      "fontSize": 13,
+      "bold": true,
+      "color": "#cbd5e1"
+    },
+    {
+      "type": "button",
+      "name": "relBtn_Bottom_Top",
+      "x": 98,
+      "y": 194,
+      "width": 48,
+      "height": 28,
+      "mode": "Check",
+      "elements": [
+        {
+          "type": "graph",
+          "width": 48,
+          "height": 28,
+          "fillColor": "#2b3445",
+          "lineSize": 1,
+          "lineColor": "#475569",
+          "cornerRadius": 4
+        },
+        {
+          "type": "graph",
+          "width": 48,
+          "height": 28,
+          "fillColor": "#2563eb",
+          "lineSize": 1,
+          "lineColor": "#60a5fa",
+          "cornerRadius": 4,
+          "gearDisplay": {
+            "controller": "button",
+            "pages": [
+              "down",
+              "selectedOver"
+            ]
+          }
+        },
+        {
+          "type": "text",
+          "name": "title",
+          "text": "顶",
+          "width": 48,
+          "height": 28,
+          "align": "center",
+          "valign": "middle",
+          "fontSize": 12,
+          "bold": true,
+          "color": "#e2e8f0"
+        }
+      ],
+      "controllers": [
+        {
+          "name": "button",
+          "pages": [
+            "up",
+            "down",
+            "over",
+            "selectedOver"
+          ],
+          "selectedIndex": 0
+        }
+      ],
+      "group": "cell_Bottom_Top"
+    },
+    {
+      "type": "button",
+      "name": "pctBtn_Bottom_Top",
+      "x": 149,
+      "y": 194,
+      "width": 26,
+      "height": 28,
+      "mode": "Check",
+      "elements": [
+        {
+          "type": "graph",
+          "width": 26,
+          "height": 28,
+          "fillColor": "#1e293b",
+          "lineSize": 1,
+          "lineColor": "#334155",
+          "cornerRadius": 4
+        },
+        {
+          "type": "graph",
+          "width": 26,
+          "height": 28,
+          "fillColor": "#0284c7",
+          "lineSize": 1,
+          "lineColor": "#38bdf8",
+          "cornerRadius": 4,
+          "gearDisplay": {
+            "controller": "button",
+            "pages": [
+              "down",
+              "selectedOver"
+            ]
+          }
+        },
+        {
+          "type": "text",
+          "name": "title",
+          "text": "%",
+          "width": 26,
+          "height": 28,
+          "align": "center",
+          "valign": "middle",
+          "fontSize": 12,
+          "bold": true,
+          "color": "#64748b"
+        }
+      ],
+      "controllers": [
+        {
+          "name": "button",
+          "pages": [
+            "up",
+            "down",
+            "over",
+            "selectedOver"
+          ],
+          "selectedIndex": 0
+        }
+      ],
+      "group": "cell_Bottom_Top"
+    },
+    {
+      "type": "group",
+      "name": "cell_Bottom_Top",
+      "x": 98,
+      "y": 194,
+      "width": 81,
+      "height": 30
+    },
+    {
+      "type": "button",
+      "name": "relBtn_Bottom_Middle",
+      "x": 226,
+      "y": 194,
+      "width": 48,
+      "height": 28,
+      "mode": "Check",
+      "elements": [
+        {
+          "type": "graph",
+          "width": 48,
+          "height": 28,
+          "fillColor": "#2b3445",
+          "lineSize": 1,
+          "lineColor": "#475569",
+          "cornerRadius": 4
+        },
+        {
+          "type": "graph",
+          "width": 48,
+          "height": 28,
+          "fillColor": "#2563eb",
+          "lineSize": 1,
+          "lineColor": "#60a5fa",
+          "cornerRadius": 4,
+          "gearDisplay": {
+            "controller": "button",
+            "pages": [
+              "down",
+              "selectedOver"
+            ]
+          }
+        },
+        {
+          "type": "text",
+          "name": "title",
+          "text": "中",
+          "width": 48,
+          "height": 28,
+          "align": "center",
+          "valign": "middle",
+          "fontSize": 12,
+          "bold": true,
+          "color": "#e2e8f0"
+        }
+      ],
+      "controllers": [
+        {
+          "name": "button",
+          "pages": [
+            "up",
+            "down",
+            "over",
+            "selectedOver"
+          ],
+          "selectedIndex": 0
+        }
+      ],
+      "group": "cell_Bottom_Middle"
+    },
+    {
+      "type": "button",
+      "name": "pctBtn_Bottom_Middle",
+      "x": 277,
+      "y": 194,
+      "width": 26,
+      "height": 28,
+      "mode": "Check",
+      "elements": [
+        {
+          "type": "graph",
+          "width": 26,
+          "height": 28,
+          "fillColor": "#1e293b",
+          "lineSize": 1,
+          "lineColor": "#334155",
+          "cornerRadius": 4
+        },
+        {
+          "type": "graph",
+          "width": 26,
+          "height": 28,
+          "fillColor": "#0284c7",
+          "lineSize": 1,
+          "lineColor": "#38bdf8",
+          "cornerRadius": 4,
+          "gearDisplay": {
+            "controller": "button",
+            "pages": [
+              "down",
+              "selectedOver"
+            ]
+          }
+        },
+        {
+          "type": "text",
+          "name": "title",
+          "text": "%",
+          "width": 26,
+          "height": 28,
+          "align": "center",
+          "valign": "middle",
+          "fontSize": 12,
+          "bold": true,
+          "color": "#64748b"
+        }
+      ],
+      "controllers": [
+        {
+          "name": "button",
+          "pages": [
+            "up",
+            "down",
+            "over",
+            "selectedOver"
+          ],
+          "selectedIndex": 0
+        }
+      ],
+      "group": "cell_Bottom_Middle"
+    },
+    {
+      "type": "group",
+      "name": "cell_Bottom_Middle",
+      "x": 226,
+      "y": 194,
+      "width": 81,
+      "height": 30
+    },
+    {
+      "type": "button",
+      "name": "relBtn_Bottom_Bottom",
+      "x": 355,
+      "y": 194,
+      "width": 48,
+      "height": 28,
+      "mode": "Check",
+      "elements": [
+        {
+          "type": "graph",
+          "width": 48,
+          "height": 28,
+          "fillColor": "#2b3445",
+          "lineSize": 1,
+          "lineColor": "#475569",
+          "cornerRadius": 4
+        },
+        {
+          "type": "graph",
+          "width": 48,
+          "height": 28,
+          "fillColor": "#2563eb",
+          "lineSize": 1,
+          "lineColor": "#60a5fa",
+          "cornerRadius": 4,
+          "gearDisplay": {
+            "controller": "button",
+            "pages": [
+              "down",
+              "selectedOver"
+            ]
+          }
+        },
+        {
+          "type": "text",
+          "name": "title",
+          "text": "底",
+          "width": 48,
+          "height": 28,
+          "align": "center",
+          "valign": "middle",
+          "fontSize": 12,
+          "bold": true,
+          "color": "#e2e8f0"
+        }
+      ],
+      "controllers": [
+        {
+          "name": "button",
+          "pages": [
+            "up",
+            "down",
+            "over",
+            "selectedOver"
+          ],
+          "selectedIndex": 0
+        }
+      ],
+      "group": "cell_Bottom_Bottom"
+    },
+    {
+      "type": "button",
+      "name": "pctBtn_Bottom_Bottom",
+      "x": 406,
+      "y": 194,
+      "width": 26,
+      "height": 28,
+      "mode": "Check",
+      "elements": [
+        {
+          "type": "graph",
+          "width": 26,
+          "height": 28,
+          "fillColor": "#1e293b",
+          "lineSize": 1,
+          "lineColor": "#334155",
+          "cornerRadius": 4
+        },
+        {
+          "type": "graph",
+          "width": 26,
+          "height": 28,
+          "fillColor": "#0284c7",
+          "lineSize": 1,
+          "lineColor": "#38bdf8",
+          "cornerRadius": 4,
+          "gearDisplay": {
+            "controller": "button",
+            "pages": [
+              "down",
+              "selectedOver"
+            ]
+          }
+        },
+        {
+          "type": "text",
+          "name": "title",
+          "text": "%",
+          "width": 26,
+          "height": 28,
+          "align": "center",
+          "valign": "middle",
+          "fontSize": 12,
+          "bold": true,
+          "color": "#64748b"
+        }
+      ],
+      "controllers": [
+        {
+          "name": "button",
+          "pages": [
+            "up",
+            "down",
+            "over",
+            "selectedOver"
+          ],
+          "selectedIndex": 0
+        }
+      ],
+      "group": "cell_Bottom_Bottom"
+    },
+    {
+      "type": "group",
+      "name": "cell_Bottom_Bottom",
+      "x": 355,
+      "y": 194,
+      "width": 81,
+      "height": 30
+    },
+    {
+      "type": "text",
+      "x": 15,
+      "y": 240,
+      "width": 72,
+      "text": "左延展 ->",
+      "align": "right",
+      "fontSize": 13,
+      "bold": true,
+      "color": "#34d399"
+    },
+    {
+      "type": "button",
+      "name": "relBtn_LeftExt_Left",
+      "x": 98,
+      "y": 234,
+      "width": 48,
+      "height": 28,
+      "mode": "Check",
+      "elements": [
+        {
+          "type": "graph",
+          "width": 48,
+          "height": 28,
+          "fillColor": "#2b3445",
+          "lineSize": 1,
+          "lineColor": "#475569",
+          "cornerRadius": 4
+        },
+        {
+          "type": "graph",
+          "width": 48,
+          "height": 28,
+          "fillColor": "#2563eb",
+          "lineSize": 1,
+          "lineColor": "#60a5fa",
+          "cornerRadius": 4,
+          "gearDisplay": {
+            "controller": "button",
+            "pages": [
+              "down",
+              "selectedOver"
+            ]
+          }
+        },
+        {
+          "type": "text",
+          "name": "title",
+          "text": "左",
+          "width": 48,
+          "height": 28,
+          "align": "center",
+          "valign": "middle",
+          "fontSize": 12,
+          "bold": true,
+          "color": "#e2e8f0"
+        }
+      ],
+      "controllers": [
+        {
+          "name": "button",
+          "pages": [
+            "up",
+            "down",
+            "over",
+            "selectedOver"
+          ],
+          "selectedIndex": 0
+        }
+      ],
+      "group": "cell_LeftExt_Left"
+    },
+    {
+      "type": "button",
+      "name": "pctBtn_LeftExt_Left",
+      "x": 149,
+      "y": 234,
+      "width": 26,
+      "height": 28,
+      "mode": "Check",
+      "elements": [
+        {
+          "type": "graph",
+          "width": 26,
+          "height": 28,
+          "fillColor": "#1e293b",
+          "lineSize": 1,
+          "lineColor": "#334155",
+          "cornerRadius": 4
+        },
+        {
+          "type": "graph",
+          "width": 26,
+          "height": 28,
+          "fillColor": "#0284c7",
+          "lineSize": 1,
+          "lineColor": "#38bdf8",
+          "cornerRadius": 4,
+          "gearDisplay": {
+            "controller": "button",
+            "pages": [
+              "down",
+              "selectedOver"
+            ]
+          }
+        },
+        {
+          "type": "text",
+          "name": "title",
+          "text": "%",
+          "width": 26,
+          "height": 28,
+          "align": "center",
+          "valign": "middle",
+          "fontSize": 12,
+          "bold": true,
+          "color": "#64748b"
+        }
+      ],
+      "controllers": [
+        {
+          "name": "button",
+          "pages": [
+            "up",
+            "down",
+            "over",
+            "selectedOver"
+          ],
+          "selectedIndex": 0
+        }
+      ],
+      "group": "cell_LeftExt_Left"
+    },
+    {
+      "type": "group",
+      "name": "cell_LeftExt_Left",
+      "x": 98,
+      "y": 234,
+      "width": 81,
+      "height": 30
+    },
+    {
+      "type": "button",
+      "name": "relBtn_LeftExt_Right",
+      "x": 355,
+      "y": 234,
+      "width": 48,
+      "height": 28,
+      "mode": "Check",
+      "elements": [
+        {
+          "type": "graph",
+          "width": 48,
+          "height": 28,
+          "fillColor": "#2b3445",
+          "lineSize": 1,
+          "lineColor": "#475569",
+          "cornerRadius": 4
+        },
+        {
+          "type": "graph",
+          "width": 48,
+          "height": 28,
+          "fillColor": "#2563eb",
+          "lineSize": 1,
+          "lineColor": "#60a5fa",
+          "cornerRadius": 4,
+          "gearDisplay": {
+            "controller": "button",
+            "pages": [
+              "down",
+              "selectedOver"
+            ]
+          }
+        },
+        {
+          "type": "text",
+          "name": "title",
+          "text": "右",
+          "width": 48,
+          "height": 28,
+          "align": "center",
+          "valign": "middle",
+          "fontSize": 12,
+          "bold": true,
+          "color": "#e2e8f0"
+        }
+      ],
+      "controllers": [
+        {
+          "name": "button",
+          "pages": [
+            "up",
+            "down",
+            "over",
+            "selectedOver"
+          ],
+          "selectedIndex": 0
+        }
+      ],
+      "group": "cell_LeftExt_Right"
+    },
+    {
+      "type": "button",
+      "name": "pctBtn_LeftExt_Right",
+      "x": 406,
+      "y": 234,
+      "width": 26,
+      "height": 28,
+      "mode": "Check",
+      "elements": [
+        {
+          "type": "graph",
+          "width": 26,
+          "height": 28,
+          "fillColor": "#1e293b",
+          "lineSize": 1,
+          "lineColor": "#334155",
+          "cornerRadius": 4
+        },
+        {
+          "type": "graph",
+          "width": 26,
+          "height": 28,
+          "fillColor": "#0284c7",
+          "lineSize": 1,
+          "lineColor": "#38bdf8",
+          "cornerRadius": 4,
+          "gearDisplay": {
+            "controller": "button",
+            "pages": [
+              "down",
+              "selectedOver"
+            ]
+          }
+        },
+        {
+          "type": "text",
+          "name": "title",
+          "text": "%",
+          "width": 26,
+          "height": 28,
+          "align": "center",
+          "valign": "middle",
+          "fontSize": 12,
+          "bold": true,
+          "color": "#64748b"
+        }
+      ],
+      "controllers": [
+        {
+          "name": "button",
+          "pages": [
+            "up",
+            "down",
+            "over",
+            "selectedOver"
+          ],
+          "selectedIndex": 0
+        }
+      ],
+      "group": "cell_LeftExt_Right"
+    },
+    {
+      "type": "group",
+      "name": "cell_LeftExt_Right",
+      "x": 355,
+      "y": 234,
+      "width": 81,
+      "height": 30
+    },
+    {
+      "type": "text",
+      "x": 15,
+      "y": 276,
+      "width": 72,
+      "text": "右延展 ->",
+      "align": "right",
+      "fontSize": 13,
+      "bold": true,
+      "color": "#34d399"
+    },
+    {
+      "type": "button",
+      "name": "relBtn_RightExt_Left",
+      "x": 98,
+      "y": 270,
+      "width": 48,
+      "height": 28,
+      "mode": "Check",
+      "elements": [
+        {
+          "type": "graph",
+          "width": 48,
+          "height": 28,
+          "fillColor": "#2b3445",
+          "lineSize": 1,
+          "lineColor": "#475569",
+          "cornerRadius": 4
+        },
+        {
+          "type": "graph",
+          "width": 48,
+          "height": 28,
+          "fillColor": "#2563eb",
+          "lineSize": 1,
+          "lineColor": "#60a5fa",
+          "cornerRadius": 4,
+          "gearDisplay": {
+            "controller": "button",
+            "pages": [
+              "down",
+              "selectedOver"
+            ]
+          }
+        },
+        {
+          "type": "text",
+          "name": "title",
+          "text": "左",
+          "width": 48,
+          "height": 28,
+          "align": "center",
+          "valign": "middle",
+          "fontSize": 12,
+          "bold": true,
+          "color": "#e2e8f0"
+        }
+      ],
+      "controllers": [
+        {
+          "name": "button",
+          "pages": [
+            "up",
+            "down",
+            "over",
+            "selectedOver"
+          ],
+          "selectedIndex": 0
+        }
+      ],
+      "group": "cell_RightExt_Left"
+    },
+    {
+      "type": "button",
+      "name": "pctBtn_RightExt_Left",
+      "x": 149,
+      "y": 270,
+      "width": 26,
+      "height": 28,
+      "mode": "Check",
+      "elements": [
+        {
+          "type": "graph",
+          "width": 26,
+          "height": 28,
+          "fillColor": "#1e293b",
+          "lineSize": 1,
+          "lineColor": "#334155",
+          "cornerRadius": 4
+        },
+        {
+          "type": "graph",
+          "width": 26,
+          "height": 28,
+          "fillColor": "#0284c7",
+          "lineSize": 1,
+          "lineColor": "#38bdf8",
+          "cornerRadius": 4,
+          "gearDisplay": {
+            "controller": "button",
+            "pages": [
+              "down",
+              "selectedOver"
+            ]
+          }
+        },
+        {
+          "type": "text",
+          "name": "title",
+          "text": "%",
+          "width": 26,
+          "height": 28,
+          "align": "center",
+          "valign": "middle",
+          "fontSize": 12,
+          "bold": true,
+          "color": "#64748b"
+        }
+      ],
+      "controllers": [
+        {
+          "name": "button",
+          "pages": [
+            "up",
+            "down",
+            "over",
+            "selectedOver"
+          ],
+          "selectedIndex": 0
+        }
+      ],
+      "group": "cell_RightExt_Left"
+    },
+    {
+      "type": "group",
+      "name": "cell_RightExt_Left",
+      "x": 98,
+      "y": 270,
+      "width": 81,
+      "height": 30
+    },
+    {
+      "type": "button",
+      "name": "relBtn_RightExt_Right",
+      "x": 355,
+      "y": 270,
+      "width": 48,
+      "height": 28,
+      "mode": "Check",
+      "elements": [
+        {
+          "type": "graph",
+          "width": 48,
+          "height": 28,
+          "fillColor": "#2b3445",
+          "lineSize": 1,
+          "lineColor": "#475569",
+          "cornerRadius": 4
+        },
+        {
+          "type": "graph",
+          "width": 48,
+          "height": 28,
+          "fillColor": "#2563eb",
+          "lineSize": 1,
+          "lineColor": "#60a5fa",
+          "cornerRadius": 4,
+          "gearDisplay": {
+            "controller": "button",
+            "pages": [
+              "down",
+              "selectedOver"
+            ]
+          }
+        },
+        {
+          "type": "text",
+          "name": "title",
+          "text": "右",
+          "width": 48,
+          "height": 28,
+          "align": "center",
+          "valign": "middle",
+          "fontSize": 12,
+          "bold": true,
+          "color": "#e2e8f0"
+        }
+      ],
+      "controllers": [
+        {
+          "name": "button",
+          "pages": [
+            "up",
+            "down",
+            "over",
+            "selectedOver"
+          ],
+          "selectedIndex": 0
+        }
+      ],
+      "group": "cell_RightExt_Right"
+    },
+    {
+      "type": "button",
+      "name": "pctBtn_RightExt_Right",
+      "x": 406,
+      "y": 270,
+      "width": 26,
+      "height": 28,
+      "mode": "Check",
+      "elements": [
+        {
+          "type": "graph",
+          "width": 26,
+          "height": 28,
+          "fillColor": "#1e293b",
+          "lineSize": 1,
+          "lineColor": "#334155",
+          "cornerRadius": 4
+        },
+        {
+          "type": "graph",
+          "width": 26,
+          "height": 28,
+          "fillColor": "#0284c7",
+          "lineSize": 1,
+          "lineColor": "#38bdf8",
+          "cornerRadius": 4,
+          "gearDisplay": {
+            "controller": "button",
+            "pages": [
+              "down",
+              "selectedOver"
+            ]
+          }
+        },
+        {
+          "type": "text",
+          "name": "title",
+          "text": "%",
+          "width": 26,
+          "height": 28,
+          "align": "center",
+          "valign": "middle",
+          "fontSize": 12,
+          "bold": true,
+          "color": "#64748b"
+        }
+      ],
+      "controllers": [
+        {
+          "name": "button",
+          "pages": [
+            "up",
+            "down",
+            "over",
+            "selectedOver"
+          ],
+          "selectedIndex": 0
+        }
+      ],
+      "group": "cell_RightExt_Right"
+    },
+    {
+      "type": "group",
+      "name": "cell_RightExt_Right",
+      "x": 355,
+      "y": 270,
+      "width": 81,
+      "height": 30
+    },
+    {
+      "type": "text",
+      "x": 15,
+      "y": 312,
+      "width": 72,
+      "text": "顶延展 ->",
+      "align": "right",
+      "fontSize": 13,
+      "bold": true,
+      "color": "#34d399"
+    },
+    {
+      "type": "button",
+      "name": "relBtn_TopExt_Top",
+      "x": 98,
+      "y": 306,
+      "width": 48,
+      "height": 28,
+      "mode": "Check",
+      "elements": [
+        {
+          "type": "graph",
+          "width": 48,
+          "height": 28,
+          "fillColor": "#2b3445",
+          "lineSize": 1,
+          "lineColor": "#475569",
+          "cornerRadius": 4
+        },
+        {
+          "type": "graph",
+          "width": 48,
+          "height": 28,
+          "fillColor": "#2563eb",
+          "lineSize": 1,
+          "lineColor": "#60a5fa",
+          "cornerRadius": 4,
+          "gearDisplay": {
+            "controller": "button",
+            "pages": [
+              "down",
+              "selectedOver"
+            ]
+          }
+        },
+        {
+          "type": "text",
+          "name": "title",
+          "text": "顶",
+          "width": 48,
+          "height": 28,
+          "align": "center",
+          "valign": "middle",
+          "fontSize": 12,
+          "bold": true,
+          "color": "#e2e8f0"
+        }
+      ],
+      "controllers": [
+        {
+          "name": "button",
+          "pages": [
+            "up",
+            "down",
+            "over",
+            "selectedOver"
+          ],
+          "selectedIndex": 0
+        }
+      ],
+      "group": "cell_TopExt_Top"
+    },
+    {
+      "type": "button",
+      "name": "pctBtn_TopExt_Top",
+      "x": 149,
+      "y": 306,
+      "width": 26,
+      "height": 28,
+      "mode": "Check",
+      "elements": [
+        {
+          "type": "graph",
+          "width": 26,
+          "height": 28,
+          "fillColor": "#1e293b",
+          "lineSize": 1,
+          "lineColor": "#334155",
+          "cornerRadius": 4
+        },
+        {
+          "type": "graph",
+          "width": 26,
+          "height": 28,
+          "fillColor": "#0284c7",
+          "lineSize": 1,
+          "lineColor": "#38bdf8",
+          "cornerRadius": 4,
+          "gearDisplay": {
+            "controller": "button",
+            "pages": [
+              "down",
+              "selectedOver"
+            ]
+          }
+        },
+        {
+          "type": "text",
+          "name": "title",
+          "text": "%",
+          "width": 26,
+          "height": 28,
+          "align": "center",
+          "valign": "middle",
+          "fontSize": 12,
+          "bold": true,
+          "color": "#64748b"
+        }
+      ],
+      "controllers": [
+        {
+          "name": "button",
+          "pages": [
+            "up",
+            "down",
+            "over",
+            "selectedOver"
+          ],
+          "selectedIndex": 0
+        }
+      ],
+      "group": "cell_TopExt_Top"
+    },
+    {
+      "type": "group",
+      "name": "cell_TopExt_Top",
+      "x": 98,
+      "y": 306,
+      "width": 81,
+      "height": 30
+    },
+    {
+      "type": "button",
+      "name": "relBtn_TopExt_Bottom",
+      "x": 355,
+      "y": 306,
+      "width": 48,
+      "height": 28,
+      "mode": "Check",
+      "elements": [
+        {
+          "type": "graph",
+          "width": 48,
+          "height": 28,
+          "fillColor": "#2b3445",
+          "lineSize": 1,
+          "lineColor": "#475569",
+          "cornerRadius": 4
+        },
+        {
+          "type": "graph",
+          "width": 48,
+          "height": 28,
+          "fillColor": "#2563eb",
+          "lineSize": 1,
+          "lineColor": "#60a5fa",
+          "cornerRadius": 4,
+          "gearDisplay": {
+            "controller": "button",
+            "pages": [
+              "down",
+              "selectedOver"
+            ]
+          }
+        },
+        {
+          "type": "text",
+          "name": "title",
+          "text": "底",
+          "width": 48,
+          "height": 28,
+          "align": "center",
+          "valign": "middle",
+          "fontSize": 12,
+          "bold": true,
+          "color": "#e2e8f0"
+        }
+      ],
+      "controllers": [
+        {
+          "name": "button",
+          "pages": [
+            "up",
+            "down",
+            "over",
+            "selectedOver"
+          ],
+          "selectedIndex": 0
+        }
+      ],
+      "group": "cell_TopExt_Bottom"
+    },
+    {
+      "type": "button",
+      "name": "pctBtn_TopExt_Bottom",
+      "x": 406,
+      "y": 306,
+      "width": 26,
+      "height": 28,
+      "mode": "Check",
+      "elements": [
+        {
+          "type": "graph",
+          "width": 26,
+          "height": 28,
+          "fillColor": "#1e293b",
+          "lineSize": 1,
+          "lineColor": "#334155",
+          "cornerRadius": 4
+        },
+        {
+          "type": "graph",
+          "width": 26,
+          "height": 28,
+          "fillColor": "#0284c7",
+          "lineSize": 1,
+          "lineColor": "#38bdf8",
+          "cornerRadius": 4,
+          "gearDisplay": {
+            "controller": "button",
+            "pages": [
+              "down",
+              "selectedOver"
+            ]
+          }
+        },
+        {
+          "type": "text",
+          "name": "title",
+          "text": "%",
+          "width": 26,
+          "height": 28,
+          "align": "center",
+          "valign": "middle",
+          "fontSize": 12,
+          "bold": true,
+          "color": "#64748b"
+        }
+      ],
+      "controllers": [
+        {
+          "name": "button",
+          "pages": [
+            "up",
+            "down",
+            "over",
+            "selectedOver"
+          ],
+          "selectedIndex": 0
+        }
+      ],
+      "group": "cell_TopExt_Bottom"
+    },
+    {
+      "type": "group",
+      "name": "cell_TopExt_Bottom",
+      "x": 355,
+      "y": 306,
+      "width": 81,
+      "height": 30
+    },
+    {
+      "type": "text",
+      "x": 15,
+      "y": 348,
+      "width": 72,
+      "text": "底延展 ->",
+      "align": "right",
+      "fontSize": 13,
+      "bold": true,
+      "color": "#34d399"
+    },
+    {
+      "type": "button",
+      "name": "relBtn_BottomExt_Top",
+      "x": 98,
+      "y": 342,
+      "width": 48,
+      "height": 28,
+      "mode": "Check",
+      "elements": [
+        {
+          "type": "graph",
+          "width": 48,
+          "height": 28,
+          "fillColor": "#2b3445",
+          "lineSize": 1,
+          "lineColor": "#475569",
+          "cornerRadius": 4
+        },
+        {
+          "type": "graph",
+          "width": 48,
+          "height": 28,
+          "fillColor": "#2563eb",
+          "lineSize": 1,
+          "lineColor": "#60a5fa",
+          "cornerRadius": 4,
+          "gearDisplay": {
+            "controller": "button",
+            "pages": [
+              "down",
+              "selectedOver"
+            ]
+          }
+        },
+        {
+          "type": "text",
+          "name": "title",
+          "text": "顶",
+          "width": 48,
+          "height": 28,
+          "align": "center",
+          "valign": "middle",
+          "fontSize": 12,
+          "bold": true,
+          "color": "#e2e8f0"
+        }
+      ],
+      "controllers": [
+        {
+          "name": "button",
+          "pages": [
+            "up",
+            "down",
+            "over",
+            "selectedOver"
+          ],
+          "selectedIndex": 0
+        }
+      ],
+      "group": "cell_BottomExt_Top"
+    },
+    {
+      "type": "button",
+      "name": "pctBtn_BottomExt_Top",
+      "x": 149,
+      "y": 342,
+      "width": 26,
+      "height": 28,
+      "mode": "Check",
+      "elements": [
+        {
+          "type": "graph",
+          "width": 26,
+          "height": 28,
+          "fillColor": "#1e293b",
+          "lineSize": 1,
+          "lineColor": "#334155",
+          "cornerRadius": 4
+        },
+        {
+          "type": "graph",
+          "width": 26,
+          "height": 28,
+          "fillColor": "#0284c7",
+          "lineSize": 1,
+          "lineColor": "#38bdf8",
+          "cornerRadius": 4,
+          "gearDisplay": {
+            "controller": "button",
+            "pages": [
+              "down",
+              "selectedOver"
+            ]
+          }
+        },
+        {
+          "type": "text",
+          "name": "title",
+          "text": "%",
+          "width": 26,
+          "height": 28,
+          "align": "center",
+          "valign": "middle",
+          "fontSize": 12,
+          "bold": true,
+          "color": "#64748b"
+        }
+      ],
+      "controllers": [
+        {
+          "name": "button",
+          "pages": [
+            "up",
+            "down",
+            "over",
+            "selectedOver"
+          ],
+          "selectedIndex": 0
+        }
+      ],
+      "group": "cell_BottomExt_Top"
+    },
+    {
+      "type": "group",
+      "name": "cell_BottomExt_Top",
+      "x": 98,
+      "y": 342,
+      "width": 81,
+      "height": 30
+    },
+    {
+      "type": "button",
+      "name": "relBtn_BottomExt_Bottom",
+      "x": 355,
+      "y": 342,
+      "width": 48,
+      "height": 28,
+      "mode": "Check",
+      "elements": [
+        {
+          "type": "graph",
+          "width": 48,
+          "height": 28,
+          "fillColor": "#2b3445",
+          "lineSize": 1,
+          "lineColor": "#475569",
+          "cornerRadius": 4
+        },
+        {
+          "type": "graph",
+          "width": 48,
+          "height": 28,
+          "fillColor": "#2563eb",
+          "lineSize": 1,
+          "lineColor": "#60a5fa",
+          "cornerRadius": 4,
+          "gearDisplay": {
+            "controller": "button",
+            "pages": [
+              "down",
+              "selectedOver"
+            ]
+          }
+        },
+        {
+          "type": "text",
+          "name": "title",
+          "text": "底",
+          "width": 48,
+          "height": 28,
+          "align": "center",
+          "valign": "middle",
+          "fontSize": 12,
+          "bold": true,
+          "color": "#e2e8f0"
+        }
+      ],
+      "controllers": [
+        {
+          "name": "button",
+          "pages": [
+            "up",
+            "down",
+            "over",
+            "selectedOver"
+          ],
+          "selectedIndex": 0
+        }
+      ],
+      "group": "cell_BottomExt_Bottom"
+    },
+    {
+      "type": "button",
+      "name": "pctBtn_BottomExt_Bottom",
+      "x": 406,
+      "y": 342,
+      "width": 26,
+      "height": 28,
+      "mode": "Check",
+      "elements": [
+        {
+          "type": "graph",
+          "width": 26,
+          "height": 28,
+          "fillColor": "#1e293b",
+          "lineSize": 1,
+          "lineColor": "#334155",
+          "cornerRadius": 4
+        },
+        {
+          "type": "graph",
+          "width": 26,
+          "height": 28,
+          "fillColor": "#0284c7",
+          "lineSize": 1,
+          "lineColor": "#38bdf8",
+          "cornerRadius": 4,
+          "gearDisplay": {
+            "controller": "button",
+            "pages": [
+              "down",
+              "selectedOver"
+            ]
+          }
+        },
+        {
+          "type": "text",
+          "name": "title",
+          "text": "%",
+          "width": 26,
+          "height": 28,
+          "align": "center",
+          "valign": "middle",
+          "fontSize": 12,
+          "bold": true,
+          "color": "#64748b"
+        }
+      ],
+      "controllers": [
+        {
+          "name": "button",
+          "pages": [
+            "up",
+            "down",
+            "over",
+            "selectedOver"
+          ],
+          "selectedIndex": 0
+        }
+      ],
+      "group": "cell_BottomExt_Bottom"
+    },
+    {
+      "type": "group",
+      "name": "cell_BottomExt_Bottom",
+      "x": 355,
+      "y": 342,
+      "width": 81,
+      "height": 30
+    }
+  ]
+}

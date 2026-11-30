@@ -2607,24 +2607,147 @@
           "description": "颜色滤镜值"
         },
         "flip": {
-          "type": "number",
-          "description": "翻转模式 (0-None, 1-Horizontal, 2-Vertical, 3-Both)"
+          "anyOf": [
+            {
+              "type": "number",
+              "const": 0
+            },
+            {
+              "type": "number",
+              "const": 1
+            },
+            {
+              "type": "number",
+              "const": 2
+            },
+            {
+              "type": "number",
+              "const": 3
+            },
+            {
+              "type": "string",
+              "const": "none"
+            },
+            {
+              "type": "string",
+              "const": "horizontal"
+            },
+            {
+              "type": "string",
+              "const": "vertical"
+            },
+            {
+              "type": "string",
+              "const": "both"
+            }
+          ],
+          "description": "翻转模式 (0/\"none\": 不翻转, 1/\"horizontal\": 水平镜像, 2/\"vertical\": 垂直镜像, 3/\"both\": 双向镜像)"
         },
         "fillMethod": {
-          "type": "number",
-          "description": "填充模式 (0-None, 1-Horizontal, 2-Vertical, 3-Radial90, 4-Radial180, 5-Radial360)"
+          "anyOf": [
+            {
+              "type": "number",
+              "const": 0
+            },
+            {
+              "type": "number",
+              "const": 1
+            },
+            {
+              "type": "number",
+              "const": 2
+            },
+            {
+              "type": "number",
+              "const": 3
+            },
+            {
+              "type": "number",
+              "const": 4
+            },
+            {
+              "type": "number",
+              "const": 5
+            },
+            {
+              "type": "string",
+              "const": "none"
+            },
+            {
+              "type": "string",
+              "const": "horizontal"
+            },
+            {
+              "type": "string",
+              "const": "vertical"
+            },
+            {
+              "type": "string",
+              "const": "radial90"
+            },
+            {
+              "type": "string",
+              "const": "radial180"
+            },
+            {
+              "type": "string",
+              "const": "radial360"
+            }
+          ],
+          "description": "裁剪填充模式 (0/\"none\", 1/\"horizontal\", 2/\"vertical\", 3/\"radial90\", 4/\"radial180\", 5/\"radial360\")"
         },
         "fillOrigin": {
           "type": "number",
-          "description": "填充起点 (0-Top, 1-Bottom, 2-Left, 3-Right)"
+          "enum": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "description": "裁剪填充起点 (0: Top/TopLeft, 1: Bottom/BottomLeft, 2: Left/TopRight, 3: Right/BottomRight)"
         },
         "fillClockwise": {
           "type": "boolean",
-          "description": "环形填充时是否顺时针方向"
+          "description": "扇形裁剪填充时是否顺时针方向"
         },
         "fillAmount": {
           "type": "number",
-          "description": "当前填充进度比例 (0 ~ 1)"
+          "description": "当前裁剪填充进度比例 (0 ~ 1)"
+        },
+        "scale9Grid": {
+          "anyOf": [
+            {
+              "type": "array",
+              "items": [
+                {
+                  "type": "number"
+                },
+                {
+                  "type": "number"
+                },
+                {
+                  "type": "number"
+                },
+                {
+                  "type": "number"
+                }
+              ],
+              "minItems": 4,
+              "maxItems": 4
+            },
+            {
+              "type": "string"
+            }
+          ],
+          "description": "九宫格中心可拉伸区域，对齐 FGUI PackageItem.scale9Grid 语义：[x, y, width, height] 或 \"x,y,width,height\""
+        },
+        "scaleByTile": {
+          "type": "boolean",
+          "description": "是否开启整图纹理平铺 (fgui.Image.scaleByTile)"
+        },
+        "tileGridIndice": {
+          "type": "number",
+          "description": "九宫格局部区块平铺掩码 (fgui.Image.tileGridIndice，非 0 时将边/心由拉伸切换为平铺)"
         }
       },
       "required": [

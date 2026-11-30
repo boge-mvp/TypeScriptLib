@@ -1,0 +1,29 @@
+{
+  "type": "panel",
+  "name": "loaderNoBorderItem",
+  "width": 160,
+  "height": 96,
+  "overflow": "hidden",
+  "background": {
+    "type": "graph",
+    "shape": "rect",
+    "fillColor": "#090d16",
+    "lineSize": 1,
+    "lineColor": "#38bdf8",
+    "cornerRadius": 8
+  },
+  "elements": [
+    {
+      "type": "icon",
+      "name": "innerLoader",
+      "x": 0,
+      "y": 0,
+      "width": 160,
+      "height": 96,
+      "url": "res/symbols/item_1.png",
+      "fill": "scaleNoBorder",
+      "align": "center",
+      "valign": "middle"
+    }
+  ]
+}

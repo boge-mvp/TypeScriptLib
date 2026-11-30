@@ -1,46 +1,84 @@
 import GComponent = fgui.GComponent;
 import GTextField = fgui.GTextField;
-import GImage = fgui.GImage;
 import GLoader = fgui.GLoader;
 import GButton = fgui.GButton;
 
 /**
- * 2. 图标与图片裁剪交互控制器
+ * 3. 装载器与填充对齐工作台交互控制器 (fgui.GLoader Full Spec)
  */
 export class LoaderImageView extends GComponent {
 
-    private _fillStep: number = 0.65;
     private _iconIdx: number = 1;
 
     protected override onConstruct(): void {
         super.onConstruct();
 
-        const iconScale = this.getChild("iconScale") as Nullable<GLoader>;
-        const loaderStatus = this.getChild("loaderStatusText") as Nullable<GTextField>;
-        (this.getChild("btnSwapIcon") as Nullable<GButton>)?.onClick(this, () => {
+        const loaderNames = ["loaderNone", "loaderScale", "loaderScaleFree", "loaderMatchH", "loaderMatchW", "loaderTintSample"];
+        const loaders: GLoader[] = [];
+        for (let i = 0; i < loaderNames.length; i++) {
+            const node = this.getChild(loaderNames[i]);
+            if (node instanceof GLoader) {
+                loaders.push(node);
+            }
+        }
+
+        const noBorderWrap = this.getChild("noBorderClipBox") as Nullable<GComponent>;
+        const noBorderLoader = noBorderWrap ? (noBorderWrap.getChild("innerLoader") as Nullable<GLoader>) : null;
+        if (noBorderLoader) {
+            loaders.push(noBorderLoader);
+        }
+
+        const shrinkLoader = this.getChild("loaderShrinkTest") as Nullable<GLoader>;
+        const btnToggleShrink = this.getChild("btnToggleShrink") as Nullable<GButton>;
+        const loaderStatus = this.getChild("txtLoaderStatus") as Nullable<GTextField>;
+
+        const syncStatus = (): void => {
+            if (!loaderStatus) return;
+            const shrinkOn = btnToggleShrink ? btnToggleShrink.selected : true;
+            loaderStatus.text = `当前资源: item_${this._iconIdx}.png\nshrinkOnly: ${shrinkOn} (${shrinkOn ? "小图保持原始锐利不放大" : "强制等比放大至铺满容器"})`;
+        };
+
+        const btnSwap = this.getChild("btnSwapIcon") as Nullable<GButton>;
+        btnSwap?.onClick(this, () => {
             this._iconIdx = (this._iconIdx % 8) + 1;
             const url = `res/symbols/item_${this._iconIdx}.png`;
-            if (iconScale) iconScale.url = url;
-            if (loaderStatus) loaderStatus.text = `当前图集：item_${this._iconIdx}.png`;
+            for (let i = 0; i < loaders.length; i++) {
+                loaders[i].url = url;
+            }
+            syncStatus();
         });
 
-        const imgRadial = this.getChild("imgRadial") as Nullable<GImage>;
-        const imgHorz = this.getChild("imgHorz") as Nullable<GImage>;
-        const imgVert = this.getChild("imgVert") as Nullable<GImage>;
-        const lblRadial = this.getChild("lblRadial") as Nullable<GTextField>;
-        const lblHorz = this.getChild("lblHorz") as Nullable<GTextField>;
-        const lblVert = this.getChild("lblVert") as Nullable<GTextField>;
-        const imgStatus = this.getChild("imgStatusText") as Nullable<GTextField>;
-
-        (this.getChild("btnAnimateFill") as Nullable<GButton>)?.onClick(this, () => {
-            this._fillStep = this._fillStep >= 0.95 ? 0.25 : Number((this._fillStep + 0.2).toFixed(2));
-            if (imgRadial) imgRadial.fillAmount = this._fillStep;
-            if (imgHorz) imgHorz.fillAmount = this._fillStep;
-            if (imgVert) imgVert.fillAmount = this._fillStep;
-            if (lblRadial) lblRadial.text = `Radial360 (${this._fillStep})`;
-            if (lblHorz) lblHorz.text = `Horizontal (${this._fillStep})`;
-            if (lblVert) lblVert.text = `Vertical (${this._fillStep})`;
-            if (imgStatus) imgStatus.text = `当前裁剪进度：${Math.round(this._fillStep * 100)}%`;
+        btnToggleShrink?.on(fgui.Events.STATE_CHANGED, this, () => {
+            if (shrinkLoader) {
+                shrinkLoader.shrinkOnly = btnToggleShrink.selected;
+            }
+            syncStatus();
         });
+
+        // 3.2 9 宫方位对齐矩阵联动
+        const alignCtrl = this.getController("alignCtrl");
+        const alignLoader = this.getChild("loaderAlignTarget") as Nullable<GLoader>;
+        const alignReadout = this.getChild("txtAlignCurrent") as Nullable<GTextField>;
+        const hMap: ReadonlyArray<string> = ["left", "center", "right"];
+        const vMap: ReadonlyArray<string> = ["top", "middle", "bottom"];
+
+        const syncAlignment = (): void => {
+            if (!alignCtrl || !alignLoader) return;
+            const idx = alignCtrl.selectedIndex;
+            const h = hMap[idx % 3] ?? "center";
+            const v = vMap[Math.floor(idx / 3)] ?? "middle";
+            alignLoader.align = h;
+            alignLoader.verticalAlign = v;
+            if (alignReadout) {
+                alignReadout.text = `当前对齐: align="${h}" | valign="${v}"`;
+            }
+        };
+
+        if (alignCtrl) {
+            alignCtrl.selectedIndex = 4;
+            alignCtrl.on(fgui.Events.STATE_CHANGED, this, syncAlignment);
+            syncAlignment();
+        }
+        syncStatus();
     }
 }
