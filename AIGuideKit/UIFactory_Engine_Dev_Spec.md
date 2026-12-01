@@ -35,7 +35,8 @@
 [Phase 6: 终态提交]   ─── finalizePanel(panelNode)
                      解除 panelNode["_buildingDisplayList"] = false;
                      执行 panelNode.applyAllControllers() 激活齿轮初始状态；
-                     调用 panelNode["buildNativeDisplayList"]() 提交底层 WebGL 渲染树。
+                     调用 panelNode["buildNativeDisplayList"]() 提交底层 WebGL 渲染树；
+                     触发 panelNode["onConstruct"]() 并在其后调用 UIFactory.onNodeConstructed?.(panelNode) 完成 @ClickOn / @EventOn 等框架级事件绑定（非复合叶子节点在 createElement 末尾触发 UIFactory.onNodeConstructed?.(node)）。
 ========================================================================================
 ```
 

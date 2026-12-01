@@ -209,8 +209,11 @@ declare type ComponentData = {
      */
     order?: number
     /**
-     * 创建UI的路径。
-     * //package/name
+     * 创建 UI 的资源路径或注册标识（同时接入 FGUI 与 UIFactory 双框架）：
+     * - FGUI 资源：传入 `"ui://..."` 或 `"//package/name"`
+     * - UIFactory 资源：传入布局路径（如 `"res/layout/mainView.json"`）或注册配置名（如 `"MainView"`）
+     *
+     * **【强制前置要求】使用 `createUi` 时，必须保证该类所使用的 UI 资源在执行 `runApplication()` 前已经加载/注册完成，否则将直接抛出 Error 报错！**
      */
     createUi?: string
     /**
@@ -255,7 +258,8 @@ declare type EventData = {
      */
     eventName: string
     /**
-     * this.getChild(childName)
+     * 目标子节点/控制器名称或点号分隔的嵌套路径（如 `"btnStart"`、`"tabCtrl"`、`"header.closeBtn"` 或 `"slideCard.pageCtrl"`），
+     * 解析时优先 `getChild` / `getController`，包含 `"."` 时回退 `getChildByPath` 及嵌套容器 `getController`
      */
     childName?: string
     /**

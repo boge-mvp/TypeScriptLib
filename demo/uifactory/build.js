@@ -30,6 +30,7 @@ async function buildUIFactory() {
         {src: path.join(__dirname, "../../template/laya.debugtool.js"), dest: path.join(libsDir, "laya.debugtool.js")},
         {src: path.join(__dirname, "../../template/fairygui.js"), dest: path.join(libsDir, "fairygui.js")},
         {src: path.join(__dirname, "../../template/zlib/rawinflate.min.js"), dest: path.join(libsDir, "rawinflate.js")},
+        {src: path.join(__dirname, "../../template/reflect.min.js"), dest: path.join(libsDir, "reflect.min.js")},
         {src: path.join(__dirname, "../../TSCore/bin/tsCore.js"), dest: path.join(libsDir, "tsCore.js")},
         {src: path.join(__dirname, "../../GameLib/bin/gameLib.js"), dest: path.join(libsDir, "gameLib.js")},
     ]
@@ -115,6 +116,7 @@ async function buildUIFactory() {
     <script src="libs/laya.debugtool.js"></script>
     <script src="libs/rawinflate.js"></script>
     <script src="libs/fairygui.js"></script>
+    <script src="libs/reflect.min.js"></script>
     <script src="libs/tsCore.js"></script>
     <script src="libs/gameLib.js"></script>
 

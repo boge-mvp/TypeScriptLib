@@ -8,6 +8,7 @@ import IViewConfig = tsCore.IViewConfig;
  * - 支持手拖目标图片右边缘 / 下边缘 / 右下角手柄及本体自由调整宽高
  * - 支持通过 scale9ModeCtrl 控制器切换「开启九宫格 / 隐藏九宫格(直接拉伸)」及「边心平铺 tileGridIndice」与一键重置
  */
+@UIBindView("res/layout/imageScale9Sandbox.json")
 export class Scale9SandboxView extends fgui.GComponent {
     private static readonly TEX_SIZE: number = 96;
     private static readonly SRC_ORIGIN_X: number = 56;
@@ -24,6 +25,51 @@ export class Scale9SandboxView extends fgui.GComponent {
     private static readonly DEFAULT_W: number = 224;
     private static readonly DEFAULT_H: number = 136;
 
+    @Fgui("btnToggle9Grid")
+    private btnToggle9Grid!: fgui.GButton;
+    @Fgui("btnToggleTileIndice")
+    private btnToggleTileIndice!: fgui.GButton;
+    @Fgui("scale9ModeCtrl")
+    private scale9ModeCtrl!: fgui.Controller;
+
+    @Fgui("splitRuleLeft")
+    private splitRuleLeft!: fgui.GObject;
+    @Fgui("splitRuleRight")
+    private splitRuleRight!: fgui.GObject;
+    @Fgui("splitRuleTop")
+    private splitRuleTop!: fgui.GObject;
+    @Fgui("splitRuleBottom")
+    private splitRuleBottom!: fgui.GObject;
+
+    @Fgui("splitLineLeft")
+    private splitLineLeft!: fgui.GObject;
+    @Fgui("splitLineRight")
+    private splitLineRight!: fgui.GObject;
+    @Fgui("splitLineTop")
+    private splitLineTop!: fgui.GObject;
+    @Fgui("splitLineBottom")
+    private splitLineBottom!: fgui.GObject;
+    @Fgui("txtSplitMargins")
+    private txtSplitMargins!: fgui.GTextField;
+
+    @Fgui("targetOutline")
+    private targetOutline!: fgui.GObject;
+    @Fgui("resizeHandleE")
+    private resizeHandleE!: fgui.GObject;
+    @Fgui("resizeHandleS")
+    private resizeHandleS!: fgui.GObject;
+    @Fgui("resizeHandleSE")
+    private resizeHandleSE!: fgui.GObject;
+    @Fgui("txtTargetSizeBadge")
+    private txtTargetSizeBadge!: fgui.GTextField;
+    @Fgui("txtScale9Telemetry")
+    private txtScale9Telemetry!: fgui.GTextField;
+
+    @Fgui("imgAutoNativeSize")
+    private imgAutoNativeSize!: fgui.GImage;
+    @Fgui("txtAutoSizeInfo")
+    private txtAutoSizeInfo!: fgui.GTextField;
+
     private _left: number = Scale9SandboxView.DEFAULT_MARGIN;
     private _right: number = Scale9SandboxView.DEFAULT_MARGIN;
     private _top: number = Scale9SandboxView.DEFAULT_MARGIN;
@@ -39,33 +85,19 @@ export class Scale9SandboxView extends fgui.GComponent {
 
     private _targetImg: Nullable<fgui.GImage> = null;
 
-    protected onConstruct(): void {
+    protected override onConstruct(): void {
+        super.onConstruct();
         this._targetImg = this.getChild("sandboxTargetImg") as fgui.GImage;
 
-        this.bindSplitHandle("splitLineLeft", "L", "ew-resize");
-        this.bindSplitHandle("splitLineRight", "R", "ew-resize");
-        this.bindSplitHandle("splitLineTop", "T", "ns-resize");
-        this.bindSplitHandle("splitLineBottom", "B", "ns-resize");
+        this.bindSplitHandle(this.splitLineLeft, "L", "ew-resize");
+        this.bindSplitHandle(this.splitLineRight, "R", "ew-resize");
+        this.bindSplitHandle(this.splitLineTop, "T", "ns-resize");
+        this.bindSplitHandle(this.splitLineBottom, "B", "ns-resize");
 
-        this.bindResizeHandle("resizeHandleE", "E", "ew-resize");
-        this.bindResizeHandle("resizeHandleS", "S", "ns-resize");
-        this.bindResizeHandle("resizeHandleSE", "SE", "nwse-resize");
+        this.bindResizeHandle(this.resizeHandleE, "E", "ew-resize");
+        this.bindResizeHandle(this.resizeHandleS, "S", "ns-resize");
+        this.bindResizeHandle(this.resizeHandleSE, "SE", "nwse-resize");
         this.bindTargetBodyDrag();
-
-        const btn9Grid = this.getChild("btnToggle9Grid") as fgui.GButton;
-        if (btn9Grid) {
-            btn9Grid.on(fgui.Events.STATE_CHANGED, this, this.onToggle9GridChanged);
-        }
-
-        const btnTile = this.getChild("btnToggleTileIndice") as fgui.GButton;
-        if (btnTile) {
-            btnTile.on(fgui.Events.STATE_CHANGED, this, this.onToggleTileChanged);
-        }
-
-        const btnReset = this.getChild("btnResetScale9") as fgui.GButton;
-        if (btnReset) {
-            btnReset.onClick(this, this.onResetClick);
-        }
 
         this.syncSplitVisuals();
         this.syncResizeHandles();
@@ -73,8 +105,7 @@ export class Scale9SandboxView extends fgui.GComponent {
         this.syncAutoSizeInfo();
     }
 
-    private bindSplitHandle(name: string, kind: "L" | "R" | "T" | "B", cursor: string): void {
-        const handle = this.getChild(name);
+    private bindSplitHandle(handle: Nullable<fgui.GObject>, kind: "L" | "R" | "T" | "B", cursor: string): void {
         if (!handle) return;
         const sp = handle.displayObject;
         sp.on(Laya.Event.MOUSE_OVER, this, () => {
@@ -91,8 +122,7 @@ export class Scale9SandboxView extends fgui.GComponent {
         });
     }
 
-    private bindResizeHandle(name: string, kind: "E" | "S" | "SE", cursor: string): void {
-        const handle = this.getChild(name);
+    private bindResizeHandle(handle: Nullable<fgui.GObject>, kind: "E" | "S" | "SE", cursor: string): void {
         if (!handle) return;
         const sp = handle.displayObject;
         sp.on(Laya.Event.MOUSE_OVER, this, () => {
@@ -199,22 +229,23 @@ export class Scale9SandboxView extends fgui.GComponent {
         this.detachStageDragListeners();
     }
 
-    private onToggle9GridChanged(): void {
-        const btn9Grid = this.getChild("btnToggle9Grid") as fgui.GButton;
-        const modeCtrl = this.getController("scale9ModeCtrl");
-        if (modeCtrl && btn9Grid) {
-            modeCtrl.selectedPage = btn9Grid.selected ? "on" : "off";
+    @EventOn(fgui.Events.STATE_CHANGED, "btnToggle9Grid")
+    protected onToggle9GridChanged(): void {
+        if (this.scale9ModeCtrl && this.btnToggle9Grid) {
+            this.scale9ModeCtrl.selectedPage = this.btnToggle9Grid.selected ? "on" : "off";
         }
         this.rebuildTargetFromConfig();
         this.syncTelemetry();
     }
 
-    private onToggleTileChanged(): void {
+    @EventOn(fgui.Events.STATE_CHANGED, "btnToggleTileIndice")
+    protected onToggleTileChanged(): void {
         this.rebuildTargetFromConfig();
         this.syncTelemetry();
     }
 
-    private onResetClick(): void {
+    @ClickOn("btnResetScale9")
+    protected onResetClick(): void {
         this._left = Scale9SandboxView.DEFAULT_MARGIN;
         this._right = Scale9SandboxView.DEFAULT_MARGIN;
         this._top = Scale9SandboxView.DEFAULT_MARGIN;
@@ -222,14 +253,9 @@ export class Scale9SandboxView extends fgui.GComponent {
         this._targetW = Scale9SandboxView.DEFAULT_W;
         this._targetH = Scale9SandboxView.DEFAULT_H;
 
-        const btn9Grid = this.getChild("btnToggle9Grid") as fgui.GButton;
-        if (btn9Grid) btn9Grid.selected = true;
-
-        const btnTile = this.getChild("btnToggleTileIndice") as fgui.GButton;
-        if (btnTile) btnTile.selected = false;
-
-        const modeCtrl = this.getController("scale9ModeCtrl");
-        if (modeCtrl) modeCtrl.selectedPage = "on";
+        if (this.btnToggle9Grid) this.btnToggle9Grid.selected = true;
+        if (this.btnToggleTileIndice) this.btnToggleTileIndice.selected = false;
+        if (this.scale9ModeCtrl) this.scale9ModeCtrl.selectedPage = "on";
 
         this.syncSplitVisuals();
         this.rebuildTargetFromConfig();
@@ -261,10 +287,8 @@ export class Scale9SandboxView extends fgui.GComponent {
         clonedConf.width = this._targetW;
         clonedConf.height = this._targetH;
 
-        const btn9Grid = this.getChild("btnToggle9Grid") as fgui.GButton;
-        const btnTile = this.getChild("btnToggleTileIndice") as fgui.GButton;
-        const enable9Grid = btn9Grid ? btn9Grid.selected : true;
-        const enableTile = btnTile ? btnTile.selected : false;
+        const enable9Grid = this.btnToggle9Grid ? this.btnToggle9Grid.selected : true;
+        const enableTile = this.btnToggleTileIndice ? this.btnToggleTileIndice.selected : false;
 
         if (enable9Grid) {
             const gridW = Scale9SandboxView.TEX_SIZE - this._left - this._right;
@@ -295,27 +319,18 @@ export class Scale9SandboxView extends fgui.GComponent {
         const topY = oy + this._top;
         const bottomY = oy + (tex - this._bottom);
 
-        const ruleL = this.getChild("splitRuleLeft");
-        const ruleR = this.getChild("splitRuleRight");
-        const ruleT = this.getChild("splitRuleTop");
-        const ruleB = this.getChild("splitRuleBottom");
-        if (ruleL) ruleL.x = leftX - 1;
-        if (ruleR) ruleR.x = rightX - 1;
-        if (ruleT) ruleT.y = topY - 1;
-        if (ruleB) ruleB.y = bottomY - 1;
+        if (this.splitRuleLeft) this.splitRuleLeft.x = leftX - 1;
+        if (this.splitRuleRight) this.splitRuleRight.x = rightX - 1;
+        if (this.splitRuleTop) this.splitRuleTop.y = topY - 1;
+        if (this.splitRuleBottom) this.splitRuleBottom.y = bottomY - 1;
 
-        const handleL = this.getChild("splitLineLeft");
-        const handleR = this.getChild("splitLineRight");
-        const handleT = this.getChild("splitLineTop");
-        const handleB = this.getChild("splitLineBottom");
-        if (handleL) handleL.x = leftX - 14;
-        if (handleR) handleR.x = rightX - 14;
-        if (handleT) handleT.y = topY - 14;
-        if (handleB) handleB.y = bottomY - 14;
+        if (this.splitLineLeft) this.splitLineLeft.x = leftX - 14;
+        if (this.splitLineRight) this.splitLineRight.x = rightX - 14;
+        if (this.splitLineTop) this.splitLineTop.y = topY - 14;
+        if (this.splitLineBottom) this.splitLineBottom.y = bottomY - 14;
 
-        const txtMargins = this.getChild("txtSplitMargins") as fgui.GTextField;
-        if (txtMargins) {
-            txtMargins.text = `L:${this._left} R:${this._right} T:${this._top} B:${this._bottom}`;
+        if (this.txtSplitMargins) {
+            this.txtSplitMargins.text = `L:${this._left} R:${this._right} T:${this._top} B:${this._bottom}`;
         }
     }
 
@@ -325,56 +340,46 @@ export class Scale9SandboxView extends fgui.GComponent {
         const w = this._targetW;
         const h = this._targetH;
 
-        const outline = this.getChild("targetOutline");
-        if (outline) {
-            outline.setXY(ix, iy);
-            outline.setSize(w, h);
+        if (this.targetOutline) {
+            this.targetOutline.setXY(ix, iy);
+            this.targetOutline.setSize(w, h);
         }
 
-        const handleE = this.getChild("resizeHandleE");
-        const handleS = this.getChild("resizeHandleS");
-        const handleSE = this.getChild("resizeHandleSE");
-        if (handleE) handleE.setXY(ix + w - 14, iy + Math.round(h * 0.5) - 14);
-        if (handleS) handleS.setXY(ix + Math.round(w * 0.5) - 14, iy + h - 14);
-        if (handleSE) handleSE.setXY(ix + w - 14, iy + h - 14);
+        if (this.resizeHandleE) this.resizeHandleE.setXY(ix + w - 14, iy + Math.round(h * 0.5) - 14);
+        if (this.resizeHandleS) this.resizeHandleS.setXY(ix + Math.round(w * 0.5) - 14, iy + h - 14);
+        if (this.resizeHandleSE) this.resizeHandleSE.setXY(ix + w - 14, iy + h - 14);
 
-        const txtSize = this.getChild("txtTargetSizeBadge") as fgui.GTextField;
-        if (txtSize) {
-            txtSize.text = `当前尺寸: ${w} × ${h} px (可拖放范围: ${Scale9SandboxView.MIN_TARGET_W}×${Scale9SandboxView.MIN_TARGET_H} ~ ${Scale9SandboxView.MAX_TARGET_W}×${Scale9SandboxView.MAX_TARGET_H})`;
+        if (this.txtTargetSizeBadge) {
+            this.txtTargetSizeBadge.text = `当前尺寸: ${w} × ${h} px (可拖放范围: ${Scale9SandboxView.MIN_TARGET_W}×${Scale9SandboxView.MIN_TARGET_H} ~ ${Scale9SandboxView.MAX_TARGET_W}×${Scale9SandboxView.MAX_TARGET_H})`;
         }
     }
 
     private syncTelemetry(): void {
-        const txt = this.getChild("txtScale9Telemetry") as fgui.GTextField;
-        if (!txt) return;
-        const btn9Grid = this.getChild("btnToggle9Grid") as fgui.GButton;
-        const btnTile = this.getChild("btnToggleTileIndice") as fgui.GButton;
-        const enable9Grid = btn9Grid ? btn9Grid.selected : true;
-        const enableTile = btnTile ? btnTile.selected : false;
+        if (!this.txtScale9Telemetry) return;
+        const enable9Grid = this.btnToggle9Grid ? this.btnToggle9Grid.selected : true;
+        const enableTile = this.btnToggleTileIndice ? this.btnToggleTileIndice.selected : false;
 
         if (enable9Grid) {
             const gw = Scale9SandboxView.TEX_SIZE - this._left - this._right;
             const gh = Scale9SandboxView.TEX_SIZE - this._top - this._bottom;
-            txt.text = `scale9Grid: [${this._left}, ${this._top}, ${gw}, ${gh}] | 目标尺寸: ${this._targetW}×${this._targetH} | tileGridIndice: ${enableTile ? "511 (边心平铺)" : "0 (边心拉伸)"}`;
+            this.txtScale9Telemetry.text = `scale9Grid: [${this._left}, ${this._top}, ${gw}, ${gh}] | 目标尺寸: ${this._targetW}×${this._targetH} | tileGridIndice: ${enableTile ? "511 (边心平铺)" : "0 (边心拉伸)"}`;
         } else {
-            txt.text = `scale9Grid: null (已隐藏九宫格 -> 整图直接拉伸，四角圆环变椭圆) | 目标尺寸: ${this._targetW}×${this._targetH}`;
+            this.txtScale9Telemetry.text = `scale9Grid: null (已隐藏九宫格 -> 整图直接拉伸，四角圆环变椭圆) | 目标尺寸: ${this._targetW}×${this._targetH}`;
         }
     }
 
     private syncAutoSizeInfo(): void {
-        const autoImg = this.getChild("imgAutoNativeSize") as fgui.GImage;
-        const txtAuto = this.getChild("txtAutoSizeInfo") as fgui.GTextField;
-        if (!autoImg || !txtAuto) return;
+        if (!this.imgAutoNativeSize || !this.txtAutoSizeInfo) return;
         const updateLabel = (): void => {
-            if (autoImg.sourceWidth > 0) {
-                txtAuto.text = `原图自适应: ${autoImg.width}×${autoImg.height}px`;
+            if (this.imgAutoNativeSize.sourceWidth > 0) {
+                this.txtAutoSizeInfo.text = `原图自适应: ${this.imgAutoNativeSize.width}×${this.imgAutoNativeSize.height}px`;
             }
         };
         updateLabel();
         Laya.timer.once(250, this, updateLabel);
     }
 
-    public dispose(): void {
+    public override dispose(): void {
         this.detachStageDragListeners();
         Laya.timer.clearAll(this);
         super.dispose();

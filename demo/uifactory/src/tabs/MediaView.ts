@@ -1,13 +1,29 @@
 import GComponent = fgui.GComponent;
 import GMovieClip = fgui.GMovieClip;
-import GButton = fgui.GButton;
 import GTextField = fgui.GTextField;
 import GSpineSkeleton = tsCore.GSpineSkeleton;
 
 /**
  * Tab 2 · 序列帧动画 (GMovieClip) & Spine 骨骼动画 (GSpineSkeleton) 控制器
  */
+@UIBindView("res/layout/mediaPanel.json")
 export class MediaView extends GComponent {
+
+    private static readonly ANIM_PRESETS: Array<{ label: string; play: string | (string | PlaySkeletonFrame)[] }> = [
+        { label: "attack->idle", play: [{ nameOrIndex: "attack", loopCount: 1 }, "idle"] },
+        { label: "idle", play: "idle" },
+        { label: "attack", play: "attack" },
+        { label: "victory", play: "victory" }
+    ];
+
+    @Fgui("demoMovieClip")
+    private demoMovieClip!: GMovieClip;
+    @Fgui("mcStatusText")
+    private mcStatusText!: GTextField;
+    @Fgui("demoSpine")
+    private demoSpine!: GSpineSkeleton;
+    @Fgui("spineStatusText")
+    private spineStatusText!: GTextField;
 
     private _is2xSpeed: boolean = false;
     private _spinePaused: boolean = false;
@@ -15,92 +31,83 @@ export class MediaView extends GComponent {
     private _spineAnimStep: number = 0;
     private _spineSkin: string = "default";
 
-    protected override onConstruct(): void {
-        super.onConstruct();
+    private updateMcStatus(): void {
+        if (!this.demoMovieClip || !this.mcStatusText) return;
+        this.mcStatusText.text = `状态：${this.demoMovieClip.playing ? "播放中" : "已暂停"} | frame: ${this.demoMovieClip.frame} | timeScale: ${this.demoMovieClip.timeScale}x | swing: ${this.demoMovieClip.swing}`;
+    }
 
-        const mc = this.getChild("demoMovieClip") as GMovieClip;
-        const mcStatus = this.getChild("mcStatusText") as GTextField;
+    private updateSpineStatus(): void {
+        if (!this.spineStatusText) return;
+        const preset = MediaView.ANIM_PRESETS[this._spineAnimStep % MediaView.ANIM_PRESETS.length];
+        this.spineStatusText.text = `状态：${this._spinePaused ? "已暂停" : "播放中"} | 动作: ${preset.label} | 皮肤: ${this._spineSkin} | 倍速: ${this._spine2xSpeed ? "2.0x" : "1.0x"}`;
+    }
 
-        const updateMcStatus = () => {
-            if (!mc || !mcStatus) return;
-            mcStatus.text = `状态：${mc.playing ? "播放中" : "已暂停"} | frame: ${mc.frame} | timeScale: ${mc.timeScale}x | swing: ${mc.swing}`;
-        };
+    @ClickOn("btnMcToggle")
+    protected onMcToggleClick(): void {
+        if (!this.demoMovieClip) return;
+        this.demoMovieClip.playing = !this.demoMovieClip.playing;
+        this.updateMcStatus();
+    }
 
-        (this.getChild("btnMcToggle") as GButton)?.onClick(this, () => {
-            if (!mc) return;
-            mc.playing = !mc.playing;
-            updateMcStatus();
-        });
+    @ClickOn("btnMcSpeed")
+    protected onMcSpeedClick(): void {
+        if (!this.demoMovieClip) return;
+        this._is2xSpeed = !this._is2xSpeed;
+        this.demoMovieClip.timeScale = this._is2xSpeed ? 2.0 : 1.0;
+        this.updateMcStatus();
+    }
 
-        (this.getChild("btnMcSpeed") as GButton)?.onClick(this, () => {
-            if (!mc) return;
-            this._is2xSpeed = !this._is2xSpeed;
-            mc.timeScale = this._is2xSpeed ? 2.0 : 1.0;
-            updateMcStatus();
-        });
+    @ClickOn("btnMcSwing")
+    protected onMcSwingClick(): void {
+        if (!this.demoMovieClip) return;
+        this.demoMovieClip.swing = !this.demoMovieClip.swing;
+        this.updateMcStatus();
+    }
 
-        (this.getChild("btnMcSwing") as GButton)?.onClick(this, () => {
-            if (!mc) return;
-            mc.swing = !mc.swing;
-            updateMcStatus();
-        });
+    @ClickOn("btnMcStep")
+    protected onMcStepClick(): void {
+        if (!this.demoMovieClip) return;
+        this.demoMovieClip.playing = false;
+        this.demoMovieClip.frame = (this.demoMovieClip.frame + 1) % 8;
+        this.updateMcStatus();
+    }
 
-        (this.getChild("btnMcStep") as GButton)?.onClick(this, () => {
-            if (!mc) return;
-            mc.playing = false;
-            mc.frame = (mc.frame + 1) % 8;
-            updateMcStatus();
-        });
+    @ClickOn("btnSpineToggle")
+    protected onSpineToggleClick(): void {
+        if (!this.demoSpine) return;
+        this._spinePaused = !this._spinePaused;
+        if (this._spinePaused) {
+            this.demoSpine.paused();
+        } else {
+            this.demoSpine.resume();
+        }
+        this.updateSpineStatus();
+    }
 
-        // 2.2 GSpineSkeleton (type: "spine") 交互控制
-        const spine = this.getChild("demoSpine") as GSpineSkeleton;
-        const spineStatus = this.getChild("spineStatusText") as GTextField;
-        const animPresets: Array<{ label: string; play: string | (string | PlaySkeletonFrame)[] }> = [
-            { label: "attack->idle", play: [{ nameOrIndex: "attack", loopCount: 1 }, "idle"] },
-            { label: "idle", play: "idle" },
-            { label: "attack", play: "attack" },
-            { label: "victory", play: "victory" }
-        ];
+    @ClickOn("btnSpineAnim")
+    protected onSpineAnimClick(): void {
+        if (!this.demoSpine) return;
+        this._spinePaused = false;
+        this._spineAnimStep = (this._spineAnimStep + 1) % MediaView.ANIM_PRESETS.length;
+        const preset = MediaView.ANIM_PRESETS[this._spineAnimStep];
+        this.demoSpine.play(preset.play, true);
+        this.updateSpineStatus();
+    }
 
-        const updateSpineStatus = () => {
-            if (!spineStatus) return;
-            const preset = animPresets[this._spineAnimStep % animPresets.length];
-            spineStatus.text = `状态：${this._spinePaused ? "已暂停" : "播放中"} | 动作: ${preset.label} | 皮肤: ${this._spineSkin} | 倍速: ${this._spine2xSpeed ? "2.0x" : "1.0x"}`;
-        };
+    @ClickOn("btnSpineSkin")
+    protected onSpineSkinClick(): void {
+        if (!this.demoSpine) return;
+        this._spineSkin = this._spineSkin === "default" ? "crimson" : "default";
+        this.demoSpine.showSkinByName(this._spineSkin);
+        this.updateSpineStatus();
+    }
 
-        (this.getChild("btnSpineToggle") as GButton)?.onClick(this, () => {
-            if (!spine) return;
-            this._spinePaused = !this._spinePaused;
-            if (this._spinePaused) {
-                spine.paused();
-            } else {
-                spine.resume();
-            }
-            updateSpineStatus();
-        });
-
-        (this.getChild("btnSpineAnim") as GButton)?.onClick(this, () => {
-            if (!spine) return;
-            this._spinePaused = false;
-            this._spineAnimStep = (this._spineAnimStep + 1) % animPresets.length;
-            const preset = animPresets[this._spineAnimStep];
-            spine.play(preset.play, true);
-            updateSpineStatus();
-        });
-
-        (this.getChild("btnSpineSkin") as GButton)?.onClick(this, () => {
-            if (!spine) return;
-            this._spineSkin = this._spineSkin === "default" ? "crimson" : "default";
-            spine.showSkinByName(this._spineSkin);
-            updateSpineStatus();
-        });
-
-        (this.getChild("btnSpineSpeed") as GButton)?.onClick(this, () => {
-            if (!spine) return;
-            this._spine2xSpeed = !this._spine2xSpeed;
-            spine.playbackRate = this._spine2xSpeed ? 2.0 : 1.0;
-            spine.asSkeleton?.playbackRate(spine.playbackRate);
-            updateSpineStatus();
-        });
+    @ClickOn("btnSpineSpeed")
+    protected onSpineSpeedClick(): void {
+        if (!this.demoSpine) return;
+        this._spine2xSpeed = !this._spine2xSpeed;
+        this.demoSpine.playbackRate = this._spine2xSpeed ? 2.0 : 1.0;
+        this.demoSpine.asSkeleton?.playbackRate(this.demoSpine.playbackRate);
+        this.updateSpineStatus();
     }
 }

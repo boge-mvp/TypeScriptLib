@@ -235,3 +235,88 @@ class RandomTimerSingle extends RandomTimer {
     }
 
 }
+
+/**
+ * UIBindView 类装饰器（装饰器工厂，支持直接 @UIBindView 调用）
+ * 将自定义 UI 类绑定到 UIFactory 的布局路径或配置标识上（底层注册至 `tsCore.UIFactory.setExtension`）
+ *
+ * ### 生效前提：
+ * - 被装饰的类必须继承自 `fgui.GObject`（常用 `fgui.GComponent` / `fgui.GButton` 等）
+ * - 未显式传入路径/标识时，将依次从 `"class:name"` 类元数据、类名回退取值
+ * - 与 `@FguiBindView` 正交共存：`@FguiBindView` 对应传统 FGUI 包，`@UIBindView` 对应纯代码 `UIFactory`
+ *
+ * ### 支持以下写法：
+ * 1. 绑定单个 UIFactory 布局路径或注册标识：
+ *    ```ts
+ *    @UIBindView("res/layout/mainView.json")
+ *    class MainView extends fgui.GComponent {
+ *    }
+ *
+ *    @UIBindView("MainView")
+ *    class MainView extends fgui.GComponent {
+ *    }
+ *    ```
+ * 2. 绑定多个 UIFactory 布局路径或注册标识：
+ *    ```ts
+ *    @UIBindView(["res/layout/panelA.json", "res/layout/panelB.json"])
+ *    class SharedPanel extends fgui.GComponent {
+ *    }
+ *    ```
+ * 3. 无参直接装饰（自动使用类元数据 `"class:name"` 或类名作为绑定键）：
+ *    ```ts
+ *    @UIBindView
+ *    class MainView extends fgui.GComponent {
+ *    }
+ *    ```
+ *
+ * @param target 可选参数，UIFactory 布局路径/标识（`string | string[]`）或被装饰的类本身
+ * @see {@link tsCore.UIFactory.setExtension}
+ */
+function UIBindView<T extends { new(...args: any[]): fgui.GObject }>(target: T): void;
+function UIBindView(target?: string | string[]): <T extends { new(...args: any[]): fgui.GObject }>(classTarget: T) => void;
+function UIBindView<T extends { new(...args: any[]): fgui.GObject }>(target?: string | string[] | T): void | (<U extends { new(...args: any[]): fgui.GObject }>(classTarget: U) => void) {
+    if (target === undefined) {
+        return function <U extends { new(...args: any[]): fgui.GObject }>(classTarget: U) {
+            _UIBindView(classTarget);
+        };
+    }
+    if (typeof target === "string") {
+        const url = target;
+        return function <U extends { new(...args: any[]): fgui.GObject }>(classTarget: U) {
+            _UIBindView(classTarget, url);
+        };
+    } else if (Array.isArray(target)) {
+        const urls = target;
+        return function <U extends { new(...args: any[]): fgui.GObject }>(classTarget: U) {
+            for (const url of urls) {
+                _UIBindView(classTarget, url);
+            }
+        };
+    } else {
+        _UIBindView(target);
+    }
+}
+
+/**
+ * _UIBindView 是 UIBindView 装饰器的辅助函数
+ * 若 `tsCore.UIFactory` 已就绪则立即注册扩展映射，否则暂存至队列待 `runApplication()` 阶段统一冲刷
+ * @param classTarget 被装饰的类构造函数
+ * @param url 可选，布局路径或配置标识
+ * @internal
+ */
+function _UIBindView<T extends { new(...args: any[]): fgui.GObject }>(classTarget: T, url?: string): void {
+    const classNameMeta = Reflect.getMetadata("class:name", classTarget) as Nullable<string>;
+    const key: string = url || classNameMeta || classTarget.name;
+    // @ts-ignore
+    if (typeof tsCore !== "undefined" && tsCore.UIFactory) {
+        // @ts-ignore
+        tsCore.UIFactory.setExtension(key, classTarget);
+    } else {
+        lazyInitUIBindView.push([key, classTarget]);
+    }
+}
+
+/**
+ * @internal
+ */
+const lazyInitUIBindView: [string, { new(...args: any[]): fgui.GObject }][] = [];

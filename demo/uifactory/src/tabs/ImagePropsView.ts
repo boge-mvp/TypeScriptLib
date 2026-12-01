@@ -7,7 +7,40 @@ import GButton = fgui.GButton;
  * 2. 原生图片全属性工作台交互控制器 (fgui.GImage Full Spec)
  * 包含：2.2 全向裁剪矩阵交互 + 2.3 轴心自转对比（进入页面即默认启动自动旋转）
  */
+@UIBindView("res/layout/imagePanel.json")
+@Component(false)
 export class ImagePropsView extends GComponent {
+
+    private static readonly ORIGIN_LABELS: ReadonlyArray<string> = [
+        "0(Top/Left)", "1(Bottom/Right)", "2(Left/Top)", "3(Right/Bottom)"
+    ];
+
+    @Fgui("imgFillHoriz")
+    private imgFillHoriz!: GImage;
+    @Fgui("imgFillVert")
+    private imgFillVert!: GImage;
+    @Fgui("imgFillR90")
+    private imgFillR90!: GImage;
+    @Fgui("imgFillR180")
+    private imgFillR180!: GImage;
+    @Fgui("imgFillR360")
+    private imgFillR360!: GImage;
+
+    @Fgui("txtFillStatus")
+    private txtFillStatus!: GTextField;
+    @Fgui("btnToggleCw")
+    private btnToggleCw!: GButton;
+    @Fgui("btnAutoSweep")
+    private btnAutoSweep!: GButton;
+
+    @Fgui("imgPivotCenter")
+    private imgPivotCenter!: GImage;
+    @Fgui("imgPivotTopLeft")
+    private imgPivotTopLeft!: GImage;
+    @Fgui("txtPivotAngle")
+    private txtPivotAngle!: GTextField;
+    @Fgui("btnAutoSpin")
+    private btnAutoSpin!: GButton;
 
     private _originIdx: number = 0;
     private _fillAmount: number = 0.65;
@@ -16,64 +49,41 @@ export class ImagePropsView extends GComponent {
 
     protected override onConstruct(): void {
         super.onConstruct();
-        this.setupFillMatrixSection();
-        this.setupDefaultAutoSpinSection();
+        this.applyFillProps();
+        this.syncSpinReadout();
     }
 
-    private setupFillMatrixSection(): void {
-        const fillNames = ["imgFillHoriz", "imgFillVert", "imgFillR90", "imgFillR180", "imgFillR360"];
-        const fillImgs: GImage[] = [];
-        for (let i = 0; i < fillNames.length; i++) {
-            const node = this.getChild(fillNames[i]);
-            if (node instanceof GImage) {
-                fillImgs.push(node);
-            }
+    @ClickOn("btnCycleOrigin")
+    protected onCycleOriginClick(): void {
+        this._originIdx = (this._originIdx + 1) % 4;
+        this.applyFillProps();
+    }
+
+    @EventOn(fgui.Events.STATE_CHANGED, "btnToggleCw")
+    protected applyFillProps(): void {
+        const cw = this.btnToggleCw ? this.btnToggleCw.selected : true;
+        const fillImgs = [this.imgFillHoriz, this.imgFillVert, this.imgFillR90, this.imgFillR180, this.imgFillR360];
+        for (let i = 0; i < fillImgs.length; i++) {
+            const img = fillImgs[i];
+            if (!img) continue;
+            img.fillOrigin = this._originIdx;
+            img.fillClockwise = cw;
+            img.fillAmount = this._fillAmount;
         }
-
-        const originLabels: ReadonlyArray<string> = ["0(Top/Left)", "1(Bottom/Right)", "2(Left/Top)", "3(Right/Bottom)"];
-        const telemetry = this.getChild("txtFillStatus") as Nullable<GTextField>;
-        const btnOrigin = this.getChild("btnCycleOrigin") as Nullable<GButton>;
-        const btnCw = this.getChild("btnToggleCw") as Nullable<GButton>;
-        const btnStep = this.getChild("btnStepFillAmount") as Nullable<GButton>;
-        const btnSweep = this.getChild("btnAutoSweep") as Nullable<GButton>;
-
-        const applyFillProps = (): void => {
-            const cw = btnCw ? btnCw.selected : true;
-            for (let i = 0; i < fillImgs.length; i++) {
-                const img = fillImgs[i];
-                img.fillOrigin = this._originIdx;
-                img.fillClockwise = cw;
-                img.fillAmount = this._fillAmount;
-            }
-            if (telemetry) {
-                telemetry.text = `fillAmount: ${this._fillAmount.toFixed(2)} | Origin: ${originLabels[this._originIdx]} | 顺时针: ${cw}`;
-            }
-        };
-
-        btnOrigin?.onClick(this, () => {
-            this._originIdx = (this._originIdx + 1) % 4;
-            applyFillProps();
-        });
-
-        btnCw?.on(fgui.Events.STATE_CHANGED, this, applyFillProps);
-
-        btnStep?.onClick(this, () => {
-            this._fillAmount = this._fillAmount >= 0.95 ? 0.2 : Number((this._fillAmount + 0.15).toFixed(2));
-            applyFillProps();
-        });
-
-        btnSweep?.on(fgui.Events.STATE_CHANGED, this, () => {
-            if (btnSweep.selected) {
-                Laya.timer.frameLoop(1, this, this.onSweepTick, [applyFillProps]);
-            } else {
-                Laya.timer.clear(this, this.onSweepTick);
-            }
-        });
-
-        applyFillProps();
+        if (this.txtFillStatus) {
+            this.txtFillStatus.text = `fillAmount: ${this._fillAmount.toFixed(2)} | Origin: ${ImagePropsView.ORIGIN_LABELS[this._originIdx]} | 顺时针: ${cw}`;
+        }
     }
 
-    private onSweepTick(syncFn: () => void): void {
+    @ClickOn("btnStepFillAmount")
+    protected onStepFillAmountClick(): void {
+        this._fillAmount = this._fillAmount >= 0.95 ? 0.2 : Number((this._fillAmount + 0.15).toFixed(2));
+        this.applyFillProps();
+    }
+
+    @TimerFrameLoop(1)
+    protected onSweepTick(): void {
+        if (!this.btnAutoSweep?.selected) return;
         let next = this._fillAmount + this._sweepDir * 0.012;
         if (next >= 1) {
             next = 1;
@@ -83,65 +93,36 @@ export class ImagePropsView extends GComponent {
             this._sweepDir = 1;
         }
         this._fillAmount = Number(next.toFixed(3));
-        syncFn();
+        this.applyFillProps();
     }
 
-    private setupDefaultAutoSpinSection(): void {
-        const imgCenter = this.getChild("imgPivotCenter") as Nullable<GImage>;
-        const imgCorner = this.getChild("imgPivotTopLeft") as Nullable<GImage>;
-        const readout = this.getChild("txtPivotAngle") as Nullable<GTextField>;
-        const btnStep = this.getChild("btnSpinStep") as Nullable<GButton>;
-        const btnAuto = this.getChild("btnAutoSpin") as Nullable<GButton>;
-
-        const syncReadout = (): void => {
-            if (!imgCenter || !readout) return;
-            const deg = Math.round(((imgCenter.rotation % 360) + 360) % 360);
-            const stateLabel = btnAuto && btnAuto.selected ? "默认自动旋转中" : "已暂停";
-            readout.text = `当前旋转角: ${deg}° (${stateLabel})`;
-        };
-
-        btnStep?.onClick(this, () => {
-            if (imgCenter) imgCenter.rotation = (imgCenter.rotation + 45) % 360;
-            if (imgCorner) imgCorner.rotation = (imgCorner.rotation + 45) % 360;
-            syncReadout();
-        });
-
-        const updateAutoLoop = (): void => {
-            if (btnAuto && btnAuto.selected) {
-                Laya.timer.frameLoop(1, this, this.onAutoSpinFrame, [imgCenter, imgCorner, syncReadout]);
-            } else {
-                Laya.timer.clear(this, this.onAutoSpinFrame);
-                syncReadout();
-            }
-        };
-
-        btnAuto?.on(fgui.Events.STATE_CHANGED, this, updateAutoLoop);
-
-        // btnAutoSpin 默认 selected=true，进入页面立即启动中心自转与顶角公转对比
-        updateAutoLoop();
-        syncReadout();
+    @ClickOn("btnSpinStep")
+    protected onSpinStepClick(): void {
+        if (this.imgPivotCenter) this.imgPivotCenter.rotation = (this.imgPivotCenter.rotation + 45) % 360;
+        if (this.imgPivotTopLeft) this.imgPivotTopLeft.rotation = (this.imgPivotTopLeft.rotation + 45) % 360;
+        this.syncSpinReadout();
     }
 
-    private onAutoSpinFrame(
-        imgCenter: Nullable<GImage>,
-        imgCorner: Nullable<GImage>,
-        syncFn: () => void
-    ): void {
+    @EventOn(fgui.Events.STATE_CHANGED, "btnAutoSpin")
+    protected syncSpinReadout(): void {
+        if (!this.imgPivotCenter || !this.txtPivotAngle) return;
+        const deg = Math.round(((this.imgPivotCenter.rotation % 360) + 360) % 360);
+        const stateLabel = this.btnAutoSpin && this.btnAutoSpin.selected ? "默认自动旋转中" : "已暂停";
+        this.txtPivotAngle.text = `当前旋转角: ${deg}° (${stateLabel})`;
+    }
+
+    @TimerFrameLoop(1)
+    protected onAutoSpinFrame(): void {
+        if (!this.btnAutoSpin?.selected) return;
         this._spinFrame++;
-        if (imgCenter) {
-            imgCenter.rotation = (imgCenter.rotation + 2) % 360;
+        if (this.imgPivotCenter) {
+            this.imgPivotCenter.rotation = (this.imgPivotCenter.rotation + 2) % 360;
             const pulse = 1 + Math.sin(this._spinFrame * 0.06) * 0.1;
-            imgCenter.setScale(pulse, pulse);
+            this.imgPivotCenter.setScale(pulse, pulse);
         }
-        if (imgCorner) {
-            imgCorner.rotation = (imgCorner.rotation + 2) % 360;
+        if (this.imgPivotTopLeft) {
+            this.imgPivotTopLeft.rotation = (this.imgPivotTopLeft.rotation + 2) % 360;
         }
-        syncFn();
-    }
-
-    public override dispose(): void {
-        Laya.timer.clear(this, this.onSweepTick);
-        Laya.timer.clear(this, this.onAutoSpinFrame);
-        super.dispose();
+        this.syncSpinReadout();
     }
 }

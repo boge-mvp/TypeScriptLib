@@ -134,7 +134,11 @@ function AppMain(value: { new(...args: any[]): IRunApplication }) {
  * - 传 `null`、`false` 或 `{isJoinBean:false}`：替换为代理类，不注册进 Bean 池、
  *   应用启动时也不会自动实例化；但手动 new 时仍会初始化 @Actions/@OnResize/@Timer* 等事件绑定
  * - 传 `{autoInit:false}`：启动时不自动实例化，但手动 new 的实例会注册进 Bean 池
- * - 传 `{createUi:"ui://..."}`：启动时通过 fgui.UIPackage.createObjectFromURL 创建实例
+ * - 传 `{createUi:"ui://..."}` 或 `{createUi:"res/layout/xxx.json"}` / `{createUi:"ViewName"}`：
+ *   启动时保留现有 Bean 注册与生命周期，并按路径格式自动接入双 UI 框架创建实例（仅在 `autoInit !== false` 且 `isJoinBean !== false` 时生效）：
+ *   - 以 `"ui://"` 或 `"//"` 开头：通过 `fgui.UIPackage.createObjectFromURL` 创建 FGUI 组件实例；
+ *   - 其他路径或无路径注册标识（如 `"res/layout/mainView.json"` 或 `"MainView"`）：通过 `tsCore.UIFactory.createFromConfig` 创建 UIFactory 组件实例。
+ *   **【前置强制要求】必须保证该类所使用的 UI 资源（FGUI 资源包或 UIFactory 布局配置/合包）在执行 `runApplication()` 前已经加载/注册完成，否则将直接抛出 Error 报错！**
  * - 多个组件按 `order` 升序创建，值越小越先初始化，默认 0
  *
  * ### 生效前提：
@@ -325,6 +329,18 @@ let beanActionsFunction: ActionsData[] = []
  */
 let beanEventFunction: EventData[] = []
 /**
+ * 按原型分组的事件索引表（增量维护）
+ * @internal
+ */
+const beanEventMap = new Map<object, EventData[]>()
+/** @internal */
+let beanEventIndexedCount = 0
+/**
+ * 记录每个 GObject 实例已绑定过事件的原型集合，防止多层构造链重复绑定
+ * @internal
+ */
+const boundEventProtos = new WeakMap<fgui.GObject, Set<object>>()
+/**
  * 绑定监听resize事件处理方法
  * @internal
  */
@@ -457,13 +473,14 @@ function OnResize(targetPrototype: any, propertyKey: string, descriptor: Propert
 /**
  * ClickOn 方法装饰器（装饰器工厂，支持直接 @ClickOn 调用）
  * 在FGUI的GObject上注册点击事件 Laya.Event.CLICK 监听，将事件委托给被装饰的方法处理
- * 可指定子节点名称，将点击事件绑定到指定子组件上
+ * 可指定子节点名称或点号分隔的嵌套路径，将点击事件绑定到指定子组件上
  *
  * ### 生效前提：
  * - 被装饰的类必须继承自 fgui.GObject（或其子类），否则装饰器不生效（仅输出 debug 日志）
+ * - 同时支持 FGUI 二进制包（`constructFromResource` / `Window.onInit`）与 `UIFactory` 布局构建（容器 `onConstruct` 后及叶子节点构建完成时自动绑定）
  * - 被装饰的必须是方法，不能是属性或其他类型
  *
- * @param childName 子节点名称，可选
+ * @param childName 子节点名称或点号分隔的嵌套路径（如 `"header.closeBtn"`），可选
  * @param args 附加参数，可选
  */
 function ClickOn(childName?: string | any, args?: string | any[]) {
@@ -483,14 +500,15 @@ function ClickOn(childName?: string | any, args?: string | any[]) {
 
 /**
  * EventOn 方法装饰器工厂
- * 通用事件监听装饰器，为FGUI的GObject动态添加任意类型的事件监听（区别于 ClickOn 仅限点击）
+ * 通用事件监听装饰器，为 FGUI 的 GObject 或 Controller 动态添加任意类型的事件监听（区别于 ClickOn 仅限点击）
  *
  * ### 生效前提：
  * - 被装饰的类必须继承自 fgui.GObject（或其子类），否则装饰器不生效（仅输出 debug 日志）
+ * - 同时支持 FGUI 二进制包（`constructFromResource` / `Window.onInit`）与 `UIFactory` 布局构建（容器 `onConstruct` 后及叶子节点构建完成时自动绑定）
  * - 被装饰的必须是方法，不能是属性或其他类型
  *
  * @param eventName 要监听的事件名称
- * @param childName 子节点名称，可选
+ * @param childName 子节点或控制器名称，或点号分隔的嵌套路径（如 `"tabCtrl"`、`"header.closeBtn"`、`"slideCardContainer.transPageCtrl"`），可选
  * @param args 附加参数，可选
  */
 function EventOn(eventName: string, childName?: string, args?: any[]): any {
@@ -513,6 +531,12 @@ function _eventOn(targetPrototype: any, propertyKey: string, descriptor: Propert
         const fun = descriptor.value
         // 将事件处理信息推送到全局列表中
         beanEventFunction.push({target: targetPrototype, className, fun, eventName, childName, args})
+        // 兼容未显式调用 runApplication() 的 UIFactory 独立使用场景
+        // @ts-ignore
+        if (typeof tsCore !== "undefined" && tsCore.UIFactory && !tsCore.UIFactory.onNodeConstructed) {
+            // @ts-ignore
+            tsCore.UIFactory.onNodeConstructed = bindUIFactoryNodeEvents
+        }
     } else {
         // 如果目标不是FGUI的GObject实例，输出调试日志
         // @ts-ignore
@@ -562,28 +586,96 @@ function initBean(target: any, name: string) {
 
 
 /**
+ * 增量构建按原型分组的事件映射表
+ * @internal
+ */
+function getBeanEventMap(): Map<object, EventData[]> {
+    while (beanEventIndexedCount < beanEventFunction.length) {
+        const data = beanEventFunction[beanEventIndexedCount++]
+        if (!data.target) continue
+        let list = beanEventMap.get(data.target)
+        if (!list) {
+            list = []
+            beanEventMap.set(data.target, list)
+        }
+        list.push(data)
+    }
+    return beanEventMap
+}
+
+/**
+ * 实例级幂等绑定指定原型层级的事件，避免多层继承或多次构建重复注册
+ * @internal
+ */
+function bindPrototypeEvents(proto: object, target: fgui.GObject, events: EventData[]): void {
+    let boundSet = boundEventProtos.get(target)
+    if (boundSet && boundSet.has(proto)) return
+    if (!boundSet) {
+        boundSet = new Set<object>()
+        boundEventProtos.set(target, boundSet)
+    }
+    boundSet.add(proto)
+    proxyComponentEvent(events, target)
+}
+
+/**
+ * 为 UIFactory 构建完成的 GObject 沿原型链向上逐层绑定 @ClickOn / @EventOn 事件
+ * @internal
+ */
+function bindUIFactoryNodeEvents(node: fgui.GObject): void {
+    const eventMap = getBeanEventMap()
+    if (eventMap.size === 0) return
+    let proto: Nullable<object> = Object.getPrototypeOf(node)
+    while (proto && proto !== fgui.GObject.prototype && proto !== Object.prototype) {
+        const events = eventMap.get(proto)
+        if (events) {
+            bindPrototypeEvents(proto, node, events)
+        }
+        proto = Object.getPrototypeOf(proto)
+    }
+}
+
+/**
+ * 在容器组件中查找事件目标（支持直接子节点、控制器及 "." 分隔的嵌套子节点或嵌套控制器）
+ * @internal
+ */
+function findEventTarget(root: fgui.GComponent, path: string): Nullable<fgui.GObject | fgui.Controller> {
+    const direct = root.getChild(path) || root.getController(path)
+    if (direct) return direct
+    const dotIdx = path.lastIndexOf(".")
+    if (dotIdx === -1) return null
+    const child = root.getChildByPath(path)
+    if (child) return child
+    const parent = root.getChildByPath(path.substring(0, dotIdx))
+    if (parent instanceof fgui.GComponent) {
+        return parent.getController(path.substring(dotIdx + 1))
+    }
+    return null
+}
+
+/**
  * 代理组件事件
  *
  * 此函数用于遍历事件数据数组，并为每个事件数据绑定相应的事件处理函数
- * 它主要通过检查事件数据中的子组件名称来决定是为子组件还是当前组件绑定事件
+ * 它主要通过检查事件数据中的子组件名称来决定是为子组件/控制器还是当前组件绑定事件
  *
  * @param events 事件数据数组，包含了需要绑定的事件信息
  * @param target 当前组件
  * @internal
  */
-function proxyComponentEvent(events: EventData[], target: any) {
+function proxyComponentEvent(events: EventData[], target: fgui.GObject) {
     // 遍历每个事件数据项
     events.forEach((data: EventData) => {
-        // 检查事件数据中是否包含子组件名称
+        // 检查事件数据中是否包含子组件或控制器名称
         if (data.childName) {
-            // 根据子组件名称获取子组件实例
-            const child = target.getChild(data.childName)
-            // 如果找到子组件，则为子组件绑定事件处理函数
-            if (child) child.on(data.eventName, target, data.fun)
+            const eventTarget = target instanceof fgui.GComponent
+                ? findEventTarget(target, data.childName)
+                : null
+            if (eventTarget) eventTarget.on(data.eventName, target, data.fun, data.args)
             else {
-                // 如果未找到子组件，则输出调试日志
+                // 如果未找到目标子节点或控制器，则输出调试日志
                 // @ts-ignore
-                tsCore.Log.debug(`[${data.eventName}] not find child name = ${data.childName}`)
+                tsCore.Log.debug(`[${data.eventName}] not find child or controller name = ${data.childName}`)
             }
         } else {
             // 如果事件数据中不包含子组件名称，则直接为当前组件绑定事件处理函数
@@ -667,27 +759,39 @@ function runApplication<T>(classTarget?: { new(...args: any[]): T }): T {
     // 通知开始初始化
     appRunListeners.forEach(listener => listener.onStartInitialize?.());
 
-    const eventMap = beanEventFunction.groupBy(value => value.target)
+    const eventMap = getBeanEventMap()
     eventMap.forEach((value, key) => {
-        if (fgui.Window.prototype.isPrototypeOf(key)) { // 特殊处理window 因为他不走 constructFromResource
-            const onInit = key.onInit
-            Object.defineProperty(key, "onInit", {
-                value: function () {
-                    onInit.call(this)
-                    proxyComponentEvent(value, this)
+        const proto = key as { onInit?: Function; constructFromResource?: Function }
+        if (fgui.Window.prototype.isPrototypeOf(proto)) { // 特殊处理window 因为他不走 constructFromResource
+            const onInit = proto.onInit
+            Object.defineProperty(proto, "onInit", {
+                value: function (this: fgui.GObject) {
+                    onInit?.call(this)
+                    bindPrototypeEvents(proto, this, value)
                 }
             })
         } else {
             // 劫持constructFromResource方法以确保在构造GObject时注册事件
-            const constructFromResource = key.constructFromResource
-            Object.defineProperty(key, "constructFromResource", {
-                value: function () {
-                    constructFromResource.call(this)
-                    proxyComponentEvent(value, this)
+            const constructFromResource = proto.constructFromResource
+            Object.defineProperty(proto, "constructFromResource", {
+                value: function (this: fgui.GObject) {
+                    constructFromResource?.call(this)
+                    bindPrototypeEvents(proto, this, value)
                 }
             })
         }
     })
+
+    // @ts-ignore
+    tsCore.UIFactory.onNodeConstructed = bindUIFactoryNodeEvents
+
+    if (lazyInitUIBindView.length > 0) {
+        for (const [key, classCtor] of lazyInitUIBindView) {
+            // @ts-ignore
+            tsCore.UIFactory.setExtension(key, classCtor)
+        }
+        lazyInitUIBindView.length = 0
+    }
 
     appRunListeners.forEach(listener => listener.onProxyComponentComplete?.());
 
@@ -729,7 +833,18 @@ function runApplication<T>(classTarget?: { new(...args: any[]): T }): T {
                 const classTargetName = value.classTarget.name
                 let target: any
                 if (value.createUi) {
-                    target = fgui.UIPackage.createObjectFromURL(value.createUi, value.classTarget)
+                    if (value.createUi.startsWith("ui://") || value.createUi.startsWith("//")) {
+                        target = fgui.UIPackage.createObjectFromURL(value.createUi, value.classTarget)
+                        if (!target) {
+                            throw new Error(`[@Component({ createUi })] FGUI 资源 "${value.createUi}" 尚未加载或不存在（组件类: ${classTargetName}）。请确保在执行 runApplication() 前已完成对应 FGUI 资源包加载！`)
+                        }
+                    } else {
+                        // @ts-ignore
+                        target = tsCore.UIFactory.createFromConfig(value.createUi, undefined, undefined, undefined, value.classTarget)
+                        if (!target) {
+                            throw new Error(`[@Component({ createUi })] UIFactory 布局资源 "${value.createUi}" 尚未加载或未注册（组件类: ${classTargetName}）。请确保在执行 runApplication() 前已完成 UIFactory.registerConfig / loadBundle 或 JSON 资源预加载！`)
+                        }
+                    }
                 } else target = new value.classTarget()
                 if (value.keyIgnoreCase) {
                     addBeanIgnoreCase(value.key, target)

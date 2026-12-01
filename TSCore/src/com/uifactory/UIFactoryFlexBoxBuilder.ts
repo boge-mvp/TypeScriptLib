@@ -317,6 +317,7 @@ export class UIFactoryFlexBoxBuilder {
             UIFactoryExtensions.bindScrollBarTargets(flexNode, childElements);
 
             flexNode["onConstruct"]();
+            UIFactory.onNodeConstructed?.(flexNode);
         } finally {
             fgui.UIPackage._constructing--;
         }

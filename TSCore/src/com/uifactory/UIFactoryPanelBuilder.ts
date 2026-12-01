@@ -206,6 +206,7 @@ export class UIFactoryPanelBuilder {
             UIFactoryExtensions.bindScrollBarTargets(panelNode, childElements);
 
             panelNode["onConstruct"]();
+            UIFactory.onNodeConstructed?.(panelNode);
         } finally {
             fgui.UIPackage._constructing--;
         }

@@ -1,74 +1,87 @@
 import GComponent = fgui.GComponent;
+import GGraph = fgui.GGraph;
 import GTextField = fgui.GTextField;
 
 /**
  * Tab 1: 10 大 Gears 状态机与齿轮矩阵检视面板
  *
- * 遵循官方规范：直接继承 fgui.GComponent，并在 onConstruct 生命周期钩子中自闭环完成所有逻辑绑定。
+ * 遵循官方规范：继承 fgui.GComponent，通过 `@UIBindView` + `@Fgui` + `@EventOn` / `@ClickOn` 自闭环完成所有逻辑绑定。
  */
+@UIBindView("res/layout/gearsPanel.json")
 export class GearsView extends GComponent {
+
+    @Fgui("gearCtrl")
+    private gearCtrl!: fgui.Controller;
+    @Fgui("condCtrl")
+    private condCtrl!: fgui.Controller;
+    @Fgui("lookCtrl")
+    private lookCtrl!: fgui.Controller;
+    @Fgui("scaleCtrl")
+    private scaleCtrl!: fgui.Controller;
+    @Fgui("colorCtrl")
+    private colorCtrl!: fgui.Controller;
+
+    @Fgui("badgeBg")
+    private badgeBg!: GGraph;
+    @Fgui("inspectorLog")
+    private inspectorLog!: GTextField;
+    @Fgui("condTip")
+    private condTip!: GTextField;
 
     protected override onConstruct(): void {
         super.onConstruct();
+        this.updateCondTip();
+    }
 
-        const gearCtrl = this.getController("gearCtrl");
-        const condCtrl = this.getController("condCtrl");
-        const lookCtrl = this.getController("lookCtrl");
-        const scaleCtrl = this.getController("scaleCtrl");
-
-        const badge = (this.getChild("inspectorBadge") || this.getChild("badgeBg")) as GComponent;
-        const inspLog = this.getChild("inspectorLog") as GTextField;
-        const condTip = this.getChild("condTip") as GTextField;
-
-        const updateCondTip = () => {
-            if (condTip && gearCtrl && condCtrl) {
-                const isAMet = gearCtrl.selectedPage === "stateB";
-                const isBMet = condCtrl.selectedPage === "c2";
-                condTip.text = `A=${gearCtrl.selectedPage}${isAMet ? "✅" : "❌"} B=${condCtrl.selectedPage}${isBMet ? "✅" : "❌"}\n门控: ${isAMet || isBMet ? "显现 ✅" : "隐藏 ❌"}`;
-            }
-        };
-
-        // 1. 顶部条件 A/B 控制器只读日志监听 (按钮与10大Gears由 FGUI 官方自闭环接管，0行手写代码)
-        if (gearCtrl) {
-            gearCtrl.on(fgui.Events.STATE_CHANGED, this, () => {
-                updateCondTip();
-                if (inspLog) inspLog.text = `[官方控制器驱动] 条件 A 迁移至: ${gearCtrl.selectedPage}，左侧10大Gears图元原生自适应！`;
-            });
+    private updateCondTip(): void {
+        if (this.condTip && this.gearCtrl && this.condCtrl) {
+            const isAMet = this.gearCtrl.selectedPage === "stateB";
+            const isBMet = this.condCtrl.selectedPage === "c2";
+            this.condTip.text = `A=${this.gearCtrl.selectedPage}${isAMet ? "✅" : "❌"} B=${this.condCtrl.selectedPage}${isBMet ? "✅" : "❌"}\n门控: ${isAMet || isBMet ? "显现 ✅" : "隐藏 ❌"}`;
         }
-        if (condCtrl) {
-            condCtrl.on(fgui.Events.STATE_CHANGED, this, () => {
-                updateCondTip();
-                if (inspLog) inspLog.text = `[官方控制器驱动] 条件 B 迁移至: ${condCtrl.selectedPage}，双条件门控原生求值！`;
-            });
-        }
-        updateCondTip();
+    }
 
-        // 2. 检视器只读审计日志监听
-        if (lookCtrl) {
-            lookCtrl.on(fgui.Events.STATE_CHANGED, this, () => {
-                if (inspLog) {
-                    inspLog.text = `[官方GearLook纯配置驱动] lookCtrl 切至: ${lookCtrl.selectedPage} -> 置灰=${badge.grayed}, 触控=${badge.touchable}, 旋转=${badge.rotation}°, 透明度=${badge.alpha}`;
-                }
-            });
+    @EventOn(fgui.Events.STATE_CHANGED, "gearCtrl")
+    protected onGearCtrlChanged(): void {
+        this.updateCondTip();
+        if (this.inspectorLog && this.gearCtrl) {
+            this.inspectorLog.text = `[官方控制器驱动] 条件 A 迁移至: ${this.gearCtrl.selectedPage}，左侧10大Gears图元原生自适应！`;
         }
+    }
 
-        if (scaleCtrl) {
-            scaleCtrl.on(fgui.Events.STATE_CHANGED, this, () => {
-                if (inspLog) inspLog.text = `[官方GearSize驱动] scaleCtrl 切至: ${scaleCtrl.selectedPage}，FGUI 原生等比缩放目标元件！`;
-            });
+    @EventOn(fgui.Events.STATE_CHANGED, "condCtrl")
+    protected onCondCtrlChanged(): void {
+        this.updateCondTip();
+        if (this.inspectorLog && this.condCtrl) {
+            this.inspectorLog.text = `[官方控制器驱动] 条件 B 迁移至: ${this.condCtrl.selectedPage}，双条件门控原生求值！`;
         }
+    }
 
-        const colorCtrl = this.getController("colorCtrl");
-        if (colorCtrl) {
-            colorCtrl.on(fgui.Events.STATE_CHANGED, this, () => {
-                if (inspLog) inspLog.text = `[官方GearColor驱动] colorCtrl 切至: ${colorCtrl.selectedPage}，矢量填充色平滑迁移！`;
-            });
+    @EventOn(fgui.Events.STATE_CHANGED, "lookCtrl")
+    protected onLookCtrlChanged(): void {
+        if (this.inspectorLog && this.lookCtrl && this.badgeBg) {
+            this.inspectorLog.text = `[官方GearLook纯配置驱动] lookCtrl 切至: ${this.lookCtrl.selectedPage} -> 置灰=${this.badgeBg.grayed}, 触控=${this.badgeBg.touchable}, 旋转=${this.badgeBg.rotation}°, 透明度=${this.badgeBg.alpha}`;
         }
+    }
 
-        if (badge) {
-            badge.onClick(this, () => {
-                if (inspLog) inspLog.text = `[触控命中验证] 🎯 成功点击了测试徽章目标！(当前 touchable=${badge.touchable})`;
-            });
+    @EventOn(fgui.Events.STATE_CHANGED, "scaleCtrl")
+    protected onScaleCtrlChanged(): void {
+        if (this.inspectorLog && this.scaleCtrl) {
+            this.inspectorLog.text = `[官方GearSize驱动] scaleCtrl 切至: ${this.scaleCtrl.selectedPage}，FGUI 原生等比缩放目标元件！`;
+        }
+    }
+
+    @EventOn(fgui.Events.STATE_CHANGED, "colorCtrl")
+    protected onColorCtrlChanged(): void {
+        if (this.inspectorLog && this.colorCtrl) {
+            this.inspectorLog.text = `[官方GearColor驱动] colorCtrl 切至: ${this.colorCtrl.selectedPage}，矢量填充色平滑迁移！`;
+        }
+    }
+
+    @ClickOn("badgeBg")
+    protected onBadgeBgClick(): void {
+        if (this.inspectorLog && this.badgeBg) {
+            this.inspectorLog.text = `[触控命中验证] 🎯 成功点击了测试徽章目标！(当前 touchable=${this.badgeBg.touchable})`;
         }
     }
 }

@@ -71,6 +71,12 @@ export class UIFactory {
     /** 已注册的页面/组件布局或 URL 对应的自定义 UI 扩展类映射表 (对齐官方 fgui.UIObjectFactory.extensions) */
     public static extensions: Record<string, new () => fgui.GObject> = {};
 
+    /**
+     * @internal
+     * 节点构建完成后的框架级扩展回调钩子（用于 @ClickOn / @EventOn 等装饰器自动绑定）
+     */
+    public static onNodeConstructed?: (node: fgui.GObject) => void;
+
     /** UI 布局合包的默认对称加密密钥 (支持商业项目全局覆盖) */
     public static bundleKey: string = "TypeScriptLib_UIFactory_2026_Key";
 
@@ -382,8 +388,9 @@ export class UIFactory {
             node = UIFactoryPipeline.instantiateNode(finalData);
         }
 
+        let isComposite = false;
         if (node) {
-            const isComposite =
+            isComposite =
                 (finalData.type === "panel" && (node instanceof fgui.GComponent)) ||
                 (finalData.type === "flexbox" && (node instanceof fgui.GComponent)) ||
                 (finalData.type === "button" && (node instanceof fgui.GButton)) ||
@@ -469,6 +476,10 @@ export class UIFactory {
 
         if (node && finalData.graphics) {
             UIFactory.applyGraphics(node, finalData.graphics);
+        }
+
+        if (node && !isComposite) {
+            UIFactory.onNodeConstructed?.(node);
         }
 
         return node as Nullable<T>;

@@ -5,19 +5,35 @@ import GTextField = fgui.GTextField;
 /**
  * Tab 5: 官方 25 项全系 Relations 关联系统检视面板
  *
- * 遵循官方规范：直接继承 fgui.GComponent，并在 onConstruct 生命周期钩子中自闭环完成所有逻辑绑定。
+ * 遵循官方规范：继承 fgui.GComponent，通过 `@UIBindView` + `@Fgui` + `@ClickOn` / `@EventOn` 自闭环完成所有逻辑绑定。
  */
+@UIBindView("res/layout/relationsWorkbench.json")
 export class RelationsWorkbench extends GComponent {
 
+    @Fgui("sandboxStage")
     private _sandboxStage!: GComponent;
+    @Fgui("sandboxStage.targetBox")
     private _targetBox!: GComponent;
+    @Fgui("sandboxStage.followerBox")
     private _followerBox!: GComponent;
+    @Fgui("sandboxStage.ghostBox")
     private _ghostBox!: GComponent;
+    @Fgui("sandboxStage.targetBox.handlesGroup")
     private _handlesGroup!: fgui.GGroup;
+    @Fgui("sandboxStage.targetBox.targetLabel")
     private _targetLabel!: GTextField;
+    @Fgui("sandboxStage.followerBox.followerLabel")
     private _followerLabel!: GTextField;
+    @Fgui("fguiInspectorBox")
+    private _fguiInspectorBox!: GComponent;
+    @Fgui("telemetryText")
     private _telemetryText!: GTextField;
+    @Fgui("configPreviewText")
     private _configPreviewText!: GTextField;
+    @Fgui("layoutModeRow.modeCtrl")
+    private _modeCtrl!: fgui.Controller;
+    @Fgui("layoutModeRow.btnTogglePivot")
+    private _btnTogglePivot!: GButton;
 
     private _relButtons: Record<string, GButton> = {};
     private _pctButtons: Record<string, GButton> = {};
@@ -64,26 +80,12 @@ export class RelationsWorkbench extends GComponent {
 
     protected override onConstruct(): void {
         super.onConstruct();
-
-        this._sandboxStage = this.getChild("sandboxStage") as GComponent;
         if (!this._sandboxStage) return;
 
-        this._targetBox = this._sandboxStage.getChild("targetBox") as GComponent;
-        this._followerBox = this._sandboxStage.getChild("followerBox") as GComponent;
-        this._ghostBox = this._sandboxStage.getChild("ghostBox") as GComponent;
-        this._handlesGroup = this._targetBox.getChild("handlesGroup") as fgui.GGroup;
-        this._targetLabel = this._targetBox.getChild("targetLabel") as GTextField;
-        this._followerLabel = this._followerBox.getChild("followerLabel") as GTextField;
-
-        this._telemetryText = this.getChild("telemetryText") as GTextField;
-
-        const fguiInspectorBox = this.getChild("fguiInspectorBox") as GComponent;
-        this._configPreviewText = this.getChild("configPreviewText") as GTextField;
-
-        if (fguiInspectorBox) {
+        if (this._fguiInspectorBox) {
             for (const meta of RelationsWorkbench.ALL_RELATIONS) {
-                const relBtn = fguiInspectorBox.getChild(`relBtn_${meta.type}`) as GButton;
-                const pctBtn = fguiInspectorBox.getChild(`pctBtn_${meta.type}`) as GButton;
+                const relBtn = this._fguiInspectorBox.getChild(`relBtn_${meta.type}`) as GButton;
+                const pctBtn = this._fguiInspectorBox.getChild(`pctBtn_${meta.type}`) as GButton;
                 if (!relBtn || !pctBtn) continue;
 
                 this._relButtons[meta.type] = relBtn;
@@ -110,58 +112,99 @@ export class RelationsWorkbench extends GComponent {
             }
         }
 
-        const presetRow1 = this.getChild("presetRow1") as GComponent;
-        if (presetRow1) {
-            this._bindPresetBtn(presetRow1, "btnPresetFollowRight", [
-                { type: "Left_Right", percent: false },
-                { type: "Middle_Middle", percent: false }
-            ]);
-            this._bindPresetBtn(presetRow1, "btnPresetSize", [
-                { type: "Width", percent: false },
-                { type: "Height", percent: false }
-            ]);
-            this._bindPresetBtn(presetRow1, "btnPresetCenter", [
-                { type: "Center_Center", percent: false },
-                { type: "Middle_Middle", percent: false }
-            ]);
-            this._bindPresetBtn(presetRow1, "btnPresetExtH", [
-                { type: "LeftExt_Left", percent: false },
-                { type: "RightExt_Right", percent: false }
-            ]);
-            this._bindPresetBtn(presetRow1, "btnPresetExtV", [
-                { type: "TopExt_Top", percent: false },
-                { type: "BottomExt_Bottom", percent: false }
-            ]);
-            const btnClear = presetRow1.getChild("btnClearRelations") as GButton;
-            if (btnClear) {
-                btnClear.onClick(this, () => this._clearAllRelations());
-            }
-        }
-
-        const layoutModeRow = this.getChild("layoutModeRow") as GComponent;
-        if (layoutModeRow) {
-            const modeCtrl = layoutModeRow.getController("modeCtrl");
-            if (modeCtrl) {
-                modeCtrl.on(fgui.Events.STATE_CHANGED, this, () => {
-                    this._applyLayoutMode(modeCtrl.selectedPage);
-                });
-            }
-            const btnTogglePivot = layoutModeRow.getChild("btnTogglePivot") as GButton;
-            if (btnTogglePivot) {
-                btnTogglePivot.on(fgui.Events.STATE_CHANGED, this, () => {
-                    const useCenter = btnTogglePivot.selected;
-                    this._targetBox.setPivot(useCenter ? 0.5 : 0, useCenter ? 0.5 : 0);
-                    this._updateTelemetryAndLabels();
-                });
-            }
-        }
-
-        this._setupTargetDragging();
+        this._targetBox.draggable = true;
+        this._updateTargetDragBounds();
         this._setupHandleScaling();
-        this._applyPreset("btnPresetFollowRight", [
+        this._applyPreset([
             { type: "Left_Right", percent: false },
             { type: "Middle_Middle", percent: false }
         ]);
+    }
+
+    @ClickOn("presetRow1.btnPresetFollowRight")
+    protected onPresetFollowRightClick(): void {
+        this._applyPreset([
+            { type: "Left_Right", percent: false },
+            { type: "Middle_Middle", percent: false }
+        ]);
+    }
+
+    @ClickOn("presetRow1.btnPresetSize")
+    protected onPresetSizeClick(): void {
+        this._applyPreset([
+            { type: "Width", percent: false },
+            { type: "Height", percent: false }
+        ]);
+    }
+
+    @ClickOn("presetRow1.btnPresetCenter")
+    protected onPresetCenterClick(): void {
+        this._applyPreset([
+            { type: "Center_Center", percent: false },
+            { type: "Middle_Middle", percent: false }
+        ]);
+    }
+
+    @ClickOn("presetRow1.btnPresetExtH")
+    protected onPresetExtHClick(): void {
+        this._applyPreset([
+            { type: "LeftExt_Left", percent: false },
+            { type: "RightExt_Right", percent: false }
+        ]);
+    }
+
+    @ClickOn("presetRow1.btnPresetExtV")
+    protected onPresetExtVClick(): void {
+        this._applyPreset([
+            { type: "TopExt_Top", percent: false },
+            { type: "BottomExt_Bottom", percent: false }
+        ]);
+    }
+
+    @ClickOn("presetRow1.btnClearRelations")
+    protected onClearRelationsClick(): void {
+        this._clearAllRelations();
+    }
+
+    @EventOn(fgui.Events.STATE_CHANGED, "layoutModeRow.modeCtrl")
+    protected onLayoutModeChanged(): void {
+        if (this._modeCtrl) {
+            this._applyLayoutMode(this._modeCtrl.selectedPage);
+        }
+    }
+
+    @EventOn(fgui.Events.STATE_CHANGED, "layoutModeRow.btnTogglePivot")
+    protected onTogglePivotChanged(): void {
+        if (!this._btnTogglePivot || !this._targetBox) return;
+        const useCenter = this._btnTogglePivot.selected;
+        this._targetBox.setPivot(useCenter ? 0.5 : 0, useCenter ? 0.5 : 0);
+        this._updateTelemetryAndLabels();
+    }
+
+    @EventOn(fgui.Events.DRAG_START, "sandboxStage.targetBox")
+    protected _updateTargetDragBounds(): void {
+        if (!this._targetBox || !this._sandboxStage) return;
+        this._targetBox.dragBounds = this._sandboxStage.localToGlobalRect(
+            10, 10, this._sandboxStage.width - 20, this._sandboxStage.height - 20
+        );
+    }
+
+    @EventOn(Laya.Event.MOUSE_DOWN, "sandboxStage.targetBox")
+    protected onTargetMouseDown(): void {
+        if (this._handlesGroup) this._handlesGroup.visible = true;
+    }
+
+    @EventOn(Laya.Event.MOUSE_DOWN, "sandboxStage")
+    protected onSandboxStageMouseDown(evt: Laya.Event): void {
+        if (evt.target === this._sandboxStage.displayObject && this._handlesGroup) {
+            this._handlesGroup.visible = false;
+        }
+    }
+
+    @EventOn(fgui.Events.DRAG_MOVE, "sandboxStage.targetBox")
+    @EventOn(fgui.Events.DRAG_END, "sandboxStage.targetBox")
+    protected onTargetDragUpdated(): void {
+        this._updateTelemetryAndLabels();
     }
 
     private _applyLayoutMode(mode: string): void {
@@ -184,14 +227,7 @@ export class RelationsWorkbench extends GComponent {
         this._rebuildRelationsFromCurrentBaseline();
     }
 
-    private _bindPresetBtn(parent: GComponent, btnName: string, rels: { type: string; percent: boolean }[]): void {
-        const btn = parent.getChild(btnName) as GButton;
-        if (btn) {
-            btn.onClick(this, () => this._applyPreset(btnName, rels));
-        }
-    }
-
-    private _applyPreset(btnName: string, rels: { type: string; percent: boolean }[]): void {
+    private _applyPreset(rels: { type: string; percent: boolean }[]): void {
         this._clearAllRelations(false);
         for (const r of rels) {
             this._activeRelations.set(r.type, r.percent);
@@ -216,20 +252,6 @@ export class RelationsWorkbench extends GComponent {
             }
             this._rebuildRelationsFromCurrentBaseline();
         }
-    }
-
-    private _resetTargetBaseline(): void {
-        const tb = RelationsWorkbench.INITIAL_TARGET_BASELINE;
-        const fb = RelationsWorkbench.INITIAL_FOLLOWER_BASELINE;
-
-        this._targetBox.setXY(tb.x, tb.y);
-        this._targetBox.setSize(tb.width, tb.height);
-
-        this._followerBox.relations.clearAll();
-        this._followerBox.setXY(fb.x, fb.y);
-        this._followerBox.setSize(fb.width, fb.height);
-
-        this._rebuildRelationsFromCurrentBaseline();
     }
 
     private _rebuildRelationsFromCurrentBaseline(): void {
@@ -277,30 +299,6 @@ export class RelationsWorkbench extends GComponent {
             }
             this._configPreviewText.text = JSON.stringify({ relations: relArray }, null, 2);
         }
-    }
-
-    private _setupTargetDragging(): void {
-        this._targetBox.draggable = true;
-        const updateDragBounds = () => {
-            this._targetBox.dragBounds = this._sandboxStage.localToGlobalRect(10, 10, this._sandboxStage.width - 20, this._sandboxStage.height - 20);
-        };
-        updateDragBounds();
-        this._targetBox.on(fgui.Events.DRAG_START, this, updateDragBounds);
-
-        this._targetBox.on(Laya.Event.MOUSE_DOWN, this, () => {
-            if (this._handlesGroup) this._handlesGroup.visible = true;
-        });
-        this._sandboxStage.on(Laya.Event.MOUSE_DOWN, this, (evt: Laya.Event) => {
-            if (evt.target === this._sandboxStage.displayObject && this._handlesGroup) {
-                this._handlesGroup.visible = false;
-            }
-        });
-        this._targetBox.on(fgui.Events.DRAG_MOVE, this, () => {
-            this._updateTelemetryAndLabels();
-        });
-        this._targetBox.on(fgui.Events.DRAG_END, this, () => {
-            this._updateTelemetryAndLabels();
-        });
     }
 
     private _setupHandleScaling(): void {

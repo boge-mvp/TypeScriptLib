@@ -303,14 +303,14 @@ function createNamespaceTransformer() {
 
 /**
  * 生成一个用于添加元数据的 TypeScript AST 转换器工厂函数。
- * 该函数会遍历 AST 中的类声明节点，如果类使用了指定装饰器（如 Component、FguiBindView、AppMain），
+ * 该函数会遍历 AST 中的类声明节点，如果类使用了指定装饰器（如 Component、FguiBindView、UIBindView、AppMain），
  * 则为其添加 Reflect.metadata 装饰器，并调整装饰器顺序，将 Component 装饰器移到最后。
  *
  * @returns {ts.TransformerFactory<ts.SourceFile>} 返回一个接收转换上下文 context 的函数，该函数返回实际的 AST 转换函数。
  */
 function addMetadata() {
     return (context) => {
-        const decoratorName = ["Component", "FguiBindView", "AppMain"]
+        const decoratorName = ["Component", "FguiBindView", "UIBindView", "AppMain"]
         const printer = ts.createPrinter({
             removeComments: false,
             newLine: ts.NewLineKind.LineFeed

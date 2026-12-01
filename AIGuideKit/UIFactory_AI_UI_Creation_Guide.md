@@ -422,8 +422,8 @@ UIFactory 全系创建入口（`createFromConfig`、`createPanel`、`createFlexB
    const view = UIFactory.createFromConfig("res/layout/mainView.json", undefined, 0, 0, MainView);
    const list = UIFactory.createList(listConfig, 0, 0, CustomList);
    ```
-2. **全局映射注册 `UIFactory.setExtension(pathKeyOrName, ExtensionClass)`**：按 `src` 相对路径（如 `"res/layout/header.json"`）或元素 `name` 自动匹配；优先级为 `显式 userClass` > `UIFactory.setExtension` > `UIFactory.registerCreator` > `内置默认实例化`。
-3. **继承与生命周期约束**：自定义类须继承对应组件类型的 FGUI 基类（如 `EPanel`/`fgui.GComponent`、`fgui.GButton`、`PureList`/`fgui.GList`、`GSpineSkeleton`），容器与复合组件在子元件、控制器、关联与齿轮装配完成后触发 `onConstruct()`；继承 `GSpineSkeleton` 时配置中的 `ver` 会在 `setup_afterAdd` 调用 `node.load(..., ver)` 前自动生效。
+2. **全局映射注册 `UIFactory.setExtension(pathKeyOrName, ExtensionClass)`**（或类装饰器 `@UIBindView(pathKeyOrName)`）：按 `src` 相对路径（如 `"res/layout/header.json"`）或元素 `name` 自动匹配；优先级为 `显式 userClass` > `UIFactory.setExtension` > `UIFactory.registerCreator` > `内置默认实例化`。
+3. **继承与生命周期约束**：自定义类须继承对应组件类型的 FGUI 基类（如 `EPanel`/`fgui.GComponent`、`fgui.GButton`、`PureList`/`fgui.GList`、`GSpineSkeleton`），容器与复合组件在子元件、控制器、关联与齿轮装配完成后触发 `onConstruct()` 并随后触发 `UIFactory.onNodeConstructed`（自动激活 `@ClickOn` / `@EventOn` 事件绑定，支持直接子节点名与 `"."` 分隔嵌套路径；非复合叶子节点在 `createElement` 收尾时触发）；继承 `GSpineSkeleton` 时配置中的 `ver` 会在 `setup_afterAdd` 调用 `node.load(..., ver)` 前自动生效。
 
 ### 7.3 TypeScript 运行期严格类型契约
 
@@ -432,7 +432,42 @@ UIFactory 全系创建入口（`createFromConfig`、`createPanel`、`createFlexB
 
 ---
 
-## 八、 确定性通用范式 (通用设置弹窗实战)
+## 八、 装饰器驱动架构与方法修饰符契约 (Decorator Architecture & Method Visibility)
+
+基于 7.2 节的自定义扩展类机制，视图控制器与入口类支持通过声明式装饰器完成类注册、子节点注入、事件代理与帧循环调度。
+
+### 8.1 运行期前置条件与构建管线契约
+
+1. **元数据与编译器前提**：宿主工程的 `tsconfig.json` 启用 `experimentalDecorators: true` 与 `emitDecoratorMetadata: true`，并在 `index.html` 中按顺序先加载 `reflect.min.js`（提供全局 `Reflect.getMetadata`），再加载框架库与业务脚本。
+2. **异步预加载与启动时序**：`App.run` 遵循 `onRun` ➔ `Laya.init` ➔ `onEngine`（执行 `await UIFactory.loadBundle(...)` 或预注册配置）➔ `onEnd`（执行 `runApplication()`）的启动序列。确保所有 `@Component({ createUi })` 声明的布局资源在 `onEngine` 阶段就绪后再进入 Bean 装配。
+
+### 8.2 视图类与入口生命周期选型矩阵
+
+| 角色定位 | 必需类装饰器组合 | 实例化与生命周期归属 |
+|---|---|---|
+| **应用主入口** | `@AppMain`（实现 `IRunApplication`） | `runApplication()` 自动实例化并执行 `start()` 与 `@Ready` 方法，注入 `@Resource` 根界面后挂载至 `GRoot.inst` |
+| **全局根界面 Bean** | `@UIBindView(pathKey)` + `@Component({ createUi: pathKey })` | 启动期由框架按 `createUi` 创建单例并注册 Bean 池（目标布局须已完成预加载，否则抛出异常） |
+| **子面板 / 扩展组件** | `@UIBindView(pathKey)` | 由父布局或列表按需实例化（`UIFactory` 自动匹配扩展类） |
+| **含实例调度的子组件** | `@UIBindView(pathKey)` + `@Component(false)` | 在保持延迟按需实例化的同时，接入实例构造与 `dispose()` 清理钩子（用于 `@TimerLoop` / `@TimerFrameLoop` / `@Actions` / `@OnResize`） |
+
+### 8.3 节点注入、事件代理与调度边界
+
+1. **`@Fgui(path)` 静态节点只读契约**：
+   - 支持直属子元件、控制器、动效及 `"."` 分隔嵌套路径（如 `@Fgui("header.statusHint")`、`@Fgui("slideCardContainer.transPageCtrl")`）。
+   - 首次访问时通过 `Object.defineProperty(..., { writable: false })` 缓存只读引用；因此仅用于生命周期内固定存在的静态节点。遵循 3.2.6 节在运行期 `dispose()` 并重建的动态节点（如反转重构的滑块、进度条、动态流式容器），直接通过成员字段与 `getChild` 维护引用。
+2. **`@ClickOn` / `@EventOn` 事件代理**：
+   - `UIFactory.onNodeConstructed` 在组件构建收尾后自动触发原型链事件绑定，支持宿主自身（省略路径）、直属子节点/控制器及 `"."` 分隔嵌套子节点/控制器路径（如 `@EventOn(fgui.Events.STATE_CHANGED, "tabCtrl")`、`@ClickOn("controlToolbar.btnToggleWrap")`），允许多个事件装饰器叠加到同一处理方法。
+3. **`@TimerLoop` / `@TimerFrameLoop` 可见性自动门控**：
+   - 调度器自动依据组件是否位于显示树且 `alpha > 0`、`internalVisible2 === true` 决定是否执行（`gearDisplay` 切页隐藏时自动休眠）；条件分支判断在方法体内通过 `this` 实例属性完成，不依赖装饰器参数闭包传递 `this`。
+
+### 8.4 装饰器修饰方法可见性与物理红线 (Method Visibility Contract)
+
+1. **正向继承多态契约**：凡由装饰器修饰的方法（涵盖 `@ClickOn`、`@EventOn`、`@TimerLoop`、`@TimerFrameLoop`、`@Actions`、`@OnResize`、`@Ready`、`@BindThis` 等），统一声明为 **`protected`**（或按需声明为 `public`）访问修饰符。开放原型链可见性可确保装饰器元数据代理、运行时事件/定时器反射绑定以及子类 `super.method()` 覆写扩展在 TypeScript 严格模式下语义一致。
+2. **物理红线**：**严禁在装饰器修饰的方法上使用 `private` 修饰符**——`private` 会封闭子类扩展链路并在强类型/继承校验场景阻断对回调方法的安全覆写，所有装饰器修饰方法须统一使用 `protected` 替代 `private`。
+
+---
+
+## 九、 确定性通用范式 (通用设置弹窗实战)
 
 以下范例兼具多端弹性自适应、Root-Only 控制器、单选互斥与 8pt/圆角守恒规范：
 
