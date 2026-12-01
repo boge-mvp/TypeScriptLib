@@ -16,6 +16,7 @@ import { RelationsWorkbench } from "./tabs/RelationsWorkbench";
 import { GearsView } from "./tabs/GearsView";
 import { TransitionsView } from "./tabs/TransitionsView";
 import { ShowcaseExtensionView } from "./tabs/ShowcaseExtensionView";
+import { ClipScrollView } from "./tabs/ClipScrollView";
 
 /**
  * UIFactory 纯代码引擎 — 官方全特性交互验证工作台 (主启动入口)
@@ -72,6 +73,7 @@ export class UIFactoryTestApp {
         UIFactory.setExtension("res/layout/gearsPanel.json", GearsView);
         UIFactory.setExtension("res/layout/transitionsPanel.json", TransitionsView);
         UIFactory.setExtension("res/layout/showcaseExtensionPanel.json", ShowcaseExtensionView);
+        UIFactory.setExtension("res/layout/clipScrollPanel.json", ClipScrollView);
 
         // 4. 异步加载布局合包
         await UIFactory.loadBundle("res/ui_bundle.bin");

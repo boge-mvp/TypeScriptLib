@@ -22,7 +22,8 @@
         "7",
         "8",
         "9",
-        "10"
+        "10",
+        "11"
       ],
       "selectedIndex": 0
     }
@@ -86,6 +87,9 @@
       "y": 112,
       "width": 176,
       "height": 584,
+      "overflow": "scroll",
+      "scrollType": 1,
+      "scrollBarDisplay": "auto",
       "listLayout": "SingleColumn",
       "selectionMode": "Single",
       "selectionController": "tabCtrl",
@@ -442,8 +446,7 @@
                 }
               }
             }
-          ],
-          "title": "3. 装载器与填充对齐"
+          ]
         },
         {
           "type": "button",
@@ -502,7 +505,7 @@
             {
               "type": "text",
               "name": "title",
-              "text": "4. 帧动画与 Spine",
+              "text": "4. 裁剪与滚动",
               "x": 16,
               "y": 4,
               "width": 152,
@@ -533,7 +536,7 @@
             {
               "type": "text",
               "name": "subLabel",
-              "text": "GMovieClip / Spine",
+              "text": "Clip & Scroll 官方对照",
               "x": 16,
               "y": 24,
               "width": 152,
@@ -619,7 +622,7 @@
             {
               "type": "text",
               "name": "title",
-              "text": "5. 表单基础交互",
+              "text": "5. 帧动画与 Spine",
               "x": 16,
               "y": 4,
               "width": 152,
@@ -650,7 +653,7 @@
             {
               "type": "text",
               "name": "subLabel",
-              "text": "Button / Slider / Bar",
+              "text": "GMovieClip / Spine",
               "x": 16,
               "y": 24,
               "width": 152,
@@ -736,7 +739,7 @@
             {
               "type": "text",
               "name": "title",
-              "text": "6. 复合导航容器",
+              "text": "6. 表单基础交互",
               "x": 16,
               "y": 4,
               "width": 152,
@@ -767,7 +770,7 @@
             {
               "type": "text",
               "name": "subLabel",
-              "text": "List / Tree / ScrollBar",
+              "text": "Button / Slider / Bar",
               "x": 16,
               "y": 24,
               "width": 152,
@@ -853,7 +856,7 @@
             {
               "type": "text",
               "name": "title",
-              "text": "7. Flexbox 排版",
+              "text": "7. 复合导航容器",
               "x": 16,
               "y": 4,
               "width": 152,
@@ -884,7 +887,7 @@
             {
               "type": "text",
               "name": "subLabel",
-              "text": "流式测量与对齐工作台",
+              "text": "List / Tree / ScrollBar",
               "x": 16,
               "y": 24,
               "width": 152,
@@ -970,7 +973,7 @@
             {
               "type": "text",
               "name": "title",
-              "text": "8. Relations 关联",
+              "text": "8. Flexbox 排版",
               "x": 16,
               "y": 4,
               "width": 152,
@@ -1001,7 +1004,7 @@
             {
               "type": "text",
               "name": "subLabel",
-              "text": "25 项全矩阵交互检视",
+              "text": "流式测量与对齐工作台",
               "x": 16,
               "y": 24,
               "width": 152,
@@ -1087,7 +1090,7 @@
             {
               "type": "text",
               "name": "title",
-              "text": "9. 状态齿轮系统",
+              "text": "9. Relations 关联",
               "x": 16,
               "y": 4,
               "width": 152,
@@ -1118,7 +1121,7 @@
             {
               "type": "text",
               "name": "subLabel",
-              "text": "10 大 Gears 与属性检视",
+              "text": "25 项全矩阵交互检视",
               "x": 16,
               "y": 24,
               "width": 152,
@@ -1204,7 +1207,7 @@
             {
               "type": "text",
               "name": "title",
-              "text": "10. 动效时间轴",
+              "text": "10. 状态齿轮系统",
               "x": 16,
               "y": 4,
               "width": 152,
@@ -1235,7 +1238,7 @@
             {
               "type": "text",
               "name": "subLabel",
-              "text": "Transition 与缓动曲线",
+              "text": "10 大 Gears 与属性检视",
               "x": 16,
               "y": 24,
               "width": 152,
@@ -1321,7 +1324,124 @@
             {
               "type": "text",
               "name": "title",
-              "text": "11. 实战与扩展 API",
+              "text": "11. 动效时间轴",
+              "x": 16,
+              "y": 4,
+              "width": 152,
+              "height": 20,
+              "fontSize": 13,
+              "bold": true,
+              "color": "#cbd5e1",
+              "align": "left",
+              "valign": "middle",
+              "gearColor": {
+                "controller": "button",
+                "pages": {
+                  "up": {
+                    "color": "#cbd5e1"
+                  },
+                  "down": {
+                    "color": "#38bdf8"
+                  },
+                  "over": {
+                    "color": "#f8fafc"
+                  },
+                  "selectedOver": {
+                    "color": "#38bdf8"
+                  }
+                }
+              }
+            },
+            {
+              "type": "text",
+              "name": "subLabel",
+              "text": "Transition 与缓动曲线",
+              "x": 16,
+              "y": 24,
+              "width": 152,
+              "height": 16,
+              "fontSize": 11,
+              "color": "#64748b",
+              "align": "left",
+              "valign": "middle",
+              "gearColor": {
+                "controller": "button",
+                "pages": {
+                  "up": {
+                    "color": "#64748b"
+                  },
+                  "down": {
+                    "color": "#94a3b8"
+                  },
+                  "over": {
+                    "color": "#94a3b8"
+                  },
+                  "selectedOver": {
+                    "color": "#94a3b8"
+                  }
+                }
+              }
+            }
+          ]
+        },
+        {
+          "type": "button",
+          "name": "tabBtn_11",
+          "width": 176,
+          "height": 44,
+          "mode": "Radio",
+          "selected": false,
+          "elements": [
+            {
+              "type": "graph",
+              "name": "bg",
+              "width": 176,
+              "height": 44,
+              "shape": "rect",
+              "fillColor": "#1e293b",
+              "lineSize": 0,
+              "cornerRadius": 8,
+              "gearColor": {
+                "controller": "button",
+                "pages": {
+                  "up": {
+                    "color": "#1e293b"
+                  },
+                  "down": {
+                    "color": "#0f3a5c"
+                  },
+                  "over": {
+                    "color": "#283548"
+                  },
+                  "selectedOver": {
+                    "color": "#0f3a5c"
+                  }
+                }
+              }
+            },
+            {
+              "type": "graph",
+              "name": "indicator",
+              "x": 0,
+              "y": 8,
+              "width": 4,
+              "height": 28,
+              "shape": "rect",
+              "fillColor": "#38bdf8",
+              "lineSize": 0,
+              "cornerRadius": 2,
+              "gearDisplay": {
+                "controller": "button",
+                "pages": [
+                  "down",
+                  "selectedOver"
+                ]
+              }
+            },
+            {
+              "type": "text",
+              "name": "title",
+              "text": "12. 实战与扩展 API",
               "x": 16,
               "y": 4,
               "width": 152,
@@ -1381,7 +1501,9 @@
             }
           ]
         }
-      ]
+      ],
+      "scrollBarFloating": true,
+      "vtScrollBar": "res/layout/scrollBarVt.json"
     },
     {
       "type": "panel",
@@ -1425,7 +1547,7 @@
     {
       "type": "panel",
       "name": "tab3",
-      "src": "res/layout/mediaPanel.json",
+      "src": "res/layout/clipScrollPanel.json",
       "x": 216,
       "y": 60,
       "gearDisplay": {
@@ -1438,7 +1560,7 @@
     {
       "type": "panel",
       "name": "tab4",
-      "src": "res/layout/formPanel.json",
+      "src": "res/layout/mediaPanel.json",
       "x": 216,
       "y": 60,
       "gearDisplay": {
@@ -1451,7 +1573,7 @@
     {
       "type": "panel",
       "name": "tab5",
-      "src": "res/layout/containersPanel.json",
+      "src": "res/layout/formPanel.json",
       "x": 216,
       "y": 60,
       "gearDisplay": {
@@ -1464,7 +1586,7 @@
     {
       "type": "panel",
       "name": "tab6",
-      "src": "res/layout/flexboxWorkbench.json",
+      "src": "res/layout/containersPanel.json",
       "x": 216,
       "y": 60,
       "gearDisplay": {
@@ -1477,7 +1599,7 @@
     {
       "type": "panel",
       "name": "tab7",
-      "src": "res/layout/relationsWorkbench.json",
+      "src": "res/layout/flexboxWorkbench.json",
       "x": 216,
       "y": 60,
       "gearDisplay": {
@@ -1490,7 +1612,7 @@
     {
       "type": "panel",
       "name": "tab8",
-      "src": "res/layout/gearsPanel.json",
+      "src": "res/layout/relationsWorkbench.json",
       "x": 216,
       "y": 60,
       "gearDisplay": {
@@ -1503,7 +1625,7 @@
     {
       "type": "panel",
       "name": "tab9",
-      "src": "res/layout/transitionsPanel.json",
+      "src": "res/layout/gearsPanel.json",
       "x": 216,
       "y": 60,
       "gearDisplay": {
@@ -1516,13 +1638,26 @@
     {
       "type": "panel",
       "name": "tab10",
-      "src": "res/layout/showcaseExtensionPanel.json",
+      "src": "res/layout/transitionsPanel.json",
       "x": 216,
       "y": 60,
       "gearDisplay": {
         "controller": "tabCtrl",
         "pages": [
           "10"
+        ]
+      }
+    },
+    {
+      "type": "panel",
+      "name": "tab11",
+      "src": "res/layout/showcaseExtensionPanel.json",
+      "x": 216,
+      "y": 60,
+      "gearDisplay": {
+        "controller": "tabCtrl",
+        "pages": [
+          "11"
         ]
       }
     }

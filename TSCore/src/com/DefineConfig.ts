@@ -433,20 +433,6 @@ export class DefineConfig {
             }
         })
 
-        Object.defineProperty(fgui.GComponent.prototype, "setupScrollPanel", {
-            value: function (this: fgui.GComponent, overflowType?: fgui.OverflowType, scrollType?: fgui.ScrollType) {
-                if (overflowType == undefined)
-                    overflowType = fgui.OverflowType.Visible
-                if (overflowType == fgui.OverflowType.Scroll) {
-                    if (this._displayObject == this._container) {
-                        this._container = new Laya.Sprite();
-                        this._displayObject.addChild(this._container);
-                    }
-                    this._scrollPane = UIFactory.createScrollPanel(this, scrollType ?? fgui.ScrollType.Vertical)
-                } else this.setupOverflow(overflowType)
-            }
-        })
-
         const GComponent_setBounds = fgui.GComponent.prototype.setBounds
         Object.defineProperty(fgui.GComponent.prototype, "setBounds", {
             value: function (this: fgui.GComponent, ax: number, ay: number, aw: number, ah: number) {

@@ -1,0 +1,321 @@
+{
+  "type": "panel",
+  "name": "tab11ClipScroll",
+  "width": 1052,
+  "height": 648,
+  "background": {
+    "type": "graph",
+    "shape": "rect",
+    "fillColor": "#131b2e",
+    "lineSize": 1,
+    "lineColor": "#1e293b",
+    "cornerRadius": 16
+  },
+  "elements": [
+    {
+      "type": "text",
+      "name": "pageTitle",
+      "x": 20,
+      "y": 16,
+      "width": 1012,
+      "height": 28,
+      "text": "Tab 4 · 裁剪与滚动 (Clip & Scroll 官方对照测试)",
+      "fontSize": 18,
+      "bold": true,
+      "color": "#f8fafc"
+    },
+    {
+      "type": "text",
+      "name": "pageSub",
+      "x": 20,
+      "y": 44,
+      "width": 1012,
+      "height": 20,
+      "text": "1:1 复刻 FGUI 官方 Clip & Scroll Demo：Overflow hidden / Free Scroll / Margins / Custom Mask，以及长文本右/左垂直滚动与水平滚动。",
+      "fontSize": 13,
+      "color": "#94a3b8"
+    },
+
+    {
+      "type": "graph",
+      "name": "cardHiddenBg",
+      "x": 20,
+      "y": 76,
+      "width": 240,
+      "height": 292,
+      "shape": "rect",
+      "fillColor": "#0f172a",
+      "lineSize": 1,
+      "lineColor": "#334155",
+      "cornerRadius": 12
+    },
+    {
+      "type": "text",
+      "name": "cardHiddenTitle",
+      "x": 32,
+      "y": 88,
+      "width": 216,
+      "height": 20,
+      "text": "1. Overflow: hidden",
+      "fontSize": 13,
+      "bold": true,
+      "color": "#38bdf8"
+    },
+    {
+      "type": "panel",
+      "name": "overflowHiddenBox",
+      "src": "res/layout/clipHiddenBox.json",
+      "x": 36,
+      "y": 116
+    },
+
+    {
+      "type": "graph",
+      "name": "cardFreeBg",
+      "x": 276,
+      "y": 76,
+      "width": 240,
+      "height": 292,
+      "shape": "rect",
+      "fillColor": "#0f172a",
+      "lineSize": 1,
+      "lineColor": "#334155",
+      "cornerRadius": 12
+    },
+    {
+      "type": "text",
+      "name": "cardFreeTitle",
+      "x": 288,
+      "y": 88,
+      "width": 216,
+      "height": 20,
+      "text": "2. Overflow: Free Scroll",
+      "fontSize": 13,
+      "bold": true,
+      "color": "#38bdf8"
+    },
+    {
+      "type": "panel",
+      "name": "freeScrollBox",
+      "src": "res/layout/clipFreeScrollBox.json",
+      "x": 292,
+      "y": 116
+    },
+
+    {
+      "type": "graph",
+      "name": "cardMarginBg",
+      "x": 532,
+      "y": 76,
+      "width": 264,
+      "height": 292,
+      "shape": "rect",
+      "fillColor": "#0f172a",
+      "lineSize": 1,
+      "lineColor": "#334155",
+      "cornerRadius": 12
+    },
+    {
+      "type": "text",
+      "name": "cardMarginTitle",
+      "x": 544,
+      "y": 88,
+      "width": 240,
+      "height": 20,
+      "text": "3. Vertical scroll & margins",
+      "fontSize": 13,
+      "bold": true,
+      "color": "#38bdf8"
+    },
+    {
+      "type": "graph",
+      "name": "marginFrameBg",
+      "x": 548,
+      "y": 116,
+      "width": 232,
+      "height": 236,
+      "shape": "rect",
+      "fillColor": "#020617",
+      "lineSize": 1,
+      "lineColor": "#334155"
+    },
+    {
+      "type": "panel",
+      "name": "marginScrollBox",
+      "src": "res/layout/clipMarginScrollBox.json",
+      "x": 548,
+      "y": 116
+    },
+
+    {
+      "type": "graph",
+      "name": "cardMaskBg",
+      "x": 812,
+      "y": 76,
+      "width": 220,
+      "height": 292,
+      "shape": "rect",
+      "fillColor": "#0f172a",
+      "lineSize": 1,
+      "lineColor": "#334155",
+      "cornerRadius": 12
+    },
+    {
+      "type": "text",
+      "name": "cardMaskTitle",
+      "x": 824,
+      "y": 88,
+      "width": 196,
+      "height": 20,
+      "text": "4. Custom Mask (圆形遮罩)",
+      "fontSize": 13,
+      "bold": true,
+      "color": "#34d399"
+    },
+    {
+      "type": "panel",
+      "name": "customMaskBox",
+      "src": "res/layout/clipMaskCircleBox.json",
+      "x": 832,
+      "y": 144
+    },
+
+    {
+      "type": "graph",
+      "name": "cardTxtVtBg",
+      "x": 20,
+      "y": 384,
+      "width": 328,
+      "height": 244,
+      "shape": "rect",
+      "fillColor": "#0f172a",
+      "lineSize": 1,
+      "lineColor": "#334155",
+      "cornerRadius": 16
+    },
+    {
+      "type": "text",
+      "name": "cardTxtVtTitle",
+      "x": 32,
+      "y": 396,
+      "width": 304,
+      "height": 20,
+      "text": "5. 长文本垂直滚动 (右侧 ScrollBar)",
+      "fontSize": 13,
+      "bold": true,
+      "color": "#38bdf8"
+    },
+    {
+      "type": "graph",
+      "name": "txtVtFrame",
+      "x": 28,
+      "y": 424,
+      "width": 312,
+      "height": 196,
+      "shape": "rect",
+      "fillColor": "#020617",
+      "lineSize": 1,
+      "lineColor": "#334155",
+      "cornerRadius": 8
+    },
+    {
+      "type": "panel",
+      "name": "txtVtScrollBox",
+      "src": "res/layout/clipTextVtBox.json",
+      "x": 36,
+      "y": 428
+    },
+
+    {
+      "type": "graph",
+      "name": "cardTxtLeftBg",
+      "x": 364,
+      "y": 384,
+      "width": 328,
+      "height": 244,
+      "shape": "rect",
+      "fillColor": "#0f172a",
+      "lineSize": 1,
+      "lineColor": "#334155",
+      "cornerRadius": 16
+    },
+    {
+      "type": "text",
+      "name": "cardTxtLeftTitle",
+      "x": 376,
+      "y": 396,
+      "width": 304,
+      "height": 20,
+      "text": "6. 长文本垂直滚动 (左侧 ScrollBar)",
+      "fontSize": 13,
+      "bold": true,
+      "color": "#38bdf8"
+    },
+    {
+      "type": "graph",
+      "name": "txtLeftFrame",
+      "x": 372,
+      "y": 424,
+      "width": 312,
+      "height": 196,
+      "shape": "rect",
+      "fillColor": "#020617",
+      "lineSize": 1,
+      "lineColor": "#334155",
+      "cornerRadius": 8
+    },
+    {
+      "type": "panel",
+      "name": "txtLeftScrollBox",
+      "src": "res/layout/clipTextLeftBox.json",
+      "x": 380,
+      "y": 428
+    },
+
+    {
+      "type": "graph",
+      "name": "cardTxtHzBg",
+      "x": 708,
+      "y": 384,
+      "width": 324,
+      "height": 244,
+      "shape": "rect",
+      "fillColor": "#0f172a",
+      "lineSize": 1,
+      "lineColor": "#334155",
+      "cornerRadius": 16
+    },
+    {
+      "type": "text",
+      "name": "cardTxtHzTitle",
+      "x": 720,
+      "y": 396,
+      "width": 300,
+      "height": 20,
+      "text": "7. 长文本水平滚动 (Horizontal Scroll)",
+      "fontSize": 13,
+      "bold": true,
+      "color": "#38bdf8"
+    },
+    {
+      "type": "graph",
+      "name": "txtHzFrame",
+      "x": 716,
+      "y": 424,
+      "width": 308,
+      "height": 196,
+      "shape": "rect",
+      "fillColor": "#020617",
+      "lineSize": 1,
+      "lineColor": "#334155",
+      "cornerRadius": 8
+    },
+    {
+      "type": "panel",
+      "name": "txtHzScrollBox",
+      "src": "res/layout/clipTextHzBox.json",
+      "x": 724,
+      "y": 428
+    }
+  ]
+}

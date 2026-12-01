@@ -41,6 +41,22 @@ export type IViewConfig = {
     scrollBarDisplayOnLeft?: boolean;
     /** 滚动条内边距 */
     scrollBarMargin?: { top?: number; bottom?: number; left?: number; right?: number };
+    /** 是否启用触控拖拽滚动（未设置时继承 fgui.UIConfig.defaultScrollTouchEffect） */
+    touchEffect?: boolean;
+    /** 是否启用边缘回弹效果（未设置时继承 fgui.UIConfig.defaultScrollBounceEffect） */
+    bouncebackEffect?: boolean;
+    /** 是否禁用惯性滚动 */
+    inertiaDisabled?: boolean;
+    /** 滚动结束时是否自动对齐到最近子项 */
+    snapToItem?: boolean;
+    /** 是否启用分页滚动模式 */
+    pageMode?: boolean;
+    /** 是否按需显示滚动条（内容未超出视口时隐藏） */
+    displayInDemand?: boolean;
+    /** 是否禁用滚动容器内边距裁剪 */
+    dontClipMargin?: boolean;
+    /** 是否禁用 scrollRect 裁剪（默认 false 开启裁剪） */
+    clipDisabled?: boolean;
     /** 容器溢出裁剪状态 (0 - Visible, 1 - Hidden, 2 - Scroll) */
     overflow?: number | string;
     /** 容器自定义遮罩目标（子元件名称或路径） */

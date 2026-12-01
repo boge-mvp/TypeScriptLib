@@ -397,6 +397,7 @@ fgui.GRoot.inst.addChild(settingDialog);
 ### 1. 🚨 铁律一：滚动容器（overflow: 2）的直接子级禁止使用相对居中（layout: alignX/alignY）
 - **现象与根因**：ScrollPane 视口滚动会高频修改视口偏移，而 `layout: { alignX: "center", alignY: "middle" }` 会在底层通过 `validateLayoutConfig` 预处理建立 `Center_Center` 关联（注：普通 Panel 中使用 `layout` 依赖父宽高时，父容器必须显式定义 `width` / `height`，否则校验阶段直接报错，且转换仅在 `validateLayoutConfig` 中执行）。一旦滚动或容器尺寸变动，两者相互拉扯，导致内容在视口中**剧烈抖动、闪烁甚至瞬间跳回屏幕中央**！
 - **正确规范**：滚动视口的直接子节点**必须使用常规流式布局（`type: "flexbox"` 配合 `layoutType: "vertical"`）或纯绝对坐标（x/y）**；若局部模块确需居中，必须包裹在内层定宽定高容器中，由内层容器居中子节点。
+- **容器支持边界**：在官方 FGUI 体系中，**仅容器组件（`panel` / `list` / `tree` / `flexbox` 等 `GComponent` 子类）原生支持 `ScrollPane` 与 `overflow: "scroll"`**；`GImage`、`GLoader`、`GTextField` 等叶子组件不支持独立滚动条，若需让文本或大图支持滚动，必须由外层 `panel`（配置 `overflow: "scroll"` 与滚动条）包裹实现。
 
 ### 2. 🚨 铁律二：多行流式换行（flexWrap: true）容器必须显式声明宽度
 - **现象与根因**：引擎计算折行换行阈值完全依赖容器可用宽度（`width - padding.left - padding.right`）。若容器未显式设置 `width`，引擎无法推导单行折行终点，会导致**所有子节点全挤在第一行单行溢出，或容器高度推算失真为 0**！

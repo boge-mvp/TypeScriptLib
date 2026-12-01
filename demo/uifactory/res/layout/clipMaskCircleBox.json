@@ -1,0 +1,29 @@
+{
+  "type": "panel",
+  "name": "clipMaskCircleBox",
+  "width": 180,
+  "height": 180,
+  "mask": "circleMaskShape",
+  "touchable": false,
+  "elements": [
+    {
+      "type": "image",
+      "name": "maskedBigImg",
+      "url": "res/symbols/item_4.png",
+      "x": -30,
+      "y": -20,
+      "width": 240,
+      "height": 240
+    },
+    {
+      "type": "graph",
+      "name": "circleMaskShape",
+      "x": 0,
+      "y": 0,
+      "width": 180,
+      "height": 180,
+      "shape": "ellipse",
+      "fillColor": "#ffffff"
+    }
+  ]
+}

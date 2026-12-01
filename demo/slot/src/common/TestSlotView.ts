@@ -122,11 +122,16 @@ export class TestSlotView extends BaseSlotView {
 
         for (let i = 0; i < REEL_COUNT; i++) {
             const col = UIFactory.createList(
-                {type: 'list', listLayout: 'SingleColumn', width: innerW, height: innerH}, 0, 0) as PureList;
+                {
+                    type: 'list',
+                    listLayout: 'SingleColumn',
+                    width: innerW,
+                    height: innerH,
+                    overflow: fgui.OverflowType.Scroll,
+                    scrollType: fgui.ScrollType.Vertical
+                }, 0, 0) as PureList;
             col.opaque = true;
             col.autoResizeItem = false; // 阻断 SingleColumn 对格子(cell)的宽度拉伸
-            // 纯代码装配滚动容器（必须先于 setVirtualAndLoop：fgui 要求列表可滚动才能开虚拟循环）
-            col.setupScrollPanel(fgui.OverflowType.Scroll, fgui.ScrollType.Vertical);
             // 生产同款虚拟循环列表（BaseSlotView.initListHandler 形态）：
             // posY 无上限，多圈滚动 / 沉底起点的前提
             col.setVirtualAndLoop();

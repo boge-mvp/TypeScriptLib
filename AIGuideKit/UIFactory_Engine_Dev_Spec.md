@@ -12,11 +12,11 @@
 ```text
 ========================================================================================
 [Phase 1: 纯实例化] ─── 优先级路由: userClass > UIFactory.extensions (setExtension) > customCreators > UIFactoryPipeline.instantiateNode(elData)
-                     仅调用 new 具体空类（复合组件先完成内部 fillPanel，再进入外部 setup_beforeAdd）
+                     仅调用 new 具体空类（复合组件先完成内部 fillPanel，再进入外部 setup_beforeAdd；GList / GTree 须在 fillPanel 填充子项前先执行 setup_beforeAdd 注入 defaultItem、布局与滚动配置）
         │
 [Phase 2: 前置初始化] ─── UIFactoryPipeline.setup_beforeAdd(node, elData)
                      打上 node["_underConstruct"] = true 保护锁！
-                     按组件类集中分流注入固有尺寸、物理变换、基础样式及 GLoader.url（对齐各子类 setup_beforeAdd）
+                     按组件类集中分流注入固有尺寸、物理变换、基础样式及 GLoader.url（对齐各子类 setup_beforeAdd）；容器的 pageController 绑定须在 controllers 构建循环之后执行
         │
 [Phase 3: 测量与排版] ─── child.parent = panelNode -> _children.push(child) -> setupElementPosition
                      确立 child.parent 引用树，执行两遍测量排版，计算目标像素坐标
@@ -25,7 +25,7 @@
                      对齐官方 constructFromResource2：所有子元件定型后统一建立关联，确保目标基准坐标准确
         │
 [Phase 4: 后置初始化] ─── UIFactoryPipeline.setup_afterAdd(node, elData, parentNode, index)
-                     此时节点坐标已定型，安全灌入真实内容 (.text / button.title / 仅直接父级控制器绑定)
+                     此时节点坐标已定型，安全灌入真实内容 (.text / button.title / 仅直接父级控制器绑定；GButton.selected 须在 relatedController / relatedPageId 之后设置)
                      装配全系 10 大 Gears 状态至 gear["_storage"]（不提前 gear.apply()）
                      最后安全解除构建保护锁：node["_underConstruct"] = false;
         │
@@ -47,7 +47,7 @@
 
 | 子模块文件名 | 职责边界与规范 |
 |---|---|
-| **`UIFactory.ts`** | 主门面入口与协调器：负责 `createElement` 路由、`userClass` / `setExtension` 扩展绑定、19 种 `create*` 快捷方法暴露及委派协调 |
+| **`UIFactory.ts`** | 主门面入口与协调器：负责 `createElement` 路由、`userClass` / `setExtension` 扩展绑定、17 个组件 `create*` 快捷方法、`createPanel` / `createFlexBox` 入口暴露及委派协调 |
 | **`UIFactoryPanelBuilder.ts`** | 标准复合容器构建器：负责标准 FGUI 容器的单遍 `fillPanel` 生命周期、关系装配、溢出裁剪与扩展收尾（不含流式排版） |
 | **`UIFactoryFlexBoxBuilder.ts`** | 独立 Flexbox 容器构建器：专职负责 `type: "flexbox"`（`EFlexBox`）的两遍测量、流式折行与对齐排版 |
 | **`UIFactoryLoader.ts`** | 布局配置校验与合包加载器：负责 `validateLayoutConfig`（含普通 Panel `layout` 预校验与转换）、`loadBundle` (AES-GCM/Deflate) 与级联依赖收集 |
@@ -97,5 +97,8 @@
 
 每次对引擎进行任何代码变更或重构后，必须严格执行以下构建与回归测试：
 
-1. **自动化端到端测试断言**：
-   运行 `node scratch/test_full_demo_features.js`，确保全系 10 大齿轮、单选互斥、多选复选、滑动条与动效工作台自动化断言 100% 成功，浏览器控制台错误严格为 0。
+1. **Schema 校验与全量构建**：
+   - 运行 `npm run schema:uifactory` 确认 `uifactory-layout.schema.json` 生成及全部 Demo 布局 JSON 校验 0 错误；
+   - 运行 `npm run build` 与 `npm run build:demo` 确认 `TSCore`（117 js / 117 dts）、`GameLib` 及全部 Demo 编译零报错。
+2. **实机交互与控制台基线**：
+   - 通过 IntelliJ IDEA 内置 Web 服务访问 `http://localhost:63342/TypeScriptLib/demo/uifactory/bin/index.html`（严禁私起外部 HTTP 服务），核验核心功能模块交互正常且浏览器控制台错误严格为 0。

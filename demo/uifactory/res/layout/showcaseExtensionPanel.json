@@ -19,7 +19,7 @@
       "y": 16,
       "width": 1004,
       "height": 28,
-      "text": "Tab 9 · 实战场景与扩展 API (Slot 转轴 + 18 个 create* + setExtension / registerCreator)",
+      "text": "Tab 12 · 实战场景与扩展 API (Slot 转轴 + 18 个 create* + setExtension / registerCreator)",
       "fontSize": 18,
       "bold": true,
       "color": "#f8fafc"
@@ -55,7 +55,7 @@
       "y": 94,
       "width": 417,
       "height": 24,
-      "text": "9.1 实战老虎机 3×3 转轴 (PureList + 循环滚动)",
+      "text": "12.1 实战老虎机 3×3 转轴 (PureList + 循环滚动)",
       "fontSize": 14,
       "bold": true,
       "color": "#38bdf8"
@@ -174,7 +174,7 @@
       "y": 94,
       "width": 541,
       "height": 24,
-      "text": "9.2 UIFactory 18 种 create* 工厂方法自检与引擎诊断",
+      "text": "12.2 UIFactory 18 种 create* 工厂方法自检与引擎诊断",
       "fontSize": 14,
       "bold": true,
       "color": "#38bdf8"
@@ -244,7 +244,7 @@
       "y": 366,
       "width": 541,
       "height": 24,
-      "text": "9.3 UIFactory 扩展机制测试 (setExtension / registerConfig / registerCreator)",
+      "text": "12.3 UIFactory 扩展机制测试 (setExtension / registerConfig / registerCreator)",
       "fontSize": 14,
       "bold": true,
       "color": "#38bdf8"

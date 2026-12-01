@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://boge-mvp.github.io/TypeScriptLib/uifactory-layout.schema.json",
+  "$id": "https://raw.githubusercontent.com/boge-mvp/TypeScriptLib/refs/heads/master/AIGuideKit/uifactory-layout.schema.json",
   "title": "UIFactory Layout & Element Configuration Schema",
   "description": "Auto-generated from TSCore/src/com/uifactory/I*Config.ts. Do not edit manually; run `node scripts/gen-uifactory-schema.js`.",
   "$ref": "#/$defs/IElementConfig",
@@ -1457,6 +1457,38 @@
             }
           },
           "description": "滚动条内边距"
+        },
+        "touchEffect": {
+          "type": "boolean",
+          "description": "是否启用触控拖拽滚动（未设置时继承 fgui.UIConfig.defaultScrollTouchEffect）"
+        },
+        "bouncebackEffect": {
+          "type": "boolean",
+          "description": "是否启用边缘回弹效果（未设置时继承 fgui.UIConfig.defaultScrollBounceEffect）"
+        },
+        "inertiaDisabled": {
+          "type": "boolean",
+          "description": "是否禁用惯性滚动"
+        },
+        "snapToItem": {
+          "type": "boolean",
+          "description": "滚动结束时是否自动对齐到最近子项"
+        },
+        "pageMode": {
+          "type": "boolean",
+          "description": "是否启用分页滚动模式"
+        },
+        "displayInDemand": {
+          "type": "boolean",
+          "description": "是否按需显示滚动条（内容未超出视口时隐藏）"
+        },
+        "dontClipMargin": {
+          "type": "boolean",
+          "description": "是否禁用滚动容器内边距裁剪"
+        },
+        "clipDisabled": {
+          "type": "boolean",
+          "description": "是否禁用 scrollRect 裁剪（默认 false 开启裁剪）"
         },
         "overflow": {
           "anyOf": [

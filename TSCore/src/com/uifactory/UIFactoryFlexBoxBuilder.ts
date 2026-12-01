@@ -42,16 +42,7 @@ export class UIFactoryFlexBoxBuilder {
                     flexNode.margin.left = elData.padding.left ?? 0;
                     flexNode.margin.right = elData.padding.right ?? 0;
                 }
-                flexNode.setupScrollPanel(overflowVal, elData.scrollType);
-                UIFactoryPanelBuilder.setupNativeScrollBars(flexNode, elData);
-                if (elData.pageController && flexNode.scrollPane) {
-                    const targetCtrl = typeof elData.pageController === "string"
-                        ? flexNode.getController(elData.pageController)
-                        : elData.pageController;
-                    if (targetCtrl) {
-                        flexNode.scrollPane.pageController = targetCtrl;
-                    }
-                }
+                UIFactoryPanelBuilder.setupNativeScroll(flexNode, elData);
             } else if (overflowVal !== undefined) {
                 flexNode["setupOverflow"](overflowVal);
             }
@@ -59,6 +50,15 @@ export class UIFactoryFlexBoxBuilder {
             if (elData.controllers && elData.controllers.length > 0) {
                 for (const ctrlData of elData.controllers) {
                     UIFactory.createController(ctrlData, flexNode);
+                }
+            }
+
+            if (overflowVal === fgui.OverflowType.Scroll && elData.pageController && flexNode.scrollPane) {
+                const targetCtrl = typeof elData.pageController === "string"
+                    ? flexNode.getController(elData.pageController)
+                    : elData.pageController;
+                if (targetCtrl) {
+                    flexNode.scrollPane.pageController = targetCtrl;
                 }
             }
 

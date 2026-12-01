@@ -1,7 +1,500 @@
 {
   "version": "1.0.0",
-  "timestamp": 1796026637143,
+  "timestamp": 1796094858216,
   "layouts": {
+    "res/layout/clipFreeScrollBox.json": {
+      "type": "panel",
+      "name": "clipFreeScrollBox",
+      "width": 208,
+      "height": 236,
+      "overflow": "scroll",
+      "scrollType": 2,
+      "scrollBarDisplay": "visible",
+      "vtScrollBar": "res/layout/scrollBarVt.json",
+      "hzScrollBar": "res/layout/scrollBarHz.json",
+      "background": {
+        "type": "graph",
+        "shape": "rect",
+        "fillColor": "#020617",
+        "lineSize": 1,
+        "lineColor": "#334155"
+      },
+      "elements": [
+        {
+          "type": "image",
+          "name": "freeScrollBigImg",
+          "url": "res/symbols/item_2.png",
+          "x": 0,
+          "y": 0,
+          "width": 360,
+          "height": 360
+        }
+      ]
+    },
+    "res/layout/clipHiddenBox.json": {
+      "type": "panel",
+      "name": "clipHiddenBox",
+      "width": 208,
+      "height": 236,
+      "overflow": "hidden",
+      "background": {
+        "type": "graph",
+        "shape": "rect",
+        "fillColor": "#020617",
+        "lineSize": 1,
+        "lineColor": "#334155"
+      },
+      "elements": [
+        {
+          "type": "image",
+          "name": "hiddenBigImg",
+          "url": "res/symbols/item_1.png",
+          "x": 0,
+          "y": 0,
+          "width": 320,
+          "height": 320
+        }
+      ]
+    },
+    "res/layout/clipMarginScrollBox.json": {
+      "type": "panel",
+      "name": "clipMarginScrollBox",
+      "width": 232,
+      "height": 236,
+      "overflow": "scroll",
+      "scrollType": 1,
+      "padding": {
+        "top": 16,
+        "bottom": 16,
+        "left": 16,
+        "right": 16
+      },
+      "scrollBarDisplay": "visible",
+      "vtScrollBar": "res/layout/scrollBarVt.json",
+      "elements": [
+        {
+          "type": "image",
+          "name": "marginScrollImg",
+          "url": "res/symbols/item_3.png",
+          "x": 0,
+          "y": 0,
+          "width": 184,
+          "height": 360
+        }
+      ]
+    },
+    "res/layout/clipMaskCircleBox.json": {
+      "type": "panel",
+      "name": "clipMaskCircleBox",
+      "width": 180,
+      "height": 180,
+      "mask": "circleMaskShape",
+      "touchable": false,
+      "elements": [
+        {
+          "type": "image",
+          "name": "maskedBigImg",
+          "url": "res/symbols/item_4.png",
+          "x": -30,
+          "y": -20,
+          "width": 240,
+          "height": 240
+        },
+        {
+          "type": "graph",
+          "name": "circleMaskShape",
+          "x": 0,
+          "y": 0,
+          "width": 180,
+          "height": 180,
+          "shape": "ellipse",
+          "fillColor": "#ffffff"
+        }
+      ]
+    },
+    "res/layout/clipScrollPanel.json": {
+      "type": "panel",
+      "name": "tab11ClipScroll",
+      "width": 1052,
+      "height": 648,
+      "background": {
+        "type": "graph",
+        "shape": "rect",
+        "fillColor": "#131b2e",
+        "lineSize": 1,
+        "lineColor": "#1e293b",
+        "cornerRadius": 16
+      },
+      "elements": [
+        {
+          "type": "text",
+          "name": "pageTitle",
+          "x": 20,
+          "y": 16,
+          "width": 1012,
+          "height": 28,
+          "text": "Tab 4 · 裁剪与滚动 (Clip & Scroll 官方对照测试)",
+          "fontSize": 18,
+          "bold": true,
+          "color": "#f8fafc"
+        },
+        {
+          "type": "text",
+          "name": "pageSub",
+          "x": 20,
+          "y": 44,
+          "width": 1012,
+          "height": 20,
+          "text": "1:1 复刻 FGUI 官方 Clip & Scroll Demo：Overflow hidden / Free Scroll / Margins / Custom Mask，以及长文本右/左垂直滚动与水平滚动。",
+          "fontSize": 13,
+          "color": "#94a3b8"
+        },
+        {
+          "type": "graph",
+          "name": "cardHiddenBg",
+          "x": 20,
+          "y": 76,
+          "width": 240,
+          "height": 292,
+          "shape": "rect",
+          "fillColor": "#0f172a",
+          "lineSize": 1,
+          "lineColor": "#334155",
+          "cornerRadius": 12
+        },
+        {
+          "type": "text",
+          "name": "cardHiddenTitle",
+          "x": 32,
+          "y": 88,
+          "width": 216,
+          "height": 20,
+          "text": "1. Overflow: hidden",
+          "fontSize": 13,
+          "bold": true,
+          "color": "#38bdf8"
+        },
+        {
+          "type": "panel",
+          "name": "overflowHiddenBox",
+          "src": "res/layout/clipHiddenBox.json",
+          "x": 36,
+          "y": 116
+        },
+        {
+          "type": "graph",
+          "name": "cardFreeBg",
+          "x": 276,
+          "y": 76,
+          "width": 240,
+          "height": 292,
+          "shape": "rect",
+          "fillColor": "#0f172a",
+          "lineSize": 1,
+          "lineColor": "#334155",
+          "cornerRadius": 12
+        },
+        {
+          "type": "text",
+          "name": "cardFreeTitle",
+          "x": 288,
+          "y": 88,
+          "width": 216,
+          "height": 20,
+          "text": "2. Overflow: Free Scroll",
+          "fontSize": 13,
+          "bold": true,
+          "color": "#38bdf8"
+        },
+        {
+          "type": "panel",
+          "name": "freeScrollBox",
+          "src": "res/layout/clipFreeScrollBox.json",
+          "x": 292,
+          "y": 116
+        },
+        {
+          "type": "graph",
+          "name": "cardMarginBg",
+          "x": 532,
+          "y": 76,
+          "width": 264,
+          "height": 292,
+          "shape": "rect",
+          "fillColor": "#0f172a",
+          "lineSize": 1,
+          "lineColor": "#334155",
+          "cornerRadius": 12
+        },
+        {
+          "type": "text",
+          "name": "cardMarginTitle",
+          "x": 544,
+          "y": 88,
+          "width": 240,
+          "height": 20,
+          "text": "3. Vertical scroll & margins",
+          "fontSize": 13,
+          "bold": true,
+          "color": "#38bdf8"
+        },
+        {
+          "type": "graph",
+          "name": "marginFrameBg",
+          "x": 548,
+          "y": 116,
+          "width": 232,
+          "height": 236,
+          "shape": "rect",
+          "fillColor": "#020617",
+          "lineSize": 1,
+          "lineColor": "#334155"
+        },
+        {
+          "type": "panel",
+          "name": "marginScrollBox",
+          "src": "res/layout/clipMarginScrollBox.json",
+          "x": 548,
+          "y": 116
+        },
+        {
+          "type": "graph",
+          "name": "cardMaskBg",
+          "x": 812,
+          "y": 76,
+          "width": 220,
+          "height": 292,
+          "shape": "rect",
+          "fillColor": "#0f172a",
+          "lineSize": 1,
+          "lineColor": "#334155",
+          "cornerRadius": 12
+        },
+        {
+          "type": "text",
+          "name": "cardMaskTitle",
+          "x": 824,
+          "y": 88,
+          "width": 196,
+          "height": 20,
+          "text": "4. Custom Mask (圆形遮罩)",
+          "fontSize": 13,
+          "bold": true,
+          "color": "#34d399"
+        },
+        {
+          "type": "panel",
+          "name": "customMaskBox",
+          "src": "res/layout/clipMaskCircleBox.json",
+          "x": 832,
+          "y": 144
+        },
+        {
+          "type": "graph",
+          "name": "cardTxtVtBg",
+          "x": 20,
+          "y": 384,
+          "width": 328,
+          "height": 244,
+          "shape": "rect",
+          "fillColor": "#0f172a",
+          "lineSize": 1,
+          "lineColor": "#334155",
+          "cornerRadius": 16
+        },
+        {
+          "type": "text",
+          "name": "cardTxtVtTitle",
+          "x": 32,
+          "y": 396,
+          "width": 304,
+          "height": 20,
+          "text": "5. 长文本垂直滚动 (右侧 ScrollBar)",
+          "fontSize": 13,
+          "bold": true,
+          "color": "#38bdf8"
+        },
+        {
+          "type": "graph",
+          "name": "txtVtFrame",
+          "x": 28,
+          "y": 424,
+          "width": 312,
+          "height": 196,
+          "shape": "rect",
+          "fillColor": "#020617",
+          "lineSize": 1,
+          "lineColor": "#334155",
+          "cornerRadius": 8
+        },
+        {
+          "type": "panel",
+          "name": "txtVtScrollBox",
+          "src": "res/layout/clipTextVtBox.json",
+          "x": 36,
+          "y": 428
+        },
+        {
+          "type": "graph",
+          "name": "cardTxtLeftBg",
+          "x": 364,
+          "y": 384,
+          "width": 328,
+          "height": 244,
+          "shape": "rect",
+          "fillColor": "#0f172a",
+          "lineSize": 1,
+          "lineColor": "#334155",
+          "cornerRadius": 16
+        },
+        {
+          "type": "text",
+          "name": "cardTxtLeftTitle",
+          "x": 376,
+          "y": 396,
+          "width": 304,
+          "height": 20,
+          "text": "6. 长文本垂直滚动 (左侧 ScrollBar)",
+          "fontSize": 13,
+          "bold": true,
+          "color": "#38bdf8"
+        },
+        {
+          "type": "graph",
+          "name": "txtLeftFrame",
+          "x": 372,
+          "y": 424,
+          "width": 312,
+          "height": 196,
+          "shape": "rect",
+          "fillColor": "#020617",
+          "lineSize": 1,
+          "lineColor": "#334155",
+          "cornerRadius": 8
+        },
+        {
+          "type": "panel",
+          "name": "txtLeftScrollBox",
+          "src": "res/layout/clipTextLeftBox.json",
+          "x": 380,
+          "y": 428
+        },
+        {
+          "type": "graph",
+          "name": "cardTxtHzBg",
+          "x": 708,
+          "y": 384,
+          "width": 324,
+          "height": 244,
+          "shape": "rect",
+          "fillColor": "#0f172a",
+          "lineSize": 1,
+          "lineColor": "#334155",
+          "cornerRadius": 16
+        },
+        {
+          "type": "text",
+          "name": "cardTxtHzTitle",
+          "x": 720,
+          "y": 396,
+          "width": 300,
+          "height": 20,
+          "text": "7. 长文本水平滚动 (Horizontal Scroll)",
+          "fontSize": 13,
+          "bold": true,
+          "color": "#38bdf8"
+        },
+        {
+          "type": "graph",
+          "name": "txtHzFrame",
+          "x": 716,
+          "y": 424,
+          "width": 308,
+          "height": 196,
+          "shape": "rect",
+          "fillColor": "#020617",
+          "lineSize": 1,
+          "lineColor": "#334155",
+          "cornerRadius": 8
+        },
+        {
+          "type": "panel",
+          "name": "txtHzScrollBox",
+          "src": "res/layout/clipTextHzBox.json",
+          "x": 724,
+          "y": 428
+        }
+      ]
+    },
+    "res/layout/clipTextHzBox.json": {
+      "type": "panel",
+      "name": "clipTextHzBox",
+      "width": 296,
+      "height": 184,
+      "overflow": "scroll",
+      "scrollType": 0,
+      "scrollBarDisplay": "visible",
+      "hzScrollBar": "res/layout/scrollBarHz.json",
+      "elements": [
+        {
+          "type": "text",
+          "name": "txtHzContent",
+          "x": 8,
+          "y": 12,
+          "fontSize": 13,
+          "leading": 10,
+          "color": "#e2e8f0",
+          "text": "三体人在利用魔法般的科技锁死了地球人的科学之后，庞大的宇宙舰队直扑太阳系，意欲清除地球文明。\n面对前所未有的危局，经历过无数磨难的地球人组建起同样庞大的太空舰队，同时，利用三体人思维透明的致命缺陷，制订了神秘莫测的“面壁计划”。\n三体人自身虽然无法识破人类的诡谲计谋，却依靠由地球人中的背叛者挑选出的“破壁人”，与“面壁者”展开智慧博弈……\n（本段演示：省略 width 与 height 触发 AutoSizeType.Both，配合 scrollType: 0 与 hzScrollBar 实现横向滚动查看超宽文本。）"
+        }
+      ]
+    },
+    "res/layout/clipTextLeftBox.json": {
+      "type": "panel",
+      "name": "clipTextLeftBox",
+      "width": 296,
+      "height": 184,
+      "overflow": "scroll",
+      "scrollType": 1,
+      "scrollBarDisplay": "visible",
+      "scrollBarDisplayOnLeft": true,
+      "vtScrollBar": "res/layout/scrollBarVt.json",
+      "elements": [
+        {
+          "type": "text",
+          "name": "txtLeftContent",
+          "x": 8,
+          "y": 4,
+          "width": 268,
+          "fontSize": 13,
+          "leading": 6,
+          "color": "#e2e8f0",
+          "text": "三体人在利用魔法般的科技锁死了地球人的科学之后，庞大的宇宙舰队直扑太阳系，意欲清除地球文明。\n\n面对前所未有的危局，经历过无数磨难的地球人组建起同样庞大的太空舰队，同时，利用三体人思维透明的致命缺陷，制订了神秘莫测的“面壁计划”，精选出四位“面壁者”。秘密展开对三体人的反击。\n\n三体人自身虽然无法识破人类的诡谲计谋，却依靠由地球人中的背叛者挑选出的“破壁人”，与“面壁者”展开智慧博弈……\n\n（本段演示：scrollBarDisplayOnLeft: true 将垂直滚动条对齐到视口左侧。）"
+        }
+      ]
+    },
+    "res/layout/clipTextVtBox.json": {
+      "type": "panel",
+      "name": "clipTextVtBox",
+      "width": 296,
+      "height": 184,
+      "overflow": "scroll",
+      "scrollType": 1,
+      "scrollBarDisplay": "visible",
+      "vtScrollBar": "res/layout/scrollBarVt.json",
+      "elements": [
+        {
+          "type": "text",
+          "name": "txtVtContent",
+          "x": 8,
+          "y": 4,
+          "width": 268,
+          "fontSize": 13,
+          "leading": 6,
+          "color": "#e2e8f0",
+          "text": "三体人在利用魔法般的科技锁死了地球人的科学之后，庞大的宇宙舰队直扑太阳系，意欲清除地球文明。\n\n面对前所未有的危局，经历过无数磨难的地球人组建起同样庞大的太空舰队，同时，利用三体人思维透明的致命缺陷，制订了神秘莫测的“面壁计划”，精选出四位“面壁者”。秘密展开对三体人的反击。\n\n三体人自身虽然无法识破人类的诡谲计谋，却依靠由地球人中的背叛者挑选出的“破壁人”，与“面壁者”展开智慧博弈……\n\n（本段演示：GTextField 无法直接挂载滚动条，需嵌套在 overflow: scroll 的 GComponent/panel 容器中，配合省略 height 自动触发 AutoSizeType.Height 撑开内容高度。）"
+        }
+      ]
+    },
     "res/layout/comboDropdown.json": {
       "type": "panel",
       "name": "comboDropdown",
@@ -112,7 +605,7 @@
           "y": 16,
           "width": 1004,
           "height": 28,
-          "text": "Tab 4 · 复合导航与滚动容器 (PureList / PureTree / ScrollPane + GScrollBar)",
+          "text": "Tab 7 · 复合导航与滚动容器 (PureList / PureTree / ScrollPane + GScrollBar)",
           "fontSize": 18,
           "bold": true,
           "color": "#f8fafc"
@@ -148,7 +641,7 @@
           "y": 94,
           "width": 306,
           "height": 24,
-          "text": "4.1 PureList 虚拟化滚动列表 (500 项对象池复用)",
+          "text": "7.1 PureList 虚拟化滚动列表 (40 项对象池复用)",
           "fontSize": 14,
           "bold": true,
           "color": "#38bdf8"
@@ -161,7 +654,7 @@
           "width": 306,
           "height": 392,
           "overflow": "scroll",
-          "scroll": "vertical",
+          "scrollType": 1,
           "scrollBarDisplay": "visible",
           "vtScrollBar": "res/layout/scrollBarVt.json",
           "defaultItem": "res/layout/listItem.json",
@@ -200,7 +693,7 @@
           "y": 94,
           "width": 306,
           "height": 24,
-          "text": "4.2 PureTree 声明式多级目录树 (单击箭头或双击展开)",
+          "text": "7.2 PureTree 声明式多级目录树 (单击箭头或双击展开)",
           "fontSize": 14,
           "bold": true,
           "color": "#34d399"
@@ -212,6 +705,10 @@
           "y": 128,
           "width": 306,
           "height": 392,
+          "overflow": "scroll",
+          "scrollType": 1,
+          "scrollBarDisplay": "visible",
+          "vtScrollBar": "res/layout/scrollBarVt.json",
           "defaultItem": "res/layout/treeItem.json",
           "indent": 20,
           "clickToExpand": 1,
@@ -296,7 +793,7 @@
           "y": 94,
           "width": 311,
           "height": 24,
-          "text": "4.3 滚动条显示规则测试台 (visible / auto / hidden / floating / left)",
+          "text": "7.3 滚动条显示规则测试台 (visible / auto / hidden / floating / left)",
           "fontSize": 14,
           "bold": true,
           "color": "#38bdf8"
@@ -518,7 +1015,7 @@
           "type": "text",
           "x": 21,
           "y": 16,
-          "text": "④ 交互式 Flexbox 排版操纵台 (Interactive Layout Workbench)",
+          "text": "Tab 8 · 交互式 Flexbox 排版操纵台 (Interactive Layout Workbench)",
           "fontSize": 16,
           "bold": true,
           "color": "#f8fafc",
@@ -1097,7 +1594,7 @@
           "y": 16,
           "width": 1004,
           "height": 28,
-          "text": "Tab 3 · 表单与基础交互 (Button / Input / Label / Slider / ProgressBar / ComboBox)",
+          "text": "Tab 6 · 表单与基础交互 (Button / Input / Label / Slider / ProgressBar / ComboBox)",
           "fontSize": 18,
           "bold": true,
           "color": "#f8fafc"
@@ -1133,7 +1630,7 @@
           "y": 94,
           "width": 479,
           "height": 24,
-          "text": "3.1 GButton (Common 按压 / Check 复选 / Radio 单选组)",
+          "text": "6.1 GButton (Common 按压 / Check 复选 / Radio 单选组)",
           "fontSize": 14,
           "bold": true,
           "color": "#38bdf8"
@@ -1484,7 +1981,7 @@
           "y": 94,
           "width": 479,
           "height": 24,
-          "text": "3.2 GTextInput 输入框与 GLabel 复合标签",
+          "text": "6.2 GTextInput 输入框与 GLabel 复合标签",
           "fontSize": 14,
           "bold": true,
           "color": "#38bdf8"
@@ -1592,7 +2089,7 @@
           "y": 350,
           "width": 303,
           "height": 24,
-          "text": "3.3 GSlider 独立滑动条 (拖拽手柄 / 点击轨道)",
+          "text": "6.3 GSlider 独立滑动条 (拖拽手柄 / 点击轨道)",
           "fontSize": 14,
           "bold": true,
           "color": "#38bdf8"
@@ -1969,7 +2466,7 @@
           "y": 350,
           "width": 303,
           "height": 24,
-          "text": "3.4 GProgressBar 独立进度条 (支持 reverse / titleType)",
+          "text": "6.4 GProgressBar 独立进度条 (支持 reverse / titleType)",
           "fontSize": 14,
           "bold": true,
           "color": "#38bdf8"
@@ -2299,7 +2796,7 @@
           "y": 350,
           "width": 317,
           "height": 24,
-          "text": "3.5 GComboBox 原生下拉选框 (标准 / 带滚动条长列表)",
+          "text": "6.5 GComboBox 原生下拉选框 (标准 / 带滚动条长列表)",
           "fontSize": 14,
           "bold": true,
           "color": "#38bdf8"
@@ -2557,7 +3054,7 @@
           "type": "text",
           "x": 20,
           "y": 14,
-          "text": "① 基础属性实时检视器 + FGUI 全系 10 大 Gears 状态机矩阵",
+          "text": "Tab 10 · 基础属性实时检视器 + FGUI 全系 10 大 Gears 状态机矩阵",
           "fontSize": 16,
           "bold": true,
           "color": "#f8fafc",
@@ -4444,7 +4941,7 @@
           "y": 11,
           "width": 580,
           "height": 28,
-          "text": "11 大独立模块 · 18 种内置类型 · 10 大 Gears · Flexbox / Relations 全矩阵",
+          "text": "12 大独立模块 · 18 种内置类型 · 10 大 Gears · Flexbox / Relations 全矩阵",
           "fontSize": 12,
           "color": "#94a3b8",
           "valign": "middle"
@@ -4456,7 +4953,7 @@
           "y": 11,
           "width": 268,
           "height": 28,
-          "text": "TAB 1/11 ACTIVE (1280×720)",
+          "text": "TAB 1/12 ACTIVE (1280×720)",
           "fontSize": 12,
           "bold": true,
           "color": "#38bdf8",
@@ -4573,7 +5070,7 @@
           "y": 12,
           "width": 680,
           "height": 24,
-          "text": "2. 原生图片全属性工作台 (fgui.GImage Full Spec)",
+          "text": "Tab 2 · 原生图片全属性工作台 (fgui.GImage Full Spec)",
           "fontSize": 18,
           "bold": true,
           "color": "#f8fafc"
@@ -7181,7 +7678,7 @@
           "y": 12,
           "width": 720,
           "height": 24,
-          "text": "3. 装载器与填充对齐工作台 (fgui.GLoader Full Spec)",
+          "text": "Tab 3 · 装载器与填充对齐工作台 (fgui.GLoader Full Spec)",
           "fontSize": 18,
           "bold": true,
           "color": "#f8fafc"
@@ -8725,7 +9222,8 @@
             "7",
             "8",
             "9",
-            "10"
+            "10",
+            "11"
           ],
           "selectedIndex": 0
         }
@@ -8789,6 +9287,9 @@
           "y": 112,
           "width": 176,
           "height": 584,
+          "overflow": "scroll",
+          "scrollType": 1,
+          "scrollBarDisplay": "auto",
           "listLayout": "SingleColumn",
           "selectionMode": "Single",
           "selectionController": "tabCtrl",
@@ -9145,8 +9646,7 @@
                     }
                   }
                 }
-              ],
-              "title": "3. 装载器与填充对齐"
+              ]
             },
             {
               "type": "button",
@@ -9205,7 +9705,7 @@
                 {
                   "type": "text",
                   "name": "title",
-                  "text": "4. 帧动画与 Spine",
+                  "text": "4. 裁剪与滚动",
                   "x": 16,
                   "y": 4,
                   "width": 152,
@@ -9236,7 +9736,7 @@
                 {
                   "type": "text",
                   "name": "subLabel",
-                  "text": "GMovieClip / Spine",
+                  "text": "Clip & Scroll 官方对照",
                   "x": 16,
                   "y": 24,
                   "width": 152,
@@ -9322,7 +9822,7 @@
                 {
                   "type": "text",
                   "name": "title",
-                  "text": "5. 表单基础交互",
+                  "text": "5. 帧动画与 Spine",
                   "x": 16,
                   "y": 4,
                   "width": 152,
@@ -9353,7 +9853,7 @@
                 {
                   "type": "text",
                   "name": "subLabel",
-                  "text": "Button / Slider / Bar",
+                  "text": "GMovieClip / Spine",
                   "x": 16,
                   "y": 24,
                   "width": 152,
@@ -9439,7 +9939,7 @@
                 {
                   "type": "text",
                   "name": "title",
-                  "text": "6. 复合导航容器",
+                  "text": "6. 表单基础交互",
                   "x": 16,
                   "y": 4,
                   "width": 152,
@@ -9470,7 +9970,7 @@
                 {
                   "type": "text",
                   "name": "subLabel",
-                  "text": "List / Tree / ScrollBar",
+                  "text": "Button / Slider / Bar",
                   "x": 16,
                   "y": 24,
                   "width": 152,
@@ -9556,7 +10056,7 @@
                 {
                   "type": "text",
                   "name": "title",
-                  "text": "7. Flexbox 排版",
+                  "text": "7. 复合导航容器",
                   "x": 16,
                   "y": 4,
                   "width": 152,
@@ -9587,7 +10087,7 @@
                 {
                   "type": "text",
                   "name": "subLabel",
-                  "text": "流式测量与对齐工作台",
+                  "text": "List / Tree / ScrollBar",
                   "x": 16,
                   "y": 24,
                   "width": 152,
@@ -9673,7 +10173,7 @@
                 {
                   "type": "text",
                   "name": "title",
-                  "text": "8. Relations 关联",
+                  "text": "8. Flexbox 排版",
                   "x": 16,
                   "y": 4,
                   "width": 152,
@@ -9704,7 +10204,7 @@
                 {
                   "type": "text",
                   "name": "subLabel",
-                  "text": "25 项全矩阵交互检视",
+                  "text": "流式测量与对齐工作台",
                   "x": 16,
                   "y": 24,
                   "width": 152,
@@ -9790,7 +10290,7 @@
                 {
                   "type": "text",
                   "name": "title",
-                  "text": "9. 状态齿轮系统",
+                  "text": "9. Relations 关联",
                   "x": 16,
                   "y": 4,
                   "width": 152,
@@ -9821,7 +10321,7 @@
                 {
                   "type": "text",
                   "name": "subLabel",
-                  "text": "10 大 Gears 与属性检视",
+                  "text": "25 项全矩阵交互检视",
                   "x": 16,
                   "y": 24,
                   "width": 152,
@@ -9907,7 +10407,7 @@
                 {
                   "type": "text",
                   "name": "title",
-                  "text": "10. 动效时间轴",
+                  "text": "10. 状态齿轮系统",
                   "x": 16,
                   "y": 4,
                   "width": 152,
@@ -9938,7 +10438,7 @@
                 {
                   "type": "text",
                   "name": "subLabel",
-                  "text": "Transition 与缓动曲线",
+                  "text": "10 大 Gears 与属性检视",
                   "x": 16,
                   "y": 24,
                   "width": 152,
@@ -10024,7 +10524,124 @@
                 {
                   "type": "text",
                   "name": "title",
-                  "text": "11. 实战与扩展 API",
+                  "text": "11. 动效时间轴",
+                  "x": 16,
+                  "y": 4,
+                  "width": 152,
+                  "height": 20,
+                  "fontSize": 13,
+                  "bold": true,
+                  "color": "#cbd5e1",
+                  "align": "left",
+                  "valign": "middle",
+                  "gearColor": {
+                    "controller": "button",
+                    "pages": {
+                      "up": {
+                        "color": "#cbd5e1"
+                      },
+                      "down": {
+                        "color": "#38bdf8"
+                      },
+                      "over": {
+                        "color": "#f8fafc"
+                      },
+                      "selectedOver": {
+                        "color": "#38bdf8"
+                      }
+                    }
+                  }
+                },
+                {
+                  "type": "text",
+                  "name": "subLabel",
+                  "text": "Transition 与缓动曲线",
+                  "x": 16,
+                  "y": 24,
+                  "width": 152,
+                  "height": 16,
+                  "fontSize": 11,
+                  "color": "#64748b",
+                  "align": "left",
+                  "valign": "middle",
+                  "gearColor": {
+                    "controller": "button",
+                    "pages": {
+                      "up": {
+                        "color": "#64748b"
+                      },
+                      "down": {
+                        "color": "#94a3b8"
+                      },
+                      "over": {
+                        "color": "#94a3b8"
+                      },
+                      "selectedOver": {
+                        "color": "#94a3b8"
+                      }
+                    }
+                  }
+                }
+              ]
+            },
+            {
+              "type": "button",
+              "name": "tabBtn_11",
+              "width": 176,
+              "height": 44,
+              "mode": "Radio",
+              "selected": false,
+              "elements": [
+                {
+                  "type": "graph",
+                  "name": "bg",
+                  "width": 176,
+                  "height": 44,
+                  "shape": "rect",
+                  "fillColor": "#1e293b",
+                  "lineSize": 0,
+                  "cornerRadius": 8,
+                  "gearColor": {
+                    "controller": "button",
+                    "pages": {
+                      "up": {
+                        "color": "#1e293b"
+                      },
+                      "down": {
+                        "color": "#0f3a5c"
+                      },
+                      "over": {
+                        "color": "#283548"
+                      },
+                      "selectedOver": {
+                        "color": "#0f3a5c"
+                      }
+                    }
+                  }
+                },
+                {
+                  "type": "graph",
+                  "name": "indicator",
+                  "x": 0,
+                  "y": 8,
+                  "width": 4,
+                  "height": 28,
+                  "shape": "rect",
+                  "fillColor": "#38bdf8",
+                  "lineSize": 0,
+                  "cornerRadius": 2,
+                  "gearDisplay": {
+                    "controller": "button",
+                    "pages": [
+                      "down",
+                      "selectedOver"
+                    ]
+                  }
+                },
+                {
+                  "type": "text",
+                  "name": "title",
+                  "text": "12. 实战与扩展 API",
                   "x": 16,
                   "y": 4,
                   "width": 152,
@@ -10084,7 +10701,9 @@
                 }
               ]
             }
-          ]
+          ],
+          "scrollBarFloating": true,
+          "vtScrollBar": "res/layout/scrollBarVt.json"
         },
         {
           "type": "panel",
@@ -10128,7 +10747,7 @@
         {
           "type": "panel",
           "name": "tab3",
-          "src": "res/layout/mediaPanel.json",
+          "src": "res/layout/clipScrollPanel.json",
           "x": 216,
           "y": 60,
           "gearDisplay": {
@@ -10141,7 +10760,7 @@
         {
           "type": "panel",
           "name": "tab4",
-          "src": "res/layout/formPanel.json",
+          "src": "res/layout/mediaPanel.json",
           "x": 216,
           "y": 60,
           "gearDisplay": {
@@ -10154,7 +10773,7 @@
         {
           "type": "panel",
           "name": "tab5",
-          "src": "res/layout/containersPanel.json",
+          "src": "res/layout/formPanel.json",
           "x": 216,
           "y": 60,
           "gearDisplay": {
@@ -10167,7 +10786,7 @@
         {
           "type": "panel",
           "name": "tab6",
-          "src": "res/layout/flexboxWorkbench.json",
+          "src": "res/layout/containersPanel.json",
           "x": 216,
           "y": 60,
           "gearDisplay": {
@@ -10180,7 +10799,7 @@
         {
           "type": "panel",
           "name": "tab7",
-          "src": "res/layout/relationsWorkbench.json",
+          "src": "res/layout/flexboxWorkbench.json",
           "x": 216,
           "y": 60,
           "gearDisplay": {
@@ -10193,7 +10812,7 @@
         {
           "type": "panel",
           "name": "tab8",
-          "src": "res/layout/gearsPanel.json",
+          "src": "res/layout/relationsWorkbench.json",
           "x": 216,
           "y": 60,
           "gearDisplay": {
@@ -10206,7 +10825,7 @@
         {
           "type": "panel",
           "name": "tab9",
-          "src": "res/layout/transitionsPanel.json",
+          "src": "res/layout/gearsPanel.json",
           "x": 216,
           "y": 60,
           "gearDisplay": {
@@ -10219,13 +10838,26 @@
         {
           "type": "panel",
           "name": "tab10",
-          "src": "res/layout/showcaseExtensionPanel.json",
+          "src": "res/layout/transitionsPanel.json",
           "x": 216,
           "y": 60,
           "gearDisplay": {
             "controller": "tabCtrl",
             "pages": [
               "10"
+            ]
+          }
+        },
+        {
+          "type": "panel",
+          "name": "tab11",
+          "src": "res/layout/showcaseExtensionPanel.json",
+          "x": 216,
+          "y": 60,
+          "gearDisplay": {
+            "controller": "tabCtrl",
+            "pages": [
+              "11"
             ]
           }
         }
@@ -10252,7 +10884,7 @@
           "y": 16,
           "width": 1004,
           "height": 28,
-          "text": "Tab 2 · 序列帧与 Spine 骨骼动画",
+          "text": "Tab 5 · 序列帧与 Spine 骨骼动画",
           "fontSize": 18,
           "bold": true,
           "color": "#f8fafc"
@@ -10288,7 +10920,7 @@
           "y": 96,
           "width": 479,
           "height": 24,
-          "text": "2.1 GMovieClip (外部 frames 序列帧播放器)",
+          "text": "5.1 GMovieClip (外部 frames 序列帧播放器)",
           "fontSize": 15,
           "bold": true,
           "color": "#38bdf8"
@@ -10501,7 +11133,7 @@
           "y": 96,
           "width": 479,
           "height": 24,
-          "text": "2.2 GSpineSkeleton (type: \"spine\" 骨骼动画)",
+          "text": "5.2 GSpineSkeleton (type: \"spine\" 骨骼动画)",
           "fontSize": 15,
           "bold": true,
           "color": "#38bdf8"
@@ -14788,7 +15420,7 @@
           "type": "text",
           "x": 21,
           "y": 14,
-          "text": "⑥ FGUI 原生关联系统 (Relations) — 25 项全矩阵 + % 百分比交互检视工作台",
+          "text": "Tab 9 · FGUI 原生关联系统 (Relations) — 25 项全矩阵 + % 百分比交互检视工作台",
           "fontSize": 16,
           "bold": true,
           "color": "#f8fafc",
@@ -15104,6 +15736,43 @@
         }
       ]
     },
+    "res/layout/scrollBarHz.json": {
+      "type": "scrollbar",
+      "name": "scrollBarHz",
+      "width": 100,
+      "height": 14,
+      "fixedGripSize": false,
+      "elements": [
+        {
+          "type": "graph",
+          "name": "bar",
+          "x": 0,
+          "y": 0,
+          "width": 100,
+          "height": 14,
+          "shape": "rect",
+          "fillColor": "#1e293b",
+          "cornerRadius": 7,
+          "relations": [
+            {
+              "target": "",
+              "type": "Size"
+            }
+          ]
+        },
+        {
+          "type": "graph",
+          "name": "grip",
+          "x": 0,
+          "y": 2,
+          "width": 32,
+          "height": 10,
+          "shape": "rect",
+          "fillColor": "#38bdf8",
+          "cornerRadius": 5
+        }
+      ]
+    },
     "res/layout/scrollBarVt.json": {
       "type": "scrollbar",
       "name": "scrollBarVt",
@@ -15227,7 +15896,7 @@
           "y": 16,
           "width": 1004,
           "height": 28,
-          "text": "Tab 9 · 实战场景与扩展 API (Slot 转轴 + 18 个 create* + setExtension / registerCreator)",
+          "text": "Tab 12 · 实战场景与扩展 API (Slot 转轴 + 18 个 create* + setExtension / registerCreator)",
           "fontSize": 18,
           "bold": true,
           "color": "#f8fafc"
@@ -15263,7 +15932,7 @@
           "y": 94,
           "width": 417,
           "height": 24,
-          "text": "9.1 实战老虎机 3×3 转轴 (PureList + 循环滚动)",
+          "text": "12.1 实战老虎机 3×3 转轴 (PureList + 循环滚动)",
           "fontSize": 14,
           "bold": true,
           "color": "#38bdf8"
@@ -15382,7 +16051,7 @@
           "y": 94,
           "width": 541,
           "height": 24,
-          "text": "9.2 UIFactory 18 种 create* 工厂方法自检与引擎诊断",
+          "text": "12.2 UIFactory 18 种 create* 工厂方法自检与引擎诊断",
           "fontSize": 14,
           "bold": true,
           "color": "#38bdf8"
@@ -15452,7 +16121,7 @@
           "y": 366,
           "width": 541,
           "height": 24,
-          "text": "9.3 UIFactory 扩展机制测试 (setExtension / registerConfig / registerCreator)",
+          "text": "12.3 UIFactory 扩展机制测试 (setExtension / registerConfig / registerCreator)",
           "fontSize": 14,
           "bold": true,
           "color": "#38bdf8"
@@ -15899,7 +16568,7 @@
           "y": 16,
           "width": 1012,
           "height": 28,
-          "text": "1. 文本与矢量图元 (GTextField / GRichTextField / GGraph)",
+          "text": "Tab 1 · 文本与矢量图元 (GTextField / GRichTextField / GGraph)",
           "fontSize": 18,
           "bold": true,
           "color": "#f8fafc"
@@ -16419,7 +17088,7 @@
           "type": "text",
           "x": 20,
           "y": 14,
-          "text": "② Transition 交互式动效定制工作台 (选项平铺) 与防漂移切页动效联动",
+          "text": "Tab 11 · Transition 交互式动效定制工作台 (选项平铺) 与防漂移切页动效联动",
           "fontSize": 16,
           "bold": true,
           "color": "#f8fafc",

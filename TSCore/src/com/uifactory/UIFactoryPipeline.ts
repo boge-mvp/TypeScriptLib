@@ -295,13 +295,6 @@ export class UIFactoryPipeline {
             if (spineConf.playbackRate !== undefined) node.playbackRate = spineConf.playbackRate;
         } else if (node instanceof fgui.GTree) {
             const treeConf = elData as ITreeConfig;
-            if (treeConf.defaultItem !== undefined) {
-                if (treeConf.defaultItem.startsWith("ui://")) {
-                    node.defaultItem = treeConf.defaultItem;
-                } else {
-                    node["_defaultItem"] = treeConf.defaultItem;
-                }
-            }
             if (treeConf.lineGap !== undefined) node.lineGap = treeConf.lineGap;
             if (treeConf.selectionMode !== undefined) {
                 if (typeof treeConf.selectionMode === "string") {
@@ -322,15 +315,11 @@ export class UIFactoryPipeline {
             if (treeConf.treeNodeWillExpand) node.treeNodeWillExpand = treeConf.treeNodeWillExpand;
         } else if (node instanceof fgui.GList) {
             const lConf = elData as IListConfig;
-            if (lConf.defaultItem !== undefined) {
-                if (lConf.defaultItem.startsWith("ui://")) {
-                    node.defaultItem = lConf.defaultItem;
-                } else {
-                    node["_defaultItem"] = lConf.defaultItem;
-                }
+            if (lConf.listLayout) {
+                node.layout = typeof lConf.listLayout === "string"
+                    ? (fgui.ListLayoutType[lConf.listLayout] ?? fgui.ListLayoutType.SingleColumn)
+                    : lConf.listLayout;
             }
-            if (lConf.lineGap !== undefined) node.lineGap = lConf.lineGap;
-            if (lConf.columnGap !== undefined) node.columnGap = lConf.columnGap;
             if (lConf.selectionMode !== undefined) {
                 if (typeof lConf.selectionMode === "string") {
                     const smMap: Record<string, number> = {
@@ -344,6 +333,9 @@ export class UIFactoryPipeline {
                     node.selectionMode = lConf.selectionMode;
                 }
             }
+            if (lConf.lineGap !== undefined) node.lineGap = lConf.lineGap;
+            if (lConf.columnGap !== undefined) node.columnGap = lConf.columnGap;
+            if (lConf.autoResizeItem !== undefined) node.autoResizeItem = lConf.autoResizeItem;
         } else if (node instanceof fgui.GComboBox) {
             const cbConf = elData as IComboBoxConfig;
             if (cbConf.visibleItemCount !== undefined) node.visibleItemCount = cbConf.visibleItemCount;
@@ -405,9 +397,8 @@ export class UIFactoryPipeline {
             if (bConf.selectedIcon !== undefined) node.selectedIcon = UIFactory.formatResUrl(bConf.selectedIcon);
             if (bConf.titleColor) node.titleColor = bConf.titleColor;
             if (bConf.titleFontSize) node.titleFontSize = bConf.titleFontSize;
-            if (bConf.selected !== undefined) node.selected = bConf.selected;
 
-            // 对齐 GButton.setup_afterAdd 第 3858~3860 行：仅从直接父容器查找关联控制器
+            // 对齐 GButton.setup_afterAdd 第 3858~3866 行：先绑定直接父容器关联控制器，再设置 selected
             if (bConf.relatedController) {
                 const targetCtrl = typeof bConf.relatedController === "string"
                     ? parentNode.getController(bConf.relatedController)
@@ -423,7 +414,11 @@ export class UIFactoryPipeline {
                     } else if (node.relatedPageId && targetCtrl.selectedPageId) {
                         node.selected = (node.relatedPageId === targetCtrl.selectedPageId);
                     }
+                } else if (bConf.selected !== undefined) {
+                    node.selected = bConf.selected;
                 }
+            } else if (bConf.selected !== undefined) {
+                node.selected = bConf.selected;
             }
         }
         // 3. GLabel 内容注入 (对齐 GLabel.setup_afterAdd)

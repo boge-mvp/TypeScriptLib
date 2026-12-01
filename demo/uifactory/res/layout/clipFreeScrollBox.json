@@ -1,0 +1,29 @@
+{
+  "type": "panel",
+  "name": "clipFreeScrollBox",
+  "width": 208,
+  "height": 236,
+  "overflow": "scroll",
+  "scrollType": 2,
+  "scrollBarDisplay": "visible",
+  "vtScrollBar": "res/layout/scrollBarVt.json",
+  "hzScrollBar": "res/layout/scrollBarHz.json",
+  "background": {
+    "type": "graph",
+    "shape": "rect",
+    "fillColor": "#020617",
+    "lineSize": 1,
+    "lineColor": "#334155"
+  },
+  "elements": [
+    {
+      "type": "image",
+      "name": "freeScrollBigImg",
+      "url": "res/symbols/item_2.png",
+      "x": 0,
+      "y": 0,
+      "width": 360,
+      "height": 360
+    }
+  ]
+}

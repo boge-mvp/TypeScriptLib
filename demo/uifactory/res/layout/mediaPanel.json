@@ -19,7 +19,7 @@
       "y": 16,
       "width": 1004,
       "height": 28,
-      "text": "Tab 2 · 序列帧与 Spine 骨骼动画",
+      "text": "Tab 5 · 序列帧与 Spine 骨骼动画",
       "fontSize": 18,
       "bold": true,
       "color": "#f8fafc"
@@ -55,7 +55,7 @@
       "y": 96,
       "width": 479,
       "height": 24,
-      "text": "2.1 GMovieClip (外部 frames 序列帧播放器)",
+      "text": "5.1 GMovieClip (外部 frames 序列帧播放器)",
       "fontSize": 15,
       "bold": true,
       "color": "#38bdf8"
@@ -268,7 +268,7 @@
       "y": 96,
       "width": 479,
       "height": 24,
-      "text": "2.2 GSpineSkeleton (type: \"spine\" 骨骼动画)",
+      "text": "5.2 GSpineSkeleton (type: \"spine\" 骨骼动画)",
       "fontSize": 15,
       "bold": true,
       "color": "#38bdf8"

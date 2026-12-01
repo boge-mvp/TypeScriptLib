@@ -1,0 +1,25 @@
+{
+  "type": "panel",
+  "name": "clipHiddenBox",
+  "width": 208,
+  "height": 236,
+  "overflow": "hidden",
+  "background": {
+    "type": "graph",
+    "shape": "rect",
+    "fillColor": "#020617",
+    "lineSize": 1,
+    "lineColor": "#334155"
+  },
+  "elements": [
+    {
+      "type": "image",
+      "name": "hiddenBigImg",
+      "url": "res/symbols/item_1.png",
+      "x": 0,
+      "y": 0,
+      "width": 320,
+      "height": 320
+    }
+  ]
+}

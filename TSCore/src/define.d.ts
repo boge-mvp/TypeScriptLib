@@ -200,15 +200,6 @@ declare module fgui {
          * @param config 背景配置，可以为图片 URL、IIconConfig 对象或 IGraphConfig 对象
          */
         drawBackground(config?: string | IIconConfig | IGraphConfig | IBaseElementConfig): void
-
-        /**
-         * 反射式底层构建：为组件纯代码装配滚动容器 (ScrollPane)
-         * 当 overflowType 为 Scroll 时，将组件内部容器分离并挂载滚动面板，
-         * 解决去 fgui 编辑器资源包依赖后代码动态托管 ScrollView 交互的问题
-         * @param overflowType 溢出类型（缺省 Visible；仅 Scroll 时激活滚动）
-         * @param scrollType 滚动方向（缺省 Vertical）
-         */
-        setupScrollPanel(overflowType?: fgui.OverflowType, scrollType?: fgui.ScrollType): void
     }
 
 }

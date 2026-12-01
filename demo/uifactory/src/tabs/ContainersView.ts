@@ -7,14 +7,14 @@ import GTextField = fgui.GTextField;
 import UIFactory = tsCore.UIFactory;
 
 /**
- * Tab 4 · 复合导航与容器控制器 (PureList / PureTree / ScrollPane + GScrollBar)
+ * Tab 7 · 复合导航与容器控制器 (PureList / PureTree / ScrollPane + GScrollBar)
  */
 export class ContainersView extends GComponent {
 
     protected override onConstruct(): void {
         super.onConstruct();
 
-        // 4.1 500 项虚拟列表
+        // 7.1 40 项虚拟列表
         const list = this.getChild("demoVirtualList") as GList;
         const listStatus = this.getChild("listStatusText") as GTextField;
         if (list) {
@@ -23,12 +23,16 @@ export class ContainersView extends GComponent {
                 const title = item.getChild("title");
                 const badge = item.getChild("badge");
                 const symIdx = (index % 8) + 1;
-                if (icon) icon.icon = UIFactory.formatResUrl(`res/symbols/item_${symIdx}.png`);
-                if (title) title.text = `虚拟节点资产 #${index + 1}`;
-                if (badge) badge.text = `#${String(index + 1).padStart(3, "0")}`;
+                const targetUrl = UIFactory.formatResUrl(`res/symbols/item_${symIdx}.png`);
+                if (icon && icon.icon !== targetUrl) icon.icon = targetUrl;
+                const nextTitle = `虚拟节点资产 #${index + 1}`;
+                const nextBadge = `#${String(index + 1).padStart(3, "0")}`;
+                if (title && title.text !== nextTitle) title.text = nextTitle;
+                if (badge && badge.text !== nextBadge) badge.text = nextBadge;
             }, undefined, false);
             list.setVirtual();
             list.numItems = 40;
+            if (list.scrollPane) list.scrollPane.scrollStep = 25;
             list.on(fgui.Events.CLICK_ITEM, this, (item: GComponent) => {
                 const title = item.getChild("title");
                 if (listStatus && title) {
@@ -37,7 +41,7 @@ export class ContainersView extends GComponent {
             });
         }
 
-        // 4.2 PureTree 节点点击回显
+        // 7.2 PureTree 节点点击回显
         const tree = this.getChild("demoTree") as GTree;
         const treeStatus = this.getChild("treeStatusText") as GTextField;
         if (tree && treeStatus) {
@@ -50,7 +54,7 @@ export class ContainersView extends GComponent {
             });
         }
 
-        // 4.3 独立 ScrollPane + 滚动条显示规则测试 (支持 JSON 重构切换 display/floating/left)
+        // 7.3 独立 ScrollPane + 滚动条显示规则测试 (支持 JSON 重构切换 display/floating/left)
         let viewport = this.getChild("scrollViewport") as Nullable<GList>;
         const scrollStatus = this.getChild("scrollStatusText") as Nullable<GTextField>;
         const btnSbDisplay = this.getChild("btnSbDisplay") as Nullable<GButton>;
@@ -68,13 +72,17 @@ export class ContainersView extends GComponent {
                 const rowTitle = comp.getChild("rowTitle") as Nullable<GTextField>;
                 const rowBadge = comp.getChild("rowBadge") as Nullable<GTextField>;
                 if (rowTitle) {
-                    rowTitle.text = `官方 GList 视口行 #${index + 1} (autoResizeItem)`;
+                    const nextTitle = `官方 GList 视口行 #${index + 1} (autoResizeItem)`;
+                    if (rowTitle.text !== nextTitle) rowTitle.text = nextTitle;
                 }
                 if (rowBadge) {
-                    rowBadge.text = `#${String(index + 1).padStart(2, "0")}`;
+                    const nextBadge = `#${String(index + 1).padStart(2, "0")}`;
+                    if (rowBadge.text !== nextBadge) rowBadge.text = nextBadge;
                 }
             }, undefined, false);
+            vp.setVirtual();
             vp.numItems = 20;
+            if (vp.scrollPane) vp.scrollPane.scrollStep = 25;
         };
 
         const syncScrollStatus = () => {

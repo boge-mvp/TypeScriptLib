@@ -1,0 +1,27 @@
+{
+  "type": "panel",
+  "name": "clipMarginScrollBox",
+  "width": 232,
+  "height": 236,
+  "overflow": "scroll",
+  "scrollType": 1,
+  "padding": {
+    "top": 16,
+    "bottom": 16,
+    "left": 16,
+    "right": 16
+  },
+  "scrollBarDisplay": "visible",
+  "vtScrollBar": "res/layout/scrollBarVt.json",
+  "elements": [
+    {
+      "type": "image",
+      "name": "marginScrollImg",
+      "url": "res/symbols/item_3.png",
+      "x": 0,
+      "y": 0,
+      "width": 184,
+      "height": 360
+    }
+  ]
+}

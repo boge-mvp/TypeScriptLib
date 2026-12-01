@@ -43,19 +43,7 @@ export class UIFactoryPanelBuilder {
                     panelNode.margin.left = elData.padding.left ?? 0;
                     panelNode.margin.right = elData.padding.right ?? 0;
                 }
-                panelNode.setupScrollPanel(overflowVal, elData.scrollType);
-                UIFactoryPanelBuilder.setupNativeScrollBars(panelNode, elData);
-                if (elData.pageController && panelNode.scrollPane) {
-                    let targetCtrl: Nullable<fgui.Controller> = null;
-                    if (typeof elData.pageController === "string") {
-                        targetCtrl = panelNode.getController(elData.pageController);
-                    } else {
-                        targetCtrl = elData.pageController;
-                    }
-                    if (targetCtrl) {
-                        panelNode.scrollPane.pageController = targetCtrl;
-                    }
-                }
+                UIFactoryPanelBuilder.setupNativeScroll(panelNode, elData);
             } else if (overflowVal !== undefined) {
                 panelNode["setupOverflow"](overflowVal);
             }
@@ -63,6 +51,29 @@ export class UIFactoryPanelBuilder {
             if (elData.controllers && elData.controllers.length > 0) {
                 for (const ctrlData of elData.controllers) {
                     UIFactory.createController(ctrlData, panelNode);
+                }
+            }
+
+            if (overflowVal === fgui.OverflowType.Scroll && elData.pageController && panelNode.scrollPane) {
+                let targetCtrl: Nullable<fgui.Controller> = null;
+                if (typeof elData.pageController === "string") {
+                    targetCtrl = panelNode.getController(elData.pageController);
+                } else {
+                    targetCtrl = elData.pageController;
+                }
+                if (targetCtrl) {
+                    panelNode.scrollPane.pageController = targetCtrl;
+                }
+            }
+
+            if (panelNode instanceof fgui.GList) {
+                const defaultItem = (elData as unknown as { defaultItem?: string }).defaultItem;
+                if (defaultItem !== undefined) {
+                    if (defaultItem.startsWith("ui://")) {
+                        panelNode.defaultItem = defaultItem;
+                    } else {
+                        panelNode["_defaultItem"] = defaultItem;
+                    }
                 }
             }
 
@@ -151,7 +162,7 @@ export class UIFactoryPanelBuilder {
                 panelMaxHeight += minChildY;
             }
             const finalMaxHeight = panelMaxHeight + panelNode.margin.top + panelNode.margin.bottom;
-            if (finalMaxHeight > panelNode.height && (!elData.height || !panelNode.scrollPane)) {
+            if (finalMaxHeight > panelNode.height && !elData.height) {
                 panelNode.height = finalMaxHeight;
             }
 
@@ -201,53 +212,117 @@ export class UIFactoryPanelBuilder {
     }
 
     /**
-     * 1:1 还原 FGUI 官方 ScrollPane.setup 二进制滚动条装配流程
+     * 1:1 还原 FGUI 官方二进制 ScrollPane 装配流程：
+     * 按 ScrollPane.setup(buffer) 字节布局编码 fgui.ByteBuffer，并直接调用原生 panelNode["setupScroll"](buffer)。
+     * 对于非 ui:// 协议的 JSON 滚动条路径，在原生 setupScroll 完成后按官方字段补充实例化并挂载。
      */
-    public static setupNativeScrollBars(panelNode: fgui.GComponent, elData: IBaseElementConfig & IViewConfig): void {
-        const pane = panelNode.scrollPane;
-        if (!pane || !fgui.GScrollBar) return;
+    public static setupNativeScroll(panelNode: fgui.GComponent, elData: IBaseElementConfig & IViewConfig): void {
+        const scrollType = elData.scrollType !== undefined ? elData.scrollType : fgui.ScrollType.Vertical;
 
-        let displayType = fgui.UIConfig.defaultScrollBarDisplay;
+        let displayType = fgui.ScrollBarDisplayType.Default;
         if (elData.scrollBarDisplay === "visible") displayType = fgui.ScrollBarDisplayType.Visible;
         else if (elData.scrollBarDisplay === "auto") displayType = fgui.ScrollBarDisplayType.Auto;
         else if (elData.scrollBarDisplay === "hidden") displayType = fgui.ScrollBarDisplayType.Hidden;
 
-        if (elData.scrollBarMargin) {
-            pane["_scrollBarMargin"].top = elData.scrollBarMargin.top ?? 0;
-            pane["_scrollBarMargin"].bottom = elData.scrollBarMargin.bottom ?? 0;
-            pane["_scrollBarMargin"].left = elData.scrollBarMargin.left ?? 0;
-            pane["_scrollBarMargin"].right = elData.scrollBarMargin.right ?? 0;
-        }
-        if (elData.scrollBarFloating !== undefined) pane["_floating"] = elData.scrollBarFloating;
-        if (elData.scrollBarDisplayOnLeft !== undefined) pane["_displayOnLeft"] = elData.scrollBarDisplayOnLeft;
+        let flags = 0;
+        if (elData.scrollBarDisplayOnLeft) flags |= 1;
+        if (elData.snapToItem) flags |= 2;
+        if (elData.displayInDemand) flags |= 4;
+        if (elData.pageMode) flags |= 8;
+        if (elData.touchEffect === true) flags |= 16;
+        else if (elData.touchEffect === false) flags |= 32;
+        if (elData.bouncebackEffect === true) flags |= 64;
+        else if (elData.bouncebackEffect === false) flags |= 128;
+        if (elData.inertiaDisabled) flags |= 256;
+        if (elData.clipDisabled) flags |= 512;
+        if (elData.scrollBarFloating) flags |= 1024;
+        if (elData.dontClipMargin) flags |= 2048;
 
-        const scrollType = elData.scrollType !== undefined ? elData.scrollType : fgui.ScrollType.Vertical;
         const vtRes = elData.vtScrollBar || fgui.UIConfig.verticalScrollBar;
         const hzRes = elData.hzScrollBar || fgui.UIConfig.horizontalScrollBar;
+        const vtIsNativeUrl = !!(vtRes && typeof vtRes === "string" && vtRes.startsWith("ui://"));
+        const hzIsNativeUrl = !!(hzRes && typeof hzRes === "string" && hzRes.startsWith("ui://"));
 
-        if (displayType !== fgui.ScrollBarDisplayType.Hidden) {
-            if ((scrollType === fgui.ScrollType.Both || scrollType === fgui.ScrollType.Vertical) && vtRes) {
+        const buffer = new fgui.ByteBuffer(new ArrayBuffer(32));
+        const stringTable: string[] = [];
+        buffer["stringTable"] = stringTable;
+
+        const writeStringRef = (str: Nullable<string>): void => {
+            if (str) {
+                const idx = stringTable.length;
+                stringTable.push(str);
+                buffer.writeUint16(idx);
+            } else {
+                buffer.writeUint16(65534);
+            }
+        };
+
+        buffer.writeByte(scrollType);
+        buffer.writeByte(displayType);
+        buffer.writeInt32(flags);
+
+        if (elData.scrollBarMargin) {
+            buffer.writeByte(1);
+            buffer.writeInt32(elData.scrollBarMargin.top ?? 0);
+            buffer.writeInt32(elData.scrollBarMargin.bottom ?? 0);
+            buffer.writeInt32(elData.scrollBarMargin.left ?? 0);
+            buffer.writeInt32(elData.scrollBarMargin.right ?? 0);
+        } else {
+            buffer.writeByte(0);
+        }
+
+        writeStringRef(vtIsNativeUrl ? vtRes : null);
+        writeStringRef(hzIsNativeUrl ? hzRes : null);
+        writeStringRef(null);
+        writeStringRef(null);
+        buffer.pos = 0;
+
+        // 若全局默认滚动条为非 ui:// 路径（或被非 ui:// 的局部配置覆盖），临时避让原生 createObjectFromURL 校验
+        const savedDefaultVt = fgui.UIConfig.verticalScrollBar;
+        const savedDefaultHz = fgui.UIConfig.horizontalScrollBar;
+        if (!vtIsNativeUrl && savedDefaultVt) fgui.UIConfig.verticalScrollBar = "";
+        if (!hzIsNativeUrl && savedDefaultHz) fgui.UIConfig.horizontalScrollBar = "";
+        try {
+            panelNode["setupScroll"](buffer);
+        } finally {
+            fgui.UIConfig.verticalScrollBar = savedDefaultVt;
+            fgui.UIConfig.horizontalScrollBar = savedDefaultHz;
+        }
+
+        const pane = panelNode.scrollPane;
+        if (!pane || !fgui.GScrollBar) return;
+
+        const resolvedDisplay = displayType === fgui.ScrollBarDisplayType.Default
+            ? fgui.UIConfig.defaultScrollBarDisplay
+            : displayType;
+
+        if (resolvedDisplay !== fgui.ScrollBarDisplayType.Hidden) {
+            let mountedCustomScrollBar = false;
+            if ((scrollType === fgui.ScrollType.Both || scrollType === fgui.ScrollType.Vertical) && vtRes && !vtIsNativeUrl) {
                 const sb = UIFactory.createFromConfig<fgui.GScrollBar>(vtRes);
                 if (sb && sb instanceof fgui.GScrollBar) {
                     pane["_vtScrollBar"] = sb;
                     sb.setScrollPane(pane, true);
                     panelNode.displayObject.addChild(sb.displayObject);
+                    mountedCustomScrollBar = true;
                 }
             }
-            if ((scrollType === fgui.ScrollType.Both || scrollType === fgui.ScrollType.Horizontal) && hzRes) {
+            if ((scrollType === fgui.ScrollType.Both || scrollType === fgui.ScrollType.Horizontal) && hzRes && !hzIsNativeUrl) {
                 const sb = UIFactory.createFromConfig<fgui.GScrollBar>(hzRes);
                 if (sb && sb instanceof fgui.GScrollBar) {
                     pane["_hzScrollBar"] = sb;
                     sb.setScrollPane(pane, false);
                     panelNode.displayObject.addChild(sb.displayObject);
+                    mountedCustomScrollBar = true;
                 }
             }
-            pane["_scrollBarDisplayAuto"] = displayType === fgui.ScrollBarDisplayType.Auto;
-            if (pane["_scrollBarDisplayAuto"]) {
-                if (pane["_vtScrollBar"]) pane["_vtScrollBar"].displayObject.visible = false;
-                if (pane["_hzScrollBar"]) pane["_hzScrollBar"].displayObject.visible = false;
+            if (mountedCustomScrollBar) {
+                if (pane["_scrollBarDisplayAuto"]) {
+                    if (pane["_vtScrollBar"]) pane["_vtScrollBar"].displayObject.visible = false;
+                    if (pane["_hzScrollBar"]) pane["_hzScrollBar"].displayObject.visible = false;
+                }
+                pane.setSize(panelNode.width, panelNode.height);
             }
         }
-        pane.setSize(panelNode.width, panelNode.height);
     }
 }

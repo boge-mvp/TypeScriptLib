@@ -30,7 +30,7 @@
       "y": 16,
       "width": 1004,
       "height": 28,
-      "text": "Tab 3 · 表单与基础交互 (Button / Input / Label / Slider / ProgressBar / ComboBox)",
+      "text": "Tab 6 · 表单与基础交互 (Button / Input / Label / Slider / ProgressBar / ComboBox)",
       "fontSize": 18,
       "bold": true,
       "color": "#f8fafc"
@@ -66,7 +66,7 @@
       "y": 94,
       "width": 479,
       "height": 24,
-      "text": "3.1 GButton (Common 按压 / Check 复选 / Radio 单选组)",
+      "text": "6.1 GButton (Common 按压 / Check 复选 / Radio 单选组)",
       "fontSize": 14,
       "bold": true,
       "color": "#38bdf8"
@@ -417,7 +417,7 @@
       "y": 94,
       "width": 479,
       "height": 24,
-      "text": "3.2 GTextInput 输入框与 GLabel 复合标签",
+      "text": "6.2 GTextInput 输入框与 GLabel 复合标签",
       "fontSize": 14,
       "bold": true,
       "color": "#38bdf8"
@@ -525,7 +525,7 @@
       "y": 350,
       "width": 303,
       "height": 24,
-      "text": "3.3 GSlider 独立滑动条 (拖拽手柄 / 点击轨道)",
+      "text": "6.3 GSlider 独立滑动条 (拖拽手柄 / 点击轨道)",
       "fontSize": 14,
       "bold": true,
       "color": "#38bdf8"
@@ -902,7 +902,7 @@
       "y": 350,
       "width": 303,
       "height": 24,
-      "text": "3.4 GProgressBar 独立进度条 (支持 reverse / titleType)",
+      "text": "6.4 GProgressBar 独立进度条 (支持 reverse / titleType)",
       "fontSize": 14,
       "bold": true,
       "color": "#38bdf8"
@@ -1232,7 +1232,7 @@
       "y": 350,
       "width": 317,
       "height": 24,
-      "text": "3.5 GComboBox 原生下拉选框 (标准 / 带滚动条长列表)",
+      "text": "6.5 GComboBox 原生下拉选框 (标准 / 带滚动条长列表)",
       "fontSize": 14,
       "bold": true,
       "color": "#38bdf8"

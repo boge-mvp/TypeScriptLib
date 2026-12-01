@@ -405,32 +405,18 @@ export class UIFactory {
                             ...(bConf.controllers || [])
                         ];
                     }
-                } else if (finalData.type === "list" && (node instanceof fgui.GList)) {
-                    const lConf = finalData as IListConfig;
-                    if (lConf.defaultItem) {
-                        if (lConf.defaultItem.startsWith("ui://")) {
-                            node.defaultItem = lConf.defaultItem;
-                        } else {
-                            node["_defaultItem"] = lConf.defaultItem;
-                        }
-                    }
-                    if (lConf.listLayout) node.layout = fgui.ListLayoutType[lConf.listLayout];
-                    if (lConf.selectionMode !== undefined) {
-                        node.selectionMode = typeof lConf.selectionMode === "string"
-                            ? (fgui.ListSelectionMode[lConf.selectionMode] ?? fgui.ListSelectionMode.Single)
-                            : lConf.selectionMode;
-                    }
-                    if (lConf.lineGap !== undefined) node.lineGap = lConf.lineGap;
-                    if (lConf.columnGap !== undefined) node.columnGap = lConf.columnGap;
-                    if (lConf.autoResizeItem !== undefined) node.autoResizeItem = lConf.autoResizeItem;
                 }
 
-                if (finalData.type === "flexbox") {
+                if (finalData.type === "list" || finalData.type === "tree") {
+                    UIFactoryPipeline.setup_beforeAdd(node, finalData);
+                    UIFactory.fillPanel(node as fgui.GComponent, finalData as IBaseElementConfig & IViewConfig);
+                } else if (finalData.type === "flexbox") {
                     UIFactoryFlexBoxBuilder.fillFlexBox(node as fgui.GComponent, finalData as IBaseElementConfig & Partial<IFlexBoxConfig>);
+                    UIFactoryPipeline.setup_beforeAdd(node, finalData);
                 } else {
                     UIFactory.fillPanel(node as fgui.GComponent, finalData as IBaseElementConfig & IViewConfig);
+                    UIFactoryPipeline.setup_beforeAdd(node, finalData);
                 }
-                UIFactoryPipeline.setup_beforeAdd(node, finalData);
 
                 if (finalData.type === "list" && (node instanceof fgui.GList)) {
                     const lConf = finalData as IListConfig;
@@ -713,27 +699,6 @@ export class UIFactory {
         if (elData.x !== undefined) node.x = elData.x;
         if (elData.y !== undefined) node.y = elData.y;
         return node;
-    }
-
-    /**
-     * 为组件反射装配滚动面板 (fgui.ScrollPane)
-     *
-     * 在去 FairyGUI 编辑器资源包依赖的纯代码环境下，对齐官方内部逻辑为容器挂载滚动视口。
-     *
-     * @param owner 宿主组件
-     * @param scrollType 滚动方向 (0-横向, 1-纵向, 2-双向)
-     * @param touchEnabled 是否支持触控拖拽滚动
-     * @returns 实例化的 ScrollPane 对象
-     */
-    public static createScrollPanel(owner: fgui.GComponent, scrollType: fgui.ScrollType, touchEnabled: boolean = true): fgui.ScrollPane {
-        const scrollPane = new fgui.ScrollPane(owner);
-        scrollPane["_scrollType"] = scrollType;
-        scrollPane["_maskContainer"].scrollRect = new Laya.Rectangle();
-        scrollPane.touchEffect = touchEnabled;
-        scrollPane.mouseWheelEnabled = touchEnabled;
-        scrollPane.bouncebackEffect = true;
-        scrollPane.setSize(owner.width, owner.height);
-        return scrollPane;
     }
 
     /**
