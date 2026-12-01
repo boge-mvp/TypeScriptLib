@@ -33,6 +33,7 @@
     "bin",
     "assets",
     "dist",
+    "docs",
     "webp",
     "version_info.txt",
     "index.js",

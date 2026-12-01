@@ -72,7 +72,7 @@ jobs:
 
           echo "Creating ZIP archive of build artifacts..."
           FILES_TO_ZIP=(
-            bin dist assets webp lib
+            bin dist assets docs webp lib
             index.js package.json
             types.js reserved.js typescript-parse.js
             rollup-plugin-rename.js rollup-plugin-decorators.js rollup-plugin-generics.js

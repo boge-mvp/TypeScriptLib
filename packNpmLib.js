@@ -8,6 +8,8 @@ const binDir = path.join(__dirname, 'bin');
 const libsDir = path.join(__dirname, 'libs');
 const distDir = path.join(__dirname, 'dist');
 const templateDir = path.join(__dirname, 'template');
+const aiGuideKitDir = path.join(__dirname, 'AIGuideKit');
+const docsDir = path.join(__dirname, 'docs');
 
 // 确保目标目录存在
 function ensureDirectoryExistence(dirPath) {
@@ -118,6 +120,7 @@ function packResources() {
         copyFiles(gameLibDir, binDir, "gameLib.d.ts");
         copyDirectory(libsDir, binDir);
         copyDirectory(templateDir, distDir);
+        copyFiles(aiGuideKitDir, docsDir, "UIFactory_AI_UI_Creation_Guide.md", "uifactory-layout.schema.json");
         console.log("打包完成")
     } catch (error) {
         console.error('复制文件时出错:', error);
@@ -130,6 +133,7 @@ function removeTemp() {
     // 先删除 dist 目录
     removeDirectory(distDir);
     removeDirectory(binDir);
+    removeDirectory(docsDir);
 }
 
 // 执行打包资源函数

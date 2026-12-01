@@ -10,4 +10,5 @@ node_modules
 gha-creds-*.json
 bin
 dist
+docs
 scratch
