@@ -22,6 +22,7 @@
    - 纯交互事件订阅（如按钮点击、控制器 `STATE_CHANGED`）；
    - 动态业务数据填充（如 `GList.itemRenderer`、文本/进度数值更新）；
    - 构造期静态参数的运行期变更（按 3.2.6 节执行“克隆修改 JSON ➔ 重建实例”）。
+   - 构造期静态不变性配置（如按钮 `opaque: true`、固定节点的 `touchable: false` / `grayed`）须 100% 声明于 JSON 布局中，严禁在 `itemRenderer` 或 `onConstruct` 对固定不变属性重复赋值。
 
 ### 1.2 AI 标准串行构建流水线 (Standard Build Pipeline)
 
@@ -102,7 +103,7 @@
        { "type": "group", "name": "cardGroup", "gearDisplay": { "controller": "pageCtrl", "pages": ["pageA"] } },
        { "type": "graph", "name": "cardBg", "width": 520, "height": 120, "fillColor": "#1e293b", "cornerRadius": 8, "group": "cardGroup" },
        { "type": "text", "text": "卡片标题", "x": 16, "y": 16, "group": "cardGroup" },
-       { "type": "button", "name": "btnAction", "x": 380, "y": 36, "group": "cardGroup" }
+       { "type": "button", "name": "btnAction", "x": 380, "y": 36, "opaque": true, "group": "cardGroup" }
      ]
    }
    ```
@@ -144,6 +145,7 @@
 ### 3.2 原生扩展部件语义与构造期前置条件（字段详情见 `uifactory-layout.schema.json`）
 
 1. **`GButton` (`button`)**：
+   - **强制配置铁律（`opaque: true` + 内聚构建）**：所有 `type: "button"` 在布局 JSON 与纯代码配置中**必须显式声明 `"opaque": true`**（引擎虽对纯代码无 `skin` 按钮内置 `opaque = true` 兜底，但开发规范强制要求显式配置以保证契约自明，仅确需空白穿透时显式设为 `false`）；背景底图与标题必须内聚于 `button.elements` 内部，严禁拆壳为“外置底图/文本 + 透明空按钮”。
    - 内置 `"button"` 控制器页面名固定为 `["up", "down", "over", "selectedOver"]`，`gearColor` 描边色字段为 `"strokeColor"`。
    - `downEffect: 2, downEffectValue: 0.92` 为中心向心缩放（自动设置 `pivot = 0.5`）。
    - `mode: "Check"` 内部勾选图元绑定 `gearDisplay: { controller: "button", pages: ["down", "selectedOver"] }`；选中自动改文案直接配 `title` + `selectedTitle`（注：`btn.title` getter 永远返回 `_title`，实际显示文本在 `btn.getChild("title").text`）。
@@ -167,6 +169,28 @@
    - **反向镂空命中边界**：开启 `"maskInverted": true` 时，FGUI 原生会为容器注册 `ChildHitArea(reversed = true)`，使镂空区域以外的全舞台平面均返回命中 `true`。除全屏模态新手引导聚光灯外，局部反向镂空组件须显式声明 `"touchable": false`（并建议配合 `"overflow": "hidden"`），确保不拦截下层交互。
 6. **构造期参数变更：克隆 JSON 重建范式**：
    - `GProgressBar._reverse`、`GSlider._reverse`、`ScrollPane._scrollBarDisplay` 及 `GImage` 网格参数等属性仅在构造期读取，运行期无动态 setter。需要动态切换时，在视图控制器中克隆原始配置 JSON、修改目标字段（如 `reverse`、反向 `grip.x`、`scrollBarDisplay`），`dispose()` 旧实例后通过 `UIFactory.create*` 重新构建并 `addChildAt` 放回原索引。
+
+### 3.3 交互热区、`opaque` 与组件默认 `touchable` 契约
+
+1. **组件默认 `touchable` / `mouseEnabled` 矩阵（严禁冗余声明 `"touchable": true`）**：
+
+   | `type` / FGUI 类 | 默认 `_touchable` | 底层 `mouseEnabled` / `opaque` | 交互声明约束 |
+   |---|---|---|---|
+   | `"text"`（`GBasicTextField`） / `"image"`（`GImage`） / `"movieclip"`（`GMovieClip`） | `true`（仅字段值） | **`mouseEnabled = false`**（`set touchable` 对其跳过，不响应指针事件） | **严禁声明 `"touchable": true`**；需整块可点时使用 `"button"` 或外层容器 `"opaque": true` |
+   | `"text"` + `isUbb` / `isInput`、`icon`（`GLoader`） | `true` | `mouseEnabled = true`（原生可点） | **严禁冗余声明 `"touchable": true`**；仅在需禁用点击时声明 `"touchable": false` |
+   | `"graph"`（`GGraph`） | `true` | 非 `"none"` 形状绘制后 `mouseEnabled = true`；`"none"` 为 `false` | 不得将透明 `"#00000001"` `GGraph` 当作容器点击垫片 |
+   | `"button"`（`GButton`） | `true` | 引擎对无 `skin` 纯代码按钮默认 `opaque = true`（`mouseThrough = false`） | **强制在 JSON/配置中显式设置 `"opaque": true`**；禁止冗余写 `"touchable": true` |
+   | `"list"`（`GList`） / `"tree"`（`GTree`） | `true` | 默认 `opaque = true`（`mouseThrough = false`） | 仅按需通过 `"opaque": false` 或 `"touchable": false` 关闭 |
+   | `"panel"` / `"flexbox"`（`GComponent`） | `true` | 默认 **`opaque = false`**（`mouseThrough = true`，空白处点击穿透） | **仅布局容器保持默认不写 `opaque`；整卡/整行可点击容器须显式设 `"opaque": true`** |
+
+2. **`touchable` 与 `opaque` 职责边界**：
+   - `touchable` 控制节点及其底层是否允许接收事件（默认即为 `true`，仅拦截屏蔽点击或 3.2.5 节局部 `maskInverted: true` 容器时才写 `"touchable": false`）；
+   - `opaque` 控制 `GComponent` 容器自身是否在 `(0, 0, width, height)` 建立矩形命中区并关闭 `mouseThrough`（阻止空白穿透）。当容器（如整行可点击 `panel` 或由 `image`+`text` 组成的 `button`）内部没有 `GGraph`/`GLoader` 等可命中子图元时，**必须依赖 `"opaque": true` 承接点击，严禁使用 `#00000001` 半透明 `GGraph` 充当热区垫片**。
+3. **复合按钮内聚铁律（严禁拆壳）**：
+   - 按钮背景（`graph` / `image` / `icon`）与标题（`text`）必须内聚于 `type: "button"` 的 `elements` 内部，严禁将按钮拆分为“外部底图/文本 + 透明空按钮壳”；
+   - 禁用、置灰或不可点击状态统一通过按钮自身的 `btn.enabled = false` / `btn.grayed = true` 或内部 `gearLook` / `gearColor` / `gearDisplay` 驱动，禁止在外部同步多个散落节点状态。
+4. **静态不变属性与 TS 运行期边界**：
+   - 按钮的 `"opaque": true`、静态图元的 `"touchable": false` 等构造期固定属性必须声明在 JSON 布局中，**严禁在 `GList.itemRenderer` 或 `onConstruct` 中对每项重复编写 `item.touchable = true; item.opaque = true;` 等冗余静态赋值**。
 
 ---
 
@@ -510,6 +534,7 @@ const settingDialogConfig: IFlexBoxConfig = {
             group: "radioGroupRow",
             width: 220,
             height: 44, // 满足触控最小尺寸标准 >= 44pt
+            opaque: true,
             mode: "Radio",
             relatedController: "radioCtrl",
             pageId: "speedFast",
@@ -524,6 +549,7 @@ const settingDialogConfig: IFlexBoxConfig = {
             group: "radioGroupRow",
             width: 220,
             height: 44,
+            opaque: true,
             mode: "Radio",
             relatedController: "radioCtrl",
             pageId: "speedNormal",
@@ -537,6 +563,7 @@ const settingDialogConfig: IFlexBoxConfig = {
             name: "btnConfirm",
             width: 260,
             height: 52,
+            opaque: true,
             downEffect: 2,
             downEffectValue: 0.92,
             elements: [

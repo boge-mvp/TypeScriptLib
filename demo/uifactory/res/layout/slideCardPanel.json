@@ -163,6 +163,7 @@
       "downEffect": 2,
       "downEffectValue": 0.92,
       "group": "battlePassGroup",
+      "opaque": true,
       "elements": [
         {
           "type": "graph",
@@ -259,6 +260,7 @@
       "downEffect": 2,
       "downEffectValue": 0.92,
       "group": "mythicDealGroup",
+      "opaque": true,
       "elements": [
         {
           "type": "graph",

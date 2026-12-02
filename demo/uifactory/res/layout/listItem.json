@@ -4,6 +4,7 @@
   "width": 286,
   "height": 48,
   "mode": "Check",
+  "opaque": true,
   "controllers": [
     {
       "name": "button",

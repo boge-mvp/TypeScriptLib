@@ -65,6 +65,7 @@
           "downEffectValue": 0.95,
           "title": "折行: flexWrap=FALSE",
           "selectedTitle": "折行: flexWrap=TRUE",
+          "opaque": true,
           "elements": [
             {
               "type": "graph",
@@ -112,6 +113,7 @@
           "height": 44,
           "downEffect": 2,
           "downEffectValue": 0.95,
+          "opaque": true,
           "elements": [
             {
               "type": "graph",
@@ -142,6 +144,7 @@
           "height": 44,
           "downEffect": 2,
           "downEffectValue": 0.95,
+          "opaque": true,
           "elements": [
             {
               "type": "graph",
@@ -172,6 +175,7 @@
           "height": 44,
           "downEffect": 2,
           "downEffectValue": 0.95,
+          "opaque": true,
           "elements": [
             {
               "type": "graph",

@@ -1,4 +1,6 @@
 import { IBaseElementConfig } from "./IBaseElementConfig";
+import { IButtonConfig } from "./IButtonConfig";
+import { IElementConfig } from "./IElementConfig";
 import { IViewConfig } from "./IViewConfig";
 import { UIFactory } from "./UIFactory";
 import { UIFactoryExtensions } from "./UIFactoryExtensions";
@@ -185,6 +187,13 @@ export class UIFactoryPanelBuilder {
             }
 
             // Phase 5: finalize 闭环终态激活
+            // Block 4: 1:1 对齐 constructFromResource2 的 opaque -> setMask 时序
+            if (elData.opaque !== undefined) {
+                panelNode.opaque = elData.opaque;
+            } else if (((elData as IElementConfig).type === "button" || panelNode instanceof fgui.GButton) && !(elData as IButtonConfig).skin) {
+                panelNode.opaque = true;
+            }
+
             if (elData.mask) {
                 const maskObj = panelNode.getChild(elData.mask) || panelNode.getChildByPath(elData.mask);
                 if (maskObj) {

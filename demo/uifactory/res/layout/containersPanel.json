@@ -253,6 +253,7 @@
       "title": "显示: visible",
       "downEffect": 2,
       "downEffectValue": 0.94,
+      "opaque": true,
       "elements": [
         {
           "type": "graph",
@@ -290,6 +291,7 @@
       "selectedTitle": "悬浮: 开(悬浮)",
       "downEffect": 2,
       "downEffectValue": 0.94,
+      "opaque": true,
       "elements": [
         {
           "type": "graph",
@@ -348,6 +350,7 @@
       "selectedTitle": "侧边: 左侧",
       "downEffect": 2,
       "downEffectValue": 0.94,
+      "opaque": true,
       "elements": [
         {
           "type": "graph",

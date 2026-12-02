@@ -82,6 +82,7 @@
       "titleFontSize": 13,
       "downEffect": 2,
       "downEffectValue": 0.92,
+      "opaque": true,
       "elements": [
         {
           "type": "graph",
@@ -115,15 +116,8 @@
       "mode": "Check",
       "selected": true,
       "title": "自动保存配置 (Check)",
+      "opaque": true,
       "elements": [
-        {
-          "type": "graph",
-          "name": "hitBg",
-          "width": 162,
-          "height": 36,
-          "shape": "rect",
-          "alpha": 0
-        },
         {
           "type": "graph",
           "name": "box",
@@ -225,6 +219,7 @@
       "relatedController": "radioCtrl",
       "pageId": "low",
       "title": "低画质",
+      "opaque": true,
       "elements": [
         {
           "type": "graph",
@@ -283,6 +278,7 @@
       "relatedController": "radioCtrl",
       "pageId": "mid",
       "title": "均衡画质",
+      "opaque": true,
       "elements": [
         {
           "type": "graph",
@@ -340,6 +336,7 @@
       "relatedController": "radioCtrl",
       "pageId": "high",
       "title": "极高画质",
+      "opaque": true,
       "elements": [
         {
           "type": "graph",
@@ -621,6 +618,7 @@
       "title": "置为 0%",
       "downEffect": 2,
       "downEffectValue": 0.94,
+      "opaque": true,
       "elements": [
         {
           "type": "graph",
@@ -654,6 +652,7 @@
       "title": "置为 50%",
       "downEffect": 2,
       "downEffectValue": 0.94,
+      "opaque": true,
       "elements": [
         {
           "type": "graph",
@@ -687,6 +686,7 @@
       "title": "置为 100%",
       "downEffect": 2,
       "downEffectValue": 0.94,
+      "opaque": true,
       "elements": [
         {
           "type": "graph",
@@ -733,6 +733,7 @@
       "selectedTitle": "整数步进: 开",
       "downEffect": 2,
       "downEffectValue": 0.94,
+      "opaque": true,
       "elements": [
         {
           "type": "graph",
@@ -788,6 +789,7 @@
       "title": "反向滑动: 关",
       "downEffect": 2,
       "downEffectValue": 0.94,
+      "opaque": true,
       "elements": [
         {
           "type": "graph",
@@ -825,6 +827,7 @@
       "selectedTitle": "点击跳转: 开",
       "downEffect": 2,
       "downEffectValue": 0.94,
+      "opaque": true,
       "elements": [
         {
           "type": "graph",
@@ -975,6 +978,7 @@
       "title": "回退 -15%",
       "downEffect": 2,
       "downEffectValue": 0.94,
+      "opaque": true,
       "elements": [
         {
           "type": "graph",
@@ -1008,6 +1012,7 @@
       "title": "推进 +15%",
       "downEffect": 2,
       "downEffectValue": 0.94,
+      "opaque": true,
       "elements": [
         {
           "type": "graph",
@@ -1041,6 +1046,7 @@
       "title": "重置 0%",
       "downEffect": 2,
       "downEffectValue": 0.94,
+      "opaque": true,
       "elements": [
         {
           "type": "graph",
@@ -1084,6 +1090,7 @@
       "title": "反向: 关",
       "downEffect": 2,
       "downEffectValue": 0.94,
+      "opaque": true,
       "elements": [
         {
           "type": "graph",
@@ -1118,6 +1125,7 @@
       "title": "模式: Percent",
       "downEffect": 2,
       "downEffectValue": 0.94,
+      "opaque": true,
       "elements": [
         {
           "type": "graph",
@@ -1155,6 +1163,7 @@
       "selectedTitle": "动效(tween): 开",
       "downEffect": 2,
       "downEffectValue": 0.94,
+      "opaque": true,
       "elements": [
         {
           "type": "graph",

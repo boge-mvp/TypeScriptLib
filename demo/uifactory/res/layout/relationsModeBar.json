@@ -13,7 +13,7 @@
         "inside",
         "bottom"
       ],
-      "selected": 0
+      "selectedIndex": 0
     }
   ],
   "elements": [
@@ -26,6 +26,7 @@
       "relatedController": "modeCtrl",
       "pageId": "right",
       "selected": true,
+      "opaque": true,
       "controllers": [
         {
           "name": "button",
@@ -84,6 +85,7 @@
       "mode": "Radio",
       "relatedController": "modeCtrl",
       "pageId": "inside",
+      "opaque": true,
       "controllers": [
         {
           "name": "button",
@@ -142,6 +144,7 @@
       "mode": "Radio",
       "relatedController": "modeCtrl",
       "pageId": "bottom",
+      "opaque": true,
       "controllers": [
         {
           "name": "button",
@@ -200,6 +203,7 @@
       "mode": "Check",
       "title": "B轴心: (0,0)",
       "selectedTitle": "B轴心: (0.5,0.5)",
+      "opaque": true,
       "controllers": [
         {
           "name": "button",

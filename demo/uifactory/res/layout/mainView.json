@@ -104,6 +104,7 @@
           "height": 44,
           "mode": "Radio",
           "selected": true,
+          "opaque": true,
           "elements": [
             {
               "type": "graph",
@@ -221,6 +222,7 @@
           "height": 44,
           "mode": "Radio",
           "selected": false,
+          "opaque": true,
           "elements": [
             {
               "type": "graph",
@@ -338,6 +340,7 @@
           "height": 44,
           "mode": "Radio",
           "selected": false,
+          "opaque": true,
           "elements": [
             {
               "type": "graph",
@@ -455,6 +458,7 @@
           "height": 44,
           "mode": "Radio",
           "selected": false,
+          "opaque": true,
           "elements": [
             {
               "type": "graph",
@@ -572,6 +576,7 @@
           "height": 44,
           "mode": "Radio",
           "selected": false,
+          "opaque": true,
           "elements": [
             {
               "type": "graph",
@@ -689,6 +694,7 @@
           "height": 44,
           "mode": "Radio",
           "selected": false,
+          "opaque": true,
           "elements": [
             {
               "type": "graph",
@@ -806,6 +812,7 @@
           "height": 44,
           "mode": "Radio",
           "selected": false,
+          "opaque": true,
           "elements": [
             {
               "type": "graph",
@@ -923,6 +930,7 @@
           "height": 44,
           "mode": "Radio",
           "selected": false,
+          "opaque": true,
           "elements": [
             {
               "type": "graph",
@@ -1040,6 +1048,7 @@
           "height": 44,
           "mode": "Radio",
           "selected": false,
+          "opaque": true,
           "elements": [
             {
               "type": "graph",
@@ -1157,6 +1166,7 @@
           "height": 44,
           "mode": "Radio",
           "selected": false,
+          "opaque": true,
           "elements": [
             {
               "type": "graph",
@@ -1274,6 +1284,7 @@
           "height": 44,
           "mode": "Radio",
           "selected": false,
+          "opaque": true,
           "elements": [
             {
               "type": "graph",
@@ -1391,6 +1402,7 @@
           "height": 44,
           "mode": "Radio",
           "selected": false,
+          "opaque": true,
           "elements": [
             {
               "type": "graph",

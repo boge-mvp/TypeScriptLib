@@ -63,4 +63,6 @@ export type IViewConfig = {
     mask?: string;
     /** 遮罩是否反向（反向遮罩/镂空效果） */
     maskInverted?: boolean;
+    /** 容器是否拦截空白区域点击事件（true 时建立覆盖容器宽高的矩形命中区且 mouseThrough=false；纯代码无 skin 的 button 默认 true，其余容器默认对齐 FGUI 原生） */
+    opaque?: boolean;
 };

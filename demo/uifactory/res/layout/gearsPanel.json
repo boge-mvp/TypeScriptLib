@@ -116,6 +116,7 @@
       "mode": "Check",
       "relatedController": "gearCtrl",
       "pageId": "stateB",
+      "opaque": true,
       "elements": [
         {
           "type": "graph",
@@ -175,6 +176,7 @@
       "mode": "Check",
       "relatedController": "condCtrl",
       "pageId": "c2",
+      "opaque": true,
       "elements": [
         {
           "type": "graph",
@@ -722,6 +724,7 @@
       "y": 554,
       "width": 256,
       "height": 34,
+      "opaque": true,
       "gearDisplay2": {
         "controller": "condCtrl",
         "pages": [
@@ -1105,6 +1108,7 @@
       "pageId": "l10",
       "selected": true,
       "group": "inspectorGroup",
+      "opaque": true,
       "controllers": [
         {
           "name": "button",
@@ -1168,6 +1172,7 @@
       "relatedController": "lookCtrl",
       "pageId": "l07",
       "group": "inspectorGroup",
+      "opaque": true,
       "controllers": [
         {
           "name": "button",
@@ -1230,6 +1235,7 @@
       "relatedController": "lookCtrl",
       "pageId": "l03",
       "group": "inspectorGroup",
+      "opaque": true,
       "controllers": [
         {
           "name": "button",
@@ -1305,6 +1311,7 @@
       "pageId": "s10",
       "selected": true,
       "group": "inspectorGroup",
+      "opaque": true,
       "controllers": [
         {
           "name": "button",
@@ -1368,6 +1375,7 @@
       "relatedController": "scaleCtrl",
       "pageId": "s12",
       "group": "inspectorGroup",
+      "opaque": true,
       "controllers": [
         {
           "name": "button",
@@ -1430,6 +1438,7 @@
       "relatedController": "scaleCtrl",
       "pageId": "s08",
       "group": "inspectorGroup",
+      "opaque": true,
       "controllers": [
         {
           "name": "button",
@@ -1505,6 +1514,7 @@
       "pageId": "cBlue",
       "selected": true,
       "group": "inspectorGroup",
+      "opaque": true,
       "controllers": [
         {
           "name": "button",
@@ -1568,6 +1578,7 @@
       "relatedController": "colorCtrl",
       "pageId": "cGreen",
       "group": "inspectorGroup",
+      "opaque": true,
       "controllers": [
         {
           "name": "button",
@@ -1630,6 +1641,7 @@
       "relatedController": "colorCtrl",
       "pageId": "cRed",
       "group": "inspectorGroup",
+      "opaque": true,
       "controllers": [
         {
           "name": "button",
@@ -1705,6 +1717,7 @@
       "pageId": "l10",
       "selected": true,
       "group": "inspectorGroup",
+      "opaque": true,
       "controllers": [
         {
           "name": "button",
@@ -1768,6 +1781,7 @@
       "relatedController": "lookCtrl",
       "pageId": "grayed",
       "group": "inspectorGroup",
+      "opaque": true,
       "controllers": [
         {
           "name": "button",
@@ -1830,6 +1844,7 @@
       "relatedController": "lookCtrl",
       "pageId": "untouchable",
       "group": "inspectorGroup",
+      "opaque": true,
       "controllers": [
         {
           "name": "button",

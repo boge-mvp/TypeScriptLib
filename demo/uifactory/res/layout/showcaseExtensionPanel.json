@@ -119,6 +119,7 @@
       "title": "开始旋转 SPIN",
       "downEffect": 2,
       "downEffectValue": 0.94,
+      "opaque": true,
       "elements": [
         {
           "type": "graph",
@@ -189,6 +190,7 @@
       "title": "执行 18 个工厂 API 实时自检",
       "downEffect": 2,
       "downEffectValue": 0.94,
+      "opaque": true,
       "elements": [
         {
           "type": "graph",
@@ -269,6 +271,7 @@
       "title": "测试 setExtension + registerConfig",
       "downEffect": 2,
       "downEffectValue": 0.94,
+      "opaque": true,
       "elements": [
         {
           "type": "graph",
@@ -302,6 +305,7 @@
       "title": "测试 registerCreator 自定义元件",
       "downEffect": 2,
       "downEffectValue": 0.94,
+      "opaque": true,
       "elements": [
         {
           "type": "graph",

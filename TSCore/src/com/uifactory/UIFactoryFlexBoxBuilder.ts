@@ -298,6 +298,11 @@ export class UIFactoryFlexBoxBuilder {
                 }
             }
 
+            // Block 4: 1:1 对齐 constructFromResource2 的 opaque -> setMask 时序
+            if (elData.opaque !== undefined) {
+                flexNode.opaque = elData.opaque;
+            }
+
             if (elData.mask) {
                 const maskObj = flexNode.getChild(elData.mask) || flexNode.getChildByPath(elData.mask);
                 if (maskObj) {

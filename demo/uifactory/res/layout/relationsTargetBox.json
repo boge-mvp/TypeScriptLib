@@ -112,16 +112,7 @@
       "y": -10,
       "width": 20,
       "height": 20,
-      "relations": [
-        {
-          "target": "parent",
-          "type": "Left_Left"
-        },
-        {
-          "target": "parent",
-          "type": "Top_Top"
-        }
-      ],
+      "opaque": true,
       "elements": [
         {
           "type": "graph",
@@ -144,14 +135,11 @@
       "y": -10,
       "width": 20,
       "height": 20,
+      "opaque": true,
       "relations": [
         {
           "target": "parent",
           "type": "Center_Center"
-        },
-        {
-          "target": "parent",
-          "type": "Top_Top"
         }
       ],
       "elements": [
@@ -176,14 +164,11 @@
       "y": -10,
       "width": 20,
       "height": 20,
+      "opaque": true,
       "relations": [
         {
           "target": "parent",
           "type": "Right_Right"
-        },
-        {
-          "target": "parent",
-          "type": "Top_Top"
         }
       ],
       "elements": [
@@ -208,6 +193,7 @@
       "y": 40,
       "width": 20,
       "height": 20,
+      "opaque": true,
       "relations": [
         {
           "target": "parent",
@@ -240,6 +226,7 @@
       "y": 90,
       "width": 20,
       "height": 20,
+      "opaque": true,
       "relations": [
         {
           "target": "parent",
@@ -272,6 +259,7 @@
       "y": 90,
       "width": 20,
       "height": 20,
+      "opaque": true,
       "relations": [
         {
           "target": "parent",
@@ -304,11 +292,8 @@
       "y": 90,
       "width": 20,
       "height": 20,
+      "opaque": true,
       "relations": [
-        {
-          "target": "parent",
-          "type": "Left_Left"
-        },
         {
           "target": "parent",
           "type": "Bottom_Bottom"
@@ -336,11 +321,8 @@
       "y": 40,
       "width": 20,
       "height": 20,
+      "opaque": true,
       "relations": [
-        {
-          "target": "parent",
-          "type": "Left_Left"
-        },
         {
           "target": "parent",
           "type": "Middle_Middle"

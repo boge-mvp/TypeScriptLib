@@ -33,6 +33,7 @@
                      对齐 constructExtension：映射 _titleObject, _iconObject, _barObject, _gripObject
         │
 [Phase 6: 终态提交]   ─── finalizePanel(panelNode)
+                     1:1 对齐 Block 4 时序：在 setMask 前执行 opaque 赋值（IViewConfig.opaque 显式优先；纯代码无 skin 的 button 兜底设为 true，确保点击不穿透）再执行 setMask；
                      解除 panelNode["_buildingDisplayList"] = false;
                      执行 panelNode.applyAllControllers() 激活齿轮初始状态；
                      调用 panelNode["buildNativeDisplayList"]() 提交底层 WebGL 渲染树；

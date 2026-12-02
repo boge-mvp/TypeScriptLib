@@ -434,6 +434,14 @@ export class UIFactory {
                 }
             } else {
                 UIFactoryPipeline.setup_beforeAdd(node, finalData);
+                if (node instanceof fgui.GComponent) {
+                    const viewConf = finalData as IViewConfig;
+                    if (viewConf.opaque !== undefined) {
+                        node.opaque = viewConf.opaque;
+                    } else if ((finalData.type === "button" || node instanceof fgui.GButton) && !(finalData as IButtonConfig).skin) {
+                        node.opaque = true;
+                    }
+                }
             }
 
             // 若为顶层独立调用（无父容器后续执行 setup_afterAdd），补齐内容注入并解除 _underConstruct

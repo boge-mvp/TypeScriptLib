@@ -123,6 +123,7 @@
           "name": "btnPresetFollowRight",
           "width": 93,
           "height": 28,
+          "opaque": true,
           "elements": [
             {
               "type": "graph",
@@ -150,6 +151,7 @@
           "name": "btnPresetSize",
           "width": 82,
           "height": 28,
+          "opaque": true,
           "elements": [
             {
               "type": "graph",
@@ -177,6 +179,7 @@
           "name": "btnPresetCenter",
           "width": 82,
           "height": 28,
+          "opaque": true,
           "elements": [
             {
               "type": "graph",
@@ -204,6 +207,7 @@
           "name": "btnPresetExtH",
           "width": 82,
           "height": 28,
+          "opaque": true,
           "elements": [
             {
               "type": "graph",
@@ -231,6 +235,7 @@
           "name": "btnPresetExtV",
           "width": 82,
           "height": 28,
+          "opaque": true,
           "elements": [
             {
               "type": "graph",
@@ -258,6 +263,7 @@
           "name": "btnClearRelations",
           "width": 38,
           "height": 28,
+          "opaque": true,
           "elements": [
             {
               "type": "graph",

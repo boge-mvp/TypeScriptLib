@@ -4,10 +4,34 @@
   "width": 308,
   "height": 40,
   "mode": "Check",
+  "opaque": true,
   "controllers": [
-    { "name": "button", "pages": ["up", "down", "over", "selectedOver"], "selectedIndex": 0 },
-    { "name": "expanded", "pages": ["0", "1"], "selectedIndex": 0 },
-    { "name": "leaf", "pages": ["0", "1"], "selectedIndex": 0 }
+    {
+      "name": "button",
+      "pages": [
+        "up",
+        "down",
+        "over",
+        "selectedOver"
+      ],
+      "selectedIndex": 0
+    },
+    {
+      "name": "expanded",
+      "pages": [
+        "0",
+        "1"
+      ],
+      "selectedIndex": 0
+    },
+    {
+      "name": "leaf",
+      "pages": [
+        "0",
+        "1"
+      ],
+      "selectedIndex": 0
+    }
   ],
   "elements": [
     {
@@ -23,10 +47,22 @@
       "gearColor": {
         "controller": "button",
         "pages": {
-          "up": { "color": "#0f2922", "strokeColor": "#134e4a" },
-          "down": { "color": "#065f46", "strokeColor": "#34d399" },
-          "over": { "color": "#113a31", "strokeColor": "#2dd4bf" },
-          "selectedOver": { "color": "#047857", "strokeColor": "#6ee7b7" }
+          "up": {
+            "color": "#0f2922",
+            "strokeColor": "#134e4a"
+          },
+          "down": {
+            "color": "#065f46",
+            "strokeColor": "#34d399"
+          },
+          "over": {
+            "color": "#113a31",
+            "strokeColor": "#2dd4bf"
+          },
+          "selectedOver": {
+            "color": "#047857",
+            "strokeColor": "#6ee7b7"
+          }
         }
       }
     },
@@ -50,9 +86,14 @@
       "pageId": "1",
       "title": "▸",
       "selectedTitle": "▾",
-      "gearDisplay": { "controller": "leaf", "pages": ["0"] },
+      "opaque": true,
+      "gearDisplay": {
+        "controller": "leaf",
+        "pages": [
+          "0"
+        ]
+      },
       "elements": [
-        { "type": "graph", "name": "hitArea", "width": 24, "height": 24, "shape": "rect", "fillColor": "#00000000" },
         {
           "type": "text",
           "name": "title",

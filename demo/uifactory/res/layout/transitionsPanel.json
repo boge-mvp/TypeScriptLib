@@ -213,6 +213,7 @@
       "pageId": "QuadOut",
       "selected": true,
       "group": "workbenchGroup",
+      "opaque": true,
       "controllers": [
         {
           "name": "button",
@@ -273,6 +274,7 @@
       "relatedController": "easeCtrl",
       "pageId": "ElasticOut",
       "group": "workbenchGroup",
+      "opaque": true,
       "controllers": [
         {
           "name": "button",
@@ -332,6 +334,7 @@
       "relatedController": "easeCtrl",
       "pageId": "BounceOut",
       "group": "workbenchGroup",
+      "opaque": true,
       "controllers": [
         {
           "name": "button",
@@ -391,6 +394,7 @@
       "relatedController": "easeCtrl",
       "pageId": "BackOut",
       "group": "workbenchGroup",
+      "opaque": true,
       "controllers": [
         {
           "name": "button",
@@ -450,6 +454,7 @@
       "relatedController": "easeCtrl",
       "pageId": "Linear",
       "group": "workbenchGroup",
+      "opaque": true,
       "controllers": [
         {
           "name": "button",
@@ -522,6 +527,7 @@
       "pageId": "scale",
       "selected": true,
       "group": "workbenchGroup",
+      "opaque": true,
       "controllers": [
         {
           "name": "button",
@@ -582,6 +588,7 @@
       "relatedController": "actionCtrl",
       "pageId": "xy",
       "group": "workbenchGroup",
+      "opaque": true,
       "controllers": [
         {
           "name": "button",
@@ -641,6 +648,7 @@
       "relatedController": "actionCtrl",
       "pageId": "alpha",
       "group": "workbenchGroup",
+      "opaque": true,
       "controllers": [
         {
           "name": "button",
@@ -700,6 +708,7 @@
       "relatedController": "actionCtrl",
       "pageId": "rotate",
       "group": "workbenchGroup",
+      "opaque": true,
       "controllers": [
         {
           "name": "button",
@@ -771,6 +780,7 @@
       "relatedController": "durationCtrl",
       "pageId": "0.3",
       "group": "workbenchGroup",
+      "opaque": true,
       "controllers": [
         {
           "name": "button",
@@ -831,6 +841,7 @@
       "pageId": "0.5",
       "selected": true,
       "group": "workbenchGroup",
+      "opaque": true,
       "controllers": [
         {
           "name": "button",
@@ -891,6 +902,7 @@
       "relatedController": "durationCtrl",
       "pageId": "1.0",
       "group": "workbenchGroup",
+      "opaque": true,
       "controllers": [
         {
           "name": "button",
@@ -950,6 +962,7 @@
       "relatedController": "durationCtrl",
       "pageId": "1.5",
       "group": "workbenchGroup",
+      "opaque": true,
       "controllers": [
         {
           "name": "button",
@@ -1006,6 +1019,7 @@
       "width": 238,
       "height": 34,
       "group": "workbenchGroup",
+      "opaque": true,
       "elements": [
         {
           "type": "graph",
@@ -1036,6 +1050,7 @@
       "width": 238,
       "height": 34,
       "group": "workbenchGroup",
+      "opaque": true,
       "elements": [
         {
           "type": "graph",

@@ -57,6 +57,7 @@ export class ShowcaseExtensionView extends GComponent {
             name: "runtimeExtBadge",
             width: 204,
             height: 76,
+            opaque: true,
             background: {
                 type: "graph",
                 shape: "rect",
@@ -143,7 +144,7 @@ export class ShowcaseExtensionView extends GComponent {
             ["createTextInput", UIFactory.createTextInput({ type: "text", isInput: true })],
             ["createIcon", UIFactory.createIcon({ type: "icon", url: "res/symbols/item_1.png" })],
             ["createGraph", UIFactory.createGraph({ type: "graph", width: 10, height: 10 })],
-            ["createButton", UIFactory.createButton({ type: "button", title: "btn" })],
+            ["createButton", UIFactory.createButton({ type: "button", title: "btn", opaque: true })],
             ["createPanel", UIFactory.createPanel({ type: "panel", width: 20, height: 20 })],
             ["createList", UIFactory.createList({ type: "list", width: 20, height: 20 })],
             ["createGroup", UIFactory.createGroup({ type: "group" })],
@@ -168,8 +169,39 @@ export class ShowcaseExtensionView extends GComponent {
             return `${ok ? "[PASS]" : "[FAIL]"} ${name}`;
         });
 
+        const imgBtn = UIFactory.createButton({
+            type: "button",
+            width: 120,
+            height: 44,
+            elements: [
+                { type: "image", name: "bg", width: 120, height: 44 },
+                { type: "text", name: "title", width: 120, height: 44, text: "OK" }
+            ]
+        });
+        const btnTransparent = UIFactory.createButton({ type: "button", width: 80, height: 40, opaque: false });
+        const panelDefault = UIFactory.createPanel({ type: "panel", width: 80, height: 40 });
+        const panelOpaque = UIFactory.createPanel({ type: "panel", width: 80, height: 40, opaque: true });
+        const flexOpaque = UIFactory.createFlexBox({ type: "flexbox", width: 80, height: 40, opaque: true });
+        const opaqueChecks: Array<[string, boolean]> = [
+            ["button.opaque===true", !!imgBtn && imgBtn.opaque === true && imgBtn.displayObject.mouseThrough === false],
+            ["button(opaque:false)", !!btnTransparent && btnTransparent.opaque === false && btnTransparent.displayObject.mouseThrough === true],
+            ["panel(default:false)", !!panelDefault && panelDefault.opaque === false],
+            ["panel(opaque:true)", !!panelOpaque && panelOpaque.opaque === true && panelOpaque.displayObject.mouseThrough === false],
+            ["flexbox(opaque:true)", !!flexOpaque && flexOpaque.opaque === true && flexOpaque.displayObject.mouseThrough === false]
+        ];
+        imgBtn?.dispose();
+        btnTransparent?.dispose();
+        panelDefault?.dispose();
+        panelOpaque?.dispose();
+        flexOpaque?.dispose();
+
+        const opaquePass = opaqueChecks.filter(([, ok]) => ok).length;
+        const opaqueLines = opaqueChecks.map(([label, ok]) => `${ok ? "[PASS]" : "[FAIL]"} ${label}`);
+
         if (this.apiAuditResult) {
-            this.apiAuditResult.text = `工厂方法自检结果：${passCount}/${checks.length} 全部通过\n` + lines.join("  |  ");
+            this.apiAuditResult.text =
+                `工厂方法自检结果：${passCount}/${checks.length} 全部通过 | opaque 契约：${opaquePass}/${opaqueChecks.length}\n` +
+                lines.join("  |  ") + "\n" + opaqueLines.join("  |  ");
         }
     }
 

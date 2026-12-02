@@ -126,6 +126,7 @@
       "titleFontSize": 13,
       "downEffect": 2,
       "downEffectValue": 0.94,
+      "opaque": true,
       "elements": [
         {
           "type": "graph",
@@ -160,6 +161,7 @@
       "titleFontSize": 13,
       "downEffect": 2,
       "downEffectValue": 0.94,
+      "opaque": true,
       "elements": [
         {
           "type": "graph",
@@ -193,6 +195,7 @@
       "titleFontSize": 13,
       "downEffect": 2,
       "downEffectValue": 0.94,
+      "opaque": true,
       "elements": [
         {
           "type": "graph",
@@ -226,6 +229,7 @@
       "titleFontSize": 13,
       "downEffect": 2,
       "downEffectValue": 0.94,
+      "opaque": true,
       "elements": [
         {
           "type": "graph",
@@ -296,7 +300,10 @@
       "skinName": "default",
       "playbackRate": 1,
       "play": [
-        { "nameOrIndex": "attack", "loopCount": 1 },
+        {
+          "nameOrIndex": "attack",
+          "loopCount": 1
+        },
         "idle"
       ]
     },
@@ -332,6 +339,7 @@
       "titleFontSize": 13,
       "downEffect": 2,
       "downEffectValue": 0.94,
+      "opaque": true,
       "elements": [
         {
           "type": "graph",
@@ -366,6 +374,7 @@
       "titleFontSize": 13,
       "downEffect": 2,
       "downEffectValue": 0.94,
+      "opaque": true,
       "elements": [
         {
           "type": "graph",
@@ -399,6 +408,7 @@
       "titleFontSize": 13,
       "downEffect": 2,
       "downEffectValue": 0.94,
+      "opaque": true,
       "elements": [
         {
           "type": "graph",
@@ -432,6 +442,7 @@
       "titleFontSize": 13,
       "downEffect": 2,
       "downEffectValue": 0.94,
+      "opaque": true,
       "elements": [
         {
           "type": "graph",

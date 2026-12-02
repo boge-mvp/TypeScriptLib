@@ -342,6 +342,7 @@
       "titleFontSize": 12,
       "downEffect": 2,
       "downEffectValue": 0.94,
+      "opaque": true,
       "controllers": [
         {
           "name": "button",
@@ -428,6 +429,7 @@
       "titleFontSize": 12,
       "downEffect": 2,
       "downEffectValue": 0.94,
+      "opaque": true,
       "controllers": [
         {
           "name": "button",
@@ -517,6 +519,7 @@
       "titleFontSize": 12,
       "downEffect": 2,
       "downEffectValue": 0.94,
+      "opaque": true,
       "controllers": [
         {
           "name": "button",
@@ -606,6 +609,7 @@
       "titleFontSize": 12,
       "downEffect": 2,
       "downEffectValue": 0.94,
+      "opaque": true,
       "controllers": [
         {
           "name": "button",
@@ -900,6 +904,7 @@
       "pageId": "normal",
       "downEffect": 2,
       "downEffectValue": 0.94,
+      "opaque": true,
       "controllers": [
         {
           "name": "button",
@@ -990,6 +995,7 @@
       "pageId": "highlight",
       "downEffect": 2,
       "downEffectValue": 0.94,
+      "opaque": true,
       "controllers": [
         {
           "name": "button",
@@ -1080,6 +1086,7 @@
       "pageId": "disabled",
       "downEffect": 2,
       "downEffectValue": 0.94,
+      "opaque": true,
       "controllers": [
         {
           "name": "button",
@@ -1286,6 +1293,7 @@
       "titleFontSize": 12,
       "downEffect": 2,
       "downEffectValue": 0.94,
+      "opaque": true,
       "controllers": [
         {
           "name": "button",
@@ -1375,6 +1383,7 @@
       "titleFontSize": 12,
       "downEffect": 2,
       "downEffectValue": 0.94,
+      "opaque": true,
       "controllers": [
         {
           "name": "button",

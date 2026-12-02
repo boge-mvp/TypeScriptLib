@@ -18,6 +18,7 @@
       "width": 82,
       "height": 28,
       "mode": "Check",
+      "opaque": true,
       "elements": [
         {
           "type": "graph",
@@ -79,6 +80,7 @@
       "width": 26,
       "height": 28,
       "mode": "Check",
+      "opaque": true,
       "elements": [
         {
           "type": "graph",
@@ -148,6 +150,7 @@
       "width": 82,
       "height": 28,
       "mode": "Check",
+      "opaque": true,
       "elements": [
         {
           "type": "graph",
@@ -209,6 +212,7 @@
       "width": 26,
       "height": 28,
       "mode": "Check",
+      "opaque": true,
       "elements": [
         {
           "type": "graph",
@@ -278,6 +282,7 @@
       "width": 89,
       "height": 28,
       "mode": "Check",
+      "opaque": true,
       "elements": [
         {
           "type": "graph",
@@ -339,6 +344,7 @@
       "width": 26,
       "height": 28,
       "mode": "Check",
+      "opaque": true,
       "elements": [
         {
           "type": "graph",
@@ -408,6 +414,7 @@
       "width": 82,
       "height": 28,
       "mode": "Check",
+      "opaque": true,
       "elements": [
         {
           "type": "graph",
@@ -469,6 +476,7 @@
       "width": 26,
       "height": 28,
       "mode": "Check",
+      "opaque": true,
       "elements": [
         {
           "type": "graph",
@@ -538,6 +546,7 @@
       "width": 82,
       "height": 28,
       "mode": "Check",
+      "opaque": true,
       "elements": [
         {
           "type": "graph",
@@ -599,6 +608,7 @@
       "width": 26,
       "height": 28,
       "mode": "Check",
+      "opaque": true,
       "elements": [
         {
           "type": "graph",
@@ -679,6 +689,7 @@
       "width": 48,
       "height": 28,
       "mode": "Check",
+      "opaque": true,
       "elements": [
         {
           "type": "graph",
@@ -740,6 +751,7 @@
       "width": 26,
       "height": 28,
       "mode": "Check",
+      "opaque": true,
       "elements": [
         {
           "type": "graph",
@@ -809,6 +821,7 @@
       "width": 48,
       "height": 28,
       "mode": "Check",
+      "opaque": true,
       "elements": [
         {
           "type": "graph",
@@ -870,6 +883,7 @@
       "width": 26,
       "height": 28,
       "mode": "Check",
+      "opaque": true,
       "elements": [
         {
           "type": "graph",
@@ -939,6 +953,7 @@
       "width": 48,
       "height": 28,
       "mode": "Check",
+      "opaque": true,
       "elements": [
         {
           "type": "graph",
@@ -1000,6 +1015,7 @@
       "width": 26,
       "height": 28,
       "mode": "Check",
+      "opaque": true,
       "elements": [
         {
           "type": "graph",
@@ -1080,6 +1096,7 @@
       "width": 48,
       "height": 28,
       "mode": "Check",
+      "opaque": true,
       "elements": [
         {
           "type": "graph",
@@ -1141,6 +1158,7 @@
       "width": 26,
       "height": 28,
       "mode": "Check",
+      "opaque": true,
       "elements": [
         {
           "type": "graph",
@@ -1210,6 +1228,7 @@
       "width": 48,
       "height": 28,
       "mode": "Check",
+      "opaque": true,
       "elements": [
         {
           "type": "graph",
@@ -1271,6 +1290,7 @@
       "width": 26,
       "height": 28,
       "mode": "Check",
+      "opaque": true,
       "elements": [
         {
           "type": "graph",
@@ -1340,6 +1360,7 @@
       "width": 48,
       "height": 28,
       "mode": "Check",
+      "opaque": true,
       "elements": [
         {
           "type": "graph",
@@ -1401,6 +1422,7 @@
       "width": 26,
       "height": 28,
       "mode": "Check",
+      "opaque": true,
       "elements": [
         {
           "type": "graph",
@@ -1481,6 +1503,7 @@
       "width": 48,
       "height": 28,
       "mode": "Check",
+      "opaque": true,
       "elements": [
         {
           "type": "graph",
@@ -1542,6 +1565,7 @@
       "width": 26,
       "height": 28,
       "mode": "Check",
+      "opaque": true,
       "elements": [
         {
           "type": "graph",
@@ -1611,6 +1635,7 @@
       "width": 48,
       "height": 28,
       "mode": "Check",
+      "opaque": true,
       "elements": [
         {
           "type": "graph",
@@ -1672,6 +1697,7 @@
       "width": 26,
       "height": 28,
       "mode": "Check",
+      "opaque": true,
       "elements": [
         {
           "type": "graph",
@@ -1741,6 +1767,7 @@
       "width": 48,
       "height": 28,
       "mode": "Check",
+      "opaque": true,
       "elements": [
         {
           "type": "graph",
@@ -1802,6 +1829,7 @@
       "width": 26,
       "height": 28,
       "mode": "Check",
+      "opaque": true,
       "elements": [
         {
           "type": "graph",
@@ -1882,6 +1910,7 @@
       "width": 48,
       "height": 28,
       "mode": "Check",
+      "opaque": true,
       "elements": [
         {
           "type": "graph",
@@ -1943,6 +1972,7 @@
       "width": 26,
       "height": 28,
       "mode": "Check",
+      "opaque": true,
       "elements": [
         {
           "type": "graph",
@@ -2012,6 +2042,7 @@
       "width": 48,
       "height": 28,
       "mode": "Check",
+      "opaque": true,
       "elements": [
         {
           "type": "graph",
@@ -2073,6 +2104,7 @@
       "width": 26,
       "height": 28,
       "mode": "Check",
+      "opaque": true,
       "elements": [
         {
           "type": "graph",
@@ -2142,6 +2174,7 @@
       "width": 48,
       "height": 28,
       "mode": "Check",
+      "opaque": true,
       "elements": [
         {
           "type": "graph",
@@ -2203,6 +2236,7 @@
       "width": 26,
       "height": 28,
       "mode": "Check",
+      "opaque": true,
       "elements": [
         {
           "type": "graph",
@@ -2283,6 +2317,7 @@
       "width": 48,
       "height": 28,
       "mode": "Check",
+      "opaque": true,
       "elements": [
         {
           "type": "graph",
@@ -2344,6 +2379,7 @@
       "width": 26,
       "height": 28,
       "mode": "Check",
+      "opaque": true,
       "elements": [
         {
           "type": "graph",
@@ -2413,6 +2449,7 @@
       "width": 48,
       "height": 28,
       "mode": "Check",
+      "opaque": true,
       "elements": [
         {
           "type": "graph",
@@ -2474,6 +2511,7 @@
       "width": 26,
       "height": 28,
       "mode": "Check",
+      "opaque": true,
       "elements": [
         {
           "type": "graph",
@@ -2554,6 +2592,7 @@
       "width": 48,
       "height": 28,
       "mode": "Check",
+      "opaque": true,
       "elements": [
         {
           "type": "graph",
@@ -2615,6 +2654,7 @@
       "width": 26,
       "height": 28,
       "mode": "Check",
+      "opaque": true,
       "elements": [
         {
           "type": "graph",
@@ -2684,6 +2724,7 @@
       "width": 48,
       "height": 28,
       "mode": "Check",
+      "opaque": true,
       "elements": [
         {
           "type": "graph",
@@ -2745,6 +2786,7 @@
       "width": 26,
       "height": 28,
       "mode": "Check",
+      "opaque": true,
       "elements": [
         {
           "type": "graph",
@@ -2825,6 +2867,7 @@
       "width": 48,
       "height": 28,
       "mode": "Check",
+      "opaque": true,
       "elements": [
         {
           "type": "graph",
@@ -2886,6 +2929,7 @@
       "width": 26,
       "height": 28,
       "mode": "Check",
+      "opaque": true,
       "elements": [
         {
           "type": "graph",
@@ -2955,6 +2999,7 @@
       "width": 48,
       "height": 28,
       "mode": "Check",
+      "opaque": true,
       "elements": [
         {
           "type": "graph",
@@ -3016,6 +3061,7 @@
       "width": 26,
       "height": 28,
       "mode": "Check",
+      "opaque": true,
       "elements": [
         {
           "type": "graph",
@@ -3096,6 +3142,7 @@
       "width": 48,
       "height": 28,
       "mode": "Check",
+      "opaque": true,
       "elements": [
         {
           "type": "graph",
@@ -3157,6 +3204,7 @@
       "width": 26,
       "height": 28,
       "mode": "Check",
+      "opaque": true,
       "elements": [
         {
           "type": "graph",
@@ -3226,6 +3274,7 @@
       "width": 48,
       "height": 28,
       "mode": "Check",
+      "opaque": true,
       "elements": [
         {
           "type": "graph",
@@ -3287,6 +3336,7 @@
       "width": 26,
       "height": 28,
       "mode": "Check",
+      "opaque": true,
       "elements": [
         {
           "type": "graph",

@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "timestamp": 1796094858216,
+  "timestamp": 1796181262135,
   "layouts": {
     "res/layout/clipFreeScrollBox.json": {
       "type": "panel",
@@ -532,6 +532,7 @@
       "width": 144,
       "height": 36,
       "mode": "Common",
+      "opaque": true,
       "controllers": [
         {
           "name": "button",
@@ -839,6 +840,7 @@
           "title": "显示: visible",
           "downEffect": 2,
           "downEffectValue": 0.94,
+          "opaque": true,
           "elements": [
             {
               "type": "graph",
@@ -876,6 +878,7 @@
           "selectedTitle": "悬浮: 开(悬浮)",
           "downEffect": 2,
           "downEffectValue": 0.94,
+          "opaque": true,
           "elements": [
             {
               "type": "graph",
@@ -934,6 +937,7 @@
           "selectedTitle": "侧边: 左侧",
           "downEffect": 2,
           "downEffectValue": 0.94,
+          "opaque": true,
           "elements": [
             {
               "type": "graph",
@@ -1060,6 +1064,7 @@
               "downEffectValue": 0.95,
               "title": "折行: flexWrap=FALSE",
               "selectedTitle": "折行: flexWrap=TRUE",
+              "opaque": true,
               "elements": [
                 {
                   "type": "graph",
@@ -1107,6 +1112,7 @@
               "height": 44,
               "downEffect": 2,
               "downEffectValue": 0.95,
+              "opaque": true,
               "elements": [
                 {
                   "type": "graph",
@@ -1137,6 +1143,7 @@
               "height": 44,
               "downEffect": 2,
               "downEffectValue": 0.95,
+              "opaque": true,
               "elements": [
                 {
                   "type": "graph",
@@ -1167,6 +1174,7 @@
               "height": 44,
               "downEffect": 2,
               "downEffectValue": 0.95,
+              "opaque": true,
               "elements": [
                 {
                   "type": "graph",
@@ -1646,6 +1654,7 @@
           "titleFontSize": 13,
           "downEffect": 2,
           "downEffectValue": 0.92,
+          "opaque": true,
           "elements": [
             {
               "type": "graph",
@@ -1679,15 +1688,8 @@
           "mode": "Check",
           "selected": true,
           "title": "自动保存配置 (Check)",
+          "opaque": true,
           "elements": [
-            {
-              "type": "graph",
-              "name": "hitBg",
-              "width": 162,
-              "height": 36,
-              "shape": "rect",
-              "alpha": 0
-            },
             {
               "type": "graph",
               "name": "box",
@@ -1789,6 +1791,7 @@
           "relatedController": "radioCtrl",
           "pageId": "low",
           "title": "低画质",
+          "opaque": true,
           "elements": [
             {
               "type": "graph",
@@ -1847,6 +1850,7 @@
           "relatedController": "radioCtrl",
           "pageId": "mid",
           "title": "均衡画质",
+          "opaque": true,
           "elements": [
             {
               "type": "graph",
@@ -1904,6 +1908,7 @@
           "relatedController": "radioCtrl",
           "pageId": "high",
           "title": "极高画质",
+          "opaque": true,
           "elements": [
             {
               "type": "graph",
@@ -2185,6 +2190,7 @@
           "title": "置为 0%",
           "downEffect": 2,
           "downEffectValue": 0.94,
+          "opaque": true,
           "elements": [
             {
               "type": "graph",
@@ -2218,6 +2224,7 @@
           "title": "置为 50%",
           "downEffect": 2,
           "downEffectValue": 0.94,
+          "opaque": true,
           "elements": [
             {
               "type": "graph",
@@ -2251,6 +2258,7 @@
           "title": "置为 100%",
           "downEffect": 2,
           "downEffectValue": 0.94,
+          "opaque": true,
           "elements": [
             {
               "type": "graph",
@@ -2297,6 +2305,7 @@
           "selectedTitle": "整数步进: 开",
           "downEffect": 2,
           "downEffectValue": 0.94,
+          "opaque": true,
           "elements": [
             {
               "type": "graph",
@@ -2352,6 +2361,7 @@
           "title": "反向滑动: 关",
           "downEffect": 2,
           "downEffectValue": 0.94,
+          "opaque": true,
           "elements": [
             {
               "type": "graph",
@@ -2389,6 +2399,7 @@
           "selectedTitle": "点击跳转: 开",
           "downEffect": 2,
           "downEffectValue": 0.94,
+          "opaque": true,
           "elements": [
             {
               "type": "graph",
@@ -2539,6 +2550,7 @@
           "title": "回退 -15%",
           "downEffect": 2,
           "downEffectValue": 0.94,
+          "opaque": true,
           "elements": [
             {
               "type": "graph",
@@ -2572,6 +2584,7 @@
           "title": "推进 +15%",
           "downEffect": 2,
           "downEffectValue": 0.94,
+          "opaque": true,
           "elements": [
             {
               "type": "graph",
@@ -2605,6 +2618,7 @@
           "title": "重置 0%",
           "downEffect": 2,
           "downEffectValue": 0.94,
+          "opaque": true,
           "elements": [
             {
               "type": "graph",
@@ -2648,6 +2662,7 @@
           "title": "反向: 关",
           "downEffect": 2,
           "downEffectValue": 0.94,
+          "opaque": true,
           "elements": [
             {
               "type": "graph",
@@ -2682,6 +2697,7 @@
           "title": "模式: Percent",
           "downEffect": 2,
           "downEffectValue": 0.94,
+          "opaque": true,
           "elements": [
             {
               "type": "graph",
@@ -2719,6 +2735,7 @@
           "selectedTitle": "动效(tween): 开",
           "downEffect": 2,
           "downEffectValue": 0.94,
+          "opaque": true,
           "elements": [
             {
               "type": "graph",
@@ -3081,6 +3098,7 @@
           "mode": "Check",
           "relatedController": "gearCtrl",
           "pageId": "stateB",
+          "opaque": true,
           "elements": [
             {
               "type": "graph",
@@ -3140,6 +3158,7 @@
           "mode": "Check",
           "relatedController": "condCtrl",
           "pageId": "c2",
+          "opaque": true,
           "elements": [
             {
               "type": "graph",
@@ -3687,6 +3706,7 @@
           "y": 554,
           "width": 256,
           "height": 34,
+          "opaque": true,
           "gearDisplay2": {
             "controller": "condCtrl",
             "pages": [
@@ -4070,6 +4090,7 @@
           "pageId": "l10",
           "selected": true,
           "group": "inspectorGroup",
+          "opaque": true,
           "controllers": [
             {
               "name": "button",
@@ -4133,6 +4154,7 @@
           "relatedController": "lookCtrl",
           "pageId": "l07",
           "group": "inspectorGroup",
+          "opaque": true,
           "controllers": [
             {
               "name": "button",
@@ -4195,6 +4217,7 @@
           "relatedController": "lookCtrl",
           "pageId": "l03",
           "group": "inspectorGroup",
+          "opaque": true,
           "controllers": [
             {
               "name": "button",
@@ -4270,6 +4293,7 @@
           "pageId": "s10",
           "selected": true,
           "group": "inspectorGroup",
+          "opaque": true,
           "controllers": [
             {
               "name": "button",
@@ -4333,6 +4357,7 @@
           "relatedController": "scaleCtrl",
           "pageId": "s12",
           "group": "inspectorGroup",
+          "opaque": true,
           "controllers": [
             {
               "name": "button",
@@ -4395,6 +4420,7 @@
           "relatedController": "scaleCtrl",
           "pageId": "s08",
           "group": "inspectorGroup",
+          "opaque": true,
           "controllers": [
             {
               "name": "button",
@@ -4470,6 +4496,7 @@
           "pageId": "cBlue",
           "selected": true,
           "group": "inspectorGroup",
+          "opaque": true,
           "controllers": [
             {
               "name": "button",
@@ -4533,6 +4560,7 @@
           "relatedController": "colorCtrl",
           "pageId": "cGreen",
           "group": "inspectorGroup",
+          "opaque": true,
           "controllers": [
             {
               "name": "button",
@@ -4595,6 +4623,7 @@
           "relatedController": "colorCtrl",
           "pageId": "cRed",
           "group": "inspectorGroup",
+          "opaque": true,
           "controllers": [
             {
               "name": "button",
@@ -4670,6 +4699,7 @@
           "pageId": "l10",
           "selected": true,
           "group": "inspectorGroup",
+          "opaque": true,
           "controllers": [
             {
               "name": "button",
@@ -4733,6 +4763,7 @@
           "relatedController": "lookCtrl",
           "pageId": "grayed",
           "group": "inspectorGroup",
+          "opaque": true,
           "controllers": [
             {
               "name": "button",
@@ -4795,6 +4826,7 @@
           "relatedController": "lookCtrl",
           "pageId": "untouchable",
           "group": "inspectorGroup",
+          "opaque": true,
           "controllers": [
             {
               "name": "button",
@@ -5382,6 +5414,7 @@
           "titleFontSize": 12,
           "downEffect": 2,
           "downEffectValue": 0.94,
+          "opaque": true,
           "controllers": [
             {
               "name": "button",
@@ -5468,6 +5501,7 @@
           "titleFontSize": 12,
           "downEffect": 2,
           "downEffectValue": 0.94,
+          "opaque": true,
           "controllers": [
             {
               "name": "button",
@@ -5557,6 +5591,7 @@
           "titleFontSize": 12,
           "downEffect": 2,
           "downEffectValue": 0.94,
+          "opaque": true,
           "controllers": [
             {
               "name": "button",
@@ -5646,6 +5681,7 @@
           "titleFontSize": 12,
           "downEffect": 2,
           "downEffectValue": 0.94,
+          "opaque": true,
           "controllers": [
             {
               "name": "button",
@@ -5940,6 +5976,7 @@
           "pageId": "normal",
           "downEffect": 2,
           "downEffectValue": 0.94,
+          "opaque": true,
           "controllers": [
             {
               "name": "button",
@@ -6030,6 +6067,7 @@
           "pageId": "highlight",
           "downEffect": 2,
           "downEffectValue": 0.94,
+          "opaque": true,
           "controllers": [
             {
               "name": "button",
@@ -6120,6 +6158,7 @@
           "pageId": "disabled",
           "downEffect": 2,
           "downEffectValue": 0.94,
+          "opaque": true,
           "controllers": [
             {
               "name": "button",
@@ -6326,6 +6365,7 @@
           "titleFontSize": 12,
           "downEffect": 2,
           "downEffectValue": 0.94,
+          "opaque": true,
           "controllers": [
             {
               "name": "button",
@@ -6415,6 +6455,7 @@
           "titleFontSize": 12,
           "downEffect": 2,
           "downEffectValue": 0.94,
+          "opaque": true,
           "controllers": [
             {
               "name": "button",
@@ -6553,6 +6594,7 @@
           "titleFontSize": 12,
           "downEffect": 2,
           "downEffectValue": 0.94,
+          "opaque": true,
           "controllers": [
             {
               "name": "button",
@@ -6642,6 +6684,7 @@
           "titleFontSize": 12,
           "downEffect": 2,
           "downEffectValue": 0.94,
+          "opaque": true,
           "controllers": [
             {
               "name": "button",
@@ -6743,6 +6786,7 @@
           "titleFontSize": 12,
           "downEffect": 2,
           "downEffectValue": 0.94,
+          "opaque": true,
           "controllers": [
             {
               "name": "button",
@@ -6907,6 +6951,7 @@
           "y": 68,
           "width": 28,
           "height": 28,
+          "opaque": true,
           "controllers": [
             {
               "name": "button",
@@ -6919,17 +6964,6 @@
             }
           ],
           "elements": [
-            {
-              "type": "graph",
-              "name": "hitPad",
-              "x": 0,
-              "y": 0,
-              "width": 28,
-              "height": 28,
-              "shape": "rect",
-              "fillColor": "#ffffff",
-              "alpha": 0.01
-            },
             {
               "type": "graph",
               "name": "dot",
@@ -6974,6 +7008,7 @@
           "y": 184,
           "width": 28,
           "height": 28,
+          "opaque": true,
           "controllers": [
             {
               "name": "button",
@@ -6986,17 +7021,6 @@
             }
           ],
           "elements": [
-            {
-              "type": "graph",
-              "name": "hitPad",
-              "x": 0,
-              "y": 0,
-              "width": 28,
-              "height": 28,
-              "shape": "rect",
-              "fillColor": "#ffffff",
-              "alpha": 0.01
-            },
             {
               "type": "graph",
               "name": "dot",
@@ -7041,6 +7065,7 @@
           "y": 102,
           "width": 28,
           "height": 28,
+          "opaque": true,
           "controllers": [
             {
               "name": "button",
@@ -7053,17 +7078,6 @@
             }
           ],
           "elements": [
-            {
-              "type": "graph",
-              "name": "hitPad",
-              "x": 0,
-              "y": 0,
-              "width": 28,
-              "height": 28,
-              "shape": "rect",
-              "fillColor": "#ffffff",
-              "alpha": 0.01
-            },
             {
               "type": "graph",
               "name": "dot",
@@ -7108,6 +7122,7 @@
           "y": 150,
           "width": 28,
           "height": 28,
+          "opaque": true,
           "controllers": [
             {
               "name": "button",
@@ -7120,17 +7135,6 @@
             }
           ],
           "elements": [
-            {
-              "type": "graph",
-              "name": "hitPad",
-              "x": 0,
-              "y": 0,
-              "width": 28,
-              "height": 28,
-              "shape": "rect",
-              "fillColor": "#ffffff",
-              "alpha": 0.01
-            },
             {
               "type": "graph",
               "name": "dot",
@@ -7175,7 +7179,6 @@
           "y": 68,
           "width": 144,
           "height": 144,
-          "advanced": true,
           "gearDisplay": {
             "controller": "scale9ModeCtrl",
             "pages": [
@@ -7254,6 +7257,7 @@
           "y": 130,
           "width": 28,
           "height": 28,
+          "opaque": true,
           "controllers": [
             {
               "name": "button",
@@ -7266,17 +7270,6 @@
             }
           ],
           "elements": [
-            {
-              "type": "graph",
-              "name": "hitPad",
-              "x": 0,
-              "y": 0,
-              "width": 28,
-              "height": 28,
-              "shape": "rect",
-              "fillColor": "#ffffff",
-              "alpha": 0.01
-            },
             {
               "type": "graph",
               "name": "dot",
@@ -7320,6 +7313,7 @@
           "y": 198,
           "width": 28,
           "height": 28,
+          "opaque": true,
           "controllers": [
             {
               "name": "button",
@@ -7332,17 +7326,6 @@
             }
           ],
           "elements": [
-            {
-              "type": "graph",
-              "name": "hitPad",
-              "x": 0,
-              "y": 0,
-              "width": 28,
-              "height": 28,
-              "shape": "rect",
-              "fillColor": "#ffffff",
-              "alpha": 0.01
-            },
             {
               "type": "graph",
               "name": "dot",
@@ -7386,6 +7369,7 @@
           "y": 198,
           "width": 28,
           "height": 28,
+          "opaque": true,
           "controllers": [
             {
               "name": "button",
@@ -7398,17 +7382,6 @@
             }
           ],
           "elements": [
-            {
-              "type": "graph",
-              "name": "hitPad",
-              "x": 0,
-              "y": 0,
-              "width": 28,
-              "height": 28,
-              "shape": "rect",
-              "fillColor": "#ffffff",
-              "alpha": 0.01
-            },
             {
               "type": "graph",
               "name": "dot",
@@ -7557,6 +7530,7 @@
       "width": 286,
       "height": 48,
       "mode": "Check",
+      "opaque": true,
       "controllers": [
         {
           "name": "button",
@@ -8088,6 +8062,7 @@
           "titleFontSize": 12,
           "downEffect": 2,
           "downEffectValue": 0.94,
+          "opaque": true,
           "controllers": [
             {
               "name": "button",
@@ -8177,6 +8152,7 @@
           "titleFontSize": 12,
           "downEffect": 2,
           "downEffectValue": 0.94,
+          "opaque": true,
           "controllers": [
             {
               "name": "button",
@@ -8329,6 +8305,7 @@
           "pageId": "lt",
           "downEffect": 2,
           "downEffectValue": 0.94,
+          "opaque": true,
           "controllers": [
             {
               "name": "button",
@@ -8419,6 +8396,7 @@
           "pageId": "ct",
           "downEffect": 2,
           "downEffectValue": 0.94,
+          "opaque": true,
           "controllers": [
             {
               "name": "button",
@@ -8509,6 +8487,7 @@
           "pageId": "rt",
           "downEffect": 2,
           "downEffectValue": 0.94,
+          "opaque": true,
           "controllers": [
             {
               "name": "button",
@@ -8599,6 +8578,7 @@
           "pageId": "lm",
           "downEffect": 2,
           "downEffectValue": 0.94,
+          "opaque": true,
           "controllers": [
             {
               "name": "button",
@@ -8689,6 +8669,7 @@
           "pageId": "cm",
           "downEffect": 2,
           "downEffectValue": 0.94,
+          "opaque": true,
           "controllers": [
             {
               "name": "button",
@@ -8779,6 +8760,7 @@
           "pageId": "rm",
           "downEffect": 2,
           "downEffectValue": 0.94,
+          "opaque": true,
           "controllers": [
             {
               "name": "button",
@@ -8869,6 +8851,7 @@
           "pageId": "lb",
           "downEffect": 2,
           "downEffectValue": 0.94,
+          "opaque": true,
           "controllers": [
             {
               "name": "button",
@@ -8959,6 +8942,7 @@
           "pageId": "cb",
           "downEffect": 2,
           "downEffectValue": 0.94,
+          "opaque": true,
           "controllers": [
             {
               "name": "button",
@@ -9049,6 +9033,7 @@
           "pageId": "rb",
           "downEffect": 2,
           "downEffectValue": 0.94,
+          "opaque": true,
           "controllers": [
             {
               "name": "button",
@@ -9304,6 +9289,7 @@
               "height": 44,
               "mode": "Radio",
               "selected": true,
+              "opaque": true,
               "elements": [
                 {
                   "type": "graph",
@@ -9421,6 +9407,7 @@
               "height": 44,
               "mode": "Radio",
               "selected": false,
+              "opaque": true,
               "elements": [
                 {
                   "type": "graph",
@@ -9538,6 +9525,7 @@
               "height": 44,
               "mode": "Radio",
               "selected": false,
+              "opaque": true,
               "elements": [
                 {
                   "type": "graph",
@@ -9655,6 +9643,7 @@
               "height": 44,
               "mode": "Radio",
               "selected": false,
+              "opaque": true,
               "elements": [
                 {
                   "type": "graph",
@@ -9772,6 +9761,7 @@
               "height": 44,
               "mode": "Radio",
               "selected": false,
+              "opaque": true,
               "elements": [
                 {
                   "type": "graph",
@@ -9889,6 +9879,7 @@
               "height": 44,
               "mode": "Radio",
               "selected": false,
+              "opaque": true,
               "elements": [
                 {
                   "type": "graph",
@@ -10006,6 +9997,7 @@
               "height": 44,
               "mode": "Radio",
               "selected": false,
+              "opaque": true,
               "elements": [
                 {
                   "type": "graph",
@@ -10123,6 +10115,7 @@
               "height": 44,
               "mode": "Radio",
               "selected": false,
+              "opaque": true,
               "elements": [
                 {
                   "type": "graph",
@@ -10240,6 +10233,7 @@
               "height": 44,
               "mode": "Radio",
               "selected": false,
+              "opaque": true,
               "elements": [
                 {
                   "type": "graph",
@@ -10357,6 +10351,7 @@
               "height": 44,
               "mode": "Radio",
               "selected": false,
+              "opaque": true,
               "elements": [
                 {
                   "type": "graph",
@@ -10474,6 +10469,7 @@
               "height": 44,
               "mode": "Radio",
               "selected": false,
+              "opaque": true,
               "elements": [
                 {
                   "type": "graph",
@@ -10591,6 +10587,7 @@
               "height": 44,
               "mode": "Radio",
               "selected": false,
+              "opaque": true,
               "elements": [
                 {
                   "type": "graph",
@@ -10991,6 +10988,7 @@
           "titleFontSize": 13,
           "downEffect": 2,
           "downEffectValue": 0.94,
+          "opaque": true,
           "elements": [
             {
               "type": "graph",
@@ -11025,6 +11023,7 @@
           "titleFontSize": 13,
           "downEffect": 2,
           "downEffectValue": 0.94,
+          "opaque": true,
           "elements": [
             {
               "type": "graph",
@@ -11058,6 +11057,7 @@
           "titleFontSize": 13,
           "downEffect": 2,
           "downEffectValue": 0.94,
+          "opaque": true,
           "elements": [
             {
               "type": "graph",
@@ -11091,6 +11091,7 @@
           "titleFontSize": 13,
           "downEffect": 2,
           "downEffectValue": 0.94,
+          "opaque": true,
           "elements": [
             {
               "type": "graph",
@@ -11200,6 +11201,7 @@
           "titleFontSize": 13,
           "downEffect": 2,
           "downEffectValue": 0.94,
+          "opaque": true,
           "elements": [
             {
               "type": "graph",
@@ -11234,6 +11236,7 @@
           "titleFontSize": 13,
           "downEffect": 2,
           "downEffectValue": 0.94,
+          "opaque": true,
           "elements": [
             {
               "type": "graph",
@@ -11267,6 +11270,7 @@
           "titleFontSize": 13,
           "downEffect": 2,
           "downEffectValue": 0.94,
+          "opaque": true,
           "elements": [
             {
               "type": "graph",
@@ -11300,6 +11304,7 @@
           "titleFontSize": 13,
           "downEffect": 2,
           "downEffectValue": 0.94,
+          "opaque": true,
           "elements": [
             {
               "type": "graph",
@@ -11344,6 +11349,7 @@
           "width": 82,
           "height": 28,
           "mode": "Check",
+          "opaque": true,
           "elements": [
             {
               "type": "graph",
@@ -11405,6 +11411,7 @@
           "width": 26,
           "height": 28,
           "mode": "Check",
+          "opaque": true,
           "elements": [
             {
               "type": "graph",
@@ -11474,6 +11481,7 @@
           "width": 82,
           "height": 28,
           "mode": "Check",
+          "opaque": true,
           "elements": [
             {
               "type": "graph",
@@ -11535,6 +11543,7 @@
           "width": 26,
           "height": 28,
           "mode": "Check",
+          "opaque": true,
           "elements": [
             {
               "type": "graph",
@@ -11604,6 +11613,7 @@
           "width": 89,
           "height": 28,
           "mode": "Check",
+          "opaque": true,
           "elements": [
             {
               "type": "graph",
@@ -11665,6 +11675,7 @@
           "width": 26,
           "height": 28,
           "mode": "Check",
+          "opaque": true,
           "elements": [
             {
               "type": "graph",
@@ -11734,6 +11745,7 @@
           "width": 82,
           "height": 28,
           "mode": "Check",
+          "opaque": true,
           "elements": [
             {
               "type": "graph",
@@ -11795,6 +11807,7 @@
           "width": 26,
           "height": 28,
           "mode": "Check",
+          "opaque": true,
           "elements": [
             {
               "type": "graph",
@@ -11864,6 +11877,7 @@
           "width": 82,
           "height": 28,
           "mode": "Check",
+          "opaque": true,
           "elements": [
             {
               "type": "graph",
@@ -11925,6 +11939,7 @@
           "width": 26,
           "height": 28,
           "mode": "Check",
+          "opaque": true,
           "elements": [
             {
               "type": "graph",
@@ -12005,6 +12020,7 @@
           "width": 48,
           "height": 28,
           "mode": "Check",
+          "opaque": true,
           "elements": [
             {
               "type": "graph",
@@ -12066,6 +12082,7 @@
           "width": 26,
           "height": 28,
           "mode": "Check",
+          "opaque": true,
           "elements": [
             {
               "type": "graph",
@@ -12135,6 +12152,7 @@
           "width": 48,
           "height": 28,
           "mode": "Check",
+          "opaque": true,
           "elements": [
             {
               "type": "graph",
@@ -12196,6 +12214,7 @@
           "width": 26,
           "height": 28,
           "mode": "Check",
+          "opaque": true,
           "elements": [
             {
               "type": "graph",
@@ -12265,6 +12284,7 @@
           "width": 48,
           "height": 28,
           "mode": "Check",
+          "opaque": true,
           "elements": [
             {
               "type": "graph",
@@ -12326,6 +12346,7 @@
           "width": 26,
           "height": 28,
           "mode": "Check",
+          "opaque": true,
           "elements": [
             {
               "type": "graph",
@@ -12406,6 +12427,7 @@
           "width": 48,
           "height": 28,
           "mode": "Check",
+          "opaque": true,
           "elements": [
             {
               "type": "graph",
@@ -12467,6 +12489,7 @@
           "width": 26,
           "height": 28,
           "mode": "Check",
+          "opaque": true,
           "elements": [
             {
               "type": "graph",
@@ -12536,6 +12559,7 @@
           "width": 48,
           "height": 28,
           "mode": "Check",
+          "opaque": true,
           "elements": [
             {
               "type": "graph",
@@ -12597,6 +12621,7 @@
           "width": 26,
           "height": 28,
           "mode": "Check",
+          "opaque": true,
           "elements": [
             {
               "type": "graph",
@@ -12666,6 +12691,7 @@
           "width": 48,
           "height": 28,
           "mode": "Check",
+          "opaque": true,
           "elements": [
             {
               "type": "graph",
@@ -12727,6 +12753,7 @@
           "width": 26,
           "height": 28,
           "mode": "Check",
+          "opaque": true,
           "elements": [
             {
               "type": "graph",
@@ -12807,6 +12834,7 @@
           "width": 48,
           "height": 28,
           "mode": "Check",
+          "opaque": true,
           "elements": [
             {
               "type": "graph",
@@ -12868,6 +12896,7 @@
           "width": 26,
           "height": 28,
           "mode": "Check",
+          "opaque": true,
           "elements": [
             {
               "type": "graph",
@@ -12937,6 +12966,7 @@
           "width": 48,
           "height": 28,
           "mode": "Check",
+          "opaque": true,
           "elements": [
             {
               "type": "graph",
@@ -12998,6 +13028,7 @@
           "width": 26,
           "height": 28,
           "mode": "Check",
+          "opaque": true,
           "elements": [
             {
               "type": "graph",
@@ -13067,6 +13098,7 @@
           "width": 48,
           "height": 28,
           "mode": "Check",
+          "opaque": true,
           "elements": [
             {
               "type": "graph",
@@ -13128,6 +13160,7 @@
           "width": 26,
           "height": 28,
           "mode": "Check",
+          "opaque": true,
           "elements": [
             {
               "type": "graph",
@@ -13208,6 +13241,7 @@
           "width": 48,
           "height": 28,
           "mode": "Check",
+          "opaque": true,
           "elements": [
             {
               "type": "graph",
@@ -13269,6 +13303,7 @@
           "width": 26,
           "height": 28,
           "mode": "Check",
+          "opaque": true,
           "elements": [
             {
               "type": "graph",
@@ -13338,6 +13373,7 @@
           "width": 48,
           "height": 28,
           "mode": "Check",
+          "opaque": true,
           "elements": [
             {
               "type": "graph",
@@ -13399,6 +13435,7 @@
           "width": 26,
           "height": 28,
           "mode": "Check",
+          "opaque": true,
           "elements": [
             {
               "type": "graph",
@@ -13468,6 +13505,7 @@
           "width": 48,
           "height": 28,
           "mode": "Check",
+          "opaque": true,
           "elements": [
             {
               "type": "graph",
@@ -13529,6 +13567,7 @@
           "width": 26,
           "height": 28,
           "mode": "Check",
+          "opaque": true,
           "elements": [
             {
               "type": "graph",
@@ -13609,6 +13648,7 @@
           "width": 48,
           "height": 28,
           "mode": "Check",
+          "opaque": true,
           "elements": [
             {
               "type": "graph",
@@ -13670,6 +13710,7 @@
           "width": 26,
           "height": 28,
           "mode": "Check",
+          "opaque": true,
           "elements": [
             {
               "type": "graph",
@@ -13739,6 +13780,7 @@
           "width": 48,
           "height": 28,
           "mode": "Check",
+          "opaque": true,
           "elements": [
             {
               "type": "graph",
@@ -13800,6 +13842,7 @@
           "width": 26,
           "height": 28,
           "mode": "Check",
+          "opaque": true,
           "elements": [
             {
               "type": "graph",
@@ -13880,6 +13923,7 @@
           "width": 48,
           "height": 28,
           "mode": "Check",
+          "opaque": true,
           "elements": [
             {
               "type": "graph",
@@ -13941,6 +13985,7 @@
           "width": 26,
           "height": 28,
           "mode": "Check",
+          "opaque": true,
           "elements": [
             {
               "type": "graph",
@@ -14010,6 +14055,7 @@
           "width": 48,
           "height": 28,
           "mode": "Check",
+          "opaque": true,
           "elements": [
             {
               "type": "graph",
@@ -14071,6 +14117,7 @@
           "width": 26,
           "height": 28,
           "mode": "Check",
+          "opaque": true,
           "elements": [
             {
               "type": "graph",
@@ -14151,6 +14198,7 @@
           "width": 48,
           "height": 28,
           "mode": "Check",
+          "opaque": true,
           "elements": [
             {
               "type": "graph",
@@ -14212,6 +14260,7 @@
           "width": 26,
           "height": 28,
           "mode": "Check",
+          "opaque": true,
           "elements": [
             {
               "type": "graph",
@@ -14281,6 +14330,7 @@
           "width": 48,
           "height": 28,
           "mode": "Check",
+          "opaque": true,
           "elements": [
             {
               "type": "graph",
@@ -14342,6 +14392,7 @@
           "width": 26,
           "height": 28,
           "mode": "Check",
+          "opaque": true,
           "elements": [
             {
               "type": "graph",
@@ -14422,6 +14473,7 @@
           "width": 48,
           "height": 28,
           "mode": "Check",
+          "opaque": true,
           "elements": [
             {
               "type": "graph",
@@ -14483,6 +14535,7 @@
           "width": 26,
           "height": 28,
           "mode": "Check",
+          "opaque": true,
           "elements": [
             {
               "type": "graph",
@@ -14552,6 +14605,7 @@
           "width": 48,
           "height": 28,
           "mode": "Check",
+          "opaque": true,
           "elements": [
             {
               "type": "graph",
@@ -14613,6 +14667,7 @@
           "width": 26,
           "height": 28,
           "mode": "Check",
+          "opaque": true,
           "elements": [
             {
               "type": "graph",
@@ -14691,7 +14746,7 @@
             "inside",
             "bottom"
           ],
-          "selected": 0
+          "selectedIndex": 0
         }
       ],
       "elements": [
@@ -14704,6 +14759,7 @@
           "relatedController": "modeCtrl",
           "pageId": "right",
           "selected": true,
+          "opaque": true,
           "controllers": [
             {
               "name": "button",
@@ -14762,6 +14818,7 @@
           "mode": "Radio",
           "relatedController": "modeCtrl",
           "pageId": "inside",
+          "opaque": true,
           "controllers": [
             {
               "name": "button",
@@ -14820,6 +14877,7 @@
           "mode": "Radio",
           "relatedController": "modeCtrl",
           "pageId": "bottom",
+          "opaque": true,
           "controllers": [
             {
               "name": "button",
@@ -14878,6 +14936,7 @@
           "mode": "Check",
           "title": "B轴心: (0,0)",
           "selectedTitle": "B轴心: (0.5,0.5)",
+          "opaque": true,
           "controllers": [
             {
               "name": "button",
@@ -15154,16 +15213,7 @@
           "y": -10,
           "width": 20,
           "height": 20,
-          "relations": [
-            {
-              "target": "parent",
-              "type": "Left_Left"
-            },
-            {
-              "target": "parent",
-              "type": "Top_Top"
-            }
-          ],
+          "opaque": true,
           "elements": [
             {
               "type": "graph",
@@ -15186,14 +15236,11 @@
           "y": -10,
           "width": 20,
           "height": 20,
+          "opaque": true,
           "relations": [
             {
               "target": "parent",
               "type": "Center_Center"
-            },
-            {
-              "target": "parent",
-              "type": "Top_Top"
             }
           ],
           "elements": [
@@ -15218,14 +15265,11 @@
           "y": -10,
           "width": 20,
           "height": 20,
+          "opaque": true,
           "relations": [
             {
               "target": "parent",
               "type": "Right_Right"
-            },
-            {
-              "target": "parent",
-              "type": "Top_Top"
             }
           ],
           "elements": [
@@ -15250,6 +15294,7 @@
           "y": 40,
           "width": 20,
           "height": 20,
+          "opaque": true,
           "relations": [
             {
               "target": "parent",
@@ -15282,6 +15327,7 @@
           "y": 90,
           "width": 20,
           "height": 20,
+          "opaque": true,
           "relations": [
             {
               "target": "parent",
@@ -15314,6 +15360,7 @@
           "y": 90,
           "width": 20,
           "height": 20,
+          "opaque": true,
           "relations": [
             {
               "target": "parent",
@@ -15346,11 +15393,8 @@
           "y": 90,
           "width": 20,
           "height": 20,
+          "opaque": true,
           "relations": [
-            {
-              "target": "parent",
-              "type": "Left_Left"
-            },
             {
               "target": "parent",
               "type": "Bottom_Bottom"
@@ -15378,11 +15422,8 @@
           "y": 40,
           "width": 20,
           "height": 20,
+          "opaque": true,
           "relations": [
-            {
-              "target": "parent",
-              "type": "Left_Left"
-            },
             {
               "target": "parent",
               "type": "Middle_Middle"
@@ -15529,6 +15570,7 @@
               "name": "btnPresetFollowRight",
               "width": 93,
               "height": 28,
+              "opaque": true,
               "elements": [
                 {
                   "type": "graph",
@@ -15556,6 +15598,7 @@
               "name": "btnPresetSize",
               "width": 82,
               "height": 28,
+              "opaque": true,
               "elements": [
                 {
                   "type": "graph",
@@ -15583,6 +15626,7 @@
               "name": "btnPresetCenter",
               "width": 82,
               "height": 28,
+              "opaque": true,
               "elements": [
                 {
                   "type": "graph",
@@ -15610,6 +15654,7 @@
               "name": "btnPresetExtH",
               "width": 82,
               "height": 28,
+              "opaque": true,
               "elements": [
                 {
                   "type": "graph",
@@ -15637,6 +15682,7 @@
               "name": "btnPresetExtV",
               "width": 82,
               "height": 28,
+              "opaque": true,
               "elements": [
                 {
                   "type": "graph",
@@ -15664,6 +15710,7 @@
               "name": "btnClearRelations",
               "width": 38,
               "height": 28,
+              "opaque": true,
               "elements": [
                 {
                   "type": "graph",
@@ -15996,6 +16043,7 @@
           "title": "开始旋转 SPIN",
           "downEffect": 2,
           "downEffectValue": 0.94,
+          "opaque": true,
           "elements": [
             {
               "type": "graph",
@@ -16066,6 +16114,7 @@
           "title": "执行 18 个工厂 API 实时自检",
           "downEffect": 2,
           "downEffectValue": 0.94,
+          "opaque": true,
           "elements": [
             {
               "type": "graph",
@@ -16146,6 +16195,7 @@
           "title": "测试 setExtension + registerConfig",
           "downEffect": 2,
           "downEffectValue": 0.94,
+          "opaque": true,
           "elements": [
             {
               "type": "graph",
@@ -16179,6 +16229,7 @@
           "title": "测试 registerCreator 自定义元件",
           "downEffect": 2,
           "downEffectValue": 0.94,
+          "opaque": true,
           "elements": [
             {
               "type": "graph",
@@ -16402,6 +16453,7 @@
           "downEffect": 2,
           "downEffectValue": 0.92,
           "group": "battlePassGroup",
+          "opaque": true,
           "elements": [
             {
               "type": "graph",
@@ -16498,6 +16550,7 @@
           "downEffect": 2,
           "downEffectValue": 0.92,
           "group": "mythicDealGroup",
+          "opaque": true,
           "elements": [
             {
               "type": "graph",
@@ -17180,6 +17233,7 @@
           "pageId": "QuadOut",
           "selected": true,
           "group": "workbenchGroup",
+          "opaque": true,
           "controllers": [
             {
               "name": "button",
@@ -17240,6 +17294,7 @@
           "relatedController": "easeCtrl",
           "pageId": "ElasticOut",
           "group": "workbenchGroup",
+          "opaque": true,
           "controllers": [
             {
               "name": "button",
@@ -17299,6 +17354,7 @@
           "relatedController": "easeCtrl",
           "pageId": "BounceOut",
           "group": "workbenchGroup",
+          "opaque": true,
           "controllers": [
             {
               "name": "button",
@@ -17358,6 +17414,7 @@
           "relatedController": "easeCtrl",
           "pageId": "BackOut",
           "group": "workbenchGroup",
+          "opaque": true,
           "controllers": [
             {
               "name": "button",
@@ -17417,6 +17474,7 @@
           "relatedController": "easeCtrl",
           "pageId": "Linear",
           "group": "workbenchGroup",
+          "opaque": true,
           "controllers": [
             {
               "name": "button",
@@ -17489,6 +17547,7 @@
           "pageId": "scale",
           "selected": true,
           "group": "workbenchGroup",
+          "opaque": true,
           "controllers": [
             {
               "name": "button",
@@ -17549,6 +17608,7 @@
           "relatedController": "actionCtrl",
           "pageId": "xy",
           "group": "workbenchGroup",
+          "opaque": true,
           "controllers": [
             {
               "name": "button",
@@ -17608,6 +17668,7 @@
           "relatedController": "actionCtrl",
           "pageId": "alpha",
           "group": "workbenchGroup",
+          "opaque": true,
           "controllers": [
             {
               "name": "button",
@@ -17667,6 +17728,7 @@
           "relatedController": "actionCtrl",
           "pageId": "rotate",
           "group": "workbenchGroup",
+          "opaque": true,
           "controllers": [
             {
               "name": "button",
@@ -17738,6 +17800,7 @@
           "relatedController": "durationCtrl",
           "pageId": "0.3",
           "group": "workbenchGroup",
+          "opaque": true,
           "controllers": [
             {
               "name": "button",
@@ -17798,6 +17861,7 @@
           "pageId": "0.5",
           "selected": true,
           "group": "workbenchGroup",
+          "opaque": true,
           "controllers": [
             {
               "name": "button",
@@ -17858,6 +17922,7 @@
           "relatedController": "durationCtrl",
           "pageId": "1.0",
           "group": "workbenchGroup",
+          "opaque": true,
           "controllers": [
             {
               "name": "button",
@@ -17917,6 +17982,7 @@
           "relatedController": "durationCtrl",
           "pageId": "1.5",
           "group": "workbenchGroup",
+          "opaque": true,
           "controllers": [
             {
               "name": "button",
@@ -17973,6 +18039,7 @@
           "width": 238,
           "height": 34,
           "group": "workbenchGroup",
+          "opaque": true,
           "elements": [
             {
               "type": "graph",
@@ -18003,6 +18070,7 @@
           "width": 238,
           "height": 34,
           "group": "workbenchGroup",
+          "opaque": true,
           "elements": [
             {
               "type": "graph",
@@ -18056,6 +18124,7 @@
       "width": 308,
       "height": 40,
       "mode": "Check",
+      "opaque": true,
       "controllers": [
         {
           "name": "button",
@@ -18137,6 +18206,7 @@
           "pageId": "1",
           "title": "▸",
           "selectedTitle": "▾",
+          "opaque": true,
           "gearDisplay": {
             "controller": "leaf",
             "pages": [
@@ -18144,14 +18214,6 @@
             ]
           },
           "elements": [
-            {
-              "type": "graph",
-              "name": "hitArea",
-              "width": 24,
-              "height": 24,
-              "shape": "rect",
-              "fillColor": "#00000000"
-            },
             {
               "type": "text",
               "name": "title",
