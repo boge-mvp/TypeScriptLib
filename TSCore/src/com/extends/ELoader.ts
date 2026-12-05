@@ -13,6 +13,22 @@ export class ELoader {
     private _inflightStreamImages: Map<string, Array<{ complete?: Handler; progress?: Handler }>> = new Map()
     static isWebp = false
 
+    private static readonly CREATE_TYPES = new Set<string>([
+        "HIERARCHY",
+        "GLTF",
+        "MESH",
+        "MATERIAL",
+        "ANIMATIONCLIP",
+        "AVATAR",
+        "TEXTURE2D",
+        "TEXTURECUBE",
+        "TEXTURECUBEBIN"
+    ])
+
+    private static readonly CREATE_EXTENSIONS = new Set<string>([
+        "ls", "lh", "gltf", "lm", "lmat", "lani", "lav", "ltc", "ltcb", "dds", "ktx", "pvr"
+    ])
+
     static loader = new ELoader()
     /** 检查baseUrl 如果需要设置baseUrls 可以在这里处理  例如： checkBaseUrl = function(url?:string):string[] {} */
     static checkBaseUrl: (url?: string) => string[]
@@ -78,8 +94,8 @@ export class ELoader {
      * @param	[cache=true]		是否缓存加载的资源。
      * @return	如果url为数组，返回true；否则返回指定的资源类对象。
      */
-    create(url: string | (string | LoadRes)[], complete?: Handler, progress?: Handler, type?: string, constructParams = null, propertyParams = null, priority = 1, cache = true) {
-        if (Array.isArray(url)) return this.loadAssets(url, complete, progress, type, priority, cache)
+    create(url: string | (string | LoadRes)[], complete?: Handler, progress?: Handler, type?: string, constructParams: Nullable<unknown[]> = null, propertyParams: Nullable<Record<string, unknown>> = null, priority = 1, cache = true) {
+        if (Array.isArray(url)) return this.loadAssets(url, complete, progress, type, priority, cache, undefined, true)
         let content = this.getRes(url)
         if (content) {
             //增加延迟回掉，防止快速回掉导致执行顺序错误
@@ -108,7 +124,23 @@ export class ELoader {
     }
 
 
-    private loadAssets(arr: (string | LoadRes)[], complete?: Handler, progress?: Handler, type?: string, priority = 1, cache = true, group?: string) {
+    private shouldUseCreate(item: LoadRes, forceCreate = false): boolean {
+        if (forceCreate || item.useCreate === true || item.createCache === true) return true
+        if (item.useCreate === false) return false
+
+        if (item.type) {
+            return ELoader.CREATE_TYPES.has(item.type)
+        }
+
+        const cleanUrl = (item.url || "").split("?")[0].toLowerCase()
+        if (cleanUrl.endsWith(".ltcb.ls") || cleanUrl.endsWith(".lanit.ls")) {
+            return true
+        }
+        const ext = Laya.Utils.getFileExtension(cleanUrl)
+        return ELoader.CREATE_EXTENSIONS.has(ext)
+    }
+
+    private loadAssets(arr: (string | LoadRes)[], complete?: Handler, progress?: Handler, type?: string, priority = 1, cache = true, group?: string, forceCreate = false) {
         let itemCount = arr.length
         if (itemCount === 0) {
             progress?.runWith([1, undefined])
@@ -142,10 +174,34 @@ export class ELoader {
                 loadComplete(item, content)
             })
 
-            if (this.canUseStreamImage(item)) {
+            if (this.shouldUseCreate(item, forceCreate)) {
+                if (Laya.glTFLoader && !Laya.Loader.parserMap["GLTF"]) {
+                    Laya.glTFLoader.init()
+                }
+                this.create(
+                    item.url,
+                    completeHandler,
+                    progressHandler,
+                    item.type || type,
+                    item.constructParams ?? null,
+                    item.propertyParams ?? null,
+                    item.priority || priority || 1,
+                    cache
+                )
+            } else if (this.canUseStreamImage(item)) {
                 this.loadStreamImage(item, completeHandler, progressHandler, cache)
             } else {
-                this.load(item.url, completeHandler, progressHandler, item.type, item.priority || 1, cache, item.group || group, false, item.useWorkerLoader)
+                this.load(
+                    item.url,
+                    completeHandler,
+                    progressHandler,
+                    item.type || type,
+                    item.priority || priority || 1,
+                    cache,
+                    item.group || group,
+                    false,
+                    item.useWorkerLoader
+                )
             }
         }
 

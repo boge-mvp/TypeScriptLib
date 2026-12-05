@@ -616,6 +616,18 @@ declare type LoadRes = {
 
     group?: string
 
+    /** 是否强制走 Laya.loader.create（true 强制走 create，false 强制走 load） */
+    useCreate?: boolean
+
+    /** 兼容字段：标记是否走 create 并缓存 */
+    createCache?: boolean
+
+    /** Laya.loader.create 构造函数参数 */
+    constructParams?: Nullable<unknown[]>
+
+    /** Laya.loader.create 属性参数 */
+    propertyParams?: Nullable<Record<string, unknown>>
+
 }
 
 /**
