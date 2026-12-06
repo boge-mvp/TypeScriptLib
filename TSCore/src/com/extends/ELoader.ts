@@ -395,7 +395,7 @@ export class ELoader {
         ELoader.loader.formatURL(resInfo)
         const url = resInfo.url.replace(/\{host}/g, window.location.host)
         if (resInfo.createCache) {
-            Laya.loader.create(url, Handler.create(this, this.onSingleComplete, [resInfo]), resInfo.progress, resInfo.type, resInfo.createConstructParams, resInfo.createPropertyParams, resInfo.priority, resInfo.cache)
+            Laya.loader.create(url, Handler.create(this, this.onSingleComplete, [resInfo]), resInfo.progress, resInfo.type, resInfo.createConstructParams, resInfo.createPropertyParams, resInfo.priority, resInfo.createCache)
         } else Laya.loader.load(url, Handler.create(this, this.onSingleComplete, [resInfo]), resInfo.progress, resInfo.type, resInfo.priority, resInfo.cache, resInfo.group, resInfo.ignoreCache, resInfo.useWorkerLoader)
     }
     private onSingleComplete(resInfo: EResInfo, content?: any) {
