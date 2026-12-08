@@ -429,6 +429,17 @@ spineAnim.x = holder.width / 2;
 spineAnim.y = holder.height;
 ```
 
+#### 渐变色绘制规范（直接使用自定义 Shader）
+
+- **禁止使用 Canvas2D 渐变纹理**：框架不提供基于 Canvas2D 生成渐变纹理的 API（Canvas2D 的 `createLinearGradient` / `createRadialGradient` / `createConicGradient` 在 LayaNative2.0 原生环境中不被支持，且会产生易泄漏的动态纹理显存）。
+- **统一使用自定义 2D Shader 挂载**：如需绘制线性、径向、圆锥或动态流光等渐变色，**直接使用自定义 2D Shader（`Laya.Shader.preCompile2D` + `Laya.Value2D` + `Laya.Sprite.customRender`）绘制，并通过 `GGraph.setNativeObject(sprite)` 挂载至 UI 布局树中**，兼顾零纹理显存开销、SDF 平滑圆角抗锯齿与全端（H5/WebGL + LayaNative2.0）一致性。
+
+#### 线条与描边绘制规范（禁止使用 `1`）
+
+- **禁止使用 `1` 作为线宽或线条厚度**：在任何绘制线条、分割线或为 `GGraph` 添加描边（`lineSize`）的场景下，**严禁将线宽或线条几何厚度设为 `1`**（包括 `lineSize: 1` 及矩形分割线的 `width: 1` / `height: 1`）。在默认非 Retina（`Config.useRetinalCanvas = false`）或舞台等比缩小（如 `SHOW_ALL`）时，`1px` 线条会退化为 `< 1px` 亚像素，导致 WebGL 光栅化出现断线、闪烁、斜边严重锯齿甚至消失。
+- **合法取值契约**：不需要描边时显式设为 `0`（或省略）；需要绘制线条、分割线或描边时，**`lineSize` 及线条厚度统一 `>= 2`**（推荐 `2` 起步）。
+- **极细线视觉替代方案**：若视觉上需要纤细分割线或微弱边框，统一采用 **`2px` 线宽/厚度 + 低透明度颜色**（如 `#FFFFFF26` / `alpha 0.15~0.3`）模拟细线质感，确保在各种缩放比例下稳定覆盖物理像素。
+
 ### 7.2 自定义扩展类绑定 (`userClass` 与 `setExtension`)
 
 UIFactory 全系创建入口（`createFromConfig`、`createPanel`、`createFlexBox`、`createElement` 及全部 17 个 `create*` 快捷方法）均支持绑定自定义扩展类（等价于官方 `UIObjectFactory.setExtension`）：

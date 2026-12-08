@@ -120,16 +120,6 @@ declare module Laya.HitArea {
     let _isHitCmd: (x: number, y: number, cmd: any) => boolean;
 }
 
-declare module Laya.Texture {
-    /**
-     * 创建一个功能强大的动态 Canvas 渐变纹理贴图。
-     * 支持线性渐变 (linear)、径向渐变 (radial) 和圆锥渐变 (conic)。
-     * @param config 渐变配置项
-     */
-    function createGradientTexture(config: GradientConfig): Laya.Texture | null;
-
-}
-
 declare module Laya.Event {
     /** 开始播放指定动画名字 */
     export var SPINE_PLAY: string
@@ -170,9 +160,6 @@ declare module fgui {
 
     interface GComponent {
 
-
-        getChild<T = GObject>(name: string): Nullable<T>
-
         /**
          * 通过多个名称查找子组件
          * @param name - 要查找的子组件名称列表（可变参数）
@@ -184,7 +171,7 @@ declare module fgui {
          * const child = component.getChildByNames("btn1", "btn2", "btn3")
          * ```
          */
-        getChildByNames<T = GObject>(...name: string[]): Nullable<T>
+        getChildByNames<T extends GObject = GObject>(...name: string[]): Nullable<T>
 
         /**
          * 动态绘制或设置组件背景

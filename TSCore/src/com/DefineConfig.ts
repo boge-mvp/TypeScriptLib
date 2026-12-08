@@ -12,7 +12,6 @@ import {GSkeleton} from "./view/GSkeleton"
 import {EDrawTextureCmd} from "./extends/EDrawTextureCmd"
 import {SoundUtils} from "./utils/SoundUtils";
 import {Log} from "./Log";
-import {ETexture} from "./extends/ETexture";
 import {UIFactory} from "./uifactory/UIFactory";
 import {IBaseElementConfig} from "./uifactory/IBaseElementConfig";
 import {IGraphConfig} from "./uifactory/IGraphConfig";
@@ -244,13 +243,6 @@ export class DefineConfig {
         DefineConfig.defineSkeleton()
         DefineConfig.defineText()
         DefineConfig.defineTimer()
-
-        // 动态注入 Laya.Texture 静态扩展方法
-        Object.defineProperty(Laya.Texture, "createGradientTexture", {
-            value: function (config: any) {
-                return ETexture.createGradientTexture(config);
-            }
-        });
     }
 
     /**
