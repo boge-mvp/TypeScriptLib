@@ -450,8 +450,64 @@ spineAnim.y = holder.height;
   - 涉及 2D GPU 着色器、渐变色渲染、或**需要自由调配 Draw 绘制顺序/显隐**时，**选型使用 `ShaderGraph` (`type: "shadergraph"`)**。
 - **禁止使用 Canvas2D 渐变纹理**：框架不提供基于 Canvas2D 生成渐变纹理的 API（Canvas2D 的 `createLinearGradient` / `createRadialGradient` / `createConicGradient` 在 LayaNative2.0 原生环境中不被支持，且会产生易泄漏的动态纹理显存）。
 - **统一使用 ShaderGraph 原生着色器管线与纯 JSON 声明式配置**：
-  - 如需绘制线性、径向、圆锥、动态流光等渐变或自定义 2D GPU 着色器，优先在布局 JSON 的 `shadergraph` 节点中直接声明 `vectors`（独立命名矢量分层，按 `shape` 正交配置私有字段：`rect` / `roundRect` / `ellipse` / `regularPolygon` / `polygon` / `line` / `text`）、`shaders`（通过 `ShaderCompiler.registerSources(...)` 在代码中显式 `import` `.vs`/`.fs` 并注册后在 JSON 中引用键名，打包期由 Rollup 自动内联进 JS，零运行时网络请求）及 `renderOrder`（自由编排各矢量层与 ShaderPass 的光栅化顺序）；
-  - 代码运行期亦可使用 `drawRect` / `drawRoundRect` / `drawEllipse` / `drawLine` / `drawText` 等原有 API 末尾传入 `layerName` 自动分层，配合 `setLayerEnabled(name, enabled)`、`setShaderEnabled(name, enabled)` 与双模式清理 `clearGraphics(layerName?)` / `clearShaders()` / `clear()`，实现零纹理显存开销、SDF 平滑圆角抗锯齿与全端（H5/WebGL + LayaNative2.0）一致性。
+  - **独立 `.vs`/`.fs` 文件组织与构建内联（禁止在 `.ts` 中手写 GLSL 字符串常量）**：`@boge-mvp/game-lib` 的构建管线（`buildLibrary` 与 `rollupPack`）已**原生内置 `rollup-plugin-glsl`**，且 `tsCore.d.ts` 已全局提供 `declare module "*.vs"` / `"*.fs"` / `"*.glsl"` 类型声明。下游项目**无需配置任何额外 loader**，直接新建独立 `.vs` / `.fs` 文件并通过 `import` 静态引入 + `tsCore.ShaderCompiler.registerSources(...)` 注册，即可在打包期自动内联压缩进 JS（零运行时网络请求、支持 Tree-Shaking）。
+  - **LayaAir 2.x 2D `.vs` 契约与自动注入 `u_rectSize`**：
+    - `ShaderSprite2D` 渲染时已自动向着色器注入 **`u_rectSize`**（当前节点的像素宽高 `vec2`），片元着色器做 SDF 圆角裁剪或像素空间计算时**直接声明 `uniform vec2 u_rectSize;` 即可**，无需业务侧再手动传入或同步 `u_size`；
+    - 顶点着色器必须遵守 Laya 2.x 2D 管线内置属性与裁剪矩阵（`posuv`、`size`、`WORLDMAT` `mmat`、`clipMatDir`、`clipMatPos`、`cliped`），不得随意精简掉矩阵与裁剪变量（否则在 `ScrollPane` 裁剪或容器缩放时位置将错乱）；片元着色器 `main()` 首行建议保留 `if (cliped.x < 0.0 || cliped.x > 1.0 || cliped.y < 0.0 || cliped.y > 1.0) discard;`。
+  - **JSON 声明式配置与运行期分层 API**：
+    - 如需绘制线性、径向、圆锥、动态流光等渐变或自定义 2D GPU 着色器，优先在布局 JSON 的 `shadergraph` 节点中直接声明 `vectors`（独立命名矢量分层，按 `shape` 正交配置私有字段：`rect` / `roundRect` / `ellipse` / `regularPolygon` / `polygon` / `line` / `text`）、`shaders`（引用注册键名）及 `renderOrder`（自由编排各矢量层与 ShaderPass 的光栅化顺序）；
+    - 代码运行期亦可使用 `drawRect` / `drawRoundRect` / `drawEllipse` / `drawLine` / `drawText` 等原有 API 末尾传入 `layerName` 自动分层，配合 `setLayerEnabled(name, enabled)`、`setShaderEnabled(name, enabled)` 与双模式清理 `clearGraphics(layerName?)` / `clearShaders()` / `clear()`，实现零纹理显存开销、SDF 平滑圆角抗锯齿与全端（H5/WebGL + LayaNative2.0）一致性。
+
+  ```glsl
+  // 0. 标准 LayaAir 2.x 2D 顶点着色器模板（保存为独立 *.vs 文件，所有自定义 2D .fs 均可直接复用）
+  attribute vec4 posuv;
+  attribute vec4 attribColor;
+  attribute vec4 attribFlags;
+
+  uniform vec4 clipMatDir;
+  uniform vec2 clipMatPos;
+  uniform vec2 size;
+  uniform vec2 clipOff;
+  #ifdef WORLDMAT
+      uniform mat4 mmat;
+  #endif
+  #ifdef MVP3D
+      uniform mat4 u_MvpMatrix;
+  #endif
+
+  varying vec2 v_uv;
+  varying vec2 cliped;
+
+  void main() {
+      vec4 pos = vec4(posuv.xy, 0.0, 1.0);
+  #ifdef WORLDMAT
+      pos = mmat * pos;
+  #endif
+      vec4 pos1 = vec4((pos.x / size.x - 0.5) * 2.0, (0.5 - pos.y / size.y) * 2.0, 0.0, 1.0);
+  #ifdef MVP3D
+      gl_Position = u_MvpMatrix * pos1;
+  #else
+      gl_Position = pos1;
+  #endif
+      v_uv = posuv.zw;
+
+      float clipw = length(clipMatDir.xy);
+      float cliph = length(clipMatDir.zw);
+      vec2 clpos = clipMatPos.xy;
+  #ifdef WORLDMAT
+      if (clipOff[0] > 0.0) {
+          clpos.x += mmat[3].x;
+          clpos.y += mmat[3].y;
+      }
+  #endif
+      vec2 clippos = pos.xy - clpos;
+      if (clipw > 20000.0 && cliph > 20000.0) {
+          cliped = vec2(0.5, 0.5);
+      } else {
+          cliped = vec2(dot(clippos, clipMatDir.xy) / clipw / clipw, dot(clippos, clipMatDir.zw) / cliph / cliph);
+      }
+  }
+  ```
 
   ```typescript
   // 1. 入口或视图初始化前显式 import 着色器源码并注册（Tree-Shaking 友好，打包期内联进 JS）

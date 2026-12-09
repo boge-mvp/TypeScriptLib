@@ -52,7 +52,7 @@
 | **`UIFactory.ts`** | 主门面入口与协调器：负责 `createElement` 路由、`userClass` / `setExtension` 扩展绑定、17 个组件 `create*` 快捷方法、`createPanel` / `createFlexBox` 入口暴露及委派协调 |
 | **`UIFactoryPanelBuilder.ts`** | 标准复合容器构建器：负责标准 FGUI 容器的单遍 `fillPanel` 生命周期、关系装配、溢出裁剪与扩展收尾（不含流式排版） |
 | **`UIFactoryFlexBoxBuilder.ts`** | 独立 Flexbox 容器构建器：专职负责 `type: "flexbox"`（`EFlexBox`）的两遍测量、流式折行与对齐排版 |
-| **`UIFactoryLoader.ts`** | 布局配置校验与合包加载器：负责 `validateLayoutConfig`（含普通 Panel `layout` 预校验与转换）、`loadBundle` (AES-GCM/Deflate) 与级联依赖收集 |
+| **`UIFactoryLoader.ts`** | 布局配置校验与合包加载器：负责 `validateLayoutConfig`（含普通 Panel `layout` 预校验与转换）、`loadBundle` (AES-256-ECB/Deflate) 与级联依赖收集 |
 | **`UIFactoryPipeline.ts`** | 官方原子生命周期执行器：专职负责 `instantiateNode`、`setup_beforeAdd`（含 `setXY`）与 `setup_afterAdd` 的类分流属性映射 |
 | **`UIFactoryLayout.ts`** | 排版计算与预处理引擎：为 `UIFactoryFlexBoxBuilder` 提供流式折行与坐标计算，并在 `validateLayoutConfig` 中为普通 Panel 提供 `layout -> x/y/size + relations` 纯数据转换 |
 | **`UIFactoryGears.ts`** | 全系 10 大 Gears 状态机装配器：专职负责 GearDisplay、GearXY、GearSize 等齿轮数据写入 `_storage` |
@@ -89,7 +89,7 @@
 
 ### 6. 统一资产加载与进程安全红线
 - **单一加载驱动**：`UIFactory.requestData` 与 `UIFactory.loadBundle` 必须 100% 独家委托 TSCore 内置的 `ELoader.loader.load` 发起资源请求，严禁私自绕过 ELoader 调用底层 `Laya.HttpRequest` 或浏览器 `fetch`；
-- **全链路异常防御与进度感知**：加载资源支持 `onProgress` 进度透传，并在网络 404、空数据、二进制头部不足 28 字节、AES-GCM 解密失败、Deflate 解压失败以及 JSON 解析失败全链路施加严密 try-catch 拦截与详细日志输出，杜绝静默失败与白屏死锁；
+- **全链路异常防御与进度感知**：加载资源支持 `onProgress` 进度透传，并在网络 404、空数据、二进制数据不足 16 字节、AES-256-ECB 解密失败、Deflate 解压失败以及 JSON 解析失败全链路施加严密 try-catch 拦截与详细日志输出，杜绝静默失败与白屏死锁；
 - **散装外部依赖自动级联加载 (Auto-Cascade Loading)**：在单文件布局加载完成后，引擎自动通过 `UIFactory.extractMissingDependencies` 静态推演子树依赖，对尚未在内存（`UIFactory.getConfig` 未命中）的外部 `src` 组件自动并发调度 `loadBundle` 补齐加载，彻底消除父布局已就绪而子组件漏配/未下载导致的白屏空白；
 - **全英文工业级诊断规范**：引擎内核（`UIFactory.ts`、`UIFactoryGears.ts`、`UIFactoryTransitions.ts`）全部控制台警告（console.warn）与报错（console.error）必须统一采用 100% 规范英文输出，杜绝中文日志残留。
 

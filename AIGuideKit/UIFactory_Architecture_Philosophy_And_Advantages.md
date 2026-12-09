@@ -144,7 +144,7 @@ FairyGUI 作为优秀的 2D UI 解决方案，其传统的“桌面编辑器客�
    - 自动享受多域名（BaseURL）备用与断线重试机制，无缝融入 FGUI 统一资产代理（`fgui.AssetProxy`）与进程缓存管理；
    - 完整支持 `onProgress` 进度透传回调，实现对大体积加密包加载进度的精确捕获与展现；
 2. **浏览器 Web Crypto API 硬件加速解密**：
-   - 在标准浏览器或高版本 WebView 中，通过 `crypto.subtle.decrypt` 调用 GPU / CPU 硬件加速指令集（AES-NI），毫秒级完成解密，对主线程帧率完全零感知；
+   - 在浏览器、非 HTTPS 调试环境以及 LayaNative / App 原生加速器环境中，统一采用 `CryptoJS.AES.decrypt`（AES-256-ECB + PKCS7，仅依赖 `aes` 与 `mode-ecb` 两个精简库）完成全端无差别的二进制解包，零手搓密码学算法、彻底摆脱 `crypto.subtle` 与 `TextEncoder` 宿主 API 限制；
 3. **多重安全解码与解压降级保障**：
    - 解压链路优先使用原生的 `DecompressionStream("deflate-raw")`；在老旧内嵌环境或移动原生微端中，自动降级至内置的纯 JS `Zlib.RawInflate`；
    - 解码链路支持 `TextDecoder`，若极端安卓环境缺失，自动调用 Laya 自带的 `Laya.Byte.readUTFBytes()` 原生字节流转码，确保中文字符集 100% 无损还原；

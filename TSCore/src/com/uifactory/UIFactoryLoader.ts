@@ -137,33 +137,42 @@ export class UIFactoryLoader {
         try {
             if (isBinary) {
                 const arrayBuf = await UIFactoryLoader.requestData<ArrayBuffer>(fullUrl, "arraybuffer", options?.onProgress);
-                if (!arrayBuf || arrayBuf.byteLength < 28) {
-                    console.warn(`[UIFactory] Binary bundle file is missing, empty or corrupted (< 28 bytes header): ${fullUrl}`);
+                if (!arrayBuf || arrayBuf.byteLength < 16) {
+                    console.warn(`[UIFactory] Binary bundle file is missing, empty or corrupted (< 16 bytes): ${fullUrl}`);
                     return null;
                 }
                 const uint8 = new Uint8Array(arrayBuf);
-                const iv = uint8.slice(0, 12);
-                const tag = uint8.slice(12, 28);
-                const cipherBytes = uint8.slice(28);
 
-                const combinedCipher = new Uint8Array(cipherBytes.length + tag.length);
-                combinedCipher.set(cipherBytes, 0);
-                combinedCipher.set(tag, cipherBytes.length);
+                if (typeof CryptoJS === "undefined" || !CryptoJS.AES || !CryptoJS.mode?.ECB) {
+                    console.warn(`[UIFactory] CryptoJS.AES and CryptoJS.mode.ECB are required to decrypt binary bundle: ${fullUrl}`);
+                    return null;
+                }
 
                 const secret = options?.key || UIFactory.bundleKey;
-                const enc = new TextEncoder();
-                const keyHash = await crypto.subtle.digest("SHA-256", enc.encode(secret));
-                const cryptoKey = await crypto.subtle.importKey("raw", keyHash, { name: "AES-GCM" }, false, ["decrypt"]);
+                const rawKeyBytes = UIFactoryLoader.wordArrayToBytes(CryptoJS.enc.Utf8.parse(secret));
+                const keyBytes = new Uint8Array(32);
+                for (let i = 0; i < 32; i++) {
+                    keyBytes[i] = rawKeyBytes.length > 0 ? (rawKeyBytes[i % rawKeyBytes.length] ^ ((i * 17) & 0xff)) : ((i * 17) & 0xff);
+                }
+                const keyWordArray = UIFactoryLoader.bytesToWordArray(keyBytes);
+                const cipherWordArray = UIFactoryLoader.bytesToWordArray(uint8);
 
-                let decryptedBuf: ArrayBuffer;
+                let decryptedBytes: Uint8Array;
                 try {
-                    decryptedBuf = await crypto.subtle.decrypt(
-                        { name: "AES-GCM", iv, tagLength: 128 },
-                        cryptoKey,
-                        combinedCipher
+                    const decryptedWA = CryptoJS.AES.decrypt(
+                        { ciphertext: cipherWordArray } as any,
+                        keyWordArray as any,
+                        {
+                            mode: CryptoJS.mode.ECB,
+                            padding: CryptoJS.pad.Pkcs7
+                        }
                     );
+                    if (!decryptedWA || decryptedWA.sigBytes <= 0) {
+                        throw new Error("Empty decrypted payload (invalid key or corrupted data)");
+                    }
+                    decryptedBytes = UIFactoryLoader.wordArrayToBytes(decryptedWA);
                 } catch (decryptErr: any) {
-                    console.warn(`[UIFactory] Failed to decrypt bundle via AES-GCM, invalid key or corrupted payload: ${fullUrl}`, decryptErr);
+                    console.warn(`[UIFactory] Failed to decrypt bundle via AES-256-ECB, invalid key or corrupted payload: ${fullUrl}`, decryptErr);
                     return null;
                 }
 
@@ -171,10 +180,11 @@ export class UIFactoryLoader {
                 try {
                     if (typeof DecompressionStream !== "undefined") {
                         const ds = new DecompressionStream("deflate-raw");
-                        const decompressedStream = new Response(decryptedBuf).body!.pipeThrough(ds);
+                        const copyBuf = new Uint8Array(decryptedBytes).buffer;
+                        const decompressedStream = new Response(copyBuf).body!.pipeThrough(ds);
                         jsonStr = await new Response(decompressedStream).text();
                     } else if (typeof Zlib !== "undefined" && Zlib.RawInflate) {
-                        const inflater = new Zlib.RawInflate(new Uint8Array(decryptedBuf));
+                        const inflater = new Zlib.RawInflate(decryptedBytes);
                         const decompressedBytes = inflater.decompress();
                         if (typeof TextDecoder !== "undefined") {
                             jsonStr = new TextDecoder().decode(decompressedBytes);
@@ -183,9 +193,10 @@ export class UIFactoryLoader {
                             jsonStr = lb.readUTFBytes();
                         }
                     } else if (typeof TextDecoder !== "undefined") {
-                        jsonStr = new TextDecoder().decode(decryptedBuf);
+                        jsonStr = new TextDecoder().decode(decryptedBytes);
                     } else if (typeof Laya !== "undefined" && Laya.Byte) {
-                        const lb = new Laya.Byte(decryptedBuf);
+                        const copyBuf = new Uint8Array(decryptedBytes).buffer;
+                        const lb = new Laya.Byte(copyBuf);
                         jsonStr = lb.readUTFBytes();
                     }
                 } catch (decompressErr: any) {
@@ -264,5 +275,23 @@ export class UIFactoryLoader {
             }
         }
         return Array.from(gathered);
+    }
+
+    private static bytesToWordArray(bytes: Uint8Array): { words: number[]; sigBytes: number } {
+        const words: number[] = [];
+        for (let i = 0; i < bytes.length; i++) {
+            words[i >>> 2] |= bytes[i] << (24 - (i % 4) * 8);
+        }
+        return CryptoJS.lib.WordArray.create(words, bytes.length);
+    }
+
+    private static wordArrayToBytes(wordArray: { words: number[]; sigBytes: number }): Uint8Array {
+        const words = wordArray.words;
+        const sigBytes = wordArray.sigBytes;
+        const bytes = new Uint8Array(sigBytes);
+        for (let i = 0; i < sigBytes; i++) {
+            bytes[i] = (words[i >>> 2] >>> (24 - (i % 4) * 8)) & 0xff;
+        }
+        return bytes;
     }
 }
