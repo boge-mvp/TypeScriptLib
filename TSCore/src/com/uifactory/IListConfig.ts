@@ -24,10 +24,6 @@ export type IListConfig = IBaseElementConfig & IViewConfig & {
     lineGap?: number;
     /** 列间距 */
     columnGap?: number;
-    /** 强制规定子项渲染所占的格子物理宽度 */
-    itemWidth?: number;
-    /** 强制规定子项渲染所占的格子物理高度 */
-    itemHeight?: number;
     /** 列表整体在水平方向的对齐方式 */
     align?: "left" | "center" | "right";
     /** 列表整体在垂直方向的对齐方式 */
@@ -38,6 +34,6 @@ export type IListConfig = IBaseElementConfig & IViewConfig & {
     lineCount?: number;
     /** 列表项列数，仅在 listLayout 为 FlowHorizontal 或 Pagination 时有效 */
     columnCount?: number;
-    /** 是否自动调整子项尺寸以匹配 itemWidth/itemHeight */
+    /** 是否随列表视口尺寸变化自动调整子项大小（对应 fgui.GList.autoResizeItem） */
     autoResizeItem?: boolean;
 };

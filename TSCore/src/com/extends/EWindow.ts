@@ -38,13 +38,13 @@ export class EWindow extends mixinExt(StringBlock, ViewProxy, ActionEvent, fgui.
      * 获取子组件
      * @param name 传入子组件多种命名方式
      */
-    override getChild<T = fgui.GObject>(...name: string[]): Nullable<T> {
+    override getChild<T extends fgui.GObject = fgui.GObject>(...name: string[]): T {
         let child: Nullable<T> = null
         for (const key of name) {
             child = (this.contentPane?.getChild(key) || super.getChild(key)) as Nullable<T>
             if (child) return child
         }
-        return child
+        return child as unknown as T
     }
 
     override getTransition(transName: string): fgui.Transition {

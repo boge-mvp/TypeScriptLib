@@ -39,8 +39,8 @@ export class WaitResult extends GComponent {
         this.addRelation(GRoot.inst, RelationType.Size)
         this.setSize(GRoot.inst.width, GRoot.inst.height)
 
-        this.img = this.getChild("n0")!
-        this.graph = this.getChild("n1")!
+        this.img = this.getChild("n0")!.asImage
+        this.graph = this.getChild("n1")!.asGraph
 
     }
 

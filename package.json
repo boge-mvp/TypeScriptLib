@@ -10,11 +10,11 @@
     "registry": "https://npm.pkg.github.com"
   },
   "scripts": {
-    "clean": "node packNpmLib.js removeTemp",
+    "clean": "node scripts/packNpmLib.js removeTemp",
     "build:tscore": "node TSCore/build.js",
     "build:gamelib": "node GameLib/build.js",
     "build:demo": "node demo/build.js",
-    "build": "npm run clean && npm run build:tscore && npm run build:gamelib && node packNpmLib.js packResources",
+    "build": "npm run clean && npm run build:tscore && npm run build:gamelib && node scripts/packNpmLib.js packResources",
     "pack": "npm run build && npm pack",
     "schema:uifactory": "node scripts/gen-uifactory-schema.js",
     "test-install": "for /f %i in ('dir /b *.tgz') do npm install -g %i"

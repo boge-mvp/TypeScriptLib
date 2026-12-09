@@ -1,15 +1,21 @@
+'use strict';
+
 const fs = require('fs');
 const path = require('path');
+const {transformDts} = require('./dts-transformer');
+const dtsPatches = require('./dts-patches');
 
-// 定义源目录和目标目录
-const tsCoreDir = path.join(__dirname, 'TSCore/bin');
-const gameLibDir = path.join(__dirname, 'GameLib/bin');
-const binDir = path.join(__dirname, 'bin');
-const libsDir = path.join(__dirname, 'libs');
-const distDir = path.join(__dirname, 'dist');
-const templateDir = path.join(__dirname, 'template');
-const aiGuideKitDir = path.join(__dirname, 'AIGuideKit');
-const docsDir = path.join(__dirname, 'docs');
+const rootDir = path.resolve(__dirname, '..');
+
+// 定义源目录和目标目录（全部基于仓库根目录）
+const tsCoreDir = path.join(rootDir, 'TSCore/bin');
+const gameLibDir = path.join(rootDir, 'GameLib/bin');
+const binDir = path.join(rootDir, 'bin');
+const libsDir = path.join(rootDir, 'libs');
+const distDir = path.join(rootDir, 'dist');
+const templateDir = path.join(rootDir, 'template');
+const aiGuideKitDir = path.join(rootDir, 'AIGuideKit');
+const docsDir = path.join(rootDir, 'docs');
 
 // 确保目标目录存在
 function ensureDirectoryExistence(dirPath) {
@@ -32,16 +38,15 @@ function removeDirectory(dirPath) {
             }
         });
         fs.rmdirSync(dirPath);
-        console.log("删除文件：" + dirPath)
+        console.log('删除文件：' + dirPath);
     }
 }
 
-// 复制文件的函数
 /**
- *
+ * 复制指定文件到目标目录
  * @param source {string}
  * @param destination {string}
- * @param files {string}
+ * @param files {string[]}
  */
 function copyFiles(source, destination, ...files) {
     console.log(`正在将 ${source} 中的文件复制到 ${destination}`);
@@ -57,10 +62,8 @@ function copyFiles(source, destination, ...files) {
 
         const stats = fs.statSync(sourcePath);
         if (stats.isDirectory()) {
-            // 递归复制子目录
             copyFiles(sourcePath, destPath);
         } else {
-            // 复制文件
             fs.copyFileSync(sourcePath, destPath);
         }
     });
@@ -74,15 +77,10 @@ function copyFiles(source, destination, ...files) {
  */
 function copyDirectory(source, destination, excludeFiles = []) {
     console.log(`正在将 ${source} 中的文件复制到 ${destination}`);
-
-    // 确保目标目录存在
     ensureDirectoryExistence(destination);
 
-    // 读取源目录中的所有文件和子目录
     const items = fs.readdirSync(source);
-
     items.forEach(item => {
-        // 如果文件在排除列表中，则跳过
         if (excludeFiles.includes(item)) {
             console.log(`跳过排除的文件: ${item}`);
             return;
@@ -90,59 +88,89 @@ function copyDirectory(source, destination, excludeFiles = []) {
 
         const sourcePath = path.join(source, item);
         const destPath = path.join(destination, item);
-
         const stats = fs.statSync(sourcePath);
+
         if (stats.isDirectory()) {
-            // 递归复制子目录
             copyDirectory(sourcePath, destPath, excludeFiles);
         } else {
-            // 复制文件
             fs.copyFileSync(sourcePath, destPath);
             console.log(`已复制文件: ${item}`);
         }
     });
 }
 
+/**
+ * 拷贝 libs 目录中的 .d.ts 文件到 bin 目录，并在写入前按配置执行 AST 类型修改
+ * @param source {string}
+ * @param destination {string}
+ * @param patches {Record<string, Array<object>>}
+ * @param baseSource {string}
+ */
+function copyLibsDts(source, destination, patches = dtsPatches, baseSource = source) {
+    console.log(`正在处理并复制 ${source} 中的声明文件到 ${destination}`);
+    ensureDirectoryExistence(destination);
 
-// 主函数：执行复制操作
+    const items = fs.readdirSync(source);
+    items.forEach(item => {
+        const sourcePath = path.join(source, item);
+        const destPath = path.join(destination, item);
+        const stats = fs.statSync(sourcePath);
+
+        if (stats.isDirectory()) {
+            copyLibsDts(sourcePath, destPath, patches, baseSource);
+            return;
+        }
+
+        const relPath = path.relative(baseSource, sourcePath).replace(/\\/g, '/');
+        const rules = patches && patches[relPath];
+
+        if (item.endsWith('.d.ts') && Array.isArray(rules) && rules.length > 0) {
+            const raw = fs.readFileSync(sourcePath, 'utf-8');
+            const result = transformDts(relPath, raw, rules);
+            fs.writeFileSync(destPath, result.code, 'utf-8');
+            console.log(`已应用 ${result.appliedCount} 项 AST 类型修改并写入: ${relPath}`);
+        } else {
+            fs.copyFileSync(sourcePath, destPath);
+            console.log(`已复制文件: ${item}`);
+        }
+    });
+}
+
+// 主函数：执行复制与声明转换操作
 function packResources() {
-    console.log("打包资源")
+    console.log('打包资源');
     try {
-        // 先删除目录
         removeTemp();
-        // 确保 dist 目录存在
         ensureDirectoryExistence(distDir);
-        // 检查源目录是否存在
-        copyFiles(tsCoreDir, distDir, "tsCore.js", "tsCore.min.js", "tsCore.min.js.map");
-        copyFiles(gameLibDir, distDir, "gameLib.js", "gameLib.min.js", "gameLib.min.js.map");
 
-        copyFiles(tsCoreDir, binDir, "tsCore.d.ts");
-        copyFiles(gameLibDir, binDir, "gameLib.d.ts");
-        copyDirectory(libsDir, binDir);
+        copyFiles(tsCoreDir, distDir, 'tsCore.js', 'tsCore.min.js', 'tsCore.min.js.map');
+        copyFiles(gameLibDir, distDir, 'gameLib.js', 'gameLib.min.js', 'gameLib.min.js.map');
+
+        copyFiles(tsCoreDir, binDir, 'tsCore.d.ts');
+        copyFiles(gameLibDir, binDir, 'gameLib.d.ts');
+        copyLibsDts(libsDir, binDir, dtsPatches);
         copyDirectory(templateDir, distDir);
-        copyFiles(aiGuideKitDir, docsDir, "UIFactory_AI_UI_Creation_Guide.md", "uifactory-layout.schema.json");
-        console.log("打包完成")
+        copyFiles(aiGuideKitDir, docsDir, 'UIFactory_AI_UI_Creation_Guide.md', 'uifactory-layout.schema.json');
+        console.log('打包完成');
     } catch (error) {
-        console.error('复制文件时出错:', error);
+        console.error('打包资源失败:', error);
+        process.exitCode = 1;
+        throw error;
     }
 }
 
-
 function removeTemp() {
-    console.log("删除打包资源...");
-    // 先删除 dist 目录
+    console.log('删除打包资源...');
     removeDirectory(distDir);
     removeDirectory(binDir);
     removeDirectory(docsDir);
 }
 
-// 执行打包资源函数
-// packResources();
-
 module.exports = {
     packResources,
-    removeTemp
-}
+    removeTemp,
+    copyLibsDts
+};
 
 if (require.main === module) {
     const methodName = process.argv[2];
@@ -150,11 +178,10 @@ if (require.main === module) {
         console.log(`执行方法: ${methodName}`);
         module.exports[methodName]();
     } else if (!methodName) {
-        // 如果没有指定方法名，执行默认方法
         console.log('执行默认方法: packResources');
         packResources();
     } else {
         console.error(`方法 '${methodName}' 不存在或不是函数`);
+        process.exitCode = 1;
     }
 }
-

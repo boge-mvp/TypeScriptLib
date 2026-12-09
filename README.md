@@ -158,15 +158,14 @@ const { webp } = require("@boge-mvp/game-lib")
 
 ### 导出 API 一览
 
-npm 包统一入口 `index.js` 共导出 **22 个** API，按功能分组如下：
+npm 包统一入口 `index.js` 共导出 **24 个**核心 API，按功能分组如下：
 
 | 分组 | API | 说明 |
 |---|---|---|
 | **主打包入口** | `buildLibrary` | 库工程打包（命名空间注入、js/dts 产物、压缩） |
 | | `rollupPack` | 应用工程 Rollup 打包 |
 | | `compile` | TypeScript 编译 |
-| | `packResources` | npm 包资源整理打包 |
-| | `removeTemp` | 清理构建临时产物 |
+| | `bundleLayouts` | 布局 JSON 打包合并 |
 | **插件与转换器** | `rollupRename` | Rollup 重命名插件 |
 | | `generics` | 泛型 AST 转换插件 |
 | | `decorators` | 装饰器 AST 转换插件 |
@@ -182,7 +181,11 @@ npm 包统一入口 `index.js` 共导出 **22 个** API，按功能分组如下�
 | **辅助工具** | `webp` | WebP 转换引擎实例（多平台） |
 | | `clean` | 目录清理 |
 | | `log` | 构建日志输出 |
-| | `writeFile` / `createDirectory` | 文件与目录写入工具 |
+| | `writeFile` | 文件写入工具 |
+| | `createDirectory` | 目录创建工具 |
+| | `findFilesSync` | 同步文件递归查找工具 |
+| | `expandGlobSync` | 同步 glob 模式展开工具 |
+| | `globMatch` | glob 模式匹配工具 |
 
 ### 1. 使用 webp 转换工具
 库内置了 webp 处理能力，可直接在构建脚本中调用：
@@ -256,7 +259,7 @@ TypeScriptLib/
 ├── .github/workflows/    # CI 自动发布工作流 (publish.yml)
 ├── pnpm-workspace.yaml   # pnpm 多包工作区配置（root + TSCore + GameLib）
 ├── index.js              # npm 包统一导出入口
-└── packNpmLib.js         # npm 包资源打包脚本
+└── scripts/              # 工程构建辅助与打包脚本（含 packNpmLib.js / dts-transformer.js）
 ```
 
 ---
