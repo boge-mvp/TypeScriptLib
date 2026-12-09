@@ -28,6 +28,8 @@ import {ITreeConfig} from "./ITreeConfig";
 import {IMovieClipConfig} from "./IMovieClipConfig";
 import {ISpineConfig} from "./ISpineConfig";
 import {GSpineSkeleton} from "../view/GSpineSkeleton";
+import {ShaderGraph, EGraph} from "./ShaderGraph";
+import {IShaderGraphConfig} from "./IShaderGraphConfig";
 import {IImageConfig} from "./IImageConfig";
 import {IUILayoutBundle} from "./IUILayoutBundle";
 import {UIFactoryLoader} from "./UIFactoryLoader";
@@ -538,13 +540,24 @@ export class UIFactory {
     }
 
     /**
-     * 创建矢量图形组件 (fgui.GGraph)
+     * 创建原生矢量图形组件 (fgui.GGraph)
      *
-     * @param elData 图形配置对象（支持矩形、圆角矩形、圆、椭圆等）
+     * @param elData 图形配置对象（支持矩形、圆角矩形、圆、椭圆、多边形等）
      * @param userClass 可选的用户自定义扩展类
      * @returns 实例化的 GGraph 对象
      */
     public static createGraph<T extends fgui.GGraph = fgui.GGraph>(elData: IGraphConfig, userClass?: new () => T): T {
+        return UIFactory.createElement<T>(elData, 0, 0, userClass)!;
+    }
+
+    /**
+     * 创建 GPU 2D 着色器复合图元组件 (ShaderGraph)
+     *
+     * @param elData 着色器复合图元配置对象
+     * @param userClass 可选的用户自定义扩展类
+     * @returns 实例化的 ShaderGraph 对象
+     */
+    public static createShaderGraph<T extends ShaderGraph = ShaderGraph>(elData: IShaderGraphConfig, userClass?: new () => T): T {
         return UIFactory.createElement<T>(elData, 0, 0, userClass)!;
     }
 

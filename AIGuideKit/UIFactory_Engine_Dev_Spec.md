@@ -76,11 +76,11 @@
 - **红线**：在子元件排版和齿轮装配未完结前，必须保持 `node["_underConstruct"] = true`。如果丢失此保护，排版期间调用的 `setXY` / `setSize` 会被 FGUI 的 `updateGear` 拦截并误将排版坐标覆盖掉预设的各页面齿轮状态，引发动画永久失效！
 
 ### 4. 严禁私自改动官方库源码
-- **红线**：所有针对 FGUI 遗漏特性（如 GearColor 平滑过渡、GGraph 描边色控制）的增强，必须在 `TSCore/src/com/uifactory/` 的包装层实现，严禁修改 `template/fairygui.js` 或 `template/laya.core.js`！
+- **红线**：所有针对 FGUI 遗漏特性（如 GearColor 平滑过渡、ShaderGraph 描边色控制）的增强，必须在 `TSCore/src/com/uifactory/` 的包装层实现，严禁修改 `template/fairygui.js` 或 `template/laya.core.js`！
 
 ### 5. Controllers 与 Transitions 根节点声明规则与校验机制
 - **架构规则**：一个 UI 页面配置文件中，`controllers` 与 `transitions` 仅允许在 Root 根节点声明；根节点支持任意业务命名（不限死叫 root）。
-- **组件角色规范**：纯背景底板必须使用原生的 `type: "graph"` (GGraph)，严禁滥用空 panel 画背景；同一页面内划分功能区域必须使用原生的 `type: "group"` (GGroup)；带子节点的 panel 必须拆分为外部引用（`src`）。
+- **组件角色规范**：传统纯背景底板/线框优先使用原生的 `type: "graph"` (GGraph)；多 Pass 着色器复合渲染使用 `type: "shadergraph"` (ShaderGraph)；严禁滥用空 panel 画背景；同一页面内划分功能区域必须使用原生的 `type: "group"` (GGroup)；带子节点的 panel 必须拆分为外部引用（`src`）。
 - **校验防御壳**：引擎在 `UIFactory.validateLayoutConfig` 与构建工具 `bundleLayouts` 中内置了自动验证逻辑：
   1. 若在非 Root 子节点（且未标记 `src` 外部组件）中检测到 `controllers` 或 `transitions`，统一输出标准英文警告或阻断异常；
   2. 若检测到非根 Panel 包含内联 `elements`（未标记 `src`），触发标准规范警告（Rule 2），提示开发者使用 `type: "group"` (GGroup) 拍平或抽离为 `src` 独立文件；

@@ -549,3 +549,19 @@ declare interface Number {
      */
     inRange(min: number, max: number, includeMin?: boolean, includeMax?: boolean): boolean;
 }
+
+/** ==================== 着色器源码模块声明 (*.vs / *.fs / *.glsl) ==================== */
+declare module "*.vs" {
+    const content: string;
+    export default content;
+}
+
+declare module "*.fs" {
+    const content: string;
+    export default content;
+}
+
+declare module "*.glsl" {
+    const content: string;
+    export default content;
+}

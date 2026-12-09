@@ -15,14 +15,16 @@ import { IMovieClipConfig } from "./IMovieClipConfig";
 import { ISpineConfig } from "./ISpineConfig";
 import { IImageConfig } from "./IImageConfig";
 import { IFlexBoxConfig } from "./IFlexBoxConfig";
+import { IShaderGraphConfig } from "./IShaderGraphConfig";
 
 /**
- * 页面所有组件配置的多态联合类型 (对齐官方原生组件体系 + 独立 Flexbox/Spine 扩展组件)
+ * 页面所有组件配置的多态联合类型 (对齐官方原生组件体系 + 独立 Flexbox/Spine/ShaderGraph 扩展组件)
  */
 export type IElementConfig =
     | ITextConfig
     | IIconConfig
     | IGraphConfig
+    | IShaderGraphConfig
     | IPanelConfig
     | IFlexBoxConfig
     | IListConfig

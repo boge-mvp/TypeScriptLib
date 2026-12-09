@@ -38,6 +38,14 @@ export type ITextConfig = IBaseElementConfig & {
     isUbb?: boolean;
     /** 是否为可交互输入文本框 (实例化 fgui.GTextInput) */
     isInput?: boolean;
-    /** 输入框提示文案 (promptText) */
+    /** 输入框提示文案 (对应官方二进制 GTextInput.setup_beforeAdd: promptText) */
     promptText?: string;
+    /** 是否为密码掩码输入 (对应官方二进制 GTextInput.setup_beforeAdd: password) */
+    password?: boolean;
+    /** 最大允许输入字符数 (对应官方二进制 GTextInput.setup_beforeAdd: maxChars) */
+    maxLength?: number;
+    /** 输入字符正则约束规则 (对应官方二进制 GTextInput.setup_beforeAdd: restrict) */
+    restrict?: string;
+    /** 软键盘类型 (对应官方二进制 GTextInput.setup_beforeAdd: keyboardType) */
+    keyboardType?: "text" | "number" | "url";
 };

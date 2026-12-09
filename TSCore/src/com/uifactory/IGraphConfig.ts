@@ -6,7 +6,7 @@ import {IBaseElementConfig} from "./IBaseElementConfig";
 export type IGraphConfig = IBaseElementConfig & {
     /** 元素类型：固定为 "graph" */
     type: "graph";
-    /** 图形类型：none(0-无), rect(1-矩形/圆角矩形), ellipse/circle(2-圆/椭圆), polygon(3-多边形), regularPolygon(4-正多边形) (对应 FGUI 原生 GGraph) */
+    /** 图形类型：none(0-无), rect(1-矩形/圆角矩形), ellipse/circle(2-圆/椭圆), polygon(3-多边形), regularPolygon(4-正多边形) (对应原生组件 fgui.GGraph) */
     shape?: "none" | "rect" | "ellipse" | "circle" | "polygon" | "regularPolygon";
     /** 描边线宽度（无描边用 0；禁止使用 1，有描边/线条统一 >= 2，避免缩放后亚像素断线与锯齿） */
     lineSize?: number;

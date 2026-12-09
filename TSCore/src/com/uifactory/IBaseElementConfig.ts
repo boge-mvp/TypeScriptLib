@@ -158,6 +158,8 @@ export type IBaseElementConfig = {
     visible?: boolean;
     /** 是否可交互 */
     touchable?: boolean;
+    /** 是否支持原生拖拽 (FGUI draggable) */
+    draggable?: boolean;
     /** 是否置灰 */
     grayed?: boolean;
     /** 弹性对齐与自适应百分比排版对齐定位 (优先于绝对定位属性 x/y) */

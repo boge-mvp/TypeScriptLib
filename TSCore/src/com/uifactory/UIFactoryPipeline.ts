@@ -11,6 +11,9 @@ import { ITreeConfig } from "./ITreeConfig";
 import { IMovieClipConfig } from "./IMovieClipConfig";
 import { ISpineConfig } from "./ISpineConfig";
 import { IImageConfig } from "./IImageConfig";
+import { IShaderGraphConfig } from "./IShaderGraphConfig";
+import { ShaderGraph } from "./ShaderGraph";
+import { ShaderCompiler } from "./shader/ShaderCompiler";
 import { EPanel } from "./EPanel";
 import { EFlexBox } from "./EFlexBox";
 import { PureList, PureTree } from "./PureList";
@@ -35,7 +38,8 @@ export class UIFactoryPipeline {
      * @returns 实例化的空 FGUI 组件对象，若类型无法识别则返回 null
      */
     public static instantiateNode(elData: IElementConfig): fgui.GObject | null {
-        switch (elData.type) {
+        const type = String(elData.type || "").toLowerCase();
+        switch (type) {
             case "text":
                 if (elData.isInput) {
                     const inputNode = new fgui.GTextInput();
@@ -53,6 +57,8 @@ export class UIFactoryPipeline {
                 return new fgui.GLoader();
             case "graph":
                 return new fgui.GGraph();
+            case "shadergraph":
+                return new ShaderGraph();
             case "button":
                 if (elData.skin) {
                     return fgui.UIPackage.createObjectFromURL(elData.skin) as fgui.GButton;
@@ -137,6 +143,7 @@ export class UIFactoryPipeline {
         if (elData.visible !== undefined) node.visible = elData.visible;
         if (elData.touchable !== undefined) node.touchable = elData.touchable;
         if (elData.grayed !== undefined) node.grayed = elData.grayed;
+        if (elData.draggable !== undefined) node.draggable = elData.draggable;
         if (elData.data !== undefined) node.data = elData.data;
         if (elData.blendMode) node.blendMode = elData.blendMode;
 
@@ -167,6 +174,123 @@ export class UIFactoryPipeline {
             if (tConf.bold !== undefined) node.bold = tConf.bold;
             if (tConf.stroke !== undefined) node.stroke = tConf.stroke;
             if (tConf.strokeColor) node.strokeColor = tConf.strokeColor;
+        } else if (node instanceof ShaderGraph) {
+            const sConf = elData as IShaderGraphConfig;
+            if (sConf.shape && sConf.shape !== "none") {
+                const lineSize = sConf.lineSize || 0;
+                const lineColor = sConf.lineColor || "#000000";
+                const fillColor = (sConf.fillColor ?? null) as unknown as string;
+                const cornerRadius = sConf.cornerRadius;
+                if (sConf.shape === "ellipse") {
+                    node.drawEllipse(lineSize, lineColor, fillColor);
+                } else if (sConf.shape === "polygon") {
+                    node.drawPolygon(lineSize, lineColor, fillColor, sConf.points || []);
+                } else if (sConf.shape === "regularPolygon") {
+                    node.drawRegularPolygon(lineSize, lineColor, fillColor, sConf.sides ?? 3, sConf.startAngle ?? 0, sConf.distances);
+                } else if (cornerRadius !== undefined) {
+                    const arr = Array.isArray(cornerRadius) ? cornerRadius : [cornerRadius, cornerRadius, cornerRadius, cornerRadius];
+                    node.drawRect(lineSize, lineColor, fillColor, arr);
+                } else {
+                    node.drawRect(lineSize, lineColor, fillColor);
+                }
+            }
+            if (sConf.vectors && sConf.vectors.length > 0) {
+                for (const layerConf of sConf.vectors) {
+                    const layerName = layerConf.name || "graphics";
+                    for (const item of layerConf.items) {
+                        switch (item.shape) {
+                            case "rect": {
+                                node.drawRect(item.lineSize ?? 0, item.lineColor ?? "#000000", item.fillColor ?? "", undefined, layerName);
+                                break;
+                            }
+                            case "roundRect": {
+                                const cr = Array.isArray(item.cornerRadius)
+                                    ? item.cornerRadius
+                                    : [item.cornerRadius, item.cornerRadius, item.cornerRadius, item.cornerRadius];
+                                node.drawRoundRect(
+                                    item.lineSize ?? 0,
+                                    item.lineColor ?? "#000000",
+                                    item.fillColor ?? "",
+                                    cr[0] ?? 0,
+                                    cr[1] ?? 0,
+                                    cr[2] ?? 0,
+                                    cr[3] ?? 0,
+                                    layerName
+                                );
+                                break;
+                            }
+                            case "ellipse": {
+                                node.drawEllipse(item.lineSize ?? 0, item.lineColor ?? "#000000", item.fillColor ?? "", layerName);
+                                break;
+                            }
+                            case "regularPolygon": {
+                                node.drawRegularPolygon(
+                                    item.lineSize ?? 0,
+                                    item.lineColor ?? "#000000",
+                                    item.fillColor ?? "",
+                                    item.sides ?? 3,
+                                    item.startAngle ?? 0,
+                                    item.distances,
+                                    layerName
+                                );
+                                break;
+                            }
+                            case "polygon": {
+                                node.drawPolygon(item.lineSize ?? 0, item.lineColor ?? "#000000", item.fillColor ?? "", item.points || [], layerName);
+                                break;
+                            }
+                            case "line": {
+                                node.drawLine(item.fromX, item.fromY, item.toX, item.toY, item.lineColor, item.lineWidth ?? 2, layerName);
+                                break;
+                            }
+                            case "text": {
+                                const fontSize = item.fontSize ?? 14;
+                                const fontFamily = item.font ?? "Microsoft YaHei";
+                                const fontStr = `${item.bold ? "bold " : ""}${fontSize}px ${fontFamily}`;
+                                node.drawText(
+                                    item.text,
+                                    item.x ?? 0,
+                                    item.y ?? 0,
+                                    fontStr,
+                                    item.color ?? "#ffffff",
+                                    item.align ?? "center",
+                                    item.borderColor,
+                                    item.lineWidth ?? 2,
+                                    item.lineHeight ?? Math.round(fontSize * 1.4),
+                                    layerName
+                                );
+                                break;
+                            }
+                        }
+                    }
+                    if (layerConf.enabled === false) {
+                        node.setLayerEnabled(layerName, false);
+                    }
+                }
+            }
+            if (sConf.shaders && sConf.shaders.length > 0) {
+                for (const passConf of sConf.shaders) {
+                    const vs = ShaderCompiler.getSource(passConf.vs);
+                    const fs = ShaderCompiler.getSource(passConf.fs);
+                    let uniforms: Record<string, any> | undefined;
+                    if (passConf.uniforms) {
+                        uniforms = {};
+                        for (const k in passConf.uniforms) {
+                            if (Object.prototype.hasOwnProperty.call(passConf.uniforms, k)) {
+                                const v = passConf.uniforms[k];
+                                uniforms[k] = Array.isArray(v) ? new Float32Array(v) : v;
+                            }
+                        }
+                    }
+                    node.addShader(passConf.name, vs, fs, uniforms, {
+                        enabled: passConf.enabled,
+                        blendMode: passConf.blendMode
+                    });
+                }
+            }
+            if (sConf.renderOrder && sConf.renderOrder.length > 0) {
+                node.setRenderOrder(sConf.renderOrder);
+            }
         } else if (node instanceof fgui.GGraph) {
             const gConf = elData as IGraphConfig;
             if (gConf.shape === "none") {
@@ -176,7 +300,23 @@ export class UIFactoryPipeline {
                 const lineColor = gConf.lineColor || "#000000";
                 const fillColor = (gConf.fillColor ?? null) as unknown as string;
                 const cornerRadius = gConf.cornerRadius;
-                if (gConf.shape === "ellipse" || gConf.shape === "circle") {
+                if (gConf.shape === "ellipse") {
+                    const w = node.width || gConf.width || 0;
+                    const h = node.height || gConf.height || 0;
+                    if (w > 0 && h > 0 && w !== h) {
+                        const rx = w / 2;
+                        const ry = h / 2;
+                        const pts: number[] = [];
+                        const segs = 48;
+                        for (let i = 0; i < segs; i++) {
+                            const rad = (i / segs) * Math.PI * 2;
+                            pts.push(rx + rx * Math.cos(rad), ry + ry * Math.sin(rad));
+                        }
+                        node.drawPolygon(lineSize, lineColor, fillColor, pts);
+                    } else {
+                        node.drawEllipse(lineSize, lineColor, fillColor);
+                    }
+                } else if (gConf.shape === "circle") {
                     node.drawEllipse(lineSize, lineColor, fillColor);
                 } else if (gConf.shape === "polygon") {
                     node.drawPolygon(lineSize, lineColor, fillColor, gConf.points || []);

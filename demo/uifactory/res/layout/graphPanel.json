@@ -1,0 +1,1146 @@
+{
+  "type": "panel",
+  "name": "graphPanel",
+  "width": 1052,
+  "height": 648,
+  "background": {
+    "type": "graph",
+    "shape": "rect",
+    "fillColor": "#131b2e",
+    "lineSize": 1,
+    "lineColor": "#1e293b",
+    "cornerRadius": 16
+  },
+  "elements": [
+    {
+      "type": "text",
+      "name": "pageTitle",
+      "x": 20,
+      "y": 16,
+      "width": 1012,
+      "height": 28,
+      "text": "Tab 2 · 矢量图元与 GPU 着色器 (GGraph / 2D Shader / setNativeObject)",
+      "fontSize": 18,
+      "bold": true,
+      "color": "#f8fafc"
+    },
+    {
+      "type": "text",
+      "name": "pageSub",
+      "x": 20,
+      "y": 46,
+      "width": 1012,
+      "height": 20,
+      "text": "展示 FGUI 原生几何矢量多态、独立非对称圆角、多边形星形矩阵、setNativeObject 原生桥接通道与 6 款高保真 2D Shader 渐变展厅。",
+      "fontSize": 13,
+      "color": "#94a3b8"
+    },
+    {
+      "type": "graph",
+      "name": "cardPrimsBg",
+      "x": 20,
+      "y": 80,
+      "width": 330,
+      "height": 544,
+      "shape": "rect",
+      "fillColor": "#0f172a",
+      "lineSize": 1,
+      "lineColor": "#334155",
+      "cornerRadius": 12
+    },
+    {
+      "type": "text",
+      "name": "cardPrimsHeader",
+      "x": 36,
+      "y": 96,
+      "width": 298,
+      "height": 24,
+      "text": "2.1 FGUI 原生多态几何图元矩阵",
+      "fontSize": 14,
+      "bold": true,
+      "color": "#38bdf8"
+    },
+    {
+      "type": "graph",
+      "name": "primRect",
+      "x": 36,
+      "y": 132,
+      "width": 90,
+      "height": 48,
+      "shape": "rect",
+      "fillColor": "#1d4ed8",
+      "lineSize": 2,
+      "lineColor": "#60a5fa"
+    },
+    {
+      "type": "text",
+      "name": "lblPrimRect",
+      "x": 36,
+      "y": 184,
+      "width": 90,
+      "height": 18,
+      "text": "直角矩形",
+      "fontSize": 11,
+      "align": "center",
+      "color": "#94a3b8"
+    },
+    {
+      "type": "graph",
+      "name": "primRound",
+      "x": 140,
+      "y": 132,
+      "width": 90,
+      "height": 48,
+      "shape": "rect",
+      "fillColor": "#047857",
+      "lineSize": 2,
+      "lineColor": "#34d399",
+      "cornerRadius": 16
+    },
+    {
+      "type": "text",
+      "name": "lblPrimRound",
+      "x": 140,
+      "y": 184,
+      "width": 90,
+      "height": 18,
+      "text": "对称圆角",
+      "fontSize": 11,
+      "align": "center",
+      "color": "#94a3b8"
+    },
+    {
+      "type": "graph",
+      "name": "primAsym",
+      "x": 244,
+      "y": 132,
+      "width": 90,
+      "height": 48,
+      "shape": "rect",
+      "fillColor": "#b45309",
+      "lineSize": 2,
+      "lineColor": "#fcd34d",
+      "cornerRadius": [
+        20,
+        0,
+        20,
+        0
+      ]
+    },
+    {
+      "type": "text",
+      "name": "lblPrimAsym",
+      "x": 244,
+      "y": 184,
+      "width": 90,
+      "height": 18,
+      "text": "独立对角圆",
+      "fontSize": 11,
+      "align": "center",
+      "color": "#94a3b8"
+    },
+    {
+      "type": "graph",
+      "name": "primCircle",
+      "x": 51,
+      "y": 212,
+      "width": 60,
+      "height": 60,
+      "shape": "circle",
+      "fillColor": "#7c3aed",
+      "lineSize": 2,
+      "lineColor": "#c4b5fd"
+    },
+    {
+      "type": "text",
+      "name": "lblPrimCircle",
+      "x": 36,
+      "y": 276,
+      "width": 90,
+      "height": 18,
+      "text": "正圆 (circle)",
+      "fontSize": 11,
+      "align": "center",
+      "color": "#94a3b8"
+    },
+    {
+      "type": "graph",
+      "name": "primEllipse",
+      "x": 140,
+      "y": 218,
+      "width": 90,
+      "height": 48,
+      "shape": "ellipse",
+      "fillColor": "#9333ea",
+      "lineSize": 2,
+      "lineColor": "#e9d5ff"
+    },
+    {
+      "type": "text",
+      "name": "lblPrimEllipse",
+      "x": 140,
+      "y": 276,
+      "width": 90,
+      "height": 18,
+      "text": "扁平椭圆 90x48",
+      "fontSize": 11,
+      "align": "center",
+      "color": "#94a3b8"
+    },
+    {
+      "type": "graph",
+      "name": "primOutlineOnly",
+      "x": 244,
+      "y": 218,
+      "width": 90,
+      "height": 48,
+      "shape": "rect",
+      "lineSize": 3,
+      "lineColor": "#38bdf8",
+      "cornerRadius": 8
+    },
+    {
+      "type": "text",
+      "name": "lblPrimOutline",
+      "x": 244,
+      "y": 276,
+      "width": 90,
+      "height": 18,
+      "text": "3px 纯边框",
+      "fontSize": 11,
+      "align": "center",
+      "color": "#94a3b8"
+    },
+    {
+      "type": "graph",
+      "name": "dividerPrims",
+      "x": 36,
+      "y": 306,
+      "width": 298,
+      "height": 1,
+      "shape": "rect",
+      "fillColor": "#1e293b"
+    },
+    {
+      "type": "text",
+      "name": "lblPolyHeader",
+      "x": 36,
+      "y": 318,
+      "width": 298,
+      "height": 20,
+      "text": "正多边形、星形与顶点几何 (regularPolygon / polygon)",
+      "fontSize": 11,
+      "bold": true,
+      "color": "#64748b"
+    },
+    {
+      "type": "graph",
+      "name": "primTriangle",
+      "x": 48,
+      "y": 346,
+      "width": 56,
+      "height": 56,
+      "shape": "regularPolygon",
+      "sides": 3,
+      "fillColor": "#c026d3",
+      "lineSize": 2,
+      "lineColor": "#f5d0fe"
+    },
+    {
+      "type": "text",
+      "name": "lblPrimTriangle",
+      "x": 36,
+      "y": 408,
+      "width": 80,
+      "height": 18,
+      "text": "正三边形",
+      "fontSize": 11,
+      "align": "center",
+      "color": "#94a3b8"
+    },
+    {
+      "type": "graph",
+      "name": "primPentagon",
+      "x": 146,
+      "y": 346,
+      "width": 56,
+      "height": 56,
+      "shape": "regularPolygon",
+      "sides": 5,
+      "fillColor": "#e11d48",
+      "lineSize": 2,
+      "lineColor": "#fecdd3"
+    },
+    {
+      "type": "text",
+      "name": "lblPrimPentagon",
+      "x": 134,
+      "y": 408,
+      "width": 80,
+      "height": 18,
+      "text": "正五边形",
+      "fontSize": 11,
+      "align": "center",
+      "color": "#94a3b8"
+    },
+    {
+      "type": "graph",
+      "name": "primStar",
+      "x": 248,
+      "y": 346,
+      "width": 56,
+      "height": 56,
+      "shape": "regularPolygon",
+      "sides": 5,
+      "distances": [
+        1,
+        0.44,
+        1,
+        0.44,
+        1,
+        0.44,
+        1,
+        0.44,
+        1,
+        0.44
+      ],
+      "fillColor": "#eab308",
+      "lineSize": 2,
+      "lineColor": "#fef08a"
+    },
+    {
+      "type": "text",
+      "name": "lblPrimStar",
+      "x": 236,
+      "y": 408,
+      "width": 80,
+      "height": 18,
+      "text": "调制五角星",
+      "fontSize": 11,
+      "align": "center",
+      "color": "#94a3b8"
+    },
+    {
+      "type": "graph",
+      "name": "primHexagon",
+      "x": 48,
+      "y": 438,
+      "width": 56,
+      "height": 56,
+      "shape": "regularPolygon",
+      "sides": 6,
+      "fillColor": "#ea580c",
+      "lineSize": 2,
+      "lineColor": "#fed7aa"
+    },
+    {
+      "type": "text",
+      "name": "lblPrimHexagon",
+      "x": 36,
+      "y": 500,
+      "width": 80,
+      "height": 18,
+      "text": "正六边形",
+      "fontSize": 11,
+      "align": "center",
+      "color": "#94a3b8"
+    },
+    {
+      "type": "graph",
+      "name": "primDiamond",
+      "x": 134,
+      "y": 438,
+      "width": 80,
+      "height": 56,
+      "shape": "polygon",
+      "points": [
+        40,
+        0,
+        80,
+        28,
+        40,
+        56,
+        0,
+        28
+      ],
+      "fillColor": "#0d9488",
+      "lineSize": 2,
+      "lineColor": "#5eead4"
+    },
+    {
+      "type": "text",
+      "name": "lblPrimDiamond",
+      "x": 134,
+      "y": 500,
+      "width": 80,
+      "height": 18,
+      "text": "多边形菱形",
+      "fontSize": 11,
+      "align": "center",
+      "color": "#94a3b8"
+    },
+    {
+      "type": "graph",
+      "name": "primStar8",
+      "x": 248,
+      "y": 438,
+      "width": 56,
+      "height": 56,
+      "shape": "regularPolygon",
+      "sides": 8,
+      "distances": [
+        1,
+        0.5,
+        1,
+        0.5,
+        1,
+        0.5,
+        1,
+        0.5,
+        1,
+        0.5,
+        1,
+        0.5,
+        1,
+        0.5,
+        1,
+        0.5
+      ],
+      "fillColor": "#06b6d4",
+      "lineSize": 2,
+      "lineColor": "#a5f3fc"
+    },
+    {
+      "type": "text",
+      "name": "lblPrimStar8",
+      "x": 236,
+      "y": 500,
+      "width": 80,
+      "height": 18,
+      "text": "八角光芒星",
+      "fontSize": 11,
+      "align": "center",
+      "color": "#94a3b8"
+    },
+    {
+      "type": "text",
+      "name": "lblPrimsNote",
+      "x": 36,
+      "y": 546,
+      "width": 298,
+      "height": 60,
+      "text": "规范约定：线条与描边 lineSize 严格 >= 2（杜绝 1px 亚像素锯齿断线），通过顶点比例 distances 支持正向星形与齿轮几何调制。",
+      "fontSize": 11,
+      "leading": 5,
+      "color": "#64748b"
+    },
+    {
+      "type": "graph",
+      "name": "cardEGraphBg",
+      "x": 366,
+      "y": 80,
+      "width": 310,
+      "height": 544,
+      "shape": "rect",
+      "fillColor": "#0f172a",
+      "lineSize": 1,
+      "lineColor": "#334155",
+      "cornerRadius": 12
+    },
+    {
+      "type": "text",
+      "name": "cardEGraphHeader",
+      "x": 382,
+      "y": 92,
+      "width": 278,
+      "height": 22,
+      "text": "2.2 ShaderGraph 着色器复合图元",
+      "fontSize": 14,
+      "bold": true,
+      "color": "#38bdf8"
+    },
+    {
+      "type": "text",
+      "name": "lblEGraphIntro",
+      "x": 382,
+      "y": 116,
+      "width": 278,
+      "height": 28,
+      "text": "单节点物理合一：多 Pass 与矢量图元，支持拖拽调序与独立显隐",
+      "fontSize": 11,
+      "leading": 3,
+      "color": "#cbd5e1"
+    },
+    {
+      "type": "shadergraph",
+      "name": "shaderGraphDemo",
+      "x": 382,
+      "y": 146,
+      "width": 278,
+      "height": 92,
+      "shape": "none",
+      "vectors": [
+        {
+          "name": "bg",
+          "items": [
+            {
+              "shape": "roundRect",
+              "cornerRadius": 8,
+              "fillColor": "#0f2042",
+              "lineColor": "#38bdf8",
+              "lineSize": 2
+            }
+          ]
+        },
+        {
+          "name": "reticle",
+          "items": [
+            { "shape": "line", "fromX": 10, "fromY": 10, "toX": 24, "toY": 10, "lineColor": "#38bdf8", "lineWidth": 2 },
+            { "shape": "line", "fromX": 10, "fromY": 10, "toX": 10, "toY": 24, "lineColor": "#38bdf8", "lineWidth": 2 },
+            { "shape": "line", "fromX": 268, "fromY": 10, "toX": 254, "toY": 10, "lineColor": "#38bdf8", "lineWidth": 2 },
+            { "shape": "line", "fromX": 268, "fromY": 10, "toX": 268, "toY": 24, "lineColor": "#38bdf8", "lineWidth": 2 },
+            { "shape": "line", "fromX": 10, "fromY": 82, "toX": 24, "toY": 82, "lineColor": "#38bdf8", "lineWidth": 2 },
+            { "shape": "line", "fromX": 10, "fromY": 82, "toX": 10, "toY": 68, "lineColor": "#38bdf8", "lineWidth": 2 },
+            { "shape": "line", "fromX": 268, "fromY": 82, "toX": 254, "toY": 82, "lineColor": "#38bdf8", "lineWidth": 2 },
+            { "shape": "line", "fromX": 268, "fromY": 82, "toX": 268, "toY": 68, "lineColor": "#38bdf8", "lineWidth": 2 }
+          ]
+        },
+        {
+          "name": "title",
+          "items": [
+            {
+              "shape": "text",
+              "text": "🎯 纯 JSON 声明式：底板 + 准星 + 文字 + 3 Shader\n(点击图元重绘底板层 · 独立分层显隐与调序)",
+              "x": 139,
+              "y": 28,
+              "width": 250,
+              "fontSize": 12,
+              "bold": true,
+              "color": "#f8fafc",
+              "align": "center",
+              "borderColor": "#020617",
+              "lineWidth": 3
+            }
+          ]
+        }
+      ],
+      "shaders": [
+        {
+          "name": "flow",
+          "vs": "res/shaders/flow_light.vs",
+          "fs": "res/shaders/flow_light.fs",
+          "uniforms": {
+            "u_time": 0,
+            "u_angle": 0.785,
+            "u_lightColor": [0.22, 0.74, 0.97, 1.0],
+            "u_bandWidth": 0.25
+          }
+        },
+        {
+          "name": "grid",
+          "vs": "res/shaders/flow_light.vs",
+          "fs": "res/shaders/cyber_grid.fs",
+          "uniforms": {
+            "u_time": 0,
+            "u_gridColor": [0.2, 0.8, 0.5, 0.45],
+            "u_gridCount": [10, 5]
+          }
+        },
+        {
+          "name": "halo",
+          "vs": "res/shaders/flow_light.vs",
+          "fs": "res/shaders/halo.fs",
+          "uniforms": {
+            "u_time": 0,
+            "u_rectSize": [278, 92],
+            "u_haloColor": [0.22, 0.74, 0.97, 0.9]
+          }
+        }
+      ],
+      "renderOrder": ["bg", "grid", "flow", "halo", "reticle", "title"]
+    },
+    {
+      "type": "text",
+      "name": "lblConsoleTitle",
+      "x": 382,
+      "y": 242,
+      "width": 278,
+      "height": 16,
+      "text": "🎛️ 图层渲染管线 (6层任意拖拽调序，点 👁️ 显隐)",
+      "fontSize": 11,
+      "bold": true,
+      "color": "#94a3b8"
+    },
+    {
+      "type": "panel",
+      "name": "layerRow_0",
+      "src": "res/layout/layerRow.json",
+      "x": 382,
+      "y": 260,
+      "draggable": true
+    },
+    {
+      "type": "panel",
+      "name": "layerRow_1",
+      "src": "res/layout/layerRow.json",
+      "x": 382,
+      "y": 287,
+      "draggable": true
+    },
+    {
+      "type": "panel",
+      "name": "layerRow_2",
+      "src": "res/layout/layerRow.json",
+      "x": 382,
+      "y": 314,
+      "draggable": true
+    },
+    {
+      "type": "panel",
+      "name": "layerRow_3",
+      "src": "res/layout/layerRow.json",
+      "x": 382,
+      "y": 341,
+      "draggable": true
+    },
+    {
+      "type": "panel",
+      "name": "layerRow_4",
+      "src": "res/layout/layerRow.json",
+      "x": 382,
+      "y": 368,
+      "draggable": true
+    },
+    {
+      "type": "panel",
+      "name": "layerRow_5",
+      "src": "res/layout/layerRow.json",
+      "x": 382,
+      "y": 395,
+      "draggable": true
+    },
+    {
+      "type": "button",
+      "name": "btnResetOrder",
+      "x": 382,
+      "y": 426,
+      "width": 88,
+      "height": 26,
+      "opaque": true,
+      "elements": [
+        {
+          "type": "graph",
+          "name": "bg",
+          "width": 88,
+          "height": 26,
+          "shape": "rect",
+          "fillColor": "#1e293b",
+          "lineSize": 1,
+          "lineColor": "#475569",
+          "cornerRadius": 4
+        },
+        {
+          "type": "text",
+          "name": "title",
+          "width": 88,
+          "height": 26,
+          "text": "↺ 恢复默认",
+          "fontSize": 11,
+          "bold": true,
+          "align": "center",
+          "valign": "middle",
+          "color": "#f8fafc"
+        }
+      ]
+    },
+    {
+      "type": "button",
+      "name": "btnChangeColor",
+      "x": 477,
+      "y": 426,
+      "width": 88,
+      "height": 26,
+      "opaque": true,
+      "elements": [
+        {
+          "type": "graph",
+          "name": "bg",
+          "width": 88,
+          "height": 26,
+          "shape": "rect",
+          "fillColor": "#1e293b",
+          "lineSize": 1,
+          "lineColor": "#334155",
+          "cornerRadius": 4
+        },
+        {
+          "type": "text",
+          "name": "title",
+          "width": 88,
+          "height": 26,
+          "text": "🎨 变色",
+          "fontSize": 11,
+          "align": "center",
+          "valign": "middle",
+          "color": "#38bdf8"
+        }
+      ]
+    },
+    {
+      "type": "button",
+      "name": "btnTogglePulsePass",
+      "x": 572,
+      "y": 426,
+      "width": 88,
+      "height": 26,
+      "opaque": true,
+      "elements": [
+        {
+          "type": "graph",
+          "name": "bg",
+          "width": 88,
+          "height": 26,
+          "shape": "rect",
+          "fillColor": "#1e293b",
+          "lineSize": 1,
+          "lineColor": "#a855f7",
+          "cornerRadius": 4
+        },
+        {
+          "type": "text",
+          "name": "title",
+          "width": 88,
+          "height": 26,
+          "text": "✨ +脉冲Pass",
+          "fontSize": 11,
+          "bold": true,
+          "align": "center",
+          "valign": "middle",
+          "color": "#e879f9"
+        }
+      ]
+    },
+    {
+      "type": "graph",
+      "name": "dividerEGraph",
+      "x": 382,
+      "y": 457,
+      "width": 278,
+      "height": 1,
+      "shape": "rect",
+      "fillColor": "#1e293b"
+    },
+    {
+      "type": "graph",
+      "name": "boxEGraphStatus",
+      "x": 382,
+      "y": 462,
+      "width": 278,
+      "height": 78,
+      "shape": "rect",
+      "fillColor": "#0b1329",
+      "lineSize": 1,
+      "lineColor": "#1e293b",
+      "cornerRadius": 8
+    },
+    {
+      "type": "text",
+      "name": "txtEGraphStatus",
+      "x": 390,
+      "y": 466,
+      "width": 262,
+      "height": 70,
+      "text": "ShaderGraph 图层管线就绪...",
+      "fontSize": 11,
+      "color": "#38bdf8",
+      "leading": 4
+    },
+    {
+      "type": "text",
+      "name": "lblEGraphTheory",
+      "x": 382,
+      "y": 546,
+      "width": 278,
+      "height": 72,
+      "text": "架构突破：单节点 ShaderSprite2D 统一承载独立分层矢量(bg/reticle/title)与多 Pass 着色器，实现真正无缝的多层光栅化自由编排。",
+      "fontSize": 11,
+      "leading": 4,
+      "color": "#64748b"
+    },
+    {
+      "type": "graph",
+      "name": "cardShaderBg",
+      "x": 692,
+      "y": 80,
+      "width": 340,
+      "height": 544,
+      "shape": "rect",
+      "fillColor": "#0f172a",
+      "lineSize": 1,
+      "lineColor": "#334155",
+      "cornerRadius": 12
+    },
+    {
+      "type": "text",
+      "name": "cardShaderHeader",
+      "x": 708,
+      "y": 96,
+      "width": 308,
+      "height": 24,
+      "text": "2.3 ShaderGraph 2D 渐变展厅 (零纹理着色器)",
+      "fontSize": 13,
+      "bold": true,
+      "color": "#38bdf8"
+    },
+    {
+      "type": "shadergraph",
+      "name": "gradSunset",
+      "x": 708,
+      "y": 128,
+      "width": 146,
+      "height": 80,
+      "shape": "none",
+      "shaders": [
+        {
+          "name": "gradient",
+          "vs": "res/shaders/flow_light.vs",
+          "fs": "res/shaders/gradient.fs",
+          "uniforms": {
+            "u_gradType": 0,
+            "u_angle": 0.7854,
+            "u_time": 0,
+            "u_rectSize": [146, 80],
+            "u_cornerRadius": 10,
+            "u_color0": [1.0, 0.3176, 0.1843, 1.0],
+            "u_color1": [0.8667, 0.1412, 0.4627, 1.0],
+            "u_color2": [1.0, 0.702, 0.2784, 1.0],
+            "u_alpha": 1.0
+          }
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "name": "lblGradSunset",
+      "x": 708,
+      "y": 212,
+      "width": 146,
+      "height": 18,
+      "text": "日落线性 (Sunset 45°)",
+      "fontSize": 11,
+      "align": "center",
+      "color": "#cbd5e1"
+    },
+    {
+      "type": "shadergraph",
+      "name": "gradCyber",
+      "x": 870,
+      "y": 128,
+      "width": 146,
+      "height": 80,
+      "shape": "none",
+      "shaders": [
+        {
+          "name": "gradient",
+          "vs": "res/shaders/flow_light.vs",
+          "fs": "res/shaders/gradient.fs",
+          "uniforms": {
+            "u_gradType": 0,
+            "u_angle": 2.3562,
+            "u_time": 0,
+            "u_rectSize": [146, 80],
+            "u_cornerRadius": 10,
+            "u_color0": [0.0, 0.9608, 0.8314, 1.0],
+            "u_color1": [0.4824, 0.1725, 0.749, 1.0],
+            "u_color2": [0.9686, 0.1451, 0.5216, 1.0],
+            "u_alpha": 1.0
+          }
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "name": "lblGradCyber",
+      "x": 870,
+      "y": 212,
+      "width": 146,
+      "height": 18,
+      "text": "赛博霓虹 (Cyber 135°)",
+      "fontSize": 11,
+      "align": "center",
+      "color": "#cbd5e1"
+    },
+    {
+      "type": "shadergraph",
+      "name": "gradAurora",
+      "x": 708,
+      "y": 236,
+      "width": 146,
+      "height": 80,
+      "shape": "none",
+      "shaders": [
+        {
+          "name": "gradient",
+          "vs": "res/shaders/flow_light.vs",
+          "fs": "res/shaders/gradient.fs",
+          "uniforms": {
+            "u_gradType": 1,
+            "u_angle": 0,
+            "u_time": 0,
+            "u_rectSize": [146, 80],
+            "u_cornerRadius": 10,
+            "u_color0": [0.6588, 1.0, 0.4706, 1.0],
+            "u_color1": [0.2196, 0.7412, 0.9725, 1.0],
+            "u_color2": [0.0588, 0.0902, 0.1647, 1.0],
+            "u_alpha": 1.0
+          }
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "name": "lblGradAurora",
+      "x": 708,
+      "y": 320,
+      "width": 146,
+      "height": 18,
+      "text": "极光径向 (Radial Glow)",
+      "fontSize": 11,
+      "align": "center",
+      "color": "#cbd5e1"
+    },
+    {
+      "type": "shadergraph",
+      "name": "gradConic",
+      "x": 870,
+      "y": 236,
+      "width": 146,
+      "height": 80,
+      "shape": "none",
+      "shaders": [
+        {
+          "name": "gradient",
+          "vs": "res/shaders/flow_light.vs",
+          "fs": "res/shaders/gradient.fs",
+          "uniforms": {
+            "u_gradType": 2,
+            "u_angle": 0,
+            "u_time": 0,
+            "u_rectSize": [146, 80],
+            "u_cornerRadius": 40,
+            "u_color0": [1.0, 0.0, 0.502, 1.0],
+            "u_color1": [0.4745, 0.1569, 0.7922, 1.0],
+            "u_color2": [0.0, 0.8745, 0.8471, 1.0],
+            "u_alpha": 1.0
+          }
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "name": "lblGradConic",
+      "x": 870,
+      "y": 320,
+      "width": 146,
+      "height": 18,
+      "text": "全息圆锥 (Conic 360°)",
+      "fontSize": 11,
+      "align": "center",
+      "color": "#cbd5e1"
+    },
+    {
+      "type": "shadergraph",
+      "name": "gradShimmer",
+      "x": 708,
+      "y": 344,
+      "width": 146,
+      "height": 80,
+      "shape": "none",
+      "shaders": [
+        {
+          "name": "gradient",
+          "vs": "res/shaders/flow_light.vs",
+          "fs": "res/shaders/gradient.fs",
+          "uniforms": {
+            "u_gradType": 3,
+            "u_angle": 0.6109,
+            "u_time": 0,
+            "u_rectSize": [146, 80],
+            "u_cornerRadius": 10,
+            "u_color0": [0.1176, 0.2275, 0.5412, 1.0],
+            "u_color1": [0.2314, 0.5098, 0.9647, 1.0],
+            "u_color2": [0.5765, 0.7725, 0.9922, 1.0],
+            "u_alpha": 1.0
+          }
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "name": "lblGradShimmer",
+      "x": 708,
+      "y": 428,
+      "width": 146,
+      "height": 18,
+      "text": "流光扫射 (Sweep 动态)",
+      "fontSize": 11,
+      "align": "center",
+      "color": "#cbd5e1"
+    },
+    {
+      "type": "shadergraph",
+      "name": "gradSphere",
+      "x": 870,
+      "y": 344,
+      "width": 146,
+      "height": 80,
+      "shape": "none",
+      "shaders": [
+        {
+          "name": "gradient",
+          "vs": "res/shaders/flow_light.vs",
+          "fs": "res/shaders/gradient.fs",
+          "uniforms": {
+            "u_gradType": 4,
+            "u_angle": 0,
+            "u_time": 0,
+            "u_rectSize": [146, 80],
+            "u_cornerRadius": 40,
+            "u_color0": [1.0, 1.0, 1.0, 1.0],
+            "u_color1": [0.2196, 0.7412, 0.9725, 1.0],
+            "u_color2": [0.1176, 0.1608, 0.2314, 1.0],
+            "u_alpha": 1.0
+          }
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "name": "lblGradSphere",
+      "x": 870,
+      "y": 428,
+      "width": 146,
+      "height": 18,
+      "text": "3D拟真金属球 (Sphere)",
+      "fontSize": 11,
+      "align": "center",
+      "color": "#cbd5e1"
+    },
+    {
+      "type": "graph",
+      "name": "dividerShader",
+      "x": 708,
+      "y": 454,
+      "width": 308,
+      "height": 1,
+      "shape": "rect",
+      "fillColor": "#1e293b"
+    },
+    {
+      "type": "text",
+      "name": "lblShaderCtrlHeader",
+      "x": 708,
+      "y": 464,
+      "width": 308,
+      "height": 20,
+      "text": "Shader Uniform 动态帧同步控制",
+      "fontSize": 11,
+      "bold": true,
+      "color": "#64748b"
+    },
+    {
+      "type": "button",
+      "name": "btnToggleAnim",
+      "x": 708,
+      "y": 490,
+      "width": 146,
+      "height": 38,
+      "opaque": true,
+      "elements": [
+        {
+          "type": "graph",
+          "name": "bg",
+          "width": 146,
+          "height": 38,
+          "shape": "rect",
+          "fillColor": "#1e293b",
+          "lineSize": 1,
+          "lineColor": "#334155",
+          "cornerRadius": 6
+        },
+        {
+          "type": "text",
+          "name": "title",
+          "x": 0,
+          "y": 0,
+          "width": 146,
+          "height": 38,
+          "text": "⏸ 暂停/播放流光",
+          "fontSize": 12,
+          "align": "center",
+          "valign": "middle",
+          "color": "#38bdf8",
+          "relations": [
+            {
+              "target": "bg",
+              "type": "Size"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "button",
+      "name": "btnChangeAngle",
+      "x": 870,
+      "y": 490,
+      "width": 146,
+      "height": 38,
+      "opaque": true,
+      "elements": [
+        {
+          "type": "graph",
+          "name": "bg",
+          "width": 146,
+          "height": 38,
+          "shape": "rect",
+          "fillColor": "#1e293b",
+          "lineSize": 1,
+          "lineColor": "#334155",
+          "cornerRadius": 6
+        },
+        {
+          "type": "text",
+          "name": "title",
+          "x": 0,
+          "y": 0,
+          "width": 146,
+          "height": 38,
+          "text": "🔄 旋转渐变角度",
+          "fontSize": 12,
+          "align": "center",
+          "valign": "middle",
+          "color": "#fbbf24",
+          "relations": [
+            {
+              "target": "bg",
+              "type": "Size"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "name": "txtShaderStatus",
+      "x": 708,
+      "y": 540,
+      "width": 308,
+      "height": 68,
+      "text": "零纹理显存：基于 WebGL 片元着色器实时计算渐变与 SDF 圆角抗锯齿，全平台（H5/WebGL + LayaNative2.0）绝对兼容与极致流畅。",
+      "fontSize": 11,
+      "leading": 5,
+      "color": "#64748b"
+    }
+  ]
+}

@@ -49,6 +49,12 @@
    （标准容器单遍定位；flexbox 自动执行两遍流式排版）              （保持在 FGUI 命名空间，与工厂产物无缝混排）
 ```
 
+### 1.4 渲染载体封闭性与外部 DOM 授权准入契约 (Rendering Boundary & External DOM Gate)
+
+1. **框架 API 与依赖库封闭边界**：所有界面结构、图形绘制、渐变与视觉特效，统一依托框架提供的声明式与运行期 API（`UIFactory`、`fgui`、`Laya`、自定义 2D Shader）及项目既定依赖库完成，确保渲染对象全部纳入引擎显示树、视口缩放体系与跨端管线（同步兼容 H5/WebGL 与 LayaNative2.0）。
+2. **标准内置替代路径**：常规图形与动态绘制优先采用 `GGraph` 或 `ShaderGraph`（`addShader` / `setShader` 原生混合着色器方案）实现，不依赖浏览器原生 DOM 节点或自建 `<canvas>`（`document.createElement("canvas")`、`Laya.HTMLCanvas` 等会脱离引擎树与视口缩放并在原生端受限）。
+3. **外部原生 DOM 显式授权门禁**：若遇到框架 API 与既定依赖库无法覆盖、确需借助原生 DOM 或自建 `<canvas>` 实现的功能，**实施前须先向用户发出明确提示（说明框架能力边界、跨端兼容影响与改动范围），待获得显式授权后再进行原生 DOM 实现**；未经授权不擅自引入原生 DOM 或自建 Canvas 方案。
+
 ---
 
 ## 二、 响应式与人机工程学排版契约 (Responsive & Ergonomic Spec)
@@ -76,9 +82,16 @@
 4. **60-30-10 空间调色与视觉对比度**：
    - **60% 基础主基调色**（大面积背景，如 `#0B0F19` / `#0F172A`）、**30% 结构层级色**（卡片底板与分割线，如 `#1E293B` / `#334155`）、**10% 焦点强调色**（CTA 按钮与选中态，如 `#16A34A` / `#38BDF8`）；常规文本与背景对比度推荐符合 WCAG 2.2（$\ge 4.5:1$）。
 
-### 2.3 组件角色正交划分：Graph 背景、Group 分区与 Panel 边界
+### 2.3 组件角色正交划分与 GGraph / ShaderGraph 选型编码规范
 
-1. **背景底板 / 装饰线框 ➔ `type: "graph"` (`GGraph`)**：卡片底板、面板背景框、高亮边框统一由轻量原生 `graph` 承载（`shape: "rect"`、`fillColor`、`lineColor`、`cornerRadius`），减少空容器节点开销。
+1. **GGraph 与 ShaderGraph 的职责边界与选型法则（强制规范）**：
+   - **传统绘制与基础几何 ➔ 依旧使用 `GGraph` (`fgui.GGraph`)**：
+     - 适用场景：常规线框、卡片底板、面板背景框、纯色多边形、分割线、普通几何图元及原生 Sprite 占位（`setNativeObject`）；
+     - 优势：保持 FGUI 原生轻量开销与纯净渲染流，无额外着色器编译损耗。
+   - **多 Pass 着色器与自定义渲染顺序 ➔ 选型使用 `ShaderGraph` (`type: "shadergraph"`)**：
+     - 适用场景：需要调用 GPU 2D 着色器（如 `addShader` / `setShader` 渲染渐变、流动光效、全息光斑、赛博网格等），或**涉及动态调整 Draw 绘制顺序、将原生矢量与多个着色器层叠穿插编排或需要精细控制单个渲染图层显隐**的场景；
+     - 底层机理：由 `ShaderSprite2D` 彻底接管全部光栅化管线，外部引擎不插手默认绘制，渲染队列由 `renderQueue` 全权自主驱动；
+     - 容错机制：UIFactory 管线统一执行 `toLowerCase()`，无论配置 `shadergraph`、`shaderGraph` 还是 `ShaderGraph` 均无缝兼容解析。
 2. **同页面功能区域划分 ➔ `type: "group"` (`GGroup`)**：同一界面内划分卡片区、检视器区、按钮组时，所有子元件平铺挂载在 Root 根节点下并声明 `"group": "groupName"`，保持单页面层级深度为 `1`。
 3. **独立容器与组件解耦边界**：需要视口裁剪（`ScrollPane`）或独立显示矩阵变换（旋转、缩放）时，使用子 `panel` 承载；若子模块需要独立控制器或动效，将其抽离为独立 JSON 文件并通过 `"src": "res/layout/xxx.json"` 外部引用（遵守第五章 5.1 节 Root-Only 作用域契约）。
 
@@ -118,7 +131,7 @@
 
 ## 三、 声明式组件模型与运行时契约 (Declarative Component Model)
 
-### 3.1 元素多态路由表 (18 大原生组件 + Flexbox)
+### 3.1 元素多态路由表 (19 大原生组件 + Flexbox)
 
 | `type` 配置值 | 产出 FGUI 对象 | 创建函数 | 典型适用场景 |
 |---|---|---|---|
@@ -126,7 +139,8 @@
 | `"text"` + `isUbb: true` | `fgui.GRichTextField` | `createRichTextField` | 带颜色/加粗/超链接标签的 UBB 富文本 |
 | `"text"` + `isInput: true` | `fgui.GTextInput` | `createTextInput` | 交互式单行/多行文本输入框 |
 | `"icon"` | `fgui.GLoader` | `createIcon` | 远程/本地图片与图标装载 |
-| `"graph"` | `fgui.GGraph` | `createGraph` | 矩形/圆角底板、装饰线条与几何图形 |
+| `"graph"` | `fgui.GGraph` | `createGraph` | 传统线框/纯色底板/几何图形（保持原生轻量渲染） |
+| `"shadergraph"` | `ShaderGraph` (`fgui.GGraph`) | `createShaderGraph` | 多 Pass 着色器复合渲染与自定义 Draw 顺序/显隐编排（支持大小写容错） |
 | `"panel"` | `EPanel` (`GComponent`) | `createPanel` | 标准 FGUI 容器面板（单遍绝对定位与 Relations 关联） |
 | `"flexbox"` | `EFlexBox` (`GComponent`) | `createFlexBox` | 独立弹性流式布局容器（支持 `layoutType` / `flexWrap` / `alignItems` / `justifyContent` / `gap`） |
 | `"list"` | `PureList` (`GList`) | `createList` | 虚拟化无限循环滚动列表/网格（支持 `selectionController`） |
@@ -178,14 +192,14 @@
    |---|---|---|---|
    | `"text"`（`GBasicTextField`） / `"image"`（`GImage`） / `"movieclip"`（`GMovieClip`） | `true`（仅字段值） | **`mouseEnabled = false`**（`set touchable` 对其跳过，不响应指针事件） | **严禁声明 `"touchable": true`**；需整块可点时使用 `"button"` 或外层容器 `"opaque": true` |
    | `"text"` + `isUbb` / `isInput`、`icon`（`GLoader`） | `true` | `mouseEnabled = true`（原生可点） | **严禁冗余声明 `"touchable": true`**；仅在需禁用点击时声明 `"touchable": false` |
-   | `"graph"`（`GGraph`） | `true` | 非 `"none"` 形状绘制后 `mouseEnabled = true`；`"none"` 为 `false` | 不得将透明 `"#00000001"` `GGraph` 当作容器点击垫片 |
+   | `"graph"` / `"shadergraph"` | `true` | 非 `"none"` 形状绘制后 `mouseEnabled = true`；`"none"` 为 `false` | 不得将透明 `"#00000001"` 图元当作容器点击垫片 |
    | `"button"`（`GButton`） | `true` | 引擎对无 `skin` 纯代码按钮默认 `opaque = true`（`mouseThrough = false`） | **强制在 JSON/配置中显式设置 `"opaque": true`**；禁止冗余写 `"touchable": true` |
    | `"list"`（`GList`） / `"tree"`（`GTree`） | `true` | 默认 `opaque = true`（`mouseThrough = false`） | 仅按需通过 `"opaque": false` 或 `"touchable": false` 关闭 |
    | `"panel"` / `"flexbox"`（`GComponent`） | `true` | 默认 **`opaque = false`**（`mouseThrough = true`，空白处点击穿透） | **仅布局容器保持默认不写 `opaque`；整卡/整行可点击容器须显式设 `"opaque": true`** |
 
 2. **`touchable` 与 `opaque` 职责边界**：
    - `touchable` 控制节点及其底层是否允许接收事件（默认即为 `true`，仅拦截屏蔽点击或 3.2.5 节局部 `maskInverted: true` 容器时才写 `"touchable": false`）；
-   - `opaque` 控制 `GComponent` 容器自身是否在 `(0, 0, width, height)` 建立矩形命中区并关闭 `mouseThrough`（阻止空白穿透）。当容器（如整行可点击 `panel` 或由 `image`+`text` 组成的 `button`）内部没有 `GGraph`/`GLoader` 等可命中子图元时，**必须依赖 `"opaque": true` 承接点击，严禁使用 `#00000001` 半透明 `GGraph` 充当热区垫片**。
+   - `opaque` 控制 `GComponent` 容器自身是否在 `(0, 0, width, height)` 建立矩形命中区并关闭 `mouseThrough`（阻止空白穿透）。当容器（如整行可点击 `panel` 或由 `image`+`text` 组成的 `button`）内部没有可命中子图元时，**必须依赖 `"opaque": true` 承接点击，严禁使用 `#00000001` 半透明图元充当热区垫片**。
 3. **复合按钮内聚铁律（严禁拆壳）**：
    - 按钮背景（`graph` / `image` / `icon`）与标题（`text`）必须内聚于 `type: "button"` 的 `elements` 内部，严禁将按钮拆分为“外部底图/文本 + 透明空按钮壳”；
    - 禁用、置灰或不可点击状态统一通过按钮自身的 `btn.enabled = false` / `btn.grayed = true` 或内部 `gearLook` / `gearColor` / `gearDisplay` 驱动，禁止在外部同步多个散落节点状态。
@@ -429,14 +443,19 @@ spineAnim.x = holder.width / 2;
 spineAnim.y = holder.height;
 ```
 
-#### 渐变色绘制规范（直接使用自定义 Shader）
+#### 图元选型与渐变色/Shader 绘制规范
 
+- **传统图形与多 Pass 着色器严格分流**：
+  - 传统绘制（线框、纯色底板、圆角矩形、基础几何图元）**依旧优先使用原生 `GGraph` (`type: "graph"`)**；
+  - 涉及 2D GPU 着色器、渐变色渲染、或**需要自由调配 Draw 绘制顺序/显隐**时，**选型使用 `ShaderGraph` (`type: "shadergraph"`)**。
 - **禁止使用 Canvas2D 渐变纹理**：框架不提供基于 Canvas2D 生成渐变纹理的 API（Canvas2D 的 `createLinearGradient` / `createRadialGradient` / `createConicGradient` 在 LayaNative2.0 原生环境中不被支持，且会产生易泄漏的动态纹理显存）。
-- **统一使用自定义 2D Shader 挂载**：如需绘制线性、径向、圆锥或动态流光等渐变色，**直接使用自定义 2D Shader（`Laya.Shader.preCompile2D` + `Laya.Value2D` + `Laya.Sprite.customRender`）绘制，并通过 `GGraph.setNativeObject(sprite)` 挂载至 UI 布局树中**，兼顾零纹理显存开销、SDF 平滑圆角抗锯齿与全端（H5/WebGL + LayaNative2.0）一致性。
+- **统一使用 ShaderGraph 原生着色器管线与纯 JSON 声明式配置**：
+  - 如需绘制线性、径向、圆锥、动态流光等渐变或自定义 2D GPU 着色器，优先在布局 JSON 的 `shadergraph` 节点中直接声明 `vectors`（独立命名矢量分层，按 `shape` 正交配置私有字段）、`shaders`（通过 `ShaderCompiler.registerSource(key, src)` 在代码中显式 `import` 并注册 `.vs`/`.fs` 源码后在 JSON 中引用 `key`）及 `renderOrder`（自由编排各矢量层与 ShaderPass 的光栅化顺序）；
+  - 代码运行期亦可使用 `drawRect` / `drawRoundRect` / `drawEllipse` / `drawLine` / `drawText` 等原有 API 末尾传入 `layerName` 自动分层，配合 `setLayerEnabled(name, enabled)`、`setShaderEnabled(name, enabled)` 与双模式清理 `clearGraphics(layerName?)` / `clearShaders()` / `clear()`，实现零纹理显存开销、SDF 平滑圆角抗锯齿与全端（H5/WebGL + LayaNative2.0）一致性。
 
 #### 线条与描边绘制规范（禁止使用 `1`）
 
-- **禁止使用 `1` 作为线宽或线条厚度**：在任何绘制线条、分割线或为 `GGraph` 添加描边（`lineSize`）的场景下，**严禁将线宽或线条几何厚度设为 `1`**（包括 `lineSize: 1` 及矩形分割线的 `width: 1` / `height: 1`）。在默认非 Retina（`Config.useRetinalCanvas = false`）或舞台等比缩小（如 `SHOW_ALL`）时，`1px` 线条会退化为 `< 1px` 亚像素，导致 WebGL 光栅化出现断线、闪烁、斜边严重锯齿甚至消失。
+- **禁止使用 `1` 作为线宽或线条厚度**：在任何绘制线条、分割线或为图元添加描边（`lineSize`）的场景下，**严禁将线宽或线条几何厚度设为 `1`**（包括 `lineSize: 1` 及矩形分割线的 `width: 1` / `height: 1`）。在默认非 Retina（`Config.useRetinalCanvas = false`）或舞台等比缩小（如 `SHOW_ALL`）时，`1px` 线条会退化为 `< 1px` 亚像素，导致 WebGL 光栅化出现断线、闪烁、斜边严重锯齿甚至消失。
 - **合法取值契约**：不需要描边时显式设为 `0`（或省略）；需要绘制线条、分割线或描边时，**`lineSize` 及线条厚度统一 `>= 2`**（推荐 `2` 起步）。
 - **极细线视觉替代方案**：若视觉上需要纤细分割线或微弱边框，统一采用 **`2px` 线宽/厚度 + 低透明度颜色**（如 `#FFFFFF26` / `alpha 0.15~0.3`）模拟细线质感，确保在各种缩放比例下稳定覆盖物理像素。
 

@@ -638,6 +638,10 @@
           "type": "boolean",
           "description": "是否可交互"
         },
+        "draggable": {
+          "type": "boolean",
+          "description": "是否支持原生拖拽 (FGUI draggable)"
+        },
         "grayed": {
           "type": "boolean",
           "description": "是否置灰"
@@ -787,7 +791,7 @@
                 "polygon",
                 "regularPolygon"
               ],
-              "description": "图形类型：none(0-无), rect(1-矩形/圆角矩形), ellipse/circle(2-圆/椭圆), polygon(3-多边形), regularPolygon(4-正多边形) (对应 FGUI 原生 GGraph)"
+              "description": "图形类型：none(0-无), rect(1-矩形/圆角矩形), ellipse/circle(2-圆/椭圆), polygon(3-多边形), regularPolygon(4-正多边形) (对应原生组件 fgui.GGraph)"
             },
             "lineSize": {
               "type": "number",
@@ -1019,14 +1023,6 @@
               "type": "number",
               "description": "列间距"
             },
-            "itemWidth": {
-              "type": "number",
-              "description": "强制规定子项渲染所占的格子物理宽度"
-            },
-            "itemHeight": {
-              "type": "number",
-              "description": "强制规定子项渲染所占的格子物理高度"
-            },
             "align": {
               "type": "string",
               "enum": [
@@ -1062,7 +1058,7 @@
             },
             "autoResizeItem": {
               "type": "boolean",
-              "description": "是否自动调整子项尺寸以匹配 itemWidth/itemHeight"
+              "description": "是否随列表视口尺寸变化自动调整子项大小（对应 fgui.GList.autoResizeItem）"
             }
           },
           "required": [
@@ -1161,7 +1157,28 @@
             },
             "promptText": {
               "type": "string",
-              "description": "输入框提示文案 (promptText)"
+              "description": "输入框提示文案 (对应官方二进制 GTextInput.setup_beforeAdd: promptText)"
+            },
+            "password": {
+              "type": "boolean",
+              "description": "是否为密码掩码输入 (对应官方二进制 GTextInput.setup_beforeAdd: password)"
+            },
+            "maxLength": {
+              "type": "number",
+              "description": "最大允许输入字符数 (对应官方二进制 GTextInput.setup_beforeAdd: maxChars)"
+            },
+            "restrict": {
+              "type": "string",
+              "description": "输入字符正则约束规则 (对应官方二进制 GTextInput.setup_beforeAdd: restrict)"
+            },
+            "keyboardType": {
+              "type": "string",
+              "enum": [
+                "text",
+                "number",
+                "url"
+              ],
+              "description": "软键盘类型 (对应官方二进制 GTextInput.setup_beforeAdd: keyboardType)"
             }
           },
           "required": [
@@ -1234,6 +1251,32 @@
       ],
       "description": "独立弹性流式布局容器配置协议 (`type: \"flexbox\"`)"
     },
+    "IShaderGraphVectorItem": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/IShaderGraphRectItem"
+        },
+        {
+          "$ref": "#/$defs/IShaderGraphRoundRectItem"
+        },
+        {
+          "$ref": "#/$defs/IShaderGraphEllipseItem"
+        },
+        {
+          "$ref": "#/$defs/IShaderGraphRegularPolygonItem"
+        },
+        {
+          "$ref": "#/$defs/IShaderGraphPolygonItem"
+        },
+        {
+          "$ref": "#/$defs/IShaderGraphLineItem"
+        },
+        {
+          "$ref": "#/$defs/IShaderGraphTextItem"
+        }
+      ],
+      "description": "矢量图元绘制指令联合类型（按 shape 正交区分，各类型仅暴露合法私有字段）"
+    },
     "IElementConfig": {
       "anyOf": [
         {
@@ -1244,6 +1287,9 @@
         },
         {
           "$ref": "#/$defs/IGraphConfig"
+        },
+        {
+          "$ref": "#/$defs/IShaderGraphConfig"
         },
         {
           "$ref": "#/$defs/IPanelConfig"
@@ -1288,7 +1334,7 @@
           "$ref": "#/$defs/IImageConfig"
         }
       ],
-      "description": "页面所有组件配置的多态联合类型 (对齐官方原生组件体系 + 独立 Flexbox/Spine 扩展组件)"
+      "description": "页面所有组件配置的多态联合类型 (对齐官方原生组件体系 + 独立 Flexbox/Spine/ShaderGraph 扩展组件)"
     },
     "IPaddingConfig": {
       "type": "object",
@@ -2790,6 +2836,559 @@
         "type"
       ],
       "description": "原生轻量图片配置 (fgui.GImage)"
+    },
+    "IShaderGraphVectorFillStyle": {
+      "type": "object",
+      "properties": {
+        "fillColor": {
+          "type": "string",
+          "description": "填充颜色（十六进制，如 \"#1e293b\"）"
+        },
+        "lineColor": {
+          "type": "string",
+          "description": "边框线条颜色"
+        },
+        "lineSize": {
+          "type": "number",
+          "description": "边框线宽（像素）"
+        }
+      },
+      "description": "矢量图元公共填充与描边样式基接口"
+    },
+    "IShaderGraphVectorBounds": {
+      "type": "object",
+      "properties": {
+        "x": {
+          "type": "number",
+          "description": "局部 X 坐标（默认 0）"
+        },
+        "y": {
+          "type": "number",
+          "description": "局部 Y 坐标（默认 0）"
+        },
+        "width": {
+          "type": "number",
+          "description": "局部宽度（默认取节点自身 width）"
+        },
+        "height": {
+          "type": "number",
+          "description": "局部高度（默认取节点自身 height）"
+        }
+      },
+      "description": "矢量图元公共矩形包围盒位置尺寸基接口（默认铺满 ShaderGraph 节点自身宽高）"
+    },
+    "IShaderGraphRectItem": {
+      "type": "object",
+      "properties": {
+        "fillColor": {
+          "type": "string",
+          "description": "填充颜色（十六进制，如 \"#1e293b\"）"
+        },
+        "lineColor": {
+          "type": "string",
+          "description": "边框线条颜色"
+        },
+        "lineSize": {
+          "type": "number",
+          "description": "边框线宽（像素）"
+        },
+        "x": {
+          "type": "number",
+          "description": "局部 X 坐标（默认 0）"
+        },
+        "y": {
+          "type": "number",
+          "description": "局部 Y 坐标（默认 0）"
+        },
+        "width": {
+          "type": "number",
+          "description": "局部宽度（默认取节点自身 width）"
+        },
+        "height": {
+          "type": "number",
+          "description": "局部高度（默认取节点自身 height）"
+        },
+        "shape": {
+          "type": "string",
+          "const": "rect",
+          "description": "形状类型：直角矩形"
+        }
+      },
+      "required": [
+        "shape"
+      ],
+      "description": "1. 直角矩形矢量图元配置"
+    },
+    "IShaderGraphRoundRectItem": {
+      "type": "object",
+      "properties": {
+        "fillColor": {
+          "type": "string",
+          "description": "填充颜色（十六进制，如 \"#1e293b\"）"
+        },
+        "lineColor": {
+          "type": "string",
+          "description": "边框线条颜色"
+        },
+        "lineSize": {
+          "type": "number",
+          "description": "边框线宽（像素）"
+        },
+        "x": {
+          "type": "number",
+          "description": "局部 X 坐标（默认 0）"
+        },
+        "y": {
+          "type": "number",
+          "description": "局部 Y 坐标（默认 0）"
+        },
+        "width": {
+          "type": "number",
+          "description": "局部宽度（默认取节点自身 width）"
+        },
+        "height": {
+          "type": "number",
+          "description": "局部高度（默认取节点自身 height）"
+        },
+        "shape": {
+          "type": "string",
+          "const": "roundRect",
+          "description": "形状类型：圆角矩形"
+        },
+        "cornerRadius": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "array",
+              "items": {
+                "type": "number"
+              }
+            }
+          ],
+          "description": "圆角半径（支持单数字或四角独立数组 [lt, rt, rb, lb]）"
+        }
+      },
+      "required": [
+        "shape",
+        "cornerRadius"
+      ],
+      "description": "2. 圆角矩形矢量图元配置"
+    },
+    "IShaderGraphEllipseItem": {
+      "type": "object",
+      "properties": {
+        "fillColor": {
+          "type": "string",
+          "description": "填充颜色（十六进制，如 \"#1e293b\"）"
+        },
+        "lineColor": {
+          "type": "string",
+          "description": "边框线条颜色"
+        },
+        "lineSize": {
+          "type": "number",
+          "description": "边框线宽（像素）"
+        },
+        "x": {
+          "type": "number",
+          "description": "局部 X 坐标（默认 0）"
+        },
+        "y": {
+          "type": "number",
+          "description": "局部 Y 坐标（默认 0）"
+        },
+        "width": {
+          "type": "number",
+          "description": "局部宽度（默认取节点自身 width）"
+        },
+        "height": {
+          "type": "number",
+          "description": "局部高度（默认取节点自身 height）"
+        },
+        "shape": {
+          "type": "string",
+          "const": "ellipse",
+          "description": "形状类型：椭圆"
+        }
+      },
+      "required": [
+        "shape"
+      ],
+      "description": "3. 椭圆/正圆矢量图元配置"
+    },
+    "IShaderGraphRegularPolygonItem": {
+      "type": "object",
+      "properties": {
+        "fillColor": {
+          "type": "string",
+          "description": "填充颜色（十六进制，如 \"#1e293b\"）"
+        },
+        "lineColor": {
+          "type": "string",
+          "description": "边框线条颜色"
+        },
+        "lineSize": {
+          "type": "number",
+          "description": "边框线宽（像素）"
+        },
+        "x": {
+          "type": "number",
+          "description": "局部 X 坐标（默认 0）"
+        },
+        "y": {
+          "type": "number",
+          "description": "局部 Y 坐标（默认 0）"
+        },
+        "width": {
+          "type": "number",
+          "description": "局部宽度（默认取节点自身 width）"
+        },
+        "height": {
+          "type": "number",
+          "description": "局部高度（默认取节点自身 height）"
+        },
+        "shape": {
+          "type": "string",
+          "const": "regularPolygon",
+          "description": "形状类型：正多边形/星形"
+        },
+        "sides": {
+          "type": "number",
+          "description": "正多边形边数（默认 3）"
+        },
+        "startAngle": {
+          "type": "number",
+          "description": "初始旋转角度（默认 0）"
+        },
+        "distances": {
+          "type": "array",
+          "items": {
+            "type": "number"
+          },
+          "description": "各顶点向径比例数组（用于调制五角星、八角星等）"
+        }
+      },
+      "required": [
+        "shape"
+      ],
+      "description": "4. 正多边形/星形矢量图元配置"
+    },
+    "IShaderGraphPolygonItem": {
+      "type": "object",
+      "properties": {
+        "fillColor": {
+          "type": "string",
+          "description": "填充颜色（十六进制，如 \"#1e293b\"）"
+        },
+        "lineColor": {
+          "type": "string",
+          "description": "边框线条颜色"
+        },
+        "lineSize": {
+          "type": "number",
+          "description": "边框线宽（像素）"
+        },
+        "shape": {
+          "type": "string",
+          "const": "polygon",
+          "description": "形状类型：自由多边形"
+        },
+        "points": {
+          "type": "array",
+          "items": {
+            "type": "number"
+          },
+          "description": "多边形顶点坐标数组 [x1, y1, x2, y2, ...]"
+        },
+        "x": {
+          "type": "number",
+          "description": "局部 X 偏移（默认 0）"
+        },
+        "y": {
+          "type": "number",
+          "description": "局部 Y 偏移（默认 0）"
+        }
+      },
+      "required": [
+        "shape",
+        "points"
+      ],
+      "description": "5. 自由多边形矢量图元配置"
+    },
+    "IShaderGraphLineItem": {
+      "type": "object",
+      "properties": {
+        "shape": {
+          "type": "string",
+          "const": "line",
+          "description": "形状类型：线段"
+        },
+        "fromX": {
+          "type": "number",
+          "description": "起点 X"
+        },
+        "fromY": {
+          "type": "number",
+          "description": "起点 Y"
+        },
+        "toX": {
+          "type": "number",
+          "description": "终点 X"
+        },
+        "toY": {
+          "type": "number",
+          "description": "终点 Y"
+        },
+        "lineColor": {
+          "type": "string",
+          "description": "线段颜色"
+        },
+        "lineWidth": {
+          "type": "number",
+          "description": "线宽（像素，默认 2）"
+        }
+      },
+      "required": [
+        "shape",
+        "fromX",
+        "fromY",
+        "toX",
+        "toY",
+        "lineColor"
+      ],
+      "description": "6. 线段矢量图元配置"
+    },
+    "IShaderGraphTextItem": {
+      "type": "object",
+      "properties": {
+        "shape": {
+          "type": "string",
+          "const": "text",
+          "description": "形状类型：矢量文本"
+        },
+        "text": {
+          "type": "string",
+          "description": "文本内容（支持 \\n 换行）"
+        },
+        "x": {
+          "type": "number",
+          "description": "局部 X 坐标（默认 0）"
+        },
+        "y": {
+          "type": "number",
+          "description": "局部 Y 坐标（默认 0）"
+        },
+        "width": {
+          "type": "number",
+          "description": "文本框宽度（默认取节点自身 width）"
+        },
+        "fontSize": {
+          "type": "number",
+          "description": "字体大小（默认 14）"
+        },
+        "color": {
+          "type": "string",
+          "description": "文字颜色（默认 \"#ffffff\"）"
+        },
+        "align": {
+          "type": "string",
+          "enum": [
+            "left",
+            "center",
+            "right"
+          ],
+          "description": "水平对齐方式"
+        },
+        "borderColor": {
+          "type": "string",
+          "description": "描边颜色（留空则无描边）"
+        },
+        "lineWidth": {
+          "type": "number",
+          "description": "描边线宽（默认 2）"
+        },
+        "bold": {
+          "type": "boolean",
+          "description": "是否加粗"
+        }
+      },
+      "required": [
+        "shape",
+        "text"
+      ],
+      "description": "7. 矢量文本图元配置"
+    },
+    "IShaderGraphVectorLayerConfig": {
+      "type": "object",
+      "properties": {
+        "name": {
+          "type": "string",
+          "description": "图层名称（如 \"bg\", \"reticle\", \"title\" 或默认 \"graphics\"）"
+        },
+        "enabled": {
+          "type": "boolean",
+          "description": "初始是否启用显示（默认 true）"
+        },
+        "items": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/IShaderGraphVectorItem"
+          },
+          "description": "该图层内的矢量图元绘制指令列表"
+        }
+      },
+      "required": [
+        "name",
+        "items"
+      ],
+      "description": "独立命名矢量图层配置"
+    },
+    "IShaderGraphPassConfig": {
+      "type": "object",
+      "properties": {
+        "name": {
+          "type": "string",
+          "description": "Pass 唯一名称（用于运行时 setUniform / setShaderEnabled / setRenderOrder）"
+        },
+        "vs": {
+          "type": "string",
+          "description": "顶点着色器源码或已通过 ShaderCompiler.registerSource 注册的 key（必填）"
+        },
+        "fs": {
+          "type": "string",
+          "description": "片段着色器源码或已通过 ShaderCompiler.registerSource 注册的 key（必填）"
+        },
+        "uniforms": {
+          "type": "object",
+          "additionalProperties": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "array",
+                "items": {
+                  "type": "number"
+                }
+              },
+              {
+                "type": "boolean"
+              }
+            ]
+          },
+          "description": "初始 Uniform 参数键值对"
+        },
+        "enabled": {
+          "type": "boolean",
+          "description": "初始是否启用（默认 true）"
+        },
+        "blendMode": {
+          "type": "string",
+          "description": "混合模式（如 \"lighter\"）"
+        }
+      },
+      "required": [
+        "name",
+        "vs",
+        "fs"
+      ],
+      "description": "GPU 2D 着色器 Pass 配置"
+    },
+    "IShaderGraphConfig": {
+      "type": "object",
+      "properties": {
+        "type": {
+          "type": "string",
+          "const": "shadergraph",
+          "description": "组件类型标识符"
+        },
+        "shape": {
+          "type": "string",
+          "enum": [
+            "none",
+            "rect",
+            "ellipse",
+            "polygon",
+            "regularPolygon"
+          ],
+          "description": "单图元快捷几何形状类型，默认为 \"none\"（纯着色器或使用 vectors 分层时推荐）"
+        },
+        "fillColor": {
+          "type": "string",
+          "description": "单图元快捷填充颜色（十六进制，如 \"#1e293b\"）"
+        },
+        "lineColor": {
+          "type": "string",
+          "description": "单图元快捷边框线条颜色"
+        },
+        "lineSize": {
+          "type": "number",
+          "description": "单图元快捷边框线宽（像素）"
+        },
+        "cornerRadius": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "array",
+              "items": {
+                "type": "number"
+              }
+            }
+          ],
+          "description": "单图元快捷圆角半径（支持单数字或四角独立数组 [lt, rt, rb, lb]）"
+        },
+        "points": {
+          "type": "array",
+          "items": {
+            "type": "number"
+          },
+          "description": "单图元快捷多边形顶点坐标（shape === \"polygon\"）"
+        },
+        "sides": {
+          "type": "number",
+          "description": "单图元快捷正多边形边数（shape === \"regularPolygon\"）"
+        },
+        "startAngle": {
+          "type": "number",
+          "description": "单图元快捷正多边形初始旋转角度"
+        },
+        "distances": {
+          "type": "array",
+          "items": {
+            "type": "number"
+          },
+          "description": "单图元快捷正多边形各顶点向径比例数组"
+        },
+        "vectors": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/IShaderGraphVectorLayerConfig"
+          },
+          "description": "多矢量独立分层声明列表（支持将底板、准星、文字等绘制到不同命名图层，各自独立显隐与调序）"
+        },
+        "shaders": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/IShaderGraphPassConfig"
+          },
+          "description": "多 Pass 着色器声明列表（vs/fs 需通过 ShaderCompiler.registerSource 注册 key 后引用）"
+        },
+        "renderOrder": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "自定义矢量图层与 ShaderPass 的光栅化渲染顺序（自底向上，如 [\"bg\", \"flow\", \"reticle\", \"title\"]）"
+        }
+      },
+      "required": [
+        "type"
+      ],
+      "description": "GPU 2D 着色器复合图元配置协议 (IShaderGraphConfig) 架构定位：专用于 GPU 2D Shader 渲染、多 Pass 通道叠加与自由编排独立命名矢量图层与着色器的光栅化层级。 JSON 配置标识符推荐使用全小写 \"shadergraph\"，底层自动支持任意大小写（如 \"shaderGraph\"、\"ShaderGraph\"）的容错解析。"
     },
     "ITransitionItemConfig": {
       "type": "object",

@@ -1,0 +1,142 @@
+{
+  "type": "panel",
+  "name": "layerRow",
+  "width": 278,
+  "height": 25,
+  "opaque": true,
+  "draggable": true,
+  "elements": [
+    {
+      "type": "graph",
+      "name": "bg",
+      "x": 0,
+      "y": 0,
+      "width": 278,
+      "height": 25,
+      "shape": "rect",
+      "fillColor": "#1e293b",
+      "lineSize": 1,
+      "lineColor": "#334155",
+      "cornerRadius": 4
+    },
+    {
+      "type": "text",
+      "name": "dragHandle",
+      "x": 2,
+      "y": 0,
+      "width": 22,
+      "height": 25,
+      "text": "⠿",
+      "fontSize": 14,
+      "color": "#94a3b8",
+      "align": "center",
+      "valign": "middle"
+    },
+    {
+      "type": "text",
+      "name": "title",
+      "x": 26,
+      "y": 0,
+      "width": 136,
+      "height": 25,
+      "text": "图层项",
+      "fontSize": 11,
+      "bold": true,
+      "color": "#38bdf8",
+      "valign": "middle"
+    },
+    {
+      "type": "button",
+      "name": "btnUp",
+      "x": 168,
+      "y": 2,
+      "width": 22,
+      "height": 21,
+      "opaque": true,
+      "elements": [
+        {
+          "type": "graph",
+          "name": "bg",
+          "width": 22,
+          "height": 21,
+          "shape": "rect",
+          "fillColor": "#334155",
+          "cornerRadius": 3
+        },
+        {
+          "type": "text",
+          "name": "title",
+          "width": 22,
+          "height": 21,
+          "text": "▲",
+          "fontSize": 10,
+          "align": "center",
+          "valign": "middle",
+          "color": "#94a3b8"
+        }
+      ]
+    },
+    {
+      "type": "button",
+      "name": "btnDown",
+      "x": 192,
+      "y": 2,
+      "width": 22,
+      "height": 21,
+          "opaque": true,
+      "elements": [
+        {
+          "type": "graph",
+          "name": "bg",
+          "width": 22,
+          "height": 21,
+          "shape": "rect",
+          "fillColor": "#334155",
+          "cornerRadius": 3
+        },
+        {
+          "type": "text",
+          "name": "title",
+          "width": 22,
+          "height": 21,
+          "text": "▼",
+          "fontSize": 10,
+          "align": "center",
+          "valign": "middle",
+          "color": "#94a3b8"
+        }
+      ]
+    },
+    {
+      "type": "button",
+      "name": "btnVis",
+      "x": 218,
+      "y": 2,
+      "width": 54,
+      "height": 21,
+      "opaque": true,
+      "elements": [
+        {
+          "type": "graph",
+          "name": "bg",
+          "width": 54,
+          "height": 21,
+          "shape": "rect",
+          "fillColor": "#334155",
+          "cornerRadius": 3
+        },
+        {
+          "type": "text",
+          "name": "title",
+          "width": 54,
+          "height": 21,
+          "text": "👁 显示",
+          "fontSize": 10,
+          "align": "center",
+          "valign": "middle",
+          "color": "#e2e8f0"
+        }
+      ]
+    }
+  ]
+}

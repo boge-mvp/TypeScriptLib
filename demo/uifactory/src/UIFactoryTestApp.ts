@@ -1,7 +1,13 @@
 import GRoot = fgui.GRoot;
 import UIFactory = tsCore.UIFactory;
+import ShaderCompiler = tsCore.ShaderCompiler;
 
 import { MainView } from "./MainView";
+import flowVs from "../res/shaders/flow_light.vs";
+import flowFs from "../res/shaders/flow_light.fs";
+import gridFs from "../res/shaders/cyber_grid.fs";
+import haloFs from "../res/shaders/halo.fs";
+import gradientFs from "../res/shaders/gradient.fs";
 
 /**
  * UIFactory 纯代码引擎 — 官方全特性交互验证工作台 (主启动入口)
@@ -41,6 +47,13 @@ export class UIFactoryTestApp implements IRunApplication {
 tsCore.App.run({
     onEngine: async () => {
         console.log("[UIFactoryTestApp] 初始化 LayaAir 2.x 画布与 FGUI 底座...");
+        ShaderCompiler.registerSources({
+            "res/shaders/flow_light.vs": flowVs,
+            "res/shaders/flow_light.fs": flowFs,
+            "res/shaders/cyber_grid.fs": gridFs,
+            "res/shaders/halo.fs": haloFs,
+            "res/shaders/gradient.fs": gradientFs
+        });
         Laya.stage.scaleMode = Laya.Stage.SCALE_SHOWALL;
         Laya.stage.alignH = Laya.Stage.ALIGN_CENTER;
         Laya.stage.alignV = Laya.Stage.ALIGN_MIDDLE;
