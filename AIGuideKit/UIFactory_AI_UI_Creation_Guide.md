@@ -450,8 +450,52 @@ spineAnim.y = holder.height;
   - 涉及 2D GPU 着色器、渐变色渲染、或**需要自由调配 Draw 绘制顺序/显隐**时，**选型使用 `ShaderGraph` (`type: "shadergraph"`)**。
 - **禁止使用 Canvas2D 渐变纹理**：框架不提供基于 Canvas2D 生成渐变纹理的 API（Canvas2D 的 `createLinearGradient` / `createRadialGradient` / `createConicGradient` 在 LayaNative2.0 原生环境中不被支持，且会产生易泄漏的动态纹理显存）。
 - **统一使用 ShaderGraph 原生着色器管线与纯 JSON 声明式配置**：
-  - 如需绘制线性、径向、圆锥、动态流光等渐变或自定义 2D GPU 着色器，优先在布局 JSON 的 `shadergraph` 节点中直接声明 `vectors`（独立命名矢量分层，按 `shape` 正交配置私有字段）、`shaders`（通过 `ShaderCompiler.registerSource(key, src)` 在代码中显式 `import` 并注册 `.vs`/`.fs` 源码后在 JSON 中引用 `key`）及 `renderOrder`（自由编排各矢量层与 ShaderPass 的光栅化顺序）；
+  - 如需绘制线性、径向、圆锥、动态流光等渐变或自定义 2D GPU 着色器，优先在布局 JSON 的 `shadergraph` 节点中直接声明 `vectors`（独立命名矢量分层，按 `shape` 正交配置私有字段：`rect` / `roundRect` / `ellipse` / `regularPolygon` / `polygon` / `line` / `text`）、`shaders`（通过 `ShaderCompiler.registerSources(...)` 在代码中显式 `import` `.vs`/`.fs` 并注册后在 JSON 中引用键名，打包期由 Rollup 自动内联进 JS，零运行时网络请求）及 `renderOrder`（自由编排各矢量层与 ShaderPass 的光栅化顺序）；
   - 代码运行期亦可使用 `drawRect` / `drawRoundRect` / `drawEllipse` / `drawLine` / `drawText` 等原有 API 末尾传入 `layerName` 自动分层，配合 `setLayerEnabled(name, enabled)`、`setShaderEnabled(name, enabled)` 与双模式清理 `clearGraphics(layerName?)` / `clearShaders()` / `clear()`，实现零纹理显存开销、SDF 平滑圆角抗锯齿与全端（H5/WebGL + LayaNative2.0）一致性。
+
+  ```typescript
+  // 1. 入口或视图初始化前显式 import 着色器源码并注册（Tree-Shaking 友好，打包期内联进 JS）
+  import base2dVs from "../res/shaders/base2d.vs";
+  import flowFs from "../res/shaders/flow_light.fs";
+
+  tsCore.ShaderCompiler.registerSources({
+      "base2d.vs": base2dVs,
+      "flow_light.fs": flowFs
+  });
+  ```
+
+  ```json
+  // 2. 布局 JSON 中纯声明式配置多矢量分层 + 多 Pass 着色器 + 自定义光栅化顺序
+  {
+    "type": "shadergraph",
+    "name": "heroShaderCard",
+    "width": 280,
+    "height": 110,
+    "vectors": [
+      {
+        "name": "bg",
+        "items": [
+          { "shape": "roundRect", "lineSize": 2, "lineColor": "#38bdf8", "fillColor": "#0f172a", "cornerRadius": 8 }
+        ]
+      },
+      {
+        "name": "title",
+        "items": [
+          { "shape": "text", "text": "ShaderGraph 纯 JSON 驱动", "x": 140, "y": 46, "fontSize": 13, "bold": true, "color": "#f8fafc", "align": "center", "borderColor": "#020617", "lineWidth": 3 }
+        ]
+      }
+    ],
+    "shaders": [
+      {
+        "name": "flow",
+        "vs": "base2d.vs",
+        "fs": "flow_light.fs",
+        "uniforms": { "u_angle": 0.785, "u_lightColor": [0.22, 0.74, 0.97, 1.0], "u_bandWidth": 0.25 }
+      }
+    ],
+    "renderOrder": ["bg", "flow", "title"]
+  }
+  ```
 
 #### 线条与描边绘制规范（禁止使用 `1`）
 

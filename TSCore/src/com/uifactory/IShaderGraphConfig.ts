@@ -13,31 +13,17 @@ export interface IShaderGraphVectorFillStyle {
 }
 
 /**
- * 矢量图元公共矩形包围盒位置尺寸基接口（默认铺满 ShaderGraph 节点自身宽高）
+ * 1. 直角矩形矢量图元配置（铺满节点自身宽高）
  */
-export interface IShaderGraphVectorBounds {
-    /** 局部 X 坐标（默认 0） */
-    x?: number;
-    /** 局部 Y 坐标（默认 0） */
-    y?: number;
-    /** 局部宽度（默认取节点自身 width） */
-    width?: number;
-    /** 局部高度（默认取节点自身 height） */
-    height?: number;
-}
-
-/**
- * 1. 直角矩形矢量图元配置
- */
-export interface IShaderGraphRectItem extends IShaderGraphVectorFillStyle, IShaderGraphVectorBounds {
+export interface IShaderGraphRectItem extends IShaderGraphVectorFillStyle {
     /** 形状类型：直角矩形 */
     shape: "rect";
 }
 
 /**
- * 2. 圆角矩形矢量图元配置
+ * 2. 圆角矩形矢量图元配置（铺满节点自身宽高）
  */
-export interface IShaderGraphRoundRectItem extends IShaderGraphVectorFillStyle, IShaderGraphVectorBounds {
+export interface IShaderGraphRoundRectItem extends IShaderGraphVectorFillStyle {
     /** 形状类型：圆角矩形 */
     shape: "roundRect";
     /** 圆角半径（支持单数字或四角独立数组 [lt, rt, rb, lb]） */
@@ -45,17 +31,17 @@ export interface IShaderGraphRoundRectItem extends IShaderGraphVectorFillStyle, 
 }
 
 /**
- * 3. 椭圆/正圆矢量图元配置
+ * 3. 椭圆/正圆矢量图元配置（铺满节点自身宽高）
  */
-export interface IShaderGraphEllipseItem extends IShaderGraphVectorFillStyle, IShaderGraphVectorBounds {
+export interface IShaderGraphEllipseItem extends IShaderGraphVectorFillStyle {
     /** 形状类型：椭圆 */
     shape: "ellipse";
 }
 
 /**
- * 4. 正多边形/星形矢量图元配置
+ * 4. 正多边形/星形矢量图元配置（铺满节点自身宽高）
  */
-export interface IShaderGraphRegularPolygonItem extends IShaderGraphVectorFillStyle, IShaderGraphVectorBounds {
+export interface IShaderGraphRegularPolygonItem extends IShaderGraphVectorFillStyle {
     /** 形状类型：正多边形/星形 */
     shape: "regularPolygon";
     /** 正多边形边数（默认 3） */
@@ -74,10 +60,6 @@ export interface IShaderGraphPolygonItem extends IShaderGraphVectorFillStyle {
     shape: "polygon";
     /** 多边形顶点坐标数组 [x1, y1, x2, y2, ...] */
     points: number[];
-    /** 局部 X 偏移（默认 0） */
-    x?: number;
-    /** 局部 Y 偏移（默认 0） */
-    y?: number;
 }
 
 /**
@@ -112,10 +94,12 @@ export interface IShaderGraphTextItem {
     x?: number;
     /** 局部 Y 坐标（默认 0） */
     y?: number;
-    /** 文本框宽度（默认取节点自身 width） */
-    width?: number;
+    /** 字体族名称（默认 "Microsoft YaHei"） */
+    font?: string;
     /** 字体大小（默认 14） */
     fontSize?: number;
+    /** 行高（像素，默认 Math.round(fontSize * 1.4)） */
+    lineHeight?: number;
     /** 文字颜色（默认 "#ffffff"） */
     color?: string;
     /** 水平对齐方式 */
@@ -179,33 +163,6 @@ export interface IShaderGraphPassConfig {
 export interface IShaderGraphConfig extends IBaseElementConfig {
     /** 组件类型标识符 */
     type: "shadergraph";
-
-    /** 单图元快捷几何形状类型，默认为 "none"（纯着色器或使用 vectors 分层时推荐） */
-    shape?: "none" | "rect" | "ellipse" | "polygon" | "regularPolygon";
-
-    /** 单图元快捷填充颜色（十六进制，如 "#1e293b"） */
-    fillColor?: string;
-
-    /** 单图元快捷边框线条颜色 */
-    lineColor?: string;
-
-    /** 单图元快捷边框线宽（像素） */
-    lineSize?: number;
-
-    /** 单图元快捷圆角半径（支持单数字或四角独立数组 [lt, rt, rb, lb]） */
-    cornerRadius?: number | number[];
-
-    /** 单图元快捷多边形顶点坐标（shape === "polygon"） */
-    points?: number[];
-
-    /** 单图元快捷正多边形边数（shape === "regularPolygon"） */
-    sides?: number;
-
-    /** 单图元快捷正多边形初始旋转角度 */
-    startAngle?: number;
-
-    /** 单图元快捷正多边形各顶点向径比例数组 */
-    distances?: number[];
 
     /** 多矢量独立分层声明列表（支持将底板、准星、文字等绘制到不同命名图层，各自独立显隐与调序） */
     vectors?: IShaderGraphVectorLayerConfig[];

@@ -176,24 +176,6 @@ export class UIFactoryPipeline {
             if (tConf.strokeColor) node.strokeColor = tConf.strokeColor;
         } else if (node instanceof ShaderGraph) {
             const sConf = elData as IShaderGraphConfig;
-            if (sConf.shape && sConf.shape !== "none") {
-                const lineSize = sConf.lineSize || 0;
-                const lineColor = sConf.lineColor || "#000000";
-                const fillColor = (sConf.fillColor ?? null) as unknown as string;
-                const cornerRadius = sConf.cornerRadius;
-                if (sConf.shape === "ellipse") {
-                    node.drawEllipse(lineSize, lineColor, fillColor);
-                } else if (sConf.shape === "polygon") {
-                    node.drawPolygon(lineSize, lineColor, fillColor, sConf.points || []);
-                } else if (sConf.shape === "regularPolygon") {
-                    node.drawRegularPolygon(lineSize, lineColor, fillColor, sConf.sides ?? 3, sConf.startAngle ?? 0, sConf.distances);
-                } else if (cornerRadius !== undefined) {
-                    const arr = Array.isArray(cornerRadius) ? cornerRadius : [cornerRadius, cornerRadius, cornerRadius, cornerRadius];
-                    node.drawRect(lineSize, lineColor, fillColor, arr);
-                } else {
-                    node.drawRect(lineSize, lineColor, fillColor);
-                }
-            }
             if (sConf.vectors && sConf.vectors.length > 0) {
                 for (const layerConf of sConf.vectors) {
                     const layerName = layerConf.name || "graphics";

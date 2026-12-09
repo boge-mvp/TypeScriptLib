@@ -2855,28 +2855,6 @@
       },
       "description": "矢量图元公共填充与描边样式基接口"
     },
-    "IShaderGraphVectorBounds": {
-      "type": "object",
-      "properties": {
-        "x": {
-          "type": "number",
-          "description": "局部 X 坐标（默认 0）"
-        },
-        "y": {
-          "type": "number",
-          "description": "局部 Y 坐标（默认 0）"
-        },
-        "width": {
-          "type": "number",
-          "description": "局部宽度（默认取节点自身 width）"
-        },
-        "height": {
-          "type": "number",
-          "description": "局部高度（默认取节点自身 height）"
-        }
-      },
-      "description": "矢量图元公共矩形包围盒位置尺寸基接口（默认铺满 ShaderGraph 节点自身宽高）"
-    },
     "IShaderGraphRectItem": {
       "type": "object",
       "properties": {
@@ -2892,22 +2870,6 @@
           "type": "number",
           "description": "边框线宽（像素）"
         },
-        "x": {
-          "type": "number",
-          "description": "局部 X 坐标（默认 0）"
-        },
-        "y": {
-          "type": "number",
-          "description": "局部 Y 坐标（默认 0）"
-        },
-        "width": {
-          "type": "number",
-          "description": "局部宽度（默认取节点自身 width）"
-        },
-        "height": {
-          "type": "number",
-          "description": "局部高度（默认取节点自身 height）"
-        },
         "shape": {
           "type": "string",
           "const": "rect",
@@ -2917,7 +2879,7 @@
       "required": [
         "shape"
       ],
-      "description": "1. 直角矩形矢量图元配置"
+      "description": "1. 直角矩形矢量图元配置（铺满节点自身宽高）"
     },
     "IShaderGraphRoundRectItem": {
       "type": "object",
@@ -2933,22 +2895,6 @@
         "lineSize": {
           "type": "number",
           "description": "边框线宽（像素）"
-        },
-        "x": {
-          "type": "number",
-          "description": "局部 X 坐标（默认 0）"
-        },
-        "y": {
-          "type": "number",
-          "description": "局部 Y 坐标（默认 0）"
-        },
-        "width": {
-          "type": "number",
-          "description": "局部宽度（默认取节点自身 width）"
-        },
-        "height": {
-          "type": "number",
-          "description": "局部高度（默认取节点自身 height）"
         },
         "shape": {
           "type": "string",
@@ -2974,7 +2920,7 @@
         "shape",
         "cornerRadius"
       ],
-      "description": "2. 圆角矩形矢量图元配置"
+      "description": "2. 圆角矩形矢量图元配置（铺满节点自身宽高）"
     },
     "IShaderGraphEllipseItem": {
       "type": "object",
@@ -2991,22 +2937,6 @@
           "type": "number",
           "description": "边框线宽（像素）"
         },
-        "x": {
-          "type": "number",
-          "description": "局部 X 坐标（默认 0）"
-        },
-        "y": {
-          "type": "number",
-          "description": "局部 Y 坐标（默认 0）"
-        },
-        "width": {
-          "type": "number",
-          "description": "局部宽度（默认取节点自身 width）"
-        },
-        "height": {
-          "type": "number",
-          "description": "局部高度（默认取节点自身 height）"
-        },
         "shape": {
           "type": "string",
           "const": "ellipse",
@@ -3016,7 +2946,7 @@
       "required": [
         "shape"
       ],
-      "description": "3. 椭圆/正圆矢量图元配置"
+      "description": "3. 椭圆/正圆矢量图元配置（铺满节点自身宽高）"
     },
     "IShaderGraphRegularPolygonItem": {
       "type": "object",
@@ -3032,22 +2962,6 @@
         "lineSize": {
           "type": "number",
           "description": "边框线宽（像素）"
-        },
-        "x": {
-          "type": "number",
-          "description": "局部 X 坐标（默认 0）"
-        },
-        "y": {
-          "type": "number",
-          "description": "局部 Y 坐标（默认 0）"
-        },
-        "width": {
-          "type": "number",
-          "description": "局部宽度（默认取节点自身 width）"
-        },
-        "height": {
-          "type": "number",
-          "description": "局部高度（默认取节点自身 height）"
         },
         "shape": {
           "type": "string",
@@ -3073,7 +2987,7 @@
       "required": [
         "shape"
       ],
-      "description": "4. 正多边形/星形矢量图元配置"
+      "description": "4. 正多边形/星形矢量图元配置（铺满节点自身宽高）"
     },
     "IShaderGraphPolygonItem": {
       "type": "object",
@@ -3101,14 +3015,6 @@
             "type": "number"
           },
           "description": "多边形顶点坐标数组 [x1, y1, x2, y2, ...]"
-        },
-        "x": {
-          "type": "number",
-          "description": "局部 X 偏移（默认 0）"
-        },
-        "y": {
-          "type": "number",
-          "description": "局部 Y 偏移（默认 0）"
         }
       },
       "required": [
@@ -3180,13 +3086,17 @@
           "type": "number",
           "description": "局部 Y 坐标（默认 0）"
         },
-        "width": {
-          "type": "number",
-          "description": "文本框宽度（默认取节点自身 width）"
+        "font": {
+          "type": "string",
+          "description": "字体族名称（默认 \"Microsoft YaHei\"）"
         },
         "fontSize": {
           "type": "number",
           "description": "字体大小（默认 14）"
+        },
+        "lineHeight": {
+          "type": "number",
+          "description": "行高（像素，默认 Math.round(fontSize * 1.4)）"
         },
         "color": {
           "type": "string",
@@ -3303,65 +3213,6 @@
           "type": "string",
           "const": "shadergraph",
           "description": "组件类型标识符"
-        },
-        "shape": {
-          "type": "string",
-          "enum": [
-            "none",
-            "rect",
-            "ellipse",
-            "polygon",
-            "regularPolygon"
-          ],
-          "description": "单图元快捷几何形状类型，默认为 \"none\"（纯着色器或使用 vectors 分层时推荐）"
-        },
-        "fillColor": {
-          "type": "string",
-          "description": "单图元快捷填充颜色（十六进制，如 \"#1e293b\"）"
-        },
-        "lineColor": {
-          "type": "string",
-          "description": "单图元快捷边框线条颜色"
-        },
-        "lineSize": {
-          "type": "number",
-          "description": "单图元快捷边框线宽（像素）"
-        },
-        "cornerRadius": {
-          "anyOf": [
-            {
-              "type": "number"
-            },
-            {
-              "type": "array",
-              "items": {
-                "type": "number"
-              }
-            }
-          ],
-          "description": "单图元快捷圆角半径（支持单数字或四角独立数组 [lt, rt, rb, lb]）"
-        },
-        "points": {
-          "type": "array",
-          "items": {
-            "type": "number"
-          },
-          "description": "单图元快捷多边形顶点坐标（shape === \"polygon\"）"
-        },
-        "sides": {
-          "type": "number",
-          "description": "单图元快捷正多边形边数（shape === \"regularPolygon\"）"
-        },
-        "startAngle": {
-          "type": "number",
-          "description": "单图元快捷正多边形初始旋转角度"
-        },
-        "distances": {
-          "type": "array",
-          "items": {
-            "type": "number"
-          },
-          "description": "单图元快捷正多边形各顶点向径比例数组"
         },
         "vectors": {
           "type": "array",
