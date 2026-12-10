@@ -141,8 +141,8 @@
 | `"icon"` | `fgui.GLoader` | `createIcon` | 远程/本地图片与图标装载 |
 | `"graph"` | `fgui.GGraph` | `createGraph` | 传统线框/纯色底板/几何图形（保持原生轻量渲染） |
 | `"shadergraph"` | `ShaderGraph` (`fgui.GGraph`) | `createShaderGraph` | 多 Pass 着色器复合渲染与自定义 Draw 顺序/显隐编排（支持大小写容错） |
-| `"panel"` | `EPanel` (`GComponent`) | `createPanel` | 标准 FGUI 容器面板（单遍绝对定位与 Relations 关联） |
-| `"flexbox"` | `EFlexBox` (`GComponent`) | `createFlexBox` | 独立弹性流式布局容器（支持 `layoutType` / `flexWrap` / `alignItems` / `justifyContent` / `gap`） |
+| `"panel"` | `EPanel` (`EView` ➔ `GComponent`) | `createPanel` | 标准 FGUI 容器面板（单遍绝对定位与 Relations 关联） |
+| `"flexbox"` | `EFlexBox` (`EView` ➔ `GComponent`) | `createFlexBox` | 独立弹性流式布局容器（支持 `layoutType` / `flexWrap` / `alignItems` / `justifyContent` / `gap`） |
 | `"list"` | `PureList` (`GList`) | `createList` | 虚拟化无限循环滚动列表/网格（支持 `selectionController`） |
 | `"button"` | `fgui.GButton` | `createButton` | 具有按压反馈、`Check` 勾选或 `Radio` 单选能力的按钮 |
 | `"slider"` | `fgui.GSlider` | `createSlider` | 原生滑动条（`bar` + `grip` 拖拽手柄 + `title`） |
@@ -577,7 +577,7 @@ UIFactory 全系创建入口（`createFromConfig`、`createPanel`、`createFlexB
    const list = UIFactory.createList(listConfig, 0, 0, CustomList);
    ```
 2. **全局映射注册 `UIFactory.setExtension(pathKeyOrName, ExtensionClass)`**（或类装饰器 `@UIBindView(pathKeyOrName)`）：按 `src` 相对路径（如 `"res/layout/header.json"`）或元素 `name` 自动匹配；优先级为 `显式 userClass` > `UIFactory.setExtension` > `UIFactory.registerCreator` > `内置默认实例化`。
-3. **继承与生命周期约束**：自定义类须继承对应组件类型的 FGUI 基类（如 `EPanel`/`fgui.GComponent`、`fgui.GButton`、`PureList`/`fgui.GList`、`GSpineSkeleton`），容器与复合组件在子元件、控制器、关联与齿轮装配完成后触发 `onConstruct()` 并随后触发 `UIFactory.onNodeConstructed`（自动激活 `@ClickOn` / `@EventOn` 事件绑定，支持直接子节点名与 `"."` 分隔嵌套路径；非复合叶子节点在 `createElement` 收尾时触发）；继承 `GSpineSkeleton` 时配置中的 `ver` 会在 `setup_afterAdd` 调用 `node.load(..., ver)` 前自动生效。
+3. **继承与生命周期约束**：自定义类须继承对应组件类型的基类（如 `EPanel`/`EView`/`fgui.GComponent`、`fgui.GButton`、`PureList`/`fgui.GList`、`GSpineSkeleton`；其中 `EPanel` 与 `EFlexBox` 直接继承自 `EView`，底层混入 `fgui.GComponent`，因此除触发 `onConstruct()` 与 `UIFactory.onNodeConstructed` 外，还具备 `EView` 生命周期——`onConstruct()` 内自动触发 `onInit()`，`dispose()` 自动清理 `Laya.CallLater` 与 `HistoryManager`），容器与复合组件在子元件、控制器、关联与齿轮装配完成后触发 `onConstruct()` 并随后触发 `UIFactory.onNodeConstructed`（自动激活 `@ClickOn` / `@EventOn` 事件绑定，支持直接子节点名与 `"."` 分隔嵌套路径；非复合叶子节点在 `createElement` 收尾时触发）；继承 `GSpineSkeleton` 时配置中的 `ver` 会在 `setup_afterAdd` 调用 `node.load(..., ver)` 前自动生效。
 
 ### 7.3 TypeScript 运行期严格类型契约
 

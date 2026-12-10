@@ -34,12 +34,6 @@ export class EView extends View implements IRecord {
 
     }
 
-    /** 返回按钮处理事件 */
-    protected backHandler() {
-        if (this.parent)
-            HistoryManager.backHistory()
-    }
-
     hideRecord() {
         HistoryManager.invalidHistory(this)
     }

@@ -28,7 +28,7 @@ import {ITreeConfig} from "./ITreeConfig";
 import {IMovieClipConfig} from "./IMovieClipConfig";
 import {ISpineConfig} from "./ISpineConfig";
 import {GSpineSkeleton} from "../view/GSpineSkeleton";
-import {ShaderGraph, EGraph} from "./ShaderGraph";
+import {ShaderGraph} from "./ShaderGraph";
 import {IShaderGraphConfig} from "./IShaderGraphConfig";
 import {IImageConfig} from "./IImageConfig";
 import {IUILayoutBundle} from "./IUILayoutBundle";
