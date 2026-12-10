@@ -1,3 +1,9 @@
+---
+description: 面向 AI 智能体与开发者的 UIFactory 纯代码 UI 构建、声明式 JSON 布局与多端自适应实战指南
+keywords: [UIFactory, FGUI, JSON布局, 多端自适应, Gears, Transitions]
+status: active
+---
+
 # UIFactory 纯代码 UI 构建与多端自适应指南 (面向 AI 界面构建与代码生成)
 
 > **文档性质**：面向代码生成智能体（AI Agent）及开发者的 **UIFactory 架构与语义契约实战指南**。

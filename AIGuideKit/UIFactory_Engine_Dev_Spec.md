@@ -1,3 +1,9 @@
+---
+description: UIFactory 纯代码 UI 引擎内部架构、6阶段生命周期管线与 FGUI 二进制反序列化对齐开发规范
+keywords: [UIFactory, 引擎内核, ByteBuffer, 6阶段管线, FGUI]
+status: active
+---
+
 # UIFactory 纯代码 UI 引擎内部架构与开发维护规范 (开发库内核篇)
 
 > **适用对象**：专职维护、扩展与优化 `TSCore/src/com/uifactory/` 布局引擎与组件工厂的**框架内核架构师与智能体**。

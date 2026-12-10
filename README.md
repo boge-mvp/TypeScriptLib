@@ -1,8 +1,22 @@
+---
+description: TypeScriptLib (LayaBox 游戏开发框架) 项目概览、核心特性、GitHub Packages 安装与文档导航
+keywords: [TypeScriptLib, LayaAir, FairyGUI, TSCore, GameLib, UIFactory]
+status: active
+---
+
 # TypeScriptLib - LayaBox游戏开发框架
 
 ## 项目概述
 
 TypeScriptLib 是一个基于 LayaAir 引擎的专业游戏开发框架，包含两个核心子项目：TSCore（核心框架）和 GameLib（游戏业务库）。该框架提供了完整的游戏开发解决方案，涵盖从基础工具库到高级游戏业务逻辑的全方位支持。
+
+## 文档与仓库导航
+
+- **仓库全局地图**：[`REPO_MAP.md`](./REPO_MAP.md) — 三包结构、构建产物与模块索引
+- **AI 协作与构建约定**：[`AGENTS.md`](./AGENTS.md) — 构建命令、CI 发布规则与源码约定
+- **分治模块地图**：[`maps/`](./maps/) — 各子模块与工具链细粒度索引
+- **UIFactory 实战指南**：[`AIGuideKit/UIFactory_AI_UI_Creation_Guide.md`](./AIGuideKit/UIFactory_AI_UI_Creation_Guide.md) — 纯代码 UI 构建与 JSON 布局规范
+- **资源哈希配置规范**：[`资源哈希配置JSON规范.md`](./资源哈希配置JSON规范.md) — 资源版本控制 JSON 格式定义
 
 ## 核心特性
 

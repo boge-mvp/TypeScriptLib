@@ -1,3 +1,9 @@
+---
+description: UIFactory 纯代码与数据驱动引擎架构设计哲学、技术选型决策与核心优势白皮书
+keywords: [UIFactory, 架构白皮书, AI自动化, 数据驱动]
+status: active
+---
+
 # UIFactory 纯代码与数据驱动引擎 — 架构设计哲学与核心优势白皮书
 
 > **文档性质**：框架核心架构设计说明与技术选型决策白皮书。  

@@ -1,3 +1,9 @@
+---
+description: 资源版本控制紧凑型 JSON 配置文件的数据格式、字段属性与 AssetsLoader 加载规范
+keywords: [资源哈希, 版本控制, JSON, ICompactVersionConfig, AssetsLoader]
+status: active
+---
+
 # 资源哈希配置 JSON 规范
 
 本规范定义资源版本控制所采用的紧凑型 JSON 配置文件的数据格式与属性定义。

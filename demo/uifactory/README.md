@@ -1,3 +1,9 @@
+---
+description: UIFactory 全功能交互检视测试台 (demo/uifactory) 的 1280x720 基准测试与 FGUI 官方机制对齐规范
+keywords: [demo, uifactory, 测试台, 1280x720, FGUI对齐]
+status: active
+---
+
 # UIFactory 全功能交互检视测试台 (`demo/uifactory`) 开发与测试规范
 
 为确保 `UIFactory` 纯代码引擎与 Demo 测试台长期保持与 FairyGUI 官方机制 100% 对齐，所有在本目录及 `TSCore/src/com/uifactory/` 下进行的开发与测试必须严格遵守以下规范：
