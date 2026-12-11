@@ -619,6 +619,15 @@ UIFactory 全系创建入口（`createFromConfig`、`createPanel`、`createFlexB
    - `UIFactory.onNodeConstructed` 在组件构建收尾后自动触发原型链事件绑定，支持宿主自身（省略路径）、直属子节点/控制器及 `"."` 分隔嵌套子节点/控制器路径（如 `@EventOn(fgui.Events.STATE_CHANGED, "tabCtrl")`、`@ClickOn("controlToolbar.btnToggleWrap")`），允许多个事件装饰器叠加到同一处理方法。
 3. **`@TimerLoop` / `@TimerFrameLoop` 可见性自动门控**：
    - 调度器自动依据组件是否位于显示树且 `alpha > 0`、`internalVisible2 === true` 决定是否执行（`gearDisplay` 切页隐藏时自动休眠）；条件分支判断在方法体内通过 `this` 实例属性完成，不依赖装饰器参数闭包传递 `this`。
+4. **`@Actions` 广播事件与 UI 延迟注册边界**：
+   - 依赖所在类被 `@Component`（含 `@Component(false)`）或 `@AppMain` 管理；默认在 `initBean` 时（自动实例化后或代理类 `constructor` 内）立即注册到 `App.inst`。
+   - 对继承自 `fgui.GObject` 的 UI 组件，若回调内需访问子节点/控制器等 UI 数据，应显式传入 `{ defer: true }`（如 `@Actions("eventName", { defer: true })` 或第 4 参数 `true`），将注册延后至 UI 构建完成（`constructFromResource` / `Window.onInit` / `UIFactory.onNodeConstructed`）后幂等执行，并在 `destroy()` / `dispose()` 时自动注销。
+5. **`@OnResize` 屏幕自适应回调**：
+   - 依赖所在类被 `@Component`（含 `@Component(false)`）或 `@AppMain` 管理；在实例销毁（`destroy()` / `dispose()`）时由代理层自动从 `App.inst` 注销。
+6. **`@Ready`、`@Resource` 与 `@BindThis` 作用域边界**：
+   - **`@Ready`**：仅在框架自动实例化的 `@Component` 单例或 `@AppMain` 主类上生效，于 `runApplication()` 完成所有 Bean 装配后统一调用一次；`@Component(false)` 手动实例化组件不会触发 `@Ready`。
+   - **`@Resource`**：依赖编译期 `design:type` 元数据，首次访问属性时从全局 Bean 池惰性解析并固化到当前实例。
+   - **`@BindThis`**：首次访问方法时将 `this` 绑定到当前实例并固化，适合作为回调直接传递而不丢失上下文。
 
 ### 8.4 装饰器修饰方法可见性与物理红线 (Method Visibility Contract)
 

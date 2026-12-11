@@ -324,6 +324,16 @@ let beanClassFunction = new Map<string, Function>()
  */
 let beanActionsFunction: ActionsData[] = []
 /**
+ * 暂存延迟至 UI 构建完成后再注册的 @Actions 绑定数据（按实例索引）
+ * @internal
+ */
+const pendingUIActions = new WeakMap<object, ActionsData[]>()
+/**
+ * 已完成 UI 延迟 @Actions 绑定的实例集合，防止重复注册
+ * @internal
+ */
+const flushedUIActionInstances = new WeakSet<object>()
+/**
  * 绑定监听事件处理方法
  * @internal
  */
@@ -407,15 +417,19 @@ function Bean(target: any, propertyKey: string, descriptor: PropertyDescriptor) 
  * 事件处理方法会被添加到全局事件函数列表中，并根据配置的分组和优先级执行
  *
  * ### 支持以下写法：
- * - `@Actions("eventName")`                    // 使用事件名称注册监听器
- * - `@Actions("eventName", "groupName")`       // 指定事件名称和分组
- * - `@Actions("eventName", "groupName", 200)`  // 指定事件名称、分组和执行优先级
+ * - `@Actions("eventName")`                            // 使用事件名称注册监听器
+ * - `@Actions("eventName", "groupName")`               // 指定事件名称和分组
+ * - `@Actions("eventName", "groupName", 200)`          // 指定事件名称、分组和执行优先级
+ * - `@Actions("eventName", { defer: true })`           // UI 组件延后至构建完成后再注册
+ * - `@Actions("eventName", { group: "g", order: 200, defer: true })`
+ * - `@Actions("eventName", "groupName", 200, true)`    // 第 4 参数指定是否延后至 UI 构建完成
  *
  * ### 使用说明：
  * - 该装饰器只能用在被 `@Component` 注解管理的类中。
  * - 该装饰器只能用在方法上，被装饰的方法会作为事件处理函数
- * - [order](file://D:\WorkSpace\LayaBox\TypeScriptLib\bin\tsCore.d.ts#L2267-L2267) 参数控制执行顺序，值越大越后执行，默认值为 100
- * - 事件监听器会在组件初始化时自动注册到应用事件系统中
+ * - `order` 参数控制执行顺序，值越大越后执行，默认值为 100
+ * - 默认与既有行为一致：在组件 `initBean` 时（自动实例化后或代理类 `constructor` 内）立即注册；
+ * - 对继承自 `fgui.GObject` 的 UI 组件，传入 `defer: true` 可延后至 UI 构建完成（`constructFromResource` / `Window.onInit` / `UIFactory.onNodeConstructed`）后再注册，避免 UI 节点未就绪时提前触发回调
  *
  * ### 注意事项：
  * - 被装饰的必须是方法，不能是属性或其他类型
@@ -439,10 +453,23 @@ function Bean(target: any, propertyKey: string, descriptor: PropertyDescriptor) 
  * }
  * ```
  * @param {number | string} action 事件名称或标识符，用于指定监听的事件类型
- * @param {string} group 可选参数，事件分组名称，用于对事件处理进行分组管理
+ * @param {string | ActionsOptions} groupOrOptions 可选参数，事件分组名称或配置对象（包含 group/order/defer）
  * @param {number} order 可选参数，执行优先级，数值越大越晚执行，默认为 100
+ * @param {boolean} defer 可选参数，是否延后至 UI 构建完成后再注册（仅对 fgui.GObject 子类生效，默认 false）
  */
-function Actions(action: number | string, group?: string, order?: number) {
+function Actions(action: number | string, group?: string, order?: number, defer?: boolean): (targetPrototype: any, propertyKey: string, descriptor: PropertyDescriptor) => void;
+function Actions(action: number | string, options?: ActionsOptions): (targetPrototype: any, propertyKey: string, descriptor: PropertyDescriptor) => void;
+function Actions(action: number | string, groupOrOptions?: string | ActionsOptions, order?: number, defer?: boolean) {
+    let group: Nullable<string>
+    let finalOrder = order
+    let finalDefer = defer
+    if (groupOrOptions && typeof groupOrOptions === "object") {
+        group = groupOrOptions.group
+        finalOrder = groupOrOptions.order
+        finalDefer = groupOrOptions.defer
+    } else {
+        group = groupOrOptions
+    }
     return function (targetPrototype: any, propertyKey: string, descriptor: PropertyDescriptor) {
         if (!descriptor || (typeof descriptor.value !== 'function')) {
             throw new TypeError(`Only methods can be decorated with @Actions. <${propertyKey}> is not a method!`);
@@ -450,7 +477,7 @@ function Actions(action: number | string, group?: string, order?: number) {
         const className = targetPrototype.constructor.name
         const paramtypes: any[] = Reflect.getMetadata("design:paramtypes", targetPrototype, propertyKey)
         const fun = descriptor.value
-        beanActionsFunction.push({className, fun, action, group, order})
+        beanActionsFunction.push({className, fun, action, group, order: finalOrder, defer: finalDefer})
     }
 }
 
@@ -546,14 +573,41 @@ function _eventOn(targetPrototype: any, propertyKey: string, descriptor: Propert
 
 
 /**
+ * 幂等刷新暂存的 UI 延迟 @Actions 监听
+ * @internal
+ */
+function flushDeferredUIActions(target: object): void {
+    if (flushedUIActionInstances.has(target)) return
+    flushedUIActionInstances.add(target)
+    const pending = pendingUIActions.get(target)
+    if (!pending || pending.length === 0) return
+    pendingUIActions.delete(target)
+    pending.forEach((actionData: ActionsData) => {
+        // @ts-ignore
+        tsCore.App.inst.regAction(actionData.action, target, actionData.fun, actionData.group || tsCore.App.GAME_GROUP, actionData.order)
+    })
+}
+
+/**
  * @internal
  */
 function initBean(target: any, name: string) {
+    const isGObject = typeof fgui !== "undefined" && target instanceof fgui.GObject
+    const alreadyFlushed = flushedUIActionInstances.has(target)
     beanActionsFunction
         .filter((actionData: ActionsData) => name == actionData.className)
         .forEach((actionData: ActionsData) => {
-            // @ts-ignore
-            tsCore.App.inst.regAction(actionData.action, target, actionData.fun, actionData.group || tsCore.App.GAME_GROUP, actionData.order)
+            if (actionData.defer === true && isGObject && !alreadyFlushed) {
+                let list = pendingUIActions.get(target)
+                if (!list) {
+                    list = []
+                    pendingUIActions.set(target, list)
+                }
+                list.push(actionData)
+            } else {
+                // @ts-ignore
+                tsCore.App.inst.regAction(actionData.action, target, actionData.fun, actionData.group || tsCore.App.GAME_GROUP, actionData.order)
+            }
         })
 
     beanResizeFunction
@@ -623,6 +677,7 @@ function bindPrototypeEvents(proto: object, target: fgui.GObject, events: EventD
  * @internal
  */
 function bindUIFactoryNodeEvents(node: fgui.GObject): void {
+    flushDeferredUIActions(node)
     const eventMap = getBeanEventMap()
     if (eventMap.size === 0) return
     let proto: Nullable<object> = Object.getPrototypeOf(node)
@@ -695,6 +750,14 @@ function proxyClass(classTarget: { new(...args: any[]): any }, beanName?: string
         constructor(...args: any[]) {
             super(...args)
             const name = classTarget.name
+            if (typeof fgui !== "undefined" && this instanceof fgui.GObject) {
+                // 兼容未显式调用 runApplication() 的 UIFactory 独立使用场景
+                // @ts-ignore
+                if (typeof tsCore !== "undefined" && tsCore.UIFactory && !tsCore.UIFactory.onNodeConstructed) {
+                    // @ts-ignore
+                    tsCore.UIFactory.onNodeConstructed = bindUIFactoryNodeEvents
+                }
+            }
             initBean(this, name)
             if (this.isBean) {
                 addBeanIgnoreCase(beanName || name, this)
@@ -712,9 +775,29 @@ function proxyClass(classTarget: { new(...args: any[]): any }, beanName?: string
         }
     })
 
+    // 对继承自 fgui.GObject 的 UI 代理类，在构造/初始化完成后触发显式配置了 defer: true 的 @Actions 绑定
+    if (typeof fgui !== "undefined" && classTarget.prototype instanceof fgui.GObject) {
+        if (fgui.Window.prototype.isPrototypeOf(classTemp.prototype)) {
+            const originalOnInit = classTemp.prototype.onInit
+            classTemp.prototype.onInit = function (...args: any[]) {
+                const res = originalOnInit?.apply(this, args)
+                flushDeferredUIActions(this)
+                return res
+            }
+        } else {
+            const originalConstructFromResource = classTemp.prototype.constructFromResource
+            classTemp.prototype.constructFromResource = function (...args: any[]) {
+                const res = originalConstructFromResource?.apply(this, args)
+                flushDeferredUIActions(this)
+                return res
+            }
+        }
+    }
+
     // 对类的 destroy 和 dispose 方法进行 AOP 劫持，在组件销毁时自动注销在框架中绑定的事件和 Resize 回调
     const originalDestroy = classTemp.prototype.destroy;
     classTemp.prototype.destroy = function (...args: any[]) {
+        pendingUIActions.delete(this)
         // @ts-ignore
         if (typeof tsCore !== "undefined" && tsCore.App && tsCore.App.inst) {
             // @ts-ignore
@@ -729,6 +812,7 @@ function proxyClass(classTarget: { new(...args: any[]): any }, beanName?: string
 
     const originalDispose = classTemp.prototype.dispose;
     classTemp.prototype.dispose = function (...args: any[]) {
+        pendingUIActions.delete(this)
         // @ts-ignore
         if (typeof tsCore !== "undefined" && tsCore.App && tsCore.App.inst) {
             // @ts-ignore

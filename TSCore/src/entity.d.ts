@@ -181,6 +181,20 @@ declare type ActionsData = {
     action: number | string
     group?: string
     order?: number
+    /** 是否延后至 UI 构建完成后再注册（仅对 fgui.GObject 子类生效，默认 false） */
+    defer?: boolean
+}
+
+/**
+ * `@Actions` 装饰器配置选项
+ */
+declare type ActionsOptions = {
+    /** 事件分组名称 */
+    group?: string
+    /** 执行优先级，数值越大越晚执行，默认为 100 */
+    order?: number
+    /** 是否延后至 UI 构建完成后再注册（仅对 fgui.GObject 子类生效，默认 false，保持与原绑定时机一致） */
+    defer?: boolean
 }
 
 /**
