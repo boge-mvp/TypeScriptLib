@@ -1,4 +1,4 @@
-import { IElementConfig } from "./IElementConfig";
+import { IElementConfig } from "../config/IElementConfig";
 
 /**
  * UIFactory 官方状态机与齿轮装配引擎

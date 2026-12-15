@@ -1,8 +1,8 @@
-import { IBaseElementConfig } from "./IBaseElementConfig";
-import { IButtonConfig } from "./IButtonConfig";
-import { IElementConfig } from "./IElementConfig";
-import { IViewConfig } from "./IViewConfig";
-import { UIFactory } from "./UIFactory";
+import { IBaseElementConfig } from "../config/IBaseElementConfig";
+import { IButtonConfig } from "../config/IButtonConfig";
+import { IElementConfig } from "../config/IElementConfig";
+import { IViewConfig } from "../config/IViewConfig";
+import { UIFactory } from "../UIFactory";
 import { UIFactoryExtensions } from "./UIFactoryExtensions";
 import { UIFactoryPipeline } from "./UIFactoryPipeline";
 

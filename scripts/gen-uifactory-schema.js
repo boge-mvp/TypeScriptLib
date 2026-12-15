@@ -9,12 +9,20 @@ const UIFACTORY_DIR = path.join(ROOT_DIR, "TSCore", "src", "com", "uifactory");
 const SCHEMA_OUT = path.join(ROOT_DIR, "AIGuideKit", "uifactory-layout.schema.json");
 const DEMO_LAYOUT_DIR = path.join(ROOT_DIR, "demo", "uifactory", "res", "layout");
 
-// Collect all I*Config.ts files + entity.d.ts for shared global types (e.g. ISkeletonPlay, PlaySkeletonFrame)
+// Collect all I*Config.ts files recursively under UIFACTORY_DIR + entity.d.ts for shared global types (e.g. ISkeletonPlay, PlaySkeletonFrame)
 const ENTITY_DTS = path.join(ROOT_DIR, "TSCore", "src", "entity.d.ts");
-const configFiles = fs
-  .readdirSync(UIFACTORY_DIR)
-  .filter((f) => /^I.*Config\.ts$/.test(f))
-  .map((f) => path.join(UIFACTORY_DIR, f));
+function collectConfigFiles(dir, out = []) {
+  for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
+    const fullPath = path.join(dir, entry.name);
+    if (entry.isDirectory()) {
+      collectConfigFiles(fullPath, out);
+    } else if (entry.isFile() && /^I.*Config\.ts$/.test(entry.name)) {
+      out.push(fullPath);
+    }
+  }
+  return out;
+}
+const configFiles = collectConfigFiles(UIFACTORY_DIR);
 if (fs.existsSync(ENTITY_DTS)) {
   configFiles.push(ENTITY_DTS);
 }

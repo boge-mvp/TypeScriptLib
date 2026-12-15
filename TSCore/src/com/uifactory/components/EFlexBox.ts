@@ -1,4 +1,4 @@
-import {EView} from "../extends/EView";
+import {EView} from "../../extends/EView";
 
 /**
  * 独立弹性流式容器组件 (EFlexBox)

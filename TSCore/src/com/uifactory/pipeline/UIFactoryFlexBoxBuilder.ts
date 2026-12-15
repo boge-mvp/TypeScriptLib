@@ -1,6 +1,6 @@
-import { IBaseElementConfig } from "./IBaseElementConfig";
-import { IFlexBoxConfig } from "./IFlexBoxConfig";
-import { UIFactory } from "./UIFactory";
+import { IBaseElementConfig } from "../config/IBaseElementConfig";
+import { IFlexBoxConfig } from "../config/IFlexBoxConfig";
+import { UIFactory } from "../UIFactory";
 import { UIFactoryExtensions } from "./UIFactoryExtensions";
 import { UIFactoryLayout } from "./UIFactoryLayout";
 import { UIFactoryPanelBuilder } from "./UIFactoryPanelBuilder";

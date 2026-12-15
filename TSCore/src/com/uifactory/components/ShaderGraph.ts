@@ -1,6 +1,6 @@
 import GGraph = fgui.GGraph;
-import { ShaderSprite2D } from "./shader/ShaderSprite2D";
-import { ShaderPass, IShaderPassOptions } from "./shader/ShaderPass";
+import { ShaderSprite2D } from "../shader/ShaderSprite2D";
+import { ShaderPass, IShaderPassOptions } from "../shader/ShaderPass";
 
 /**
  * GPU 2D 着色器复合图元组件 (ShaderGraph)

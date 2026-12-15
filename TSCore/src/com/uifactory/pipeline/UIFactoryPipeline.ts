@@ -1,25 +1,25 @@
-import { IElementConfig } from "./IElementConfig";
-import { ITextConfig } from "./ITextConfig";
-import { IGraphConfig } from "./IGraphConfig";
-import { IIconConfig } from "./IIconConfig";
-import { IButtonConfig } from "./IButtonConfig";
-import { IListConfig } from "./IListConfig";
-import { IGroupConfig } from "./IGroupConfig";
-import { ILabelConfig } from "./ILabelConfig";
-import { IComboBoxConfig } from "./IComboBoxConfig";
-import { ITreeConfig } from "./ITreeConfig";
-import { IMovieClipConfig } from "./IMovieClipConfig";
-import { ISpineConfig } from "./ISpineConfig";
-import { IImageConfig } from "./IImageConfig";
-import { IShaderGraphConfig } from "./IShaderGraphConfig";
-import { ShaderGraph } from "./ShaderGraph";
-import { ShaderCompiler } from "./shader/ShaderCompiler";
-import { EPanel } from "./EPanel";
-import { EFlexBox } from "./EFlexBox";
-import { PureList, PureTree } from "./PureList";
+import { IElementConfig } from "../config/IElementConfig";
+import { ITextConfig } from "../config/ITextConfig";
+import { IGraphConfig } from "../config/IGraphConfig";
+import { IIconConfig } from "../config/IIconConfig";
+import { IButtonConfig } from "../config/IButtonConfig";
+import { IListConfig } from "../config/IListConfig";
+import { IGroupConfig } from "../config/IGroupConfig";
+import { ILabelConfig } from "../config/ILabelConfig";
+import { IComboBoxConfig } from "../config/IComboBoxConfig";
+import { ITreeConfig } from "../config/ITreeConfig";
+import { IMovieClipConfig } from "../config/IMovieClipConfig";
+import { ISpineConfig } from "../config/ISpineConfig";
+import { IImageConfig } from "../config/IImageConfig";
+import { IShaderGraphConfig } from "../config/IShaderGraphConfig";
+import { ShaderGraph } from "../components/ShaderGraph";
+import { ShaderCompiler } from "../shader/ShaderCompiler";
+import { EPanel } from "../components/EPanel";
+import { EFlexBox } from "../components/EFlexBox";
+import { PureList, PureTree } from "../components/PureList";
 import { UIFactoryExtensions } from "./UIFactoryExtensions";
-import { UIFactory } from "./UIFactory";
-import {GSpineSkeleton} from "../view/GSpineSkeleton";
+import { UIFactory } from "../UIFactory";
+import {GSpineSkeleton} from "../../view/GSpineSkeleton";
 
 /**
  * UIFactory 构建管线原子执行器

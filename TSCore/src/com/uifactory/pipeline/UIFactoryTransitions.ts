@@ -1,13 +1,13 @@
-import { ITransitionConfig, ITransitionItemConfig, TransitionActionType } from "./ITransitionConfig";
-import { ITransitionTargetValue } from "./ITransitionTargetValue";
+import { ITransitionConfig, ITransitionItemConfig, ITransitionPathPointConfig, TransitionActionType } from "../config/ITransitionConfig";
+import { IFguiTransitionItem, IFguiTransitionTweenConfig, ITransitionTargetValue } from "../config/ITransitionTargetValue";
 
 /**
  * UIFactory 声明式过渡动效 (Transition) 引擎
  *
  * 核心特性：
  * 1. 结构化构建：将纯 JSON 动效序列（ITransitionConfig）直接映射为 FairyGUI 原生的 fgui.Transition 对象；
- * 2. 补间映射：支持 XY、Size、Scale、Pivot、Alpha、Rotation、Color、Shake 等 16 种动作类型；
- * 3. 缓动与循环：无缝适配 FGUI 原生 EaseType 缓动算法与 yoyo 往返播放；
+ * 2. 补间映射：支持 XY、Size、Scale、Pivot、Alpha、Rotation、Color、Shake、Skew、ColorFilter 等 16 种动作类型；
+ * 3. 缓动与循环：无缝适配 FGUI 原生 EaseType 缓动算法、GPath 路径曲线与 yoyo 往返播放；
  * 4. 自动生命周期：挂接宿主组件的 Event.DISPLAY 与 Event.UNDISPLAY 事件，实现进入舞台自动播放与离开舞台自动终止。
  */
 export class UIFactoryTransitions {
@@ -15,13 +15,14 @@ export class UIFactoryTransitions {
     /**
      * 声明式过渡动效 (Transition) 工厂构建器
      *
-     * @param config 动效配置对象（含 name、autoPlay、items 序列等）
+     * @param config 动效配置对象（含 name、options、autoPlay、items 序列等）
      * @param owner 宿主组件 GComponent
      * @returns 实例化的 fgui.Transition 对象
      */
     public static createTransition(config: ITransitionConfig, owner: fgui.GComponent): fgui.Transition {
         const trans = new fgui.Transition(owner);
         trans.name = config.name || "transition";
+        trans["_options"] = config.options !== undefined ? config.options : 0;
         trans["_autoPlay"] = !!config.autoPlay;
         trans["_autoPlayTimes"] = config.autoPlayTimes !== undefined ? config.autoPlayTimes : 1;
         trans["_autoPlayDelay"] = config.autoPlayDelay || 0;
@@ -39,39 +40,22 @@ export class UIFactoryTransitions {
                 const itemConf = config.items[i];
                 const actionType = this.mapActionType(itemConf.type);
 
-                const item: {
-                    type: number;
-                    time: number;
-                    value: ITransitionTargetValue;
-                    displayLockToken: number;
-                    target?: Nullable<fgui.GObject>;
-                    targetId?: string;
-                    tweenConfig?: {
-                        duration: number;
-                        easeType: number;
-                        repeat: number;
-                        yoyo: boolean;
-                        endLabel: string;
-                        startValue: ITransitionTargetValue;
-                        endValue: ITransitionTargetValue;
-                        endHook: Nullable<Laya.Handler | (() => void)>;
-                    };
-                } = {
+                const item: IFguiTransitionItem = {
                     type: actionType,
                     time: itemConf.time || 0,
                     value: {},
-                    displayLockToken: 0
+                    displayLockToken: 0,
+                    label: itemConf.label || "",
+                    hook: this.toFguiHandler(itemConf.hook)
                 };
 
                 const targetKey = itemConf.target || itemConf.targetId;
-                let targetNode: Nullable<fgui.GObject> = null;
                 if (targetKey) {
                     if (typeof targetKey === "object") {
                         item.target = targetKey;
                         item.targetId = targetKey.id || "";
-                        targetNode = targetKey;
                     } else {
-                        targetNode = owner.getChild(targetKey) || owner.getChildByPath(targetKey);
+                        const targetNode = owner.getChild(targetKey) || owner.getChildByPath(targetKey);
                         if (targetNode) {
                             item.targetId = targetNode.id;
                             item.target = targetNode;
@@ -83,22 +67,38 @@ export class UIFactoryTransitions {
                 } else {
                     item.targetId = "";
                     item.target = owner;
-                    targetNode = owner;
                 }
 
-                const tw: Nullable<NonNullable<ITransitionItemConfig["tweenConfig"]> & Partial<ITransitionItemConfig> & { endHook?: Nullable<Laya.Handler | (() => void)>; endLabel?: string }> = itemConf.tweenConfig || (itemConf.tween || itemConf.duration !== undefined ? itemConf : null);
+                // Shake (11) 在 FGUI 内部走非 tweenConfig 分支，参数存储于 item.value.amplitude / duration
+                if (actionType === 11) {
+                    const shakeSource = itemConf.shake || itemConf.value || itemConf;
+                    this.fillTransitionValue(actionType, shakeSource, item.value);
+                    const shakeTotal = item.time + (item.value.duration || 0);
+                    if (shakeTotal > totalDuration) {
+                        totalDuration = shakeTotal;
+                    }
+                    trans["_items"].push(item);
+                    continue;
+                }
+
+                const tw: Nullable<
+                    NonNullable<ITransitionItemConfig["tweenConfig"]>
+                    & Partial<ITransitionItemConfig>
+                > = itemConf.tweenConfig || (itemConf.tween || itemConf.duration !== undefined ? itemConf : null);
+
                 if (tw && typeof tw === "object") {
                     const duration = tw.duration !== undefined ? tw.duration : 0;
                     const ease = tw.easeType !== undefined ? tw.easeType : fgui.EaseType.QuadOut;
-                    const tweenCfg = {
+                    const tweenCfg: IFguiTransitionTweenConfig = {
                         duration: duration,
                         easeType: ease,
                         repeat: tw.repeat !== undefined ? tw.repeat : 0,
                         yoyo: !!tw.yoyo,
-                        endLabel: tw.endLabel || "",
-                        startValue: { b1: true, b2: true } as ITransitionTargetValue,
-                        endValue: { b1: true, b2: true } as ITransitionTargetValue,
-                        endHook: tw.endHook || tw.hook || null
+                        endLabel: tw.endLabel || itemConf.endLabel || "",
+                        startValue: { b1: true, b2: true },
+                        endValue: { b1: true, b2: true },
+                        endHook: this.toFguiHandler(tw.endHook || itemConf.endHook || itemConf.hook),
+                        path: this.buildGPath(tw.path || itemConf.path)
                     };
                     item.tweenConfig = tweenCfg;
 
@@ -128,6 +128,56 @@ export class UIFactoryTransitions {
         }
 
         return trans;
+    }
+
+    /**
+     * 将外部传入的回调（函数或 Laya.Handler）统一适配为 FGUI 内部所需的 Laya.Handler
+     *
+     * @param cb 回调函数或 Laya.Handler 实例
+     * @returns 转换后的 Laya.Handler，若未传入则返回 null
+     */
+    private static toFguiHandler(cb?: Nullable<Laya.Handler | (() => void)>): Nullable<Laya.Handler> {
+        if (!cb) return null;
+        if (typeof cb === "function") {
+            return Laya.Handler.create(null, cb, null, false);
+        }
+        return cb;
+    }
+
+    /**
+     * 根据路径点数组构造 FGUI 原生 GPath 对象
+     *
+     * @param pathPoints 路径控制点配置数组
+     * @returns 实例化的 fgui.GPath，若未配置则返回 null
+     */
+    private static buildGPath(pathPoints?: Nullable<ITransitionPathPointConfig[]>): Nullable<fgui.GPath> {
+        if (!pathPoints || !Array.isArray(pathPoints) || pathPoints.length === 0) {
+            return null;
+        }
+        const gPath = new fgui.GPath();
+        const pts: fgui.GPathPoint[] = [];
+        for (let i = 0; i < pathPoints.length; i++) {
+            const pt = pathPoints[i];
+            const curveType = pt.curveType !== undefined ? pt.curveType : fgui.CurveType.Straight;
+            if (curveType === fgui.CurveType.Bezier) {
+                pts.push(fgui.GPathPoint.newBezierPoint(pt.x, pt.y, pt.control1X || 0, pt.control1Y || 0));
+            } else if (curveType === fgui.CurveType.CubicBezier) {
+                pts.push(
+                    fgui.GPathPoint.newCubicBezierPoint(
+                        pt.x,
+                        pt.y,
+                        pt.control1X || 0,
+                        pt.control1Y || 0,
+                        pt.control2X || 0,
+                        pt.control2Y || 0
+                    )
+                );
+            } else {
+                pts.push(fgui.GPathPoint.newPoint(pt.x, pt.y, curveType));
+            }
+        }
+        gPath.create(pts);
+        return gPath;
     }
 
     /**
@@ -175,6 +225,7 @@ export class UIFactoryTransitions {
             case 0: // XY
                 target.b1 = typeof src.b1 === "boolean" ? src.b1 : true;
                 target.b2 = typeof src.b2 === "boolean" ? src.b2 : true;
+                target.b3 = typeof src.b3 === "boolean" ? src.b3 : (typeof src.percent === "boolean" ? src.percent : false);
                 if (Array.isArray(source)) {
                     target.f1 = Number(source[0]) || 0;
                     target.f2 = Number(source[1]) || 0;
@@ -221,27 +272,35 @@ export class UIFactoryTransitions {
             case 5: // Rotation
                 target.f1 = typeof source === "number" ? source : (src.rotation !== undefined ? Number(src.rotation) : (src.f1 !== undefined ? Number(src.f1) : 0));
                 break;
-            case 6: // Color
-                target.c = typeof source === "string" ? source : String(src.color || src.c || "#ffffff");
+            case 6: // Color（FGUI 内部 f1 为 32 位颜色整数）
+                if (typeof source === "number") {
+                    target.f1 = source;
+                } else if (typeof src.f1 === "number") {
+                    target.f1 = src.f1;
+                } else {
+                    const colorStr = typeof source === "string" ? source : String(src.color || src.c || "#ffffff");
+                    target.f1 = fgui.ToolSet.convertFromHtmlColor(colorStr, true);
+                }
                 break;
             case 7: // Animation
-                target.i = src.frame !== undefined ? Number(src.frame) : (Number(src.i) || 0);
-                target.b = typeof src.playing === "boolean" ? src.playing : (typeof src.b === "boolean" ? src.b : true);
+                target.frame = src.frame !== undefined ? Number(src.frame) : (src.i !== undefined ? Number(src.i) : 0);
+                target.playing = typeof src.playing === "boolean" ? src.playing : (typeof src.b === "boolean" ? src.b : true);
                 break;
             case 8: // Visible
-                target.b = typeof source === "boolean" ? source : (typeof src.visible === "boolean" ? src.visible : (typeof src.b === "boolean" ? src.b : true));
+                target.visible = typeof source === "boolean" ? source : (typeof src.visible === "boolean" ? src.visible : (typeof src.b === "boolean" ? src.b : true));
                 break;
             case 9: // Sound
-                target.s = typeof source === "string" ? source : String(src.sound || src.s || "");
-                target.f1 = src.volume !== undefined ? Number(src.volume) : (src.f1 !== undefined ? Number(src.f1) : 1);
+                target.sound = typeof source === "string" ? source : String(src.sound || src.s || "");
+                target.volume = src.volume !== undefined ? Number(src.volume) : (src.f1 !== undefined ? Number(src.f1) : 1);
                 break;
             case 10: // Transition
-                target.s = typeof source === "string" ? source : String(src.transName || src.s || "");
-                target.i = src.playTimes !== undefined ? Number(src.playTimes) : (src.i !== undefined ? Number(src.i) : 1);
+                target.transName = typeof source === "string" ? source : String(src.transName || src.s || "");
+                target.playTimes = src.playTimes !== undefined ? Number(src.playTimes) : (src.i !== undefined ? Number(src.i) : 1);
+                target.stopTime = src.stopTime !== undefined ? Number(src.stopTime) : -1;
                 break;
             case 11: // Shake
-                target.f1 = src.amplitude !== undefined ? Number(src.amplitude) : (src.f1 !== undefined ? Number(src.f1) : 0);
-                target.f2 = src.duration !== undefined ? Number(src.duration) : (src.f2 !== undefined ? Number(src.f2) : 0);
+                target.amplitude = src.amplitude !== undefined ? Number(src.amplitude) : (src.f1 !== undefined ? Number(src.f1) : 0);
+                target.duration = src.duration !== undefined ? Number(src.duration) : (src.f2 !== undefined ? Number(src.f2) : 0);
                 break;
             case 12: // ColorFilter
                 if (Array.isArray(source)) {
@@ -256,11 +315,22 @@ export class UIFactoryTransitions {
                     target.f4 = src.hue !== undefined ? Number(src.hue) : (src.f4 !== undefined ? Number(src.f4) : 0);
                 }
                 break;
+            case 13: // Skew
+                target.b1 = typeof src.b1 === "boolean" ? src.b1 : true;
+                target.b2 = typeof src.b2 === "boolean" ? src.b2 : true;
+                if (Array.isArray(source)) {
+                    target.f1 = Number(source[0]) || 0;
+                    target.f2 = Number(source[1]) || 0;
+                } else {
+                    target.f1 = src.skewX !== undefined ? Number(src.skewX) : (src.f1 !== undefined ? Number(src.f1) : 0);
+                    target.f2 = src.skewY !== undefined ? Number(src.skewY) : (src.f2 !== undefined ? Number(src.f2) : 0);
+                }
+                break;
             case 14: // Text
-                target.s = typeof source === "string" ? source : String(src.text || src.s || "");
+                target.text = typeof source === "string" ? source : String(src.text || src.s || "");
                 break;
             case 15: // Icon
-                target.s = typeof source === "string" ? source : String(src.icon || src.url || src.s || "");
+                target.text = typeof source === "string" ? source : String(src.icon || src.url || src.text || src.s || "");
                 break;
             default:
                 break;

@@ -1,9 +1,9 @@
-import { ELoader } from "../extends/ELoader";
-import { IElementConfig } from "./IElementConfig";
-import { IFlexBoxConfig } from "./IFlexBoxConfig";
-import { IPanelConfig } from "./IPanelConfig";
-import { IUILayoutBundle } from "./IUILayoutBundle";
-import { UIFactory } from "./UIFactory";
+import { ELoader } from "../../extends/ELoader";
+import { IElementConfig } from "../config/IElementConfig";
+import { IFlexBoxConfig } from "../config/IFlexBoxConfig";
+import { IPanelConfig } from "../config/IPanelConfig";
+import { IUILayoutBundle } from "../config/IUILayoutBundle";
+import { UIFactory } from "../UIFactory";
 import { UIFactoryLayout } from "./UIFactoryLayout";
 
 /**

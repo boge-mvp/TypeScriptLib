@@ -13,9 +13,9 @@ import {EDrawTextureCmd} from "./extends/EDrawTextureCmd"
 import {SoundUtils} from "./utils/SoundUtils";
 import {Log} from "./Log";
 import {UIFactory} from "./uifactory/UIFactory";
-import {IBaseElementConfig} from "./uifactory/IBaseElementConfig";
-import {IGraphConfig} from "./uifactory/IGraphConfig";
-import {IIconConfig} from "./uifactory/IIconConfig";
+import {IBaseElementConfig} from "./uifactory/config/IBaseElementConfig";
+import {IGraphConfig} from "./uifactory/config/IGraphConfig";
+import {IIconConfig} from "./uifactory/config/IIconConfig";
 
 export class DefineConfig {
 

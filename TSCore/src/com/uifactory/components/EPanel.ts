@@ -1,4 +1,4 @@
-import {EView} from "../extends/EView";
+import {EView} from "../../extends/EView";
 
 /**
  * 纯代码容器面板 (EPanel)

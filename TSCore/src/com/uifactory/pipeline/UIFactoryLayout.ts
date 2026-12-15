@@ -1,10 +1,10 @@
-import { IElementConfig } from "./IElementConfig";
-import { IBaseElementConfig } from "./IBaseElementConfig";
-import { IViewConfig } from "./IViewConfig";
-import { IFlexBoxConfig } from "./IFlexBoxConfig";
-import { IFlowLayoutState } from "./IFlowLayoutState";
-import { IPanelConfig } from "./IPanelConfig";
-import { ILayoutConfig } from "./ILayoutConfig";
+import { IElementConfig } from "../config/IElementConfig";
+import { IBaseElementConfig } from "../config/IBaseElementConfig";
+import { IViewConfig } from "../config/IViewConfig";
+import { IFlexBoxConfig } from "../config/IFlexBoxConfig";
+import { IFlowLayoutState } from "../config/IFlowLayoutState";
+import { IPanelConfig } from "../config/IPanelConfig";
+import { ILayoutConfig } from "../config/ILayoutConfig";
 
 /**
  * UIFactory 两遍测量排版与物理定位引擎

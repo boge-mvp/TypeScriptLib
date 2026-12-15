@@ -18,34 +18,34 @@ status: active
 
 ## 2. 引擎核心管线（`TSCore/src/com/uifactory/`）
 
-### 核心构建、加载与交互管线
+### 门面入口与构建管线（`pipeline/`）
 - `TSCore/src/com/uifactory/UIFactory.ts :: UIFactory, ElementCreator` — 工厂总入口与元素创建器注册协议
-- `TSCore/src/com/uifactory/UIFactoryPipeline.ts :: UIFactoryPipeline` — 6 阶段构建管线调度核心
-- `TSCore/src/com/uifactory/UIFactoryLayout.ts :: UIFactoryLayout` — 布局解析、关联关系（Relations）与排版计算
-- `TSCore/src/com/uifactory/UIFactoryLoader.ts :: UIFactoryLoader` — 布局包（`IUILayoutBundle`）与资源异步加载
-- `TSCore/src/com/uifactory/UIFactoryPanelBuilder.ts :: UIFactoryPanelBuilder` — 面板容器构建与视图装配
-- `TSCore/src/com/uifactory/UIFactoryFlexBoxBuilder.ts :: UIFactoryFlexBoxBuilder` — 弹性盒容器构建与流式排布
-- `TSCore/src/com/uifactory/UIFactoryGears.ts :: UIFactoryGears` — 控制器联动齿轮（`Gear*`）装配
-- `TSCore/src/com/uifactory/UIFactoryTransitions.ts :: UIFactoryTransitions` — 动效时间轴（Transition）装配
-- `TSCore/src/com/uifactory/UIFactoryExtensions.ts :: UIFactoryExtensions` — 自定义扩展组件注册与桥接
+- `TSCore/src/com/uifactory/pipeline/UIFactoryPipeline.ts :: UIFactoryPipeline` — 6 阶段构建管线调度核心
+- `TSCore/src/com/uifactory/pipeline/UIFactoryLayout.ts :: UIFactoryLayout` — 布局解析、关联关系（Relations）与排版计算
+- `TSCore/src/com/uifactory/pipeline/UIFactoryLoader.ts :: UIFactoryLoader` — 布局包（`IUILayoutBundle`）与资源异步加载
+- `TSCore/src/com/uifactory/pipeline/UIFactoryPanelBuilder.ts :: UIFactoryPanelBuilder` — 面板容器构建与视图装配
+- `TSCore/src/com/uifactory/pipeline/UIFactoryFlexBoxBuilder.ts :: UIFactoryFlexBoxBuilder` — 弹性盒容器构建与流式排布
+- `TSCore/src/com/uifactory/pipeline/UIFactoryGears.ts :: UIFactoryGears` — 控制器联动齿轮（`Gear*`）装配
+- `TSCore/src/com/uifactory/pipeline/UIFactoryTransitions.ts :: UIFactoryTransitions` — 动效时间轴（Transition）装配
+- `TSCore/src/com/uifactory/pipeline/UIFactoryExtensions.ts :: UIFactoryExtensions` — 自定义扩展组件注册与桥接
 
-### 组件与 Shader 渲染
-- `TSCore/src/com/uifactory/EPanel.ts :: EPanel` — 声明式面板视图基类
-- `TSCore/src/com/uifactory/EFlexBox.ts :: EFlexBox` — 声明式弹性布局容器视图
-- `TSCore/src/com/uifactory/PureList.ts :: PureCodeItemPool, PureList, PureTree` — 纯代码对象池、虚拟列表与树形列表
-- `TSCore/src/com/uifactory/ShaderGraph.ts :: ShaderGraph` — 自定义着色器图形节点
+### 运行时组件（`components/`）与 Shader 渲染（`shader/`）
+- `TSCore/src/com/uifactory/components/EPanel.ts :: EPanel` — 声明式面板视图基类
+- `TSCore/src/com/uifactory/components/EFlexBox.ts :: EFlexBox` — 声明式弹性布局容器视图
+- `TSCore/src/com/uifactory/components/PureList.ts :: PureCodeItemPool, PureList, PureTree` — 纯代码对象池、虚拟列表与树形列表
+- `TSCore/src/com/uifactory/components/ShaderGraph.ts :: ShaderGraph` — 自定义着色器图形节点
 - `TSCore/src/com/uifactory/shader/ShaderSprite2D.ts :: ShaderSprite2D` — 2D Shader 渲染精灵与矢量图层承载
 - `TSCore/src/com/uifactory/shader/ShaderPass.ts :: ShaderPass` — 多 Pass 着色器管线封装
 - `TSCore/src/com/uifactory/shader/ShaderCompiler.ts :: ShaderCompiler` — Shader 源码编译与 Uniform 绑定
 - `TSCore/src/com/uifactory/shader/DynamicValue2D.ts :: DynamicValue2D` — 2D 动态着色器参数值容器
 
-## 3. 声明式配置协议（`TSCore/src/com/uifactory/I*Config.ts`）
+## 3. 声明式配置协议（`TSCore/src/com/uifactory/config/`）
 
 > 具体字段、类型与枚举均以 `AIGuideKit/uifactory-layout.schema.json` 为准，此处仅按职责分组索引文件。
 
 - **基础与通用**：
-  - `IElementConfig.ts :: IElementConfig`（联合根协议）
-  - `IBaseElementConfig.ts :: IBaseElementConfig`（含 `IGear*Config` 齿轮定义）
+  - `IElementConfig.ts :: IElementConfig`（联合根协议）、`IContainerConfig.ts :: IContainerConfig`
+  - `IBaseElementConfig.ts :: IBaseElementConfig`（含 `IGear*Config` 齿轮与 `IColorFilterObjectConfig` 滤镜定义）
   - `IViewConfig.ts :: IViewConfig`、`IPaddingConfig.ts :: IPaddingConfig`
 - **容器与布局**：
   - `IPanelConfig.ts :: IPanelConfig`、`IFlexBoxConfig.ts :: IFlexBoxConfig`、`IGroupConfig.ts :: IGroupConfig`
@@ -62,5 +62,6 @@ status: active
   - `IMovieClipConfig.ts :: IMovieClipConfig`、`ISpineConfig.ts :: ISpineConfig`
 - **控制器、动效与打包**：
   - `IControllerConfig.ts :: IControllerConfig`
-  - `ITransitionConfig.ts :: ITransitionConfig`、`ITransitionTargetValue.ts :: ITransitionTargetValue`
+  - `ITransitionConfig.ts :: ITransitionConfig, ITransitionItemConfig, ITransitionPathPointConfig`
+  - `ITransitionTargetValue.ts :: ITransitionTargetValue, IFguiTransitionItem, IFguiTransitionTweenConfig`
   - `IUILayoutBundle.ts :: IUILayoutBundle`

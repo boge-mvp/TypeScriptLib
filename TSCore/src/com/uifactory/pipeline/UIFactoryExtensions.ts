@@ -1,14 +1,14 @@
-import { IBaseElementConfig } from "./IBaseElementConfig";
-import { IViewConfig } from "./IViewConfig";
-import { ISliderConfig } from "./ISliderConfig";
-import { IProgressBarConfig } from "./IProgressBarConfig";
-import { IButtonConfig } from "./IButtonConfig";
-import { ILabelConfig } from "./ILabelConfig";
-import { IComboBoxConfig } from "./IComboBoxConfig";
-import { IScrollBarConfig } from "./IScrollBarConfig";
-import { ITreeNodeConfig } from "./ITreeConfig";
-import { IElementConfig } from "./IElementConfig";
-import { UIFactory } from "./UIFactory";
+import { IBaseElementConfig } from "../config/IBaseElementConfig";
+import { IViewConfig } from "../config/IViewConfig";
+import { ISliderConfig } from "../config/ISliderConfig";
+import { IProgressBarConfig } from "../config/IProgressBarConfig";
+import { IButtonConfig } from "../config/IButtonConfig";
+import { ILabelConfig } from "../config/ILabelConfig";
+import { IComboBoxConfig } from "../config/IComboBoxConfig";
+import { IScrollBarConfig } from "../config/IScrollBarConfig";
+import { ITreeNodeConfig } from "../config/ITreeConfig";
+import { IElementConfig } from "../config/IElementConfig";
+import { UIFactory } from "../UIFactory";
 
 /**
  * UIFactory 高级扩展组件装配器

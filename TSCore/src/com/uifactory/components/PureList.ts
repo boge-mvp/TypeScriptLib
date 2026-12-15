@@ -1,5 +1,5 @@
 import GComponent = fgui.GComponent;
-import { UIFactory } from "./UIFactory";
+import { UIFactory } from "../UIFactory";
 
 /**
  * 纯代码列表项的对象池
