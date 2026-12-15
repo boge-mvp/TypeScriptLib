@@ -18,7 +18,7 @@ status: active
 ```text
 ========================================================================================
 [Phase 1: 纯实例化] ─── 优先级路由: userClass > UIFactory.extensions (setExtension) > customCreators > UIFactoryPipeline.instantiateNode(elData)
-                     仅调用 new 具体空类（复合组件先完成内部 fillPanel，再进入外部 setup_beforeAdd；GList / GTree 须在 fillPanel 填充子项前先执行 setup_beforeAdd 注入 defaultItem、布局与滚动配置）
+                     仅调用 new 具体空类（复合组件先完成内部 fillPanel，再进入外部 setup_beforeAdd；GList / GTree 须在 fillPanel 填充子项前先执行 setup_beforeAdd 注入列表布局与滚动配置，随后在 fillPanel 中通过 defaultItem 填充子项）
         │
 [Phase 2: 前置初始化] ─── UIFactoryPipeline.setup_beforeAdd(node, elData)
                      打上 node["_underConstruct"] = true 保护锁！
@@ -37,12 +37,13 @@ status: active
         │
 [Phase 5: 扩展类装配] ─── UIFactoryExtensions.setupComponentExtension(panelNode, elData)
                      对齐 constructExtension：映射 _titleObject, _iconObject, _barObject, _gripObject
-        │
-[Phase 6: 终态提交]   ─── finalizePanel(panelNode)
+
+[Phase 6: 终态提交]   ─── UIFactoryPanelBuilder.fillPanel / UIFactoryFlexBoxBuilder.fillFlexBox 终态收尾
                      1:1 对齐 Block 4 时序：在 setMask 前执行 opaque 赋值（IViewConfig.opaque 显式优先；纯代码无 skin 的 button 兜底设为 true，确保点击不穿透）再执行 setMask；
-                     解除 panelNode["_buildingDisplayList"] = false;
+                     调用 resolvePendingChangePageActions 收口 ChangePageAction 的 objectId/targetPage；
                      执行 panelNode.applyAllControllers() 激活齿轮初始状态；
-                     调用 panelNode["buildNativeDisplayList"]() 提交底层 WebGL 渲染树；
+                     解除 panelNode["_buildingDisplayList"] = false 与 panelNode["_underConstruct"] = false；
+                     调用 panelNode["buildNativeDisplayList"]() 提交底层 WebGL 渲染树并标记 setBoundsChangedFlag()；
                      触发 panelNode["onConstruct"]() 并在其后调用 UIFactory.onNodeConstructed?.(panelNode) 完成 @ClickOn / @EventOn 等框架级事件绑定（非复合叶子节点在 createElement 末尾触发 UIFactory.onNodeConstructed?.(node)）。
 ========================================================================================
 ```
@@ -53,18 +54,20 @@ status: active
 
 引擎代码严格遵守**“单文件严禁超过 1000 行、高内聚低耦合”**原则，严禁在主文件无序堆砌逻辑：
 
-| 子模块文件名 | 职责边界与规范 |
+| 子模块路径 | 职责边界与规范 |
 |---|---|
-| **`UIFactory.ts`** | 主门面入口与协调器：负责 `createElement` 路由、`userClass` / `setExtension` 扩展绑定、17 个组件 `create*` 快捷方法、`createPanel` / `createFlexBox` 入口暴露及委派协调 |
-| **`UIFactoryPanelBuilder.ts`** | 标准复合容器构建器：负责标准 FGUI 容器的单遍 `fillPanel` 生命周期、关系装配、溢出裁剪与扩展收尾（不含流式排版） |
-| **`UIFactoryFlexBoxBuilder.ts`** | 独立 Flexbox 容器构建器：专职负责 `type: "flexbox"`（`EFlexBox`）的两遍测量、流式折行与对齐排版 |
-| **`UIFactoryLoader.ts`** | 布局配置校验与合包加载器：负责 `validateLayoutConfig`（含普通 Panel `layout` 预校验与转换）、`loadBundle` (AES-256-ECB/Deflate) 与级联依赖收集 |
-| **`UIFactoryPipeline.ts`** | 官方原子生命周期执行器：专职负责 `instantiateNode`、`setup_beforeAdd`（含 `setXY`）与 `setup_afterAdd` 的类分流属性映射 |
-| **`UIFactoryLayout.ts`** | 排版计算与预处理引擎：为 `UIFactoryFlexBoxBuilder` 提供流式折行与坐标计算，并在 `validateLayoutConfig` 中为普通 Panel 提供 `layout -> x/y/size + relations` 纯数据转换 |
-| **`UIFactoryGears.ts`** | 全系 10 大 Gears 状态机装配器：专职负责 GearDisplay、GearXY、GearSize 等齿轮数据写入 `_storage` |
-| **`UIFactoryExtensions.ts`** | 扩展组件内部映射装配器：对齐 `constructExtension`，完成 GButton、GComboBox（含 `dropdown`）、GProgressBar、GSlider、GScrollBar（含同级 `target` 绑定）、GTree 声明式节点构建 |
-| **`UIFactoryTransitions.ts`** | 动效过渡引擎：声明式 Transition 构建、补间动作映射与 `PlayTransitionAction` 切页自动执行 |
-| **`EPanel.ts` / `EFlexBox.ts` / `PureList.ts`** | 容器载体扩展：分别承载标准容器、独立 Flexbox 弹性容器与纯代码虚拟列表/树（`PureList` / `PureTree` / `PureCodeItemPool`） |
+| **`UIFactory.ts`** | 主门面入口与协调器：负责 `createElement` 路由、`userClass` / `setExtension` 扩展绑定、18 个组件 `create*` 快捷方法、`createPanel` / `createFlexBox` 入口暴露及委派协调 |
+| **`pipeline/UIFactoryPanelBuilder.ts`** | 标准复合容器构建器：负责标准 FGUI 容器的单遍 `fillPanel` 生命周期、关系装配、溢出裁剪与扩展收尾（不含流式排版） |
+| **`pipeline/UIFactoryFlexBoxBuilder.ts`** | 独立 Flexbox 容器构建器：专职负责 `type: "flexbox"`（`EFlexBox`）的两遍测量、流式折行与对齐排版 |
+| **`pipeline/UIFactoryLoader.ts`** | 布局配置校验与合包加载器：负责 `validateLayoutConfig`（含普通 Panel `layout` 预校验与转换）、`loadBundle` (AES-256-ECB/Deflate) 与级联依赖收集 |
+| **`pipeline/UIFactoryPipeline.ts`** | 官方原子生命周期执行器：专职负责 `instantiateNode`、`setup_beforeAdd`（含 `setXY`、`colorFilter` 静态滤镜）与 `setup_afterAdd` 的类分流属性映射 |
+| **`pipeline/UIFactoryLayout.ts`** | 排版计算与预处理引擎：为 `UIFactoryFlexBoxBuilder` 提供流式折行与坐标计算，并在 `validateLayoutConfig` 中为普通 Panel 提供 `layout -> x/y/size + relations` 纯数据转换 |
+| **`pipeline/UIFactoryGears.ts`** | 全系 10 大 Gears 状态机装配器：专职负责 GearDisplay、GearXY、GearSize 等齿轮数据写入 `_storage` |
+| **`pipeline/UIFactoryExtensions.ts`** | 扩展组件内部映射装配器：对齐 `constructExtension`，完成 GButton、GComboBox（含 `dropdown`）、GProgressBar、GSlider、GScrollBar（含同级 `target` 绑定）、GTree 声明式节点构建 |
+| **`pipeline/UIFactoryTransitions.ts`** | 动效过渡引擎：基于显式类型 `IFguiTransitionItem` / `IFguiTransitionTweenConfig` 将配置完整映射为 FGUI 原生 `Transition`（含 `_options`、`label`/`endLabel`、`hook`/`endHook`、`GPath`、`Shake`、`Skew`、`ColorFilter` 等全部 16 种动作）及 `PlayTransitionAction` 切页自动执行 |
+| **`components/EPanel.ts` / `EFlexBox.ts` / `PureList.ts` / `ShaderGraph.ts`** | 运行时组件载体扩展：分别承载标准容器、独立 Flexbox 弹性容器、纯代码虚拟列表/树（`PureList` / `PureTree` / `PureCodeItemPool`）与多 Pass 着色器图形节点 |
+| **`shader/*`** | 2D Shader 渲染管线：`ShaderSprite2D`、`ShaderPass`、`ShaderCompiler`、`DynamicValue2D` |
+| **`config/*`** | 声明式配置协议与内部结构类型：全部 `I*Config.ts`（`IElementConfig`、`IContainerConfig`、`IBaseElementConfig` 等）及 `ITransitionTargetValue.ts` |
 
 ---
 
@@ -107,6 +110,6 @@ status: active
 
 1. **Schema 校验与全量构建**：
    - 运行 `npm run schema:uifactory` 确认 `uifactory-layout.schema.json` 生成及全部 Demo 布局 JSON 校验 0 错误；
-   - 运行 `npm run build` 与 `npm run build:demo` 确认 `TSCore`（117 js / 117 dts）、`GameLib` 及全部 Demo 编译零报错。
+   - 运行 `npm run build` 与 `npm run build:demo` 确认 `TSCore`（127 js / 127 dts）、`GameLib` 及全部 Demo 编译零报错。
 2. **实机交互与控制台基线**：
    - 通过 IntelliJ IDEA 内置 Web 服务访问 `http://localhost:63342/TypeScriptLib/demo/uifactory/bin/index.html`（严禁私起外部 HTTP 服务），核验核心功能模块交互正常且浏览器控制台错误严格为 0。

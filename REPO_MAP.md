@@ -62,9 +62,9 @@ LayaAir 游戏开发框架（`@boge-mvp/game-lib`），采用 pnpm workspace 三
 ### 3.1 根目录常用命令
 - `npm run build:tscore` — 日常 `TSCore` 源码改动快速验证闭环（产出 `TSCore/bin/tsCore.js/.min.js/.d.ts`）。
 - `npm run build:gamelib` — 构建 `GameLib`（**顺序敏感：依赖 `TSCore/bin/*.d.ts`，必须先跑 `build:tscore`**）。
-- `npm run build` — 完整发布链：`clean` → `tscore` → `gamelib` → `packResources`（刷新根 `bin/`、`dist/`、`webp/`、`assets/`）。
+- `npm run build` — 完整发布链：`clean` → `tscore` → `gamelib` → `packResources`（刷新根 `bin/`、`dist/`、`docs/`）。
 - `npm run pack` — 执行完整 `build` 并运行 `npm pack`。
-- `npm run schema:uifactory` — 从 `TSCore/src/com/uifactory/I*Config.ts` 生成 `AIGuideKit/uifactory-layout.schema.json` 并校验 demo 布局。
+- `npm run schema:uifactory` — 从 `TSCore/src/com/uifactory/config/I*Config.ts` 生成 `AIGuideKit/uifactory-layout.schema.json` 并校验 demo 布局。
 - `npm run build:demo` — 构建 `demo/` 示例工程。
 
 ### 3.2 渐进式代码检索工作流
@@ -74,7 +74,7 @@ LayaAir 游戏开发框架（`@boge-mvp/game-lib`），采用 pnpm workspace 三
 
 ### 3.3 验证与维护约定
 - **构建顺序与刷新**：改动 `TSCore/src/` 后，先执行 `npm run build:tscore` 验证；若需同步刷新根 `bin/tsCore.d.ts` 或继续构建 `GameLib`，须依次执行 `build:gamelib` 或完整 `npm run build`。
-- **验证基线**：以构建零报错为闭环标准（`build:tscore` 输出 117 js / 117 dts）；既有循环依赖警告为历史噪音，非阻断错误。
+- **验证基线**：以构建零报错为闭环标准（`build:tscore` 输出 127 js / 127 dts）；既有循环依赖警告为历史噪音，非阻断错误。
 - **CI 发布触发**：仅 `v*` tag 触发 `.github/workflows/publish.yml`；改动根目录 `package.json` 依赖后须本地运行 `pnpm install` 同步更新 `pnpm-lock.yaml`。
 - **低摩擦同步**：仅当新增/删除/拆分顶层目录、变更模块职责或重命名已登记核心入口符号时更新本图与 `maps/*.md`；日常内部微调免改地图。
 - **Web 测试红线**：Demo 页面测试统一复用 IDEA 内置 Web 服务（`http://localhost:63342/TypeScriptLib/<相对路径>`），严禁私起临时静态 HTTP 服务。

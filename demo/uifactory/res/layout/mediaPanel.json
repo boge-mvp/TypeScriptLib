@@ -1,4 +1,5 @@
 {
+  "id": "n0",
   "type": "panel",
   "name": "tab2Media",
   "width": 1052,
@@ -13,6 +14,7 @@
   },
   "elements": [
     {
+      "id": "n1",
       "type": "text",
       "name": "pageTitle",
       "x": 18,
@@ -25,6 +27,7 @@
       "color": "#f8fafc"
     },
     {
+      "id": "n2",
       "type": "text",
       "name": "pageSub",
       "x": 18,
@@ -36,6 +39,7 @@
       "color": "#94a3b8"
     },
     {
+      "id": "n3",
       "type": "graph",
       "name": "mcCardBg",
       "x": 18,
@@ -49,6 +53,7 @@
       "cornerRadius": 12
     },
     {
+      "id": "n4",
       "type": "text",
       "name": "mcHeader",
       "x": 29,
@@ -61,6 +66,7 @@
       "color": "#38bdf8"
     },
     {
+      "id": "n5",
       "type": "graph",
       "name": "mcStageBg",
       "x": 29,
@@ -74,6 +80,7 @@
       "cornerRadius": 8
     },
     {
+      "id": "n6",
       "type": "movieclip",
       "name": "demoMovieClip",
       "x": 217,
@@ -95,6 +102,7 @@
       ]
     },
     {
+      "id": "n7",
       "type": "text",
       "name": "mcStatusText",
       "x": 29,
@@ -106,6 +114,7 @@
       "color": "#cbd5e1"
     },
     {
+      "id": "n8",
       "type": "group",
       "name": "mcControlBar",
       "x": 29,
@@ -116,6 +125,7 @@
       "columnGap": 9
     },
     {
+      "id": "n9",
       "type": "button",
       "name": "btnMcToggle",
       "group": "mcControlBar",
@@ -129,6 +139,7 @@
       "opaque": true,
       "elements": [
         {
+          "id": "n10",
           "type": "graph",
           "name": "bg",
           "width": 103,
@@ -138,6 +149,7 @@
           "cornerRadius": 8
         },
         {
+          "id": "n11",
           "type": "text",
           "name": "title",
           "width": 103,
@@ -151,6 +163,7 @@
       ]
     },
     {
+      "id": "n12",
       "type": "button",
       "name": "btnMcSpeed",
       "group": "mcControlBar",
@@ -164,6 +177,7 @@
       "opaque": true,
       "elements": [
         {
+          "id": "n13",
           "type": "graph",
           "name": "bg",
           "width": 103,
@@ -173,6 +187,7 @@
           "cornerRadius": 8
         },
         {
+          "id": "n14",
           "type": "text",
           "name": "title",
           "width": 103,
@@ -185,6 +200,7 @@
       ]
     },
     {
+      "id": "n15",
       "type": "button",
       "name": "btnMcSwing",
       "group": "mcControlBar",
@@ -198,6 +214,7 @@
       "opaque": true,
       "elements": [
         {
+          "id": "n16",
           "type": "graph",
           "name": "bg",
           "width": 103,
@@ -207,6 +224,7 @@
           "cornerRadius": 8
         },
         {
+          "id": "n17",
           "type": "text",
           "name": "title",
           "width": 103,
@@ -219,6 +237,7 @@
       ]
     },
     {
+      "id": "n18",
       "type": "button",
       "name": "btnMcStep",
       "group": "mcControlBar",
@@ -232,6 +251,7 @@
       "opaque": true,
       "elements": [
         {
+          "id": "n19",
           "type": "graph",
           "name": "bg",
           "width": 103,
@@ -241,6 +261,7 @@
           "cornerRadius": 8
         },
         {
+          "id": "n20",
           "type": "text",
           "name": "title",
           "width": 103,
@@ -253,6 +274,7 @@
       ]
     },
     {
+      "id": "n21",
       "type": "graph",
       "name": "spineCardBg",
       "x": 532,
@@ -266,6 +288,7 @@
       "cornerRadius": 12
     },
     {
+      "id": "n22",
       "type": "text",
       "name": "spineHeader",
       "x": 543,
@@ -278,6 +301,7 @@
       "color": "#38bdf8"
     },
     {
+      "id": "n23",
       "type": "graph",
       "name": "spineStageBg",
       "x": 543,
@@ -291,6 +315,7 @@
       "cornerRadius": 8
     },
     {
+      "id": "n24",
       "type": "spine",
       "name": "demoSpine",
       "x": 782,
@@ -308,6 +333,7 @@
       ]
     },
     {
+      "id": "n25",
       "type": "text",
       "name": "spineStatusText",
       "x": 543,
@@ -319,6 +345,7 @@
       "color": "#cbd5e1"
     },
     {
+      "id": "n26",
       "type": "group",
       "name": "spineControlBar",
       "x": 543,
@@ -329,6 +356,7 @@
       "columnGap": 9
     },
     {
+      "id": "n27",
       "type": "button",
       "name": "btnSpineToggle",
       "group": "spineControlBar",
@@ -342,6 +370,7 @@
       "opaque": true,
       "elements": [
         {
+          "id": "n28",
           "type": "graph",
           "name": "bg",
           "width": 113,
@@ -351,6 +380,7 @@
           "cornerRadius": 8
         },
         {
+          "id": "n29",
           "type": "text",
           "name": "title",
           "width": 113,
@@ -364,6 +394,7 @@
       ]
     },
     {
+      "id": "n30",
       "type": "button",
       "name": "btnSpineAnim",
       "group": "spineControlBar",
@@ -377,6 +408,7 @@
       "opaque": true,
       "elements": [
         {
+          "id": "n31",
           "type": "graph",
           "name": "bg",
           "width": 113,
@@ -386,6 +418,7 @@
           "cornerRadius": 8
         },
         {
+          "id": "n32",
           "type": "text",
           "name": "title",
           "width": 113,
@@ -398,6 +431,7 @@
       ]
     },
     {
+      "id": "n33",
       "type": "button",
       "name": "btnSpineSkin",
       "group": "spineControlBar",
@@ -411,6 +445,7 @@
       "opaque": true,
       "elements": [
         {
+          "id": "n34",
           "type": "graph",
           "name": "bg",
           "width": 113,
@@ -420,6 +455,7 @@
           "cornerRadius": 8
         },
         {
+          "id": "n35",
           "type": "text",
           "name": "title",
           "width": 113,
@@ -432,6 +468,7 @@
       ]
     },
     {
+      "id": "n36",
       "type": "button",
       "name": "btnSpineSpeed",
       "group": "spineControlBar",
@@ -445,6 +482,7 @@
       "opaque": true,
       "elements": [
         {
+          "id": "n37",
           "type": "graph",
           "name": "bg",
           "width": 113,
@@ -454,6 +492,7 @@
           "cornerRadius": 8
         },
         {
+          "id": "n38",
           "type": "text",
           "name": "title",
           "width": 113,

@@ -1,4 +1,5 @@
 {
+  "id": "n0",
   "type": "panel",
   "name": "circleMaskPanel",
   "width": 56,
@@ -7,6 +8,7 @@
   "mask": "avatarCircleMask",
   "elements": [
     {
+      "id": "n1",
       "type": "image",
       "name": "imgMaskedAvatar",
       "url": "res/symbols/tile_pattern.png",
@@ -17,6 +19,7 @@
       "scaleByTile": true
     },
     {
+      "id": "n2",
       "type": "image",
       "name": "imgMaskedHero",
       "url": "res/symbols/item_5.png",
@@ -26,6 +29,7 @@
       "height": 48
     },
     {
+      "id": "n3",
       "type": "graph",
       "name": "avatarCircleMask",
       "x": 0,

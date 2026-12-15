@@ -28,8 +28,8 @@ $assets = @(
     @{ Source = Join-Path $projectRoot "template\laya.spine.min.js"; Dest = "laya.spine.min.js" },
     @{ Source = Join-Path $projectRoot "template\spine-core-3.8.min.js"; Dest = "spine-core-3.8.min.js" },
     @{ Source = Join-Path $projectRoot "TSCore\bin\tsCore.min.js"; Dest = "tsCore.min.js" },
-    @{ Source = Join-Path $projectRoot "AIGuideKit\Laya_FairyGUI_Spine_Guide.md"; Dest = "Laya_FairyGUI_Spine_Guide.md" },
-    @{ Source = Join-Path $projectRoot "AIGuideKit\纯代码创建UI规则.md"; Dest = "纯代码创建UI规则.md" }
+    @{ Source = Join-Path $projectRoot "AIGuideKit\UIFactory_AI_UI_Creation_Guide.md"; Dest = "UIFactory_AI_UI_Creation_Guide.md" },
+    @{ Source = Join-Path $projectRoot "AIGuideKit\uifactory-layout.schema.json"; Dest = "uifactory-layout.schema.json" }
 )
 
 # 4. 拷贝到暂存目录并平铺

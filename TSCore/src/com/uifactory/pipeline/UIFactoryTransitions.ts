@@ -1,5 +1,6 @@
 import { ITransitionConfig, ITransitionItemConfig, ITransitionPathPointConfig, TransitionActionType } from "../config/ITransitionConfig";
 import { IFguiTransitionItem, IFguiTransitionTweenConfig, ITransitionTargetValue } from "../config/ITransitionTargetValue";
+import { UIFactoryPipeline } from "./UIFactoryPipeline";
 
 /**
  * UIFactory 声明式过渡动效 (Transition) 引擎
@@ -49,13 +50,13 @@ export class UIFactoryTransitions {
                     hook: this.toFguiHandler(itemConf.hook)
                 };
 
-                const targetKey = itemConf.target || itemConf.targetId;
+                const targetKey = itemConf.targetId || itemConf.target;
                 if (targetKey) {
                     if (typeof targetKey === "object") {
                         item.target = targetKey;
                         item.targetId = targetKey.id || "";
                     } else {
-                        const targetNode = owner.getChild(targetKey) || owner.getChildByPath(targetKey);
+                        const targetNode = UIFactoryPipeline.resolveChild(owner, targetKey);
                         if (targetNode) {
                             item.targetId = targetNode.id;
                             item.target = targetNode;

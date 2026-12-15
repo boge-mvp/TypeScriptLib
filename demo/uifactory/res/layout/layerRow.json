@@ -1,4 +1,5 @@
 {
+  "id": "n0",
   "type": "panel",
   "name": "layerRow",
   "width": 278,
@@ -7,6 +8,7 @@
   "draggable": true,
   "elements": [
     {
+      "id": "n1",
       "type": "graph",
       "name": "bg",
       "x": 0,
@@ -20,6 +22,7 @@
       "cornerRadius": 4
     },
     {
+      "id": "n2",
       "type": "text",
       "name": "dragHandle",
       "x": 2,
@@ -33,6 +36,7 @@
       "valign": "middle"
     },
     {
+      "id": "n3",
       "type": "text",
       "name": "title",
       "x": 26,
@@ -46,6 +50,7 @@
       "valign": "middle"
     },
     {
+      "id": "n4",
       "type": "button",
       "name": "btnUp",
       "x": 168,
@@ -55,6 +60,7 @@
       "opaque": true,
       "elements": [
         {
+          "id": "n5",
           "type": "graph",
           "name": "bg",
           "width": 22,
@@ -64,6 +70,7 @@
           "cornerRadius": 3
         },
         {
+          "id": "n6",
           "type": "text",
           "name": "title",
           "width": 22,
@@ -77,15 +84,17 @@
       ]
     },
     {
+      "id": "n7",
       "type": "button",
       "name": "btnDown",
       "x": 192,
       "y": 2,
       "width": 22,
       "height": 21,
-          "opaque": true,
+      "opaque": true,
       "elements": [
         {
+          "id": "n8",
           "type": "graph",
           "name": "bg",
           "width": 22,
@@ -95,6 +104,7 @@
           "cornerRadius": 3
         },
         {
+          "id": "n9",
           "type": "text",
           "name": "title",
           "width": 22,
@@ -108,6 +118,7 @@
       ]
     },
     {
+      "id": "n10",
       "type": "button",
       "name": "btnVis",
       "x": 218,
@@ -117,6 +128,7 @@
       "opaque": true,
       "elements": [
         {
+          "id": "n11",
           "type": "graph",
           "name": "bg",
           "width": 54,
@@ -126,6 +138,7 @@
           "cornerRadius": 3
         },
         {
+          "id": "n12",
           "type": "text",
           "name": "title",
           "width": 54,

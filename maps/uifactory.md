@@ -15,6 +15,7 @@ status: active
 - `AIGuideKit/UIFactory_Engine_Dev_Spec.md` — 底层 6 阶段二进制构建管线（对齐 FairyGUI 官方机制）开发规范
 - `AIGuideKit/UIFactory_Architecture_Philosophy_And_Advantages.md` — UIFactory 声明式架构哲学与优势白皮书
 - `AIGuideKit/打包规则.md` — UI 布局与资源打包规则说明
+- `demo/uifactory/README.md` — UIFactory 1280×720 交互检视测试台开发与 FGUI 对齐测试规范
 
 ## 2. 引擎核心管线（`TSCore/src/com/uifactory/`）
 
@@ -34,8 +35,8 @@ status: active
 - `TSCore/src/com/uifactory/components/EFlexBox.ts :: EFlexBox` — 声明式弹性布局容器视图
 - `TSCore/src/com/uifactory/components/PureList.ts :: PureCodeItemPool, PureList, PureTree` — 纯代码对象池、虚拟列表与树形列表
 - `TSCore/src/com/uifactory/components/ShaderGraph.ts :: ShaderGraph` — 自定义着色器图形节点
-- `TSCore/src/com/uifactory/shader/ShaderSprite2D.ts :: ShaderSprite2D` — 2D Shader 渲染精灵与矢量图层承载
-- `TSCore/src/com/uifactory/shader/ShaderPass.ts :: ShaderPass` — 多 Pass 着色器管线封装
+- `TSCore/src/com/uifactory/shader/ShaderSprite2D.ts :: ShaderSprite2D, IVectorLayer` — 2D Shader 渲染精灵与矢量图层承载
+- `TSCore/src/com/uifactory/shader/ShaderPass.ts :: ShaderPass, IShaderPassOptions` — 多 Pass 着色器管线封装
 - `TSCore/src/com/uifactory/shader/ShaderCompiler.ts :: ShaderCompiler` — Shader 源码编译与 Uniform 绑定
 - `TSCore/src/com/uifactory/shader/DynamicValue2D.ts :: DynamicValue2D` — 2D 动态着色器参数值容器
 
@@ -61,7 +62,7 @@ status: active
   - `ISliderConfig.ts :: ISliderConfig`、`IProgressBarConfig.ts :: IProgressBarConfig`、`IScrollBarConfig.ts :: IScrollBarConfig`
   - `IMovieClipConfig.ts :: IMovieClipConfig`、`ISpineConfig.ts :: ISpineConfig`
 - **控制器、动效与打包**：
-  - `IControllerConfig.ts :: IControllerConfig`
-  - `ITransitionConfig.ts :: ITransitionConfig, ITransitionItemConfig, ITransitionPathPointConfig`
+  - `IControllerConfig.ts :: IControllerConfig, IControllerPageDef, IControllerActionConfig`
+  - `ITransitionConfig.ts :: ITransitionConfig, ITransitionItemConfig, ITransitionPathPointConfig, TransitionActionType`
   - `ITransitionTargetValue.ts :: ITransitionTargetValue, IFguiTransitionItem, IFguiTransitionTweenConfig`
   - `IUILayoutBundle.ts :: IUILayoutBundle`

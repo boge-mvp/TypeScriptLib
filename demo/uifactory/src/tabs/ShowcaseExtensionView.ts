@@ -139,24 +139,24 @@ export class ShowcaseExtensionView extends GComponent {
     @ClickOn("btnRunApiAudit")
     protected onRunApiAuditClick(): void {
         const checks: Array<[string, Nullable<fgui.GObject>]> = [
-            ["createText", UIFactory.createText({ type: "text", text: "ok" })],
-            ["createRichTextField", UIFactory.createRichTextField({ type: "text", isUbb: true, text: "[b]ok[/b]" })],
-            ["createTextInput", UIFactory.createTextInput({ type: "text", isInput: true })],
-            ["createIcon", UIFactory.createIcon({ type: "icon", url: "res/symbols/item_1.png" })],
-            ["createGraph", UIFactory.createGraph({ type: "graph", width: 10, height: 10 })],
-            ["createButton", UIFactory.createButton({ type: "button", title: "btn", opaque: true })],
-            ["createPanel", UIFactory.createPanel({ type: "panel", width: 20, height: 20 })],
-            ["createList", UIFactory.createList({ type: "list", width: 20, height: 20 })],
-            ["createGroup", UIFactory.createGroup({ type: "group" })],
-            ["createLabel", UIFactory.createLabel({ type: "label", title: "lbl" })],
-            ["createComboBox", UIFactory.createComboBox({ type: "combobox", items: ["A", "B"] })],
-            ["createScrollBar", UIFactory.createScrollBar({ type: "scrollbar", width: 12, height: 80 })],
-            ["createTree", UIFactory.createTree({ type: "tree", width: 80, height: 80 })],
-            ["createMovieClip", UIFactory.createMovieClip({ type: "movieclip" })],
-            ["createImage", UIFactory.createImage({ type: "image" })],
-            ["createProgressBar", UIFactory.createProgressBar({ type: "progressbar", value: 50, max: 100 })],
-            ["createSlider", UIFactory.createSlider({ type: "slider", value: 30, max: 100 })],
-            ["createElement", UIFactory.createElement({ type: "graph", width: 10, height: 10 }, 0, 0)]
+            ["createText", UIFactory.createText({ id: "t_text", type: "text", text: "ok" })],
+            ["createRichTextField", UIFactory.createRichTextField({ id: "t_rich", type: "text", isUbb: true, text: "[b]ok[/b]" })],
+            ["createTextInput", UIFactory.createTextInput({ id: "t_input", type: "text", isInput: true })],
+            ["createIcon", UIFactory.createIcon({ id: "t_icon", type: "icon", url: "res/symbols/item_1.png" })],
+            ["createGraph", UIFactory.createGraph({ id: "t_graph", type: "graph", width: 10, height: 10 })],
+            ["createButton", UIFactory.createButton({ id: "t_btn", type: "button", title: "btn", opaque: true })],
+            ["createPanel", UIFactory.createPanel({ id: "t_panel", type: "panel", width: 20, height: 20 })],
+            ["createList", UIFactory.createList({ id: "t_list", type: "list", width: 20, height: 20 })],
+            ["createGroup", UIFactory.createGroup({ id: "t_group", type: "group" })],
+            ["createLabel", UIFactory.createLabel({ id: "t_label", type: "label", title: "lbl" })],
+            ["createComboBox", UIFactory.createComboBox({ id: "t_combo", type: "combobox", items: ["A", "B"] })],
+            ["createScrollBar", UIFactory.createScrollBar({ id: "t_sb", type: "scrollbar", width: 12, height: 80 })],
+            ["createTree", UIFactory.createTree({ id: "t_tree", type: "tree", width: 80, height: 80 })],
+            ["createMovieClip", UIFactory.createMovieClip({ id: "t_mc", type: "movieclip" })],
+            ["createImage", UIFactory.createImage({ id: "t_img", type: "image" })],
+            ["createProgressBar", UIFactory.createProgressBar({ id: "t_pb", type: "progressbar", value: 50, max: 100 })],
+            ["createSlider", UIFactory.createSlider({ id: "t_slider", type: "slider", value: 30, max: 100 })],
+            ["createElement", UIFactory.createElement({ id: "t_el", type: "graph", width: 10, height: 10 }, 0, 0)]
         ];
 
         let passCount = 0;
@@ -170,18 +170,19 @@ export class ShowcaseExtensionView extends GComponent {
         });
 
         const imgBtn = UIFactory.createButton({
+            id: "t_imgBtn",
             type: "button",
             width: 120,
             height: 44,
             elements: [
-                { type: "image", name: "bg", width: 120, height: 44 },
-                { type: "text", name: "title", width: 120, height: 44, text: "OK" }
+                { id: "t_imgBtn_bg", type: "image", name: "bg", width: 120, height: 44 },
+                { id: "t_imgBtn_title", type: "text", name: "title", width: 120, height: 44, text: "OK" }
             ]
         });
-        const btnTransparent = UIFactory.createButton({ type: "button", width: 80, height: 40, opaque: false });
-        const panelDefault = UIFactory.createPanel({ type: "panel", width: 80, height: 40 });
-        const panelOpaque = UIFactory.createPanel({ type: "panel", width: 80, height: 40, opaque: true });
-        const flexOpaque = UIFactory.createFlexBox({ type: "flexbox", width: 80, height: 40, opaque: true });
+        const btnTransparent = UIFactory.createButton({ id: "t_btnTrans", type: "button", width: 80, height: 40, opaque: false });
+        const panelDefault = UIFactory.createPanel({ id: "t_panelDef", type: "panel", width: 80, height: 40 });
+        const panelOpaque = UIFactory.createPanel({ id: "t_panelOp", type: "panel", width: 80, height: 40, opaque: true });
+        const flexOpaque = UIFactory.createFlexBox({ id: "t_flexOp", type: "flexbox", width: 80, height: 40, opaque: true });
         const opaqueChecks: Array<[string, boolean]> = [
             ["button.opaque===true", !!imgBtn && imgBtn.opaque === true && imgBtn.displayObject.mouseThrough === false],
             ["button(opaque:false)", !!btnTransparent && btnTransparent.opaque === false && btnTransparent.displayObject.mouseThrough === true],

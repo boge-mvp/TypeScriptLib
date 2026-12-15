@@ -1,10 +1,12 @@
 {
+  "id": "n0",
   "type": "panel",
   "name": "goldChestItem",
   "width": 160,
   "height": 160,
   "elements": [
     {
+      "id": "n1",
       "type": "graph",
       "width": 154,
       "height": 130,
@@ -14,6 +16,7 @@
       "cornerRadius": 16
     },
     {
+      "id": "n2",
       "type": "graph",
       "x": 60,
       "y": 45,
@@ -23,6 +26,7 @@
       "cornerRadius": 8
     },
     {
+      "id": "n3",
       "type": "text",
       "y": 140,
       "width": 154,

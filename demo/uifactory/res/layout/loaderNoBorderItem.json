@@ -1,4 +1,5 @@
 {
+  "id": "n0",
   "type": "panel",
   "name": "loaderNoBorderItem",
   "width": 160,
@@ -14,6 +15,7 @@
   },
   "elements": [
     {
+      "id": "n1",
       "type": "icon",
       "name": "innerLoader",
       "x": 0,

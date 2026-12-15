@@ -1,10 +1,12 @@
 {
+  "id": "n0",
   "type": "panel",
   "name": "scrollRowItem",
   "width": 410,
   "height": 44,
   "elements": [
     {
+      "id": "n1",
       "type": "graph",
       "name": "bg",
       "x": 0,
@@ -17,10 +19,14 @@
       "lineColor": "#334155",
       "cornerRadius": 8,
       "relations": [
-        { "target": "", "type": "Size" }
+        {
+          "target": "",
+          "type": "Size"
+        }
       ]
     },
     {
+      "id": "n2",
       "type": "text",
       "name": "rowTitle",
       "x": 14,
@@ -32,10 +38,14 @@
       "valign": "middle",
       "text": "ScrollPane 内容行",
       "relations": [
-        { "target": "", "type": "Width" }
+        {
+          "target": "",
+          "type": "Width"
+        }
       ]
     },
     {
+      "id": "n3",
       "type": "text",
       "name": "rowBadge",
       "x": 346,
@@ -49,7 +59,10 @@
       "valign": "middle",
       "text": "#01",
       "relations": [
-        { "target": "", "type": "Right_Right" }
+        {
+          "target": "",
+          "type": "Right_Right"
+        }
       ]
     }
   ]

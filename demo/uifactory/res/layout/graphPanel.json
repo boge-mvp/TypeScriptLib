@@ -1,4 +1,5 @@
 {
+  "id": "n0",
   "type": "panel",
   "name": "graphPanel",
   "width": 1052,
@@ -13,6 +14,7 @@
   },
   "elements": [
     {
+      "id": "n1",
       "type": "text",
       "name": "pageTitle",
       "x": 20,
@@ -25,6 +27,7 @@
       "color": "#f8fafc"
     },
     {
+      "id": "n2",
       "type": "text",
       "name": "pageSub",
       "x": 20,
@@ -36,6 +39,7 @@
       "color": "#94a3b8"
     },
     {
+      "id": "n3",
       "type": "graph",
       "name": "cardPrimsBg",
       "x": 20,
@@ -49,6 +53,7 @@
       "cornerRadius": 12
     },
     {
+      "id": "n4",
       "type": "text",
       "name": "cardPrimsHeader",
       "x": 36,
@@ -61,6 +66,7 @@
       "color": "#38bdf8"
     },
     {
+      "id": "n5",
       "type": "graph",
       "name": "primRect",
       "x": 36,
@@ -73,6 +79,7 @@
       "lineColor": "#60a5fa"
     },
     {
+      "id": "n6",
       "type": "text",
       "name": "lblPrimRect",
       "x": 36,
@@ -85,6 +92,7 @@
       "color": "#94a3b8"
     },
     {
+      "id": "n7",
       "type": "graph",
       "name": "primRound",
       "x": 140,
@@ -98,6 +106,7 @@
       "cornerRadius": 16
     },
     {
+      "id": "n8",
       "type": "text",
       "name": "lblPrimRound",
       "x": 140,
@@ -110,6 +119,7 @@
       "color": "#94a3b8"
     },
     {
+      "id": "n9",
       "type": "graph",
       "name": "primAsym",
       "x": 244,
@@ -128,6 +138,7 @@
       ]
     },
     {
+      "id": "n10",
       "type": "text",
       "name": "lblPrimAsym",
       "x": 244,
@@ -140,6 +151,7 @@
       "color": "#94a3b8"
     },
     {
+      "id": "n11",
       "type": "graph",
       "name": "primCircle",
       "x": 51,
@@ -152,6 +164,7 @@
       "lineColor": "#c4b5fd"
     },
     {
+      "id": "n12",
       "type": "text",
       "name": "lblPrimCircle",
       "x": 36,
@@ -164,6 +177,7 @@
       "color": "#94a3b8"
     },
     {
+      "id": "n13",
       "type": "graph",
       "name": "primEllipse",
       "x": 140,
@@ -176,6 +190,7 @@
       "lineColor": "#e9d5ff"
     },
     {
+      "id": "n14",
       "type": "text",
       "name": "lblPrimEllipse",
       "x": 140,
@@ -188,6 +203,7 @@
       "color": "#94a3b8"
     },
     {
+      "id": "n15",
       "type": "graph",
       "name": "primOutlineOnly",
       "x": 244,
@@ -200,6 +216,7 @@
       "cornerRadius": 8
     },
     {
+      "id": "n16",
       "type": "text",
       "name": "lblPrimOutline",
       "x": 244,
@@ -212,6 +229,7 @@
       "color": "#94a3b8"
     },
     {
+      "id": "n17",
       "type": "graph",
       "name": "dividerPrims",
       "x": 36,
@@ -222,6 +240,7 @@
       "fillColor": "#1e293b"
     },
     {
+      "id": "n18",
       "type": "text",
       "name": "lblPolyHeader",
       "x": 36,
@@ -234,6 +253,7 @@
       "color": "#64748b"
     },
     {
+      "id": "n19",
       "type": "graph",
       "name": "primTriangle",
       "x": 48,
@@ -247,6 +267,7 @@
       "lineColor": "#f5d0fe"
     },
     {
+      "id": "n20",
       "type": "text",
       "name": "lblPrimTriangle",
       "x": 36,
@@ -259,6 +280,7 @@
       "color": "#94a3b8"
     },
     {
+      "id": "n21",
       "type": "graph",
       "name": "primPentagon",
       "x": 146,
@@ -272,6 +294,7 @@
       "lineColor": "#fecdd3"
     },
     {
+      "id": "n22",
       "type": "text",
       "name": "lblPrimPentagon",
       "x": 134,
@@ -284,6 +307,7 @@
       "color": "#94a3b8"
     },
     {
+      "id": "n23",
       "type": "graph",
       "name": "primStar",
       "x": 248,
@@ -309,6 +333,7 @@
       "lineColor": "#fef08a"
     },
     {
+      "id": "n24",
       "type": "text",
       "name": "lblPrimStar",
       "x": 236,
@@ -321,6 +346,7 @@
       "color": "#94a3b8"
     },
     {
+      "id": "n25",
       "type": "graph",
       "name": "primHexagon",
       "x": 48,
@@ -334,6 +360,7 @@
       "lineColor": "#fed7aa"
     },
     {
+      "id": "n26",
       "type": "text",
       "name": "lblPrimHexagon",
       "x": 36,
@@ -346,6 +373,7 @@
       "color": "#94a3b8"
     },
     {
+      "id": "n27",
       "type": "graph",
       "name": "primDiamond",
       "x": 134,
@@ -368,6 +396,7 @@
       "lineColor": "#5eead4"
     },
     {
+      "id": "n28",
       "type": "text",
       "name": "lblPrimDiamond",
       "x": 134,
@@ -380,6 +409,7 @@
       "color": "#94a3b8"
     },
     {
+      "id": "n29",
       "type": "graph",
       "name": "primStar8",
       "x": 248,
@@ -411,6 +441,7 @@
       "lineColor": "#a5f3fc"
     },
     {
+      "id": "n30",
       "type": "text",
       "name": "lblPrimStar8",
       "x": 236,
@@ -423,6 +454,7 @@
       "color": "#94a3b8"
     },
     {
+      "id": "n31",
       "type": "text",
       "name": "lblPrimsNote",
       "x": 36,
@@ -435,6 +467,7 @@
       "color": "#64748b"
     },
     {
+      "id": "n32",
       "type": "graph",
       "name": "cardEGraphBg",
       "x": 366,
@@ -448,6 +481,7 @@
       "cornerRadius": 12
     },
     {
+      "id": "n33",
       "type": "text",
       "name": "cardEGraphHeader",
       "x": 382,
@@ -460,6 +494,7 @@
       "color": "#38bdf8"
     },
     {
+      "id": "n34",
       "type": "text",
       "name": "lblEGraphIntro",
       "x": 382,
@@ -472,6 +507,7 @@
       "color": "#cbd5e1"
     },
     {
+      "id": "n35",
       "type": "shadergraph",
       "name": "shaderGraphDemo",
       "x": 382,
@@ -495,14 +531,78 @@
         {
           "name": "reticle",
           "items": [
-            { "shape": "line", "fromX": 10, "fromY": 10, "toX": 24, "toY": 10, "lineColor": "#38bdf8", "lineWidth": 2 },
-            { "shape": "line", "fromX": 10, "fromY": 10, "toX": 10, "toY": 24, "lineColor": "#38bdf8", "lineWidth": 2 },
-            { "shape": "line", "fromX": 268, "fromY": 10, "toX": 254, "toY": 10, "lineColor": "#38bdf8", "lineWidth": 2 },
-            { "shape": "line", "fromX": 268, "fromY": 10, "toX": 268, "toY": 24, "lineColor": "#38bdf8", "lineWidth": 2 },
-            { "shape": "line", "fromX": 10, "fromY": 82, "toX": 24, "toY": 82, "lineColor": "#38bdf8", "lineWidth": 2 },
-            { "shape": "line", "fromX": 10, "fromY": 82, "toX": 10, "toY": 68, "lineColor": "#38bdf8", "lineWidth": 2 },
-            { "shape": "line", "fromX": 268, "fromY": 82, "toX": 254, "toY": 82, "lineColor": "#38bdf8", "lineWidth": 2 },
-            { "shape": "line", "fromX": 268, "fromY": 82, "toX": 268, "toY": 68, "lineColor": "#38bdf8", "lineWidth": 2 }
+            {
+              "shape": "line",
+              "fromX": 10,
+              "fromY": 10,
+              "toX": 24,
+              "toY": 10,
+              "lineColor": "#38bdf8",
+              "lineWidth": 2
+            },
+            {
+              "shape": "line",
+              "fromX": 10,
+              "fromY": 10,
+              "toX": 10,
+              "toY": 24,
+              "lineColor": "#38bdf8",
+              "lineWidth": 2
+            },
+            {
+              "shape": "line",
+              "fromX": 268,
+              "fromY": 10,
+              "toX": 254,
+              "toY": 10,
+              "lineColor": "#38bdf8",
+              "lineWidth": 2
+            },
+            {
+              "shape": "line",
+              "fromX": 268,
+              "fromY": 10,
+              "toX": 268,
+              "toY": 24,
+              "lineColor": "#38bdf8",
+              "lineWidth": 2
+            },
+            {
+              "shape": "line",
+              "fromX": 10,
+              "fromY": 82,
+              "toX": 24,
+              "toY": 82,
+              "lineColor": "#38bdf8",
+              "lineWidth": 2
+            },
+            {
+              "shape": "line",
+              "fromX": 10,
+              "fromY": 82,
+              "toX": 10,
+              "toY": 68,
+              "lineColor": "#38bdf8",
+              "lineWidth": 2
+            },
+            {
+              "shape": "line",
+              "fromX": 268,
+              "fromY": 82,
+              "toX": 254,
+              "toY": 82,
+              "lineColor": "#38bdf8",
+              "lineWidth": 2
+            },
+            {
+              "shape": "line",
+              "fromX": 268,
+              "fromY": 82,
+              "toX": 268,
+              "toY": 68,
+              "lineColor": "#38bdf8",
+              "lineWidth": 2
+            }
           ]
         },
         {
@@ -532,7 +632,12 @@
           "uniforms": {
             "u_time": 0,
             "u_angle": 0.785,
-            "u_lightColor": [0.22, 0.74, 0.97, 1.0],
+            "u_lightColor": [
+              0.22,
+              0.74,
+              0.97,
+              1
+            ],
             "u_bandWidth": 0.25
           }
         },
@@ -542,8 +647,16 @@
           "fs": "res/shaders/cyber_grid.fs",
           "uniforms": {
             "u_time": 0,
-            "u_gridColor": [0.2, 0.8, 0.5, 0.45],
-            "u_gridCount": [10, 5]
+            "u_gridColor": [
+              0.2,
+              0.8,
+              0.5,
+              0.45
+            ],
+            "u_gridCount": [
+              10,
+              5
+            ]
           }
         },
         {
@@ -552,14 +665,30 @@
           "fs": "res/shaders/halo.fs",
           "uniforms": {
             "u_time": 0,
-            "u_rectSize": [278, 92],
-            "u_haloColor": [0.22, 0.74, 0.97, 0.9]
+            "u_rectSize": [
+              278,
+              92
+            ],
+            "u_haloColor": [
+              0.22,
+              0.74,
+              0.97,
+              0.9
+            ]
           }
         }
       ],
-      "renderOrder": ["bg", "grid", "flow", "halo", "reticle", "title"]
+      "renderOrder": [
+        "bg",
+        "grid",
+        "flow",
+        "halo",
+        "reticle",
+        "title"
+      ]
     },
     {
+      "id": "n36",
       "type": "text",
       "name": "lblConsoleTitle",
       "x": 382,
@@ -572,6 +701,7 @@
       "color": "#94a3b8"
     },
     {
+      "id": "n37",
       "type": "panel",
       "name": "layerRow_0",
       "src": "res/layout/layerRow.json",
@@ -580,6 +710,7 @@
       "draggable": true
     },
     {
+      "id": "n38",
       "type": "panel",
       "name": "layerRow_1",
       "src": "res/layout/layerRow.json",
@@ -588,6 +719,7 @@
       "draggable": true
     },
     {
+      "id": "n39",
       "type": "panel",
       "name": "layerRow_2",
       "src": "res/layout/layerRow.json",
@@ -596,6 +728,7 @@
       "draggable": true
     },
     {
+      "id": "n40",
       "type": "panel",
       "name": "layerRow_3",
       "src": "res/layout/layerRow.json",
@@ -604,6 +737,7 @@
       "draggable": true
     },
     {
+      "id": "n41",
       "type": "panel",
       "name": "layerRow_4",
       "src": "res/layout/layerRow.json",
@@ -612,6 +746,7 @@
       "draggable": true
     },
     {
+      "id": "n42",
       "type": "panel",
       "name": "layerRow_5",
       "src": "res/layout/layerRow.json",
@@ -620,6 +755,7 @@
       "draggable": true
     },
     {
+      "id": "n43",
       "type": "button",
       "name": "btnResetOrder",
       "x": 382,
@@ -629,6 +765,7 @@
       "opaque": true,
       "elements": [
         {
+          "id": "n44",
           "type": "graph",
           "name": "bg",
           "width": 88,
@@ -640,6 +777,7 @@
           "cornerRadius": 4
         },
         {
+          "id": "n45",
           "type": "text",
           "name": "title",
           "width": 88,
@@ -654,6 +792,7 @@
       ]
     },
     {
+      "id": "n46",
       "type": "button",
       "name": "btnChangeColor",
       "x": 477,
@@ -663,6 +802,7 @@
       "opaque": true,
       "elements": [
         {
+          "id": "n47",
           "type": "graph",
           "name": "bg",
           "width": 88,
@@ -674,6 +814,7 @@
           "cornerRadius": 4
         },
         {
+          "id": "n48",
           "type": "text",
           "name": "title",
           "width": 88,
@@ -687,6 +828,7 @@
       ]
     },
     {
+      "id": "n49",
       "type": "button",
       "name": "btnTogglePulsePass",
       "x": 572,
@@ -696,6 +838,7 @@
       "opaque": true,
       "elements": [
         {
+          "id": "n50",
           "type": "graph",
           "name": "bg",
           "width": 88,
@@ -707,6 +850,7 @@
           "cornerRadius": 4
         },
         {
+          "id": "n51",
           "type": "text",
           "name": "title",
           "width": 88,
@@ -721,6 +865,7 @@
       ]
     },
     {
+      "id": "n52",
       "type": "graph",
       "name": "dividerEGraph",
       "x": 382,
@@ -731,6 +876,7 @@
       "fillColor": "#1e293b"
     },
     {
+      "id": "n53",
       "type": "graph",
       "name": "boxEGraphStatus",
       "x": 382,
@@ -744,6 +890,7 @@
       "cornerRadius": 8
     },
     {
+      "id": "n54",
       "type": "text",
       "name": "txtEGraphStatus",
       "x": 390,
@@ -756,6 +903,7 @@
       "leading": 4
     },
     {
+      "id": "n55",
       "type": "text",
       "name": "lblEGraphTheory",
       "x": 382,
@@ -768,6 +916,7 @@
       "color": "#64748b"
     },
     {
+      "id": "n56",
       "type": "graph",
       "name": "cardShaderBg",
       "x": 692,
@@ -781,6 +930,7 @@
       "cornerRadius": 12
     },
     {
+      "id": "n57",
       "type": "text",
       "name": "cardShaderHeader",
       "x": 708,
@@ -793,6 +943,7 @@
       "color": "#38bdf8"
     },
     {
+      "id": "n58",
       "type": "shadergraph",
       "name": "gradSunset",
       "x": 708,
@@ -809,17 +960,36 @@
             "u_gradType": 0,
             "u_angle": 0.7854,
             "u_time": 0,
-            "u_rectSize": [146, 80],
+            "u_rectSize": [
+              146,
+              80
+            ],
             "u_cornerRadius": 10,
-            "u_color0": [1.0, 0.3176, 0.1843, 1.0],
-            "u_color1": [0.8667, 0.1412, 0.4627, 1.0],
-            "u_color2": [1.0, 0.702, 0.2784, 1.0],
-            "u_alpha": 1.0
+            "u_color0": [
+              1,
+              0.3176,
+              0.1843,
+              1
+            ],
+            "u_color1": [
+              0.8667,
+              0.1412,
+              0.4627,
+              1
+            ],
+            "u_color2": [
+              1,
+              0.702,
+              0.2784,
+              1
+            ],
+            "u_alpha": 1
           }
         }
       ]
     },
     {
+      "id": "n59",
       "type": "text",
       "name": "lblGradSunset",
       "x": 708,
@@ -832,6 +1002,7 @@
       "color": "#cbd5e1"
     },
     {
+      "id": "n60",
       "type": "shadergraph",
       "name": "gradCyber",
       "x": 870,
@@ -848,17 +1019,36 @@
             "u_gradType": 0,
             "u_angle": 2.3562,
             "u_time": 0,
-            "u_rectSize": [146, 80],
+            "u_rectSize": [
+              146,
+              80
+            ],
             "u_cornerRadius": 10,
-            "u_color0": [0.0, 0.9608, 0.8314, 1.0],
-            "u_color1": [0.4824, 0.1725, 0.749, 1.0],
-            "u_color2": [0.9686, 0.1451, 0.5216, 1.0],
-            "u_alpha": 1.0
+            "u_color0": [
+              0,
+              0.9608,
+              0.8314,
+              1
+            ],
+            "u_color1": [
+              0.4824,
+              0.1725,
+              0.749,
+              1
+            ],
+            "u_color2": [
+              0.9686,
+              0.1451,
+              0.5216,
+              1
+            ],
+            "u_alpha": 1
           }
         }
       ]
     },
     {
+      "id": "n61",
       "type": "text",
       "name": "lblGradCyber",
       "x": 870,
@@ -871,6 +1061,7 @@
       "color": "#cbd5e1"
     },
     {
+      "id": "n62",
       "type": "shadergraph",
       "name": "gradAurora",
       "x": 708,
@@ -887,17 +1078,36 @@
             "u_gradType": 1,
             "u_angle": 0,
             "u_time": 0,
-            "u_rectSize": [146, 80],
+            "u_rectSize": [
+              146,
+              80
+            ],
             "u_cornerRadius": 10,
-            "u_color0": [0.6588, 1.0, 0.4706, 1.0],
-            "u_color1": [0.2196, 0.7412, 0.9725, 1.0],
-            "u_color2": [0.0588, 0.0902, 0.1647, 1.0],
-            "u_alpha": 1.0
+            "u_color0": [
+              0.6588,
+              1,
+              0.4706,
+              1
+            ],
+            "u_color1": [
+              0.2196,
+              0.7412,
+              0.9725,
+              1
+            ],
+            "u_color2": [
+              0.0588,
+              0.0902,
+              0.1647,
+              1
+            ],
+            "u_alpha": 1
           }
         }
       ]
     },
     {
+      "id": "n63",
       "type": "text",
       "name": "lblGradAurora",
       "x": 708,
@@ -910,6 +1120,7 @@
       "color": "#cbd5e1"
     },
     {
+      "id": "n64",
       "type": "shadergraph",
       "name": "gradConic",
       "x": 870,
@@ -926,17 +1137,36 @@
             "u_gradType": 2,
             "u_angle": 0,
             "u_time": 0,
-            "u_rectSize": [146, 80],
+            "u_rectSize": [
+              146,
+              80
+            ],
             "u_cornerRadius": 40,
-            "u_color0": [1.0, 0.0, 0.502, 1.0],
-            "u_color1": [0.4745, 0.1569, 0.7922, 1.0],
-            "u_color2": [0.0, 0.8745, 0.8471, 1.0],
-            "u_alpha": 1.0
+            "u_color0": [
+              1,
+              0,
+              0.502,
+              1
+            ],
+            "u_color1": [
+              0.4745,
+              0.1569,
+              0.7922,
+              1
+            ],
+            "u_color2": [
+              0,
+              0.8745,
+              0.8471,
+              1
+            ],
+            "u_alpha": 1
           }
         }
       ]
     },
     {
+      "id": "n65",
       "type": "text",
       "name": "lblGradConic",
       "x": 870,
@@ -949,6 +1179,7 @@
       "color": "#cbd5e1"
     },
     {
+      "id": "n66",
       "type": "shadergraph",
       "name": "gradShimmer",
       "x": 708,
@@ -965,17 +1196,36 @@
             "u_gradType": 3,
             "u_angle": 0.6109,
             "u_time": 0,
-            "u_rectSize": [146, 80],
+            "u_rectSize": [
+              146,
+              80
+            ],
             "u_cornerRadius": 10,
-            "u_color0": [0.1176, 0.2275, 0.5412, 1.0],
-            "u_color1": [0.2314, 0.5098, 0.9647, 1.0],
-            "u_color2": [0.5765, 0.7725, 0.9922, 1.0],
-            "u_alpha": 1.0
+            "u_color0": [
+              0.1176,
+              0.2275,
+              0.5412,
+              1
+            ],
+            "u_color1": [
+              0.2314,
+              0.5098,
+              0.9647,
+              1
+            ],
+            "u_color2": [
+              0.5765,
+              0.7725,
+              0.9922,
+              1
+            ],
+            "u_alpha": 1
           }
         }
       ]
     },
     {
+      "id": "n67",
       "type": "text",
       "name": "lblGradShimmer",
       "x": 708,
@@ -988,6 +1238,7 @@
       "color": "#cbd5e1"
     },
     {
+      "id": "n68",
       "type": "shadergraph",
       "name": "gradSphere",
       "x": 870,
@@ -1004,17 +1255,36 @@
             "u_gradType": 4,
             "u_angle": 0,
             "u_time": 0,
-            "u_rectSize": [146, 80],
+            "u_rectSize": [
+              146,
+              80
+            ],
             "u_cornerRadius": 40,
-            "u_color0": [1.0, 1.0, 1.0, 1.0],
-            "u_color1": [0.2196, 0.7412, 0.9725, 1.0],
-            "u_color2": [0.1176, 0.1608, 0.2314, 1.0],
-            "u_alpha": 1.0
+            "u_color0": [
+              1,
+              1,
+              1,
+              1
+            ],
+            "u_color1": [
+              0.2196,
+              0.7412,
+              0.9725,
+              1
+            ],
+            "u_color2": [
+              0.1176,
+              0.1608,
+              0.2314,
+              1
+            ],
+            "u_alpha": 1
           }
         }
       ]
     },
     {
+      "id": "n69",
       "type": "text",
       "name": "lblGradSphere",
       "x": 870,
@@ -1027,6 +1297,7 @@
       "color": "#cbd5e1"
     },
     {
+      "id": "n70",
       "type": "graph",
       "name": "dividerShader",
       "x": 708,
@@ -1037,6 +1308,7 @@
       "fillColor": "#1e293b"
     },
     {
+      "id": "n71",
       "type": "text",
       "name": "lblShaderCtrlHeader",
       "x": 708,
@@ -1049,6 +1321,7 @@
       "color": "#64748b"
     },
     {
+      "id": "n72",
       "type": "button",
       "name": "btnToggleAnim",
       "x": 708,
@@ -1058,6 +1331,7 @@
       "opaque": true,
       "elements": [
         {
+          "id": "n73",
           "type": "graph",
           "name": "bg",
           "width": 146,
@@ -1069,6 +1343,7 @@
           "cornerRadius": 6
         },
         {
+          "id": "n74",
           "type": "text",
           "name": "title",
           "x": 0,
@@ -1090,6 +1365,7 @@
       ]
     },
     {
+      "id": "n75",
       "type": "button",
       "name": "btnChangeAngle",
       "x": 870,
@@ -1099,6 +1375,7 @@
       "opaque": true,
       "elements": [
         {
+          "id": "n76",
           "type": "graph",
           "name": "bg",
           "width": 146,
@@ -1110,6 +1387,7 @@
           "cornerRadius": 6
         },
         {
+          "id": "n77",
           "type": "text",
           "name": "title",
           "x": 0,
@@ -1131,6 +1409,7 @@
       ]
     },
     {
+      "id": "n78",
       "type": "text",
       "name": "txtShaderStatus",
       "x": 708,

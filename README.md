@@ -283,7 +283,7 @@ TypeScriptLib/
 本仓库配置了 GitHub Actions 自动发布流水线（`.github/workflows/publish.yml`）：
 
 1. 推送 `v*` 格式的版本标签触发工作流；
-2. CI 自动以 **Node 22 + pnpm 9** 安装依赖并完成构建；
+2. CI 自动以 **Node 24 + pnpm 10** 安装依赖并完成构建；
 3. 按标签类型自动分流发布至 GitHub Packages：
    - 标签含 `-`（如 `v2.4.3-beta.0`）→ 以 **`beta`** 分发标签发布；
    - 标签不含 `-`（如 `v2.4.2`）→ 以 **`latest`** 分发标签发布。
@@ -302,8 +302,8 @@ git push origin v2.4.3-beta.0
 
 ## 开发环境要求
 
-- Node.js >= 22.0.0 (推荐，与 CI 保持一致)
-- pnpm >= 9.0.0 (本仓库为 pnpm 多包工作区：root + TSCore + GameLib)
+- Node.js >= 24.0.0 (推荐，与 CI 保持一致)
+- pnpm >= 10.0.0 (本仓库为 pnpm 多包工作区：root + TSCore + GameLib)
 - TypeScript >= 6.0.0
 - LayaAir Engine >= 2.0.0
 

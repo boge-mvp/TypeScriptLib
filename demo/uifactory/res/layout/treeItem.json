@@ -1,4 +1,5 @@
 {
+  "id": "n0",
   "type": "button",
   "name": "treeItem",
   "width": 308,
@@ -35,6 +36,7 @@
   ],
   "elements": [
     {
+      "id": "n1",
       "type": "graph",
       "name": "bg",
       "width": 308,
@@ -67,6 +69,7 @@
       }
     },
     {
+      "id": "n2",
       "type": "group",
       "name": "indent",
       "x": 4,
@@ -75,6 +78,7 @@
       "height": 20
     },
     {
+      "id": "n3",
       "type": "button",
       "name": "expandButton",
       "x": 24,
@@ -95,6 +99,7 @@
       },
       "elements": [
         {
+          "id": "n4",
           "type": "text",
           "name": "title",
           "width": 24,
@@ -109,6 +114,7 @@
       ]
     },
     {
+      "id": "n5",
       "type": "icon",
       "name": "icon",
       "x": 52,
@@ -119,6 +125,7 @@
       "url": "res/symbols/item_1.png"
     },
     {
+      "id": "n6",
       "type": "text",
       "name": "title",
       "x": 88,

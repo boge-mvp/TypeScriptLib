@@ -1,4 +1,5 @@
 {
+  "id": "n0",
   "type": "flexbox",
   "name": "relationsModeBar",
   "width": 576,
@@ -18,6 +19,7 @@
   ],
   "elements": [
     {
+      "id": "n1",
       "type": "button",
       "name": "btnModeRight",
       "width": 138,
@@ -41,6 +43,7 @@
       ],
       "elements": [
         {
+          "id": "n2",
           "type": "graph",
           "width": 138,
           "height": 34,
@@ -50,6 +53,7 @@
           "cornerRadius": 4
         },
         {
+          "id": "n3",
           "type": "graph",
           "width": 138,
           "height": 34,
@@ -64,6 +68,7 @@
           }
         },
         {
+          "id": "n4",
           "type": "text",
           "name": "title",
           "text": "基准: A在B右侧",
@@ -78,6 +83,7 @@
       ]
     },
     {
+      "id": "n5",
       "type": "button",
       "name": "btnModeInside",
       "width": 146,
@@ -100,6 +106,7 @@
       ],
       "elements": [
         {
+          "id": "n6",
           "type": "graph",
           "width": 146,
           "height": 34,
@@ -109,6 +116,7 @@
           "cornerRadius": 4
         },
         {
+          "id": "n7",
           "type": "graph",
           "width": 146,
           "height": 34,
@@ -123,6 +131,7 @@
           }
         },
         {
+          "id": "n8",
           "type": "text",
           "name": "title",
           "text": "基准: A在B内部",
@@ -137,6 +146,7 @@
       ]
     },
     {
+      "id": "n9",
       "type": "button",
       "name": "btnModeBottom",
       "width": 138,
@@ -159,6 +169,7 @@
       ],
       "elements": [
         {
+          "id": "n10",
           "type": "graph",
           "width": 138,
           "height": 34,
@@ -168,6 +179,7 @@
           "cornerRadius": 4
         },
         {
+          "id": "n11",
           "type": "graph",
           "width": 138,
           "height": 34,
@@ -182,6 +194,7 @@
           }
         },
         {
+          "id": "n12",
           "type": "text",
           "name": "title",
           "text": "基准: A在B下方",
@@ -196,6 +209,7 @@
       ]
     },
     {
+      "id": "n13",
       "type": "button",
       "name": "btnTogglePivot",
       "width": 130,
@@ -218,6 +232,7 @@
       ],
       "elements": [
         {
+          "id": "n14",
           "type": "graph",
           "width": 130,
           "height": 34,
@@ -227,6 +242,7 @@
           "cornerRadius": 4
         },
         {
+          "id": "n15",
           "type": "graph",
           "width": 130,
           "height": 34,
@@ -241,6 +257,7 @@
           }
         },
         {
+          "id": "n16",
           "type": "text",
           "name": "title",
           "text": "B轴心: (0,0)",

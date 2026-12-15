@@ -1,4 +1,5 @@
 {
+  "id": "n0",
   "type": "panel",
   "name": "textPanel",
   "width": 1052,
@@ -13,6 +14,7 @@
   },
   "elements": [
     {
+      "id": "n1",
       "type": "text",
       "name": "pageTitle",
       "x": 20,
@@ -25,6 +27,7 @@
       "color": "#f8fafc"
     },
     {
+      "id": "n2",
       "type": "text",
       "name": "pageSub",
       "x": 20,
@@ -36,6 +39,7 @@
       "color": "#94a3b8"
     },
     {
+      "id": "n3",
       "type": "graph",
       "name": "cardTextBg",
       "x": 20,
@@ -49,6 +53,7 @@
       "cornerRadius": 12
     },
     {
+      "id": "n4",
       "type": "text",
       "name": "cardTextHeader",
       "x": 36,
@@ -61,6 +66,7 @@
       "color": "#38bdf8"
     },
     {
+      "id": "n5",
       "type": "text",
       "name": "txtNormal",
       "x": 36,
@@ -72,6 +78,7 @@
       "color": "#e2e8f0"
     },
     {
+      "id": "n6",
       "type": "text",
       "name": "txtBoldStroke",
       "x": 36,
@@ -86,6 +93,7 @@
       "color": "#ffffff"
     },
     {
+      "id": "n7",
       "type": "text",
       "name": "txtItalicUnderline",
       "x": 36,
@@ -99,6 +107,7 @@
       "color": "#fbbf24"
     },
     {
+      "id": "n8",
       "type": "text",
       "name": "txtShadow",
       "x": 36,
@@ -109,10 +118,14 @@
       "fontSize": 15,
       "bold": true,
       "shadowColor": "#000000",
-      "shadowOffset": [2, 2],
+      "shadowOffset": [
+        2,
+        2
+      ],
       "color": "#a7f3d0"
     },
     {
+      "id": "n9",
       "type": "graph",
       "name": "dividerAlign",
       "x": 36,
@@ -123,6 +136,7 @@
       "fillColor": "#1e293b"
     },
     {
+      "id": "n10",
       "type": "text",
       "name": "lblAlignMatrix",
       "x": 36,
@@ -135,6 +149,7 @@
       "color": "#64748b"
     },
     {
+      "id": "n11",
       "type": "graph",
       "name": "boxAlignLeft",
       "x": 36,
@@ -146,6 +161,7 @@
       "cornerRadius": 6
     },
     {
+      "id": "n12",
       "type": "text",
       "name": "txtAlignLeft",
       "x": 42,
@@ -159,6 +175,7 @@
       "color": "#38bdf8"
     },
     {
+      "id": "n13",
       "type": "graph",
       "name": "boxAlignCenter",
       "x": 192,
@@ -170,6 +187,7 @@
       "cornerRadius": 6
     },
     {
+      "id": "n14",
       "type": "text",
       "name": "txtAlignCenter",
       "x": 192,
@@ -183,6 +201,7 @@
       "color": "#4ade80"
     },
     {
+      "id": "n15",
       "type": "graph",
       "name": "boxAlignRight",
       "x": 350,
@@ -194,6 +213,7 @@
       "cornerRadius": 6
     },
     {
+      "id": "n16",
       "type": "text",
       "name": "txtAlignRight",
       "x": 356,
@@ -207,6 +227,7 @@
       "color": "#f472b6"
     },
     {
+      "id": "n17",
       "type": "graph",
       "name": "dividerMulti",
       "x": 36,
@@ -217,6 +238,7 @@
       "fillColor": "#1e293b"
     },
     {
+      "id": "n18",
       "type": "text",
       "name": "lblMultiLine",
       "x": 36,
@@ -229,6 +251,7 @@
       "color": "#64748b"
     },
     {
+      "id": "n19",
       "type": "text",
       "name": "txtMultiLine",
       "x": 36,
@@ -242,6 +265,7 @@
       "color": "#cbd5e1"
     },
     {
+      "id": "n20",
       "type": "text",
       "name": "txtSingleLineEllipsis",
       "x": 36,
@@ -253,6 +277,7 @@
       "color": "#94a3b8"
     },
     {
+      "id": "n21",
       "type": "text",
       "name": "txtTemplateVar",
       "x": 36,
@@ -264,6 +289,7 @@
       "color": "#38bdf8"
     },
     {
+      "id": "n22",
       "type": "graph",
       "name": "cardRichBg",
       "x": 532,
@@ -277,6 +303,7 @@
       "cornerRadius": 12
     },
     {
+      "id": "n23",
       "type": "text",
       "name": "cardRichHeader",
       "x": 548,
@@ -289,6 +316,7 @@
       "color": "#38bdf8"
     },
     {
+      "id": "n24",
       "type": "text",
       "name": "richTextSample",
       "x": 548,
@@ -302,6 +330,7 @@
       "text": "支持标准 [b][color=#38bdf8]UBB 格式化语法[/color][/b]、[i][color=#fbbf24]斜体[/color][/i] 与 [size=16][color=#c084fc]字号混排[/color][/size]。\n\n点击测试富文本超链接事件捕获：\n[url=event:doc_uifactory][color=#4ade80][u]📄 查看 UIFactory 架构规范[/u][/color][/url]     [url=event:trigger_ping][color=#f472b6][u]⚡ 触发链路通信回执[/u][/color][/url]"
     },
     {
+      "id": "n25",
       "type": "graph",
       "name": "richStatusBox",
       "x": 548,
@@ -313,6 +342,7 @@
       "cornerRadius": 6
     },
     {
+      "id": "n26",
       "type": "text",
       "name": "richLinkStatus",
       "x": 558,
@@ -325,6 +355,7 @@
       "color": "#38bdf8"
     },
     {
+      "id": "n27",
       "type": "graph",
       "name": "cardInputBg",
       "x": 532,
@@ -338,6 +369,7 @@
       "cornerRadius": 12
     },
     {
+      "id": "n28",
       "type": "text",
       "name": "cardInputHeader",
       "x": 548,
@@ -350,6 +382,7 @@
       "color": "#38bdf8"
     },
     {
+      "id": "n29",
       "type": "text",
       "name": "lblSingleInput",
       "x": 548,
@@ -362,6 +395,7 @@
       "color": "#94a3b8"
     },
     {
+      "id": "n30",
       "type": "graph",
       "name": "bgSingleInput",
       "x": 648,
@@ -375,6 +409,7 @@
       "cornerRadius": 6
     },
     {
+      "id": "n31",
       "type": "text",
       "name": "inputSingle",
       "x": 656,
@@ -388,6 +423,7 @@
       "text": "UIFactory 声明式输入框测试"
     },
     {
+      "id": "n32",
       "type": "text",
       "name": "lblPasswordInput",
       "x": 548,
@@ -400,6 +436,7 @@
       "color": "#94a3b8"
     },
     {
+      "id": "n33",
       "type": "graph",
       "name": "bgPasswordInput",
       "x": 648,
@@ -413,6 +450,7 @@
       "cornerRadius": 6
     },
     {
+      "id": "n34",
       "type": "text",
       "name": "inputPassword",
       "x": 656,
@@ -428,6 +466,7 @@
       "text": "SecretPassword123"
     },
     {
+      "id": "n35",
       "type": "text",
       "name": "lblMultiInput",
       "x": 548,
@@ -439,6 +478,7 @@
       "color": "#94a3b8"
     },
     {
+      "id": "n36",
       "type": "graph",
       "name": "bgMultiInput",
       "x": 648,
@@ -452,6 +492,7 @@
       "cornerRadius": 6
     },
     {
+      "id": "n37",
       "type": "text",
       "name": "inputMulti",
       "x": 656,
@@ -466,6 +507,7 @@
       "text": "支持输入长篇备注与自动折行处理。\n多行模式下支持连续录入与回车换行。"
     },
     {
+      "id": "n38",
       "type": "text",
       "name": "inputHintNote",
       "x": 648,

@@ -1,4 +1,5 @@
 {
+  "id": "n0",
   "type": "panel",
   "name": "fguiInspectorBox",
   "width": 480,
@@ -11,6 +12,7 @@
   },
   "elements": [
     {
+      "id": "n1",
       "type": "button",
       "name": "relBtn_Width",
       "x": 21,
@@ -21,6 +23,7 @@
       "opaque": true,
       "elements": [
         {
+          "id": "n2",
           "type": "graph",
           "width": 82,
           "height": 28,
@@ -30,6 +33,7 @@
           "cornerRadius": 4
         },
         {
+          "id": "n3",
           "type": "graph",
           "width": 82,
           "height": 28,
@@ -46,6 +50,7 @@
           }
         },
         {
+          "id": "n4",
           "type": "text",
           "name": "title",
           "text": "宽 -> 宽",
@@ -73,6 +78,7 @@
       "group": "cell_Width"
     },
     {
+      "id": "n5",
       "type": "button",
       "name": "pctBtn_Width",
       "x": 107,
@@ -83,6 +89,7 @@
       "opaque": true,
       "elements": [
         {
+          "id": "n6",
           "type": "graph",
           "width": 26,
           "height": 28,
@@ -92,6 +99,7 @@
           "cornerRadius": 4
         },
         {
+          "id": "n7",
           "type": "graph",
           "width": 26,
           "height": 28,
@@ -108,6 +116,7 @@
           }
         },
         {
+          "id": "n8",
           "type": "text",
           "name": "title",
           "text": "%",
@@ -135,6 +144,7 @@
       "group": "cell_Width"
     },
     {
+      "id": "n9",
       "type": "group",
       "name": "cell_Width",
       "x": 21,
@@ -143,6 +153,7 @@
       "height": 30
     },
     {
+      "id": "n10",
       "type": "button",
       "name": "relBtn_Height",
       "x": 175,
@@ -153,6 +164,7 @@
       "opaque": true,
       "elements": [
         {
+          "id": "n11",
           "type": "graph",
           "width": 82,
           "height": 28,
@@ -162,6 +174,7 @@
           "cornerRadius": 4
         },
         {
+          "id": "n12",
           "type": "graph",
           "width": 82,
           "height": 28,
@@ -178,6 +191,7 @@
           }
         },
         {
+          "id": "n13",
           "type": "text",
           "name": "title",
           "text": "高 -> 高",
@@ -205,6 +219,7 @@
       "group": "cell_Height"
     },
     {
+      "id": "n14",
       "type": "button",
       "name": "pctBtn_Height",
       "x": 261,
@@ -215,6 +230,7 @@
       "opaque": true,
       "elements": [
         {
+          "id": "n15",
           "type": "graph",
           "width": 26,
           "height": 28,
@@ -224,6 +240,7 @@
           "cornerRadius": 4
         },
         {
+          "id": "n16",
           "type": "graph",
           "width": 26,
           "height": 28,
@@ -240,6 +257,7 @@
           }
         },
         {
+          "id": "n17",
           "type": "text",
           "name": "title",
           "text": "%",
@@ -267,6 +285,7 @@
       "group": "cell_Height"
     },
     {
+      "id": "n18",
       "type": "group",
       "name": "cell_Height",
       "x": 175,
@@ -275,6 +294,7 @@
       "height": 30
     },
     {
+      "id": "n19",
       "type": "button",
       "name": "relBtn_Size",
       "x": 326,
@@ -285,6 +305,7 @@
       "opaque": true,
       "elements": [
         {
+          "id": "n20",
           "type": "graph",
           "width": 89,
           "height": 28,
@@ -294,6 +315,7 @@
           "cornerRadius": 4
         },
         {
+          "id": "n21",
           "type": "graph",
           "width": 89,
           "height": 28,
@@ -310,6 +332,7 @@
           }
         },
         {
+          "id": "n22",
           "type": "text",
           "name": "title",
           "text": "宽+高(Size)",
@@ -337,6 +360,7 @@
       "group": "cell_Size"
     },
     {
+      "id": "n23",
       "type": "button",
       "name": "pctBtn_Size",
       "x": 419,
@@ -347,6 +371,7 @@
       "opaque": true,
       "elements": [
         {
+          "id": "n24",
           "type": "graph",
           "width": 26,
           "height": 28,
@@ -356,6 +381,7 @@
           "cornerRadius": 4
         },
         {
+          "id": "n25",
           "type": "graph",
           "width": 26,
           "height": 28,
@@ -372,6 +398,7 @@
           }
         },
         {
+          "id": "n26",
           "type": "text",
           "name": "title",
           "text": "%",
@@ -399,6 +426,7 @@
       "group": "cell_Size"
     },
     {
+      "id": "n27",
       "type": "group",
       "name": "cell_Size",
       "x": 326,
@@ -407,6 +435,7 @@
       "height": 30
     },
     {
+      "id": "n28",
       "type": "button",
       "name": "relBtn_Center_Center",
       "x": 21,
@@ -417,6 +446,7 @@
       "opaque": true,
       "elements": [
         {
+          "id": "n29",
           "type": "graph",
           "width": 82,
           "height": 28,
@@ -426,6 +456,7 @@
           "cornerRadius": 4
         },
         {
+          "id": "n30",
           "type": "graph",
           "width": 82,
           "height": 28,
@@ -442,6 +473,7 @@
           }
         },
         {
+          "id": "n31",
           "type": "text",
           "name": "title",
           "text": "左右居中",
@@ -469,6 +501,7 @@
       "group": "cell_Center_Center"
     },
     {
+      "id": "n32",
       "type": "button",
       "name": "pctBtn_Center_Center",
       "x": 107,
@@ -479,6 +512,7 @@
       "opaque": true,
       "elements": [
         {
+          "id": "n33",
           "type": "graph",
           "width": 26,
           "height": 28,
@@ -488,6 +522,7 @@
           "cornerRadius": 4
         },
         {
+          "id": "n34",
           "type": "graph",
           "width": 26,
           "height": 28,
@@ -504,6 +539,7 @@
           }
         },
         {
+          "id": "n35",
           "type": "text",
           "name": "title",
           "text": "%",
@@ -531,6 +567,7 @@
       "group": "cell_Center_Center"
     },
     {
+      "id": "n36",
       "type": "group",
       "name": "cell_Center_Center",
       "x": 21,
@@ -539,6 +576,7 @@
       "height": 30
     },
     {
+      "id": "n37",
       "type": "button",
       "name": "relBtn_Middle_Middle",
       "x": 175,
@@ -549,6 +587,7 @@
       "opaque": true,
       "elements": [
         {
+          "id": "n38",
           "type": "graph",
           "width": 82,
           "height": 28,
@@ -558,6 +597,7 @@
           "cornerRadius": 4
         },
         {
+          "id": "n39",
           "type": "graph",
           "width": 82,
           "height": 28,
@@ -574,6 +614,7 @@
           }
         },
         {
+          "id": "n40",
           "type": "text",
           "name": "title",
           "text": "上下居中",
@@ -601,6 +642,7 @@
       "group": "cell_Middle_Middle"
     },
     {
+      "id": "n41",
       "type": "button",
       "name": "pctBtn_Middle_Middle",
       "x": 261,
@@ -611,6 +653,7 @@
       "opaque": true,
       "elements": [
         {
+          "id": "n42",
           "type": "graph",
           "width": 26,
           "height": 28,
@@ -620,6 +663,7 @@
           "cornerRadius": 4
         },
         {
+          "id": "n43",
           "type": "graph",
           "width": 26,
           "height": 28,
@@ -636,6 +680,7 @@
           }
         },
         {
+          "id": "n44",
           "type": "text",
           "name": "title",
           "text": "%",
@@ -663,6 +708,7 @@
       "group": "cell_Middle_Middle"
     },
     {
+      "id": "n45",
       "type": "group",
       "name": "cell_Middle_Middle",
       "x": 175,
@@ -671,6 +717,7 @@
       "height": 30
     },
     {
+      "id": "n46",
       "type": "text",
       "x": 15,
       "y": 92,
@@ -682,6 +729,7 @@
       "color": "#cbd5e1"
     },
     {
+      "id": "n47",
       "type": "button",
       "name": "relBtn_Left_Left",
       "x": 98,
@@ -692,6 +740,7 @@
       "opaque": true,
       "elements": [
         {
+          "id": "n48",
           "type": "graph",
           "width": 48,
           "height": 28,
@@ -701,6 +750,7 @@
           "cornerRadius": 4
         },
         {
+          "id": "n49",
           "type": "graph",
           "width": 48,
           "height": 28,
@@ -717,6 +767,7 @@
           }
         },
         {
+          "id": "n50",
           "type": "text",
           "name": "title",
           "text": "左",
@@ -744,6 +795,7 @@
       "group": "cell_Left_Left"
     },
     {
+      "id": "n51",
       "type": "button",
       "name": "pctBtn_Left_Left",
       "x": 149,
@@ -754,6 +806,7 @@
       "opaque": true,
       "elements": [
         {
+          "id": "n52",
           "type": "graph",
           "width": 26,
           "height": 28,
@@ -763,6 +816,7 @@
           "cornerRadius": 4
         },
         {
+          "id": "n53",
           "type": "graph",
           "width": 26,
           "height": 28,
@@ -779,6 +833,7 @@
           }
         },
         {
+          "id": "n54",
           "type": "text",
           "name": "title",
           "text": "%",
@@ -806,6 +861,7 @@
       "group": "cell_Left_Left"
     },
     {
+      "id": "n55",
       "type": "group",
       "name": "cell_Left_Left",
       "x": 98,
@@ -814,6 +870,7 @@
       "height": 30
     },
     {
+      "id": "n56",
       "type": "button",
       "name": "relBtn_Left_Center",
       "x": 226,
@@ -824,6 +881,7 @@
       "opaque": true,
       "elements": [
         {
+          "id": "n57",
           "type": "graph",
           "width": 48,
           "height": 28,
@@ -833,6 +891,7 @@
           "cornerRadius": 4
         },
         {
+          "id": "n58",
           "type": "graph",
           "width": 48,
           "height": 28,
@@ -849,6 +908,7 @@
           }
         },
         {
+          "id": "n59",
           "type": "text",
           "name": "title",
           "text": "中",
@@ -876,6 +936,7 @@
       "group": "cell_Left_Center"
     },
     {
+      "id": "n60",
       "type": "button",
       "name": "pctBtn_Left_Center",
       "x": 277,
@@ -886,6 +947,7 @@
       "opaque": true,
       "elements": [
         {
+          "id": "n61",
           "type": "graph",
           "width": 26,
           "height": 28,
@@ -895,6 +957,7 @@
           "cornerRadius": 4
         },
         {
+          "id": "n62",
           "type": "graph",
           "width": 26,
           "height": 28,
@@ -911,6 +974,7 @@
           }
         },
         {
+          "id": "n63",
           "type": "text",
           "name": "title",
           "text": "%",
@@ -938,6 +1002,7 @@
       "group": "cell_Left_Center"
     },
     {
+      "id": "n64",
       "type": "group",
       "name": "cell_Left_Center",
       "x": 226,
@@ -946,6 +1011,7 @@
       "height": 30
     },
     {
+      "id": "n65",
       "type": "button",
       "name": "relBtn_Left_Right",
       "x": 355,
@@ -956,6 +1022,7 @@
       "opaque": true,
       "elements": [
         {
+          "id": "n66",
           "type": "graph",
           "width": 48,
           "height": 28,
@@ -965,6 +1032,7 @@
           "cornerRadius": 4
         },
         {
+          "id": "n67",
           "type": "graph",
           "width": 48,
           "height": 28,
@@ -981,6 +1049,7 @@
           }
         },
         {
+          "id": "n68",
           "type": "text",
           "name": "title",
           "text": "右",
@@ -1008,6 +1077,7 @@
       "group": "cell_Left_Right"
     },
     {
+      "id": "n69",
       "type": "button",
       "name": "pctBtn_Left_Right",
       "x": 406,
@@ -1018,6 +1088,7 @@
       "opaque": true,
       "elements": [
         {
+          "id": "n70",
           "type": "graph",
           "width": 26,
           "height": 28,
@@ -1027,6 +1098,7 @@
           "cornerRadius": 4
         },
         {
+          "id": "n71",
           "type": "graph",
           "width": 26,
           "height": 28,
@@ -1043,6 +1115,7 @@
           }
         },
         {
+          "id": "n72",
           "type": "text",
           "name": "title",
           "text": "%",
@@ -1070,6 +1143,7 @@
       "group": "cell_Left_Right"
     },
     {
+      "id": "n73",
       "type": "group",
       "name": "cell_Left_Right",
       "x": 355,
@@ -1078,6 +1152,7 @@
       "height": 30
     },
     {
+      "id": "n74",
       "type": "text",
       "x": 15,
       "y": 128,
@@ -1089,6 +1164,7 @@
       "color": "#cbd5e1"
     },
     {
+      "id": "n75",
       "type": "button",
       "name": "relBtn_Right_Left",
       "x": 98,
@@ -1099,6 +1175,7 @@
       "opaque": true,
       "elements": [
         {
+          "id": "n76",
           "type": "graph",
           "width": 48,
           "height": 28,
@@ -1108,6 +1185,7 @@
           "cornerRadius": 4
         },
         {
+          "id": "n77",
           "type": "graph",
           "width": 48,
           "height": 28,
@@ -1124,6 +1202,7 @@
           }
         },
         {
+          "id": "n78",
           "type": "text",
           "name": "title",
           "text": "左",
@@ -1151,6 +1230,7 @@
       "group": "cell_Right_Left"
     },
     {
+      "id": "n79",
       "type": "button",
       "name": "pctBtn_Right_Left",
       "x": 149,
@@ -1161,6 +1241,7 @@
       "opaque": true,
       "elements": [
         {
+          "id": "n80",
           "type": "graph",
           "width": 26,
           "height": 28,
@@ -1170,6 +1251,7 @@
           "cornerRadius": 4
         },
         {
+          "id": "n81",
           "type": "graph",
           "width": 26,
           "height": 28,
@@ -1186,6 +1268,7 @@
           }
         },
         {
+          "id": "n82",
           "type": "text",
           "name": "title",
           "text": "%",
@@ -1213,6 +1296,7 @@
       "group": "cell_Right_Left"
     },
     {
+      "id": "n83",
       "type": "group",
       "name": "cell_Right_Left",
       "x": 98,
@@ -1221,6 +1305,7 @@
       "height": 30
     },
     {
+      "id": "n84",
       "type": "button",
       "name": "relBtn_Right_Center",
       "x": 226,
@@ -1231,6 +1316,7 @@
       "opaque": true,
       "elements": [
         {
+          "id": "n85",
           "type": "graph",
           "width": 48,
           "height": 28,
@@ -1240,6 +1326,7 @@
           "cornerRadius": 4
         },
         {
+          "id": "n86",
           "type": "graph",
           "width": 48,
           "height": 28,
@@ -1256,6 +1343,7 @@
           }
         },
         {
+          "id": "n87",
           "type": "text",
           "name": "title",
           "text": "中",
@@ -1283,6 +1371,7 @@
       "group": "cell_Right_Center"
     },
     {
+      "id": "n88",
       "type": "button",
       "name": "pctBtn_Right_Center",
       "x": 277,
@@ -1293,6 +1382,7 @@
       "opaque": true,
       "elements": [
         {
+          "id": "n89",
           "type": "graph",
           "width": 26,
           "height": 28,
@@ -1302,6 +1392,7 @@
           "cornerRadius": 4
         },
         {
+          "id": "n90",
           "type": "graph",
           "width": 26,
           "height": 28,
@@ -1318,6 +1409,7 @@
           }
         },
         {
+          "id": "n91",
           "type": "text",
           "name": "title",
           "text": "%",
@@ -1345,6 +1437,7 @@
       "group": "cell_Right_Center"
     },
     {
+      "id": "n92",
       "type": "group",
       "name": "cell_Right_Center",
       "x": 226,
@@ -1353,6 +1446,7 @@
       "height": 30
     },
     {
+      "id": "n93",
       "type": "button",
       "name": "relBtn_Right_Right",
       "x": 355,
@@ -1363,6 +1457,7 @@
       "opaque": true,
       "elements": [
         {
+          "id": "n94",
           "type": "graph",
           "width": 48,
           "height": 28,
@@ -1372,6 +1467,7 @@
           "cornerRadius": 4
         },
         {
+          "id": "n95",
           "type": "graph",
           "width": 48,
           "height": 28,
@@ -1388,6 +1484,7 @@
           }
         },
         {
+          "id": "n96",
           "type": "text",
           "name": "title",
           "text": "右",
@@ -1415,6 +1512,7 @@
       "group": "cell_Right_Right"
     },
     {
+      "id": "n97",
       "type": "button",
       "name": "pctBtn_Right_Right",
       "x": 406,
@@ -1425,6 +1523,7 @@
       "opaque": true,
       "elements": [
         {
+          "id": "n98",
           "type": "graph",
           "width": 26,
           "height": 28,
@@ -1434,6 +1533,7 @@
           "cornerRadius": 4
         },
         {
+          "id": "n99",
           "type": "graph",
           "width": 26,
           "height": 28,
@@ -1450,6 +1550,7 @@
           }
         },
         {
+          "id": "n100",
           "type": "text",
           "name": "title",
           "text": "%",
@@ -1477,6 +1578,7 @@
       "group": "cell_Right_Right"
     },
     {
+      "id": "n101",
       "type": "group",
       "name": "cell_Right_Right",
       "x": 355,
@@ -1485,6 +1587,7 @@
       "height": 30
     },
     {
+      "id": "n102",
       "type": "text",
       "x": 15,
       "y": 164,
@@ -1496,6 +1599,7 @@
       "color": "#cbd5e1"
     },
     {
+      "id": "n103",
       "type": "button",
       "name": "relBtn_Top_Top",
       "x": 98,
@@ -1506,6 +1610,7 @@
       "opaque": true,
       "elements": [
         {
+          "id": "n104",
           "type": "graph",
           "width": 48,
           "height": 28,
@@ -1515,6 +1620,7 @@
           "cornerRadius": 4
         },
         {
+          "id": "n105",
           "type": "graph",
           "width": 48,
           "height": 28,
@@ -1531,6 +1637,7 @@
           }
         },
         {
+          "id": "n106",
           "type": "text",
           "name": "title",
           "text": "顶",
@@ -1558,6 +1665,7 @@
       "group": "cell_Top_Top"
     },
     {
+      "id": "n107",
       "type": "button",
       "name": "pctBtn_Top_Top",
       "x": 149,
@@ -1568,6 +1676,7 @@
       "opaque": true,
       "elements": [
         {
+          "id": "n108",
           "type": "graph",
           "width": 26,
           "height": 28,
@@ -1577,6 +1686,7 @@
           "cornerRadius": 4
         },
         {
+          "id": "n109",
           "type": "graph",
           "width": 26,
           "height": 28,
@@ -1593,6 +1703,7 @@
           }
         },
         {
+          "id": "n110",
           "type": "text",
           "name": "title",
           "text": "%",
@@ -1620,6 +1731,7 @@
       "group": "cell_Top_Top"
     },
     {
+      "id": "n111",
       "type": "group",
       "name": "cell_Top_Top",
       "x": 98,
@@ -1628,6 +1740,7 @@
       "height": 30
     },
     {
+      "id": "n112",
       "type": "button",
       "name": "relBtn_Top_Middle",
       "x": 226,
@@ -1638,6 +1751,7 @@
       "opaque": true,
       "elements": [
         {
+          "id": "n113",
           "type": "graph",
           "width": 48,
           "height": 28,
@@ -1647,6 +1761,7 @@
           "cornerRadius": 4
         },
         {
+          "id": "n114",
           "type": "graph",
           "width": 48,
           "height": 28,
@@ -1663,6 +1778,7 @@
           }
         },
         {
+          "id": "n115",
           "type": "text",
           "name": "title",
           "text": "中",
@@ -1690,6 +1806,7 @@
       "group": "cell_Top_Middle"
     },
     {
+      "id": "n116",
       "type": "button",
       "name": "pctBtn_Top_Middle",
       "x": 277,
@@ -1700,6 +1817,7 @@
       "opaque": true,
       "elements": [
         {
+          "id": "n117",
           "type": "graph",
           "width": 26,
           "height": 28,
@@ -1709,6 +1827,7 @@
           "cornerRadius": 4
         },
         {
+          "id": "n118",
           "type": "graph",
           "width": 26,
           "height": 28,
@@ -1725,6 +1844,7 @@
           }
         },
         {
+          "id": "n119",
           "type": "text",
           "name": "title",
           "text": "%",
@@ -1752,6 +1872,7 @@
       "group": "cell_Top_Middle"
     },
     {
+      "id": "n120",
       "type": "group",
       "name": "cell_Top_Middle",
       "x": 226,
@@ -1760,6 +1881,7 @@
       "height": 30
     },
     {
+      "id": "n121",
       "type": "button",
       "name": "relBtn_Top_Bottom",
       "x": 355,
@@ -1770,6 +1892,7 @@
       "opaque": true,
       "elements": [
         {
+          "id": "n122",
           "type": "graph",
           "width": 48,
           "height": 28,
@@ -1779,6 +1902,7 @@
           "cornerRadius": 4
         },
         {
+          "id": "n123",
           "type": "graph",
           "width": 48,
           "height": 28,
@@ -1795,6 +1919,7 @@
           }
         },
         {
+          "id": "n124",
           "type": "text",
           "name": "title",
           "text": "底",
@@ -1822,6 +1947,7 @@
       "group": "cell_Top_Bottom"
     },
     {
+      "id": "n125",
       "type": "button",
       "name": "pctBtn_Top_Bottom",
       "x": 406,
@@ -1832,6 +1958,7 @@
       "opaque": true,
       "elements": [
         {
+          "id": "n126",
           "type": "graph",
           "width": 26,
           "height": 28,
@@ -1841,6 +1968,7 @@
           "cornerRadius": 4
         },
         {
+          "id": "n127",
           "type": "graph",
           "width": 26,
           "height": 28,
@@ -1857,6 +1985,7 @@
           }
         },
         {
+          "id": "n128",
           "type": "text",
           "name": "title",
           "text": "%",
@@ -1884,6 +2013,7 @@
       "group": "cell_Top_Bottom"
     },
     {
+      "id": "n129",
       "type": "group",
       "name": "cell_Top_Bottom",
       "x": 355,
@@ -1892,6 +2022,7 @@
       "height": 30
     },
     {
+      "id": "n130",
       "type": "text",
       "x": 15,
       "y": 200,
@@ -1903,6 +2034,7 @@
       "color": "#cbd5e1"
     },
     {
+      "id": "n131",
       "type": "button",
       "name": "relBtn_Bottom_Top",
       "x": 98,
@@ -1913,6 +2045,7 @@
       "opaque": true,
       "elements": [
         {
+          "id": "n132",
           "type": "graph",
           "width": 48,
           "height": 28,
@@ -1922,6 +2055,7 @@
           "cornerRadius": 4
         },
         {
+          "id": "n133",
           "type": "graph",
           "width": 48,
           "height": 28,
@@ -1938,6 +2072,7 @@
           }
         },
         {
+          "id": "n134",
           "type": "text",
           "name": "title",
           "text": "顶",
@@ -1965,6 +2100,7 @@
       "group": "cell_Bottom_Top"
     },
     {
+      "id": "n135",
       "type": "button",
       "name": "pctBtn_Bottom_Top",
       "x": 149,
@@ -1975,6 +2111,7 @@
       "opaque": true,
       "elements": [
         {
+          "id": "n136",
           "type": "graph",
           "width": 26,
           "height": 28,
@@ -1984,6 +2121,7 @@
           "cornerRadius": 4
         },
         {
+          "id": "n137",
           "type": "graph",
           "width": 26,
           "height": 28,
@@ -2000,6 +2138,7 @@
           }
         },
         {
+          "id": "n138",
           "type": "text",
           "name": "title",
           "text": "%",
@@ -2027,6 +2166,7 @@
       "group": "cell_Bottom_Top"
     },
     {
+      "id": "n139",
       "type": "group",
       "name": "cell_Bottom_Top",
       "x": 98,
@@ -2035,6 +2175,7 @@
       "height": 30
     },
     {
+      "id": "n140",
       "type": "button",
       "name": "relBtn_Bottom_Middle",
       "x": 226,
@@ -2045,6 +2186,7 @@
       "opaque": true,
       "elements": [
         {
+          "id": "n141",
           "type": "graph",
           "width": 48,
           "height": 28,
@@ -2054,6 +2196,7 @@
           "cornerRadius": 4
         },
         {
+          "id": "n142",
           "type": "graph",
           "width": 48,
           "height": 28,
@@ -2070,6 +2213,7 @@
           }
         },
         {
+          "id": "n143",
           "type": "text",
           "name": "title",
           "text": "中",
@@ -2097,6 +2241,7 @@
       "group": "cell_Bottom_Middle"
     },
     {
+      "id": "n144",
       "type": "button",
       "name": "pctBtn_Bottom_Middle",
       "x": 277,
@@ -2107,6 +2252,7 @@
       "opaque": true,
       "elements": [
         {
+          "id": "n145",
           "type": "graph",
           "width": 26,
           "height": 28,
@@ -2116,6 +2262,7 @@
           "cornerRadius": 4
         },
         {
+          "id": "n146",
           "type": "graph",
           "width": 26,
           "height": 28,
@@ -2132,6 +2279,7 @@
           }
         },
         {
+          "id": "n147",
           "type": "text",
           "name": "title",
           "text": "%",
@@ -2159,6 +2307,7 @@
       "group": "cell_Bottom_Middle"
     },
     {
+      "id": "n148",
       "type": "group",
       "name": "cell_Bottom_Middle",
       "x": 226,
@@ -2167,6 +2316,7 @@
       "height": 30
     },
     {
+      "id": "n149",
       "type": "button",
       "name": "relBtn_Bottom_Bottom",
       "x": 355,
@@ -2177,6 +2327,7 @@
       "opaque": true,
       "elements": [
         {
+          "id": "n150",
           "type": "graph",
           "width": 48,
           "height": 28,
@@ -2186,6 +2337,7 @@
           "cornerRadius": 4
         },
         {
+          "id": "n151",
           "type": "graph",
           "width": 48,
           "height": 28,
@@ -2202,6 +2354,7 @@
           }
         },
         {
+          "id": "n152",
           "type": "text",
           "name": "title",
           "text": "底",
@@ -2229,6 +2382,7 @@
       "group": "cell_Bottom_Bottom"
     },
     {
+      "id": "n153",
       "type": "button",
       "name": "pctBtn_Bottom_Bottom",
       "x": 406,
@@ -2239,6 +2393,7 @@
       "opaque": true,
       "elements": [
         {
+          "id": "n154",
           "type": "graph",
           "width": 26,
           "height": 28,
@@ -2248,6 +2403,7 @@
           "cornerRadius": 4
         },
         {
+          "id": "n155",
           "type": "graph",
           "width": 26,
           "height": 28,
@@ -2264,6 +2420,7 @@
           }
         },
         {
+          "id": "n156",
           "type": "text",
           "name": "title",
           "text": "%",
@@ -2291,6 +2448,7 @@
       "group": "cell_Bottom_Bottom"
     },
     {
+      "id": "n157",
       "type": "group",
       "name": "cell_Bottom_Bottom",
       "x": 355,
@@ -2299,6 +2457,7 @@
       "height": 30
     },
     {
+      "id": "n158",
       "type": "text",
       "x": 15,
       "y": 240,
@@ -2310,6 +2469,7 @@
       "color": "#34d399"
     },
     {
+      "id": "n159",
       "type": "button",
       "name": "relBtn_LeftExt_Left",
       "x": 98,
@@ -2320,6 +2480,7 @@
       "opaque": true,
       "elements": [
         {
+          "id": "n160",
           "type": "graph",
           "width": 48,
           "height": 28,
@@ -2329,6 +2490,7 @@
           "cornerRadius": 4
         },
         {
+          "id": "n161",
           "type": "graph",
           "width": 48,
           "height": 28,
@@ -2345,6 +2507,7 @@
           }
         },
         {
+          "id": "n162",
           "type": "text",
           "name": "title",
           "text": "左",
@@ -2372,6 +2535,7 @@
       "group": "cell_LeftExt_Left"
     },
     {
+      "id": "n163",
       "type": "button",
       "name": "pctBtn_LeftExt_Left",
       "x": 149,
@@ -2382,6 +2546,7 @@
       "opaque": true,
       "elements": [
         {
+          "id": "n164",
           "type": "graph",
           "width": 26,
           "height": 28,
@@ -2391,6 +2556,7 @@
           "cornerRadius": 4
         },
         {
+          "id": "n165",
           "type": "graph",
           "width": 26,
           "height": 28,
@@ -2407,6 +2573,7 @@
           }
         },
         {
+          "id": "n166",
           "type": "text",
           "name": "title",
           "text": "%",
@@ -2434,6 +2601,7 @@
       "group": "cell_LeftExt_Left"
     },
     {
+      "id": "n167",
       "type": "group",
       "name": "cell_LeftExt_Left",
       "x": 98,
@@ -2442,6 +2610,7 @@
       "height": 30
     },
     {
+      "id": "n168",
       "type": "button",
       "name": "relBtn_LeftExt_Right",
       "x": 355,
@@ -2452,6 +2621,7 @@
       "opaque": true,
       "elements": [
         {
+          "id": "n169",
           "type": "graph",
           "width": 48,
           "height": 28,
@@ -2461,6 +2631,7 @@
           "cornerRadius": 4
         },
         {
+          "id": "n170",
           "type": "graph",
           "width": 48,
           "height": 28,
@@ -2477,6 +2648,7 @@
           }
         },
         {
+          "id": "n171",
           "type": "text",
           "name": "title",
           "text": "右",
@@ -2504,6 +2676,7 @@
       "group": "cell_LeftExt_Right"
     },
     {
+      "id": "n172",
       "type": "button",
       "name": "pctBtn_LeftExt_Right",
       "x": 406,
@@ -2514,6 +2687,7 @@
       "opaque": true,
       "elements": [
         {
+          "id": "n173",
           "type": "graph",
           "width": 26,
           "height": 28,
@@ -2523,6 +2697,7 @@
           "cornerRadius": 4
         },
         {
+          "id": "n174",
           "type": "graph",
           "width": 26,
           "height": 28,
@@ -2539,6 +2714,7 @@
           }
         },
         {
+          "id": "n175",
           "type": "text",
           "name": "title",
           "text": "%",
@@ -2566,6 +2742,7 @@
       "group": "cell_LeftExt_Right"
     },
     {
+      "id": "n176",
       "type": "group",
       "name": "cell_LeftExt_Right",
       "x": 355,
@@ -2574,6 +2751,7 @@
       "height": 30
     },
     {
+      "id": "n177",
       "type": "text",
       "x": 15,
       "y": 276,
@@ -2585,6 +2763,7 @@
       "color": "#34d399"
     },
     {
+      "id": "n178",
       "type": "button",
       "name": "relBtn_RightExt_Left",
       "x": 98,
@@ -2595,6 +2774,7 @@
       "opaque": true,
       "elements": [
         {
+          "id": "n179",
           "type": "graph",
           "width": 48,
           "height": 28,
@@ -2604,6 +2784,7 @@
           "cornerRadius": 4
         },
         {
+          "id": "n180",
           "type": "graph",
           "width": 48,
           "height": 28,
@@ -2620,6 +2801,7 @@
           }
         },
         {
+          "id": "n181",
           "type": "text",
           "name": "title",
           "text": "左",
@@ -2647,6 +2829,7 @@
       "group": "cell_RightExt_Left"
     },
     {
+      "id": "n182",
       "type": "button",
       "name": "pctBtn_RightExt_Left",
       "x": 149,
@@ -2657,6 +2840,7 @@
       "opaque": true,
       "elements": [
         {
+          "id": "n183",
           "type": "graph",
           "width": 26,
           "height": 28,
@@ -2666,6 +2850,7 @@
           "cornerRadius": 4
         },
         {
+          "id": "n184",
           "type": "graph",
           "width": 26,
           "height": 28,
@@ -2682,6 +2867,7 @@
           }
         },
         {
+          "id": "n185",
           "type": "text",
           "name": "title",
           "text": "%",
@@ -2709,6 +2895,7 @@
       "group": "cell_RightExt_Left"
     },
     {
+      "id": "n186",
       "type": "group",
       "name": "cell_RightExt_Left",
       "x": 98,
@@ -2717,6 +2904,7 @@
       "height": 30
     },
     {
+      "id": "n187",
       "type": "button",
       "name": "relBtn_RightExt_Right",
       "x": 355,
@@ -2727,6 +2915,7 @@
       "opaque": true,
       "elements": [
         {
+          "id": "n188",
           "type": "graph",
           "width": 48,
           "height": 28,
@@ -2736,6 +2925,7 @@
           "cornerRadius": 4
         },
         {
+          "id": "n189",
           "type": "graph",
           "width": 48,
           "height": 28,
@@ -2752,6 +2942,7 @@
           }
         },
         {
+          "id": "n190",
           "type": "text",
           "name": "title",
           "text": "右",
@@ -2779,6 +2970,7 @@
       "group": "cell_RightExt_Right"
     },
     {
+      "id": "n191",
       "type": "button",
       "name": "pctBtn_RightExt_Right",
       "x": 406,
@@ -2789,6 +2981,7 @@
       "opaque": true,
       "elements": [
         {
+          "id": "n192",
           "type": "graph",
           "width": 26,
           "height": 28,
@@ -2798,6 +2991,7 @@
           "cornerRadius": 4
         },
         {
+          "id": "n193",
           "type": "graph",
           "width": 26,
           "height": 28,
@@ -2814,6 +3008,7 @@
           }
         },
         {
+          "id": "n194",
           "type": "text",
           "name": "title",
           "text": "%",
@@ -2841,6 +3036,7 @@
       "group": "cell_RightExt_Right"
     },
     {
+      "id": "n195",
       "type": "group",
       "name": "cell_RightExt_Right",
       "x": 355,
@@ -2849,6 +3045,7 @@
       "height": 30
     },
     {
+      "id": "n196",
       "type": "text",
       "x": 15,
       "y": 312,
@@ -2860,6 +3057,7 @@
       "color": "#34d399"
     },
     {
+      "id": "n197",
       "type": "button",
       "name": "relBtn_TopExt_Top",
       "x": 98,
@@ -2870,6 +3068,7 @@
       "opaque": true,
       "elements": [
         {
+          "id": "n198",
           "type": "graph",
           "width": 48,
           "height": 28,
@@ -2879,6 +3078,7 @@
           "cornerRadius": 4
         },
         {
+          "id": "n199",
           "type": "graph",
           "width": 48,
           "height": 28,
@@ -2895,6 +3095,7 @@
           }
         },
         {
+          "id": "n200",
           "type": "text",
           "name": "title",
           "text": "顶",
@@ -2922,6 +3123,7 @@
       "group": "cell_TopExt_Top"
     },
     {
+      "id": "n201",
       "type": "button",
       "name": "pctBtn_TopExt_Top",
       "x": 149,
@@ -2932,6 +3134,7 @@
       "opaque": true,
       "elements": [
         {
+          "id": "n202",
           "type": "graph",
           "width": 26,
           "height": 28,
@@ -2941,6 +3144,7 @@
           "cornerRadius": 4
         },
         {
+          "id": "n203",
           "type": "graph",
           "width": 26,
           "height": 28,
@@ -2957,6 +3161,7 @@
           }
         },
         {
+          "id": "n204",
           "type": "text",
           "name": "title",
           "text": "%",
@@ -2984,6 +3189,7 @@
       "group": "cell_TopExt_Top"
     },
     {
+      "id": "n205",
       "type": "group",
       "name": "cell_TopExt_Top",
       "x": 98,
@@ -2992,6 +3198,7 @@
       "height": 30
     },
     {
+      "id": "n206",
       "type": "button",
       "name": "relBtn_TopExt_Bottom",
       "x": 355,
@@ -3002,6 +3209,7 @@
       "opaque": true,
       "elements": [
         {
+          "id": "n207",
           "type": "graph",
           "width": 48,
           "height": 28,
@@ -3011,6 +3219,7 @@
           "cornerRadius": 4
         },
         {
+          "id": "n208",
           "type": "graph",
           "width": 48,
           "height": 28,
@@ -3027,6 +3236,7 @@
           }
         },
         {
+          "id": "n209",
           "type": "text",
           "name": "title",
           "text": "底",
@@ -3054,6 +3264,7 @@
       "group": "cell_TopExt_Bottom"
     },
     {
+      "id": "n210",
       "type": "button",
       "name": "pctBtn_TopExt_Bottom",
       "x": 406,
@@ -3064,6 +3275,7 @@
       "opaque": true,
       "elements": [
         {
+          "id": "n211",
           "type": "graph",
           "width": 26,
           "height": 28,
@@ -3073,6 +3285,7 @@
           "cornerRadius": 4
         },
         {
+          "id": "n212",
           "type": "graph",
           "width": 26,
           "height": 28,
@@ -3089,6 +3302,7 @@
           }
         },
         {
+          "id": "n213",
           "type": "text",
           "name": "title",
           "text": "%",
@@ -3116,6 +3330,7 @@
       "group": "cell_TopExt_Bottom"
     },
     {
+      "id": "n214",
       "type": "group",
       "name": "cell_TopExt_Bottom",
       "x": 355,
@@ -3124,6 +3339,7 @@
       "height": 30
     },
     {
+      "id": "n215",
       "type": "text",
       "x": 15,
       "y": 348,
@@ -3135,6 +3351,7 @@
       "color": "#34d399"
     },
     {
+      "id": "n216",
       "type": "button",
       "name": "relBtn_BottomExt_Top",
       "x": 98,
@@ -3145,6 +3362,7 @@
       "opaque": true,
       "elements": [
         {
+          "id": "n217",
           "type": "graph",
           "width": 48,
           "height": 28,
@@ -3154,6 +3372,7 @@
           "cornerRadius": 4
         },
         {
+          "id": "n218",
           "type": "graph",
           "width": 48,
           "height": 28,
@@ -3170,6 +3389,7 @@
           }
         },
         {
+          "id": "n219",
           "type": "text",
           "name": "title",
           "text": "顶",
@@ -3197,6 +3417,7 @@
       "group": "cell_BottomExt_Top"
     },
     {
+      "id": "n220",
       "type": "button",
       "name": "pctBtn_BottomExt_Top",
       "x": 149,
@@ -3207,6 +3428,7 @@
       "opaque": true,
       "elements": [
         {
+          "id": "n221",
           "type": "graph",
           "width": 26,
           "height": 28,
@@ -3216,6 +3438,7 @@
           "cornerRadius": 4
         },
         {
+          "id": "n222",
           "type": "graph",
           "width": 26,
           "height": 28,
@@ -3232,6 +3455,7 @@
           }
         },
         {
+          "id": "n223",
           "type": "text",
           "name": "title",
           "text": "%",
@@ -3259,6 +3483,7 @@
       "group": "cell_BottomExt_Top"
     },
     {
+      "id": "n224",
       "type": "group",
       "name": "cell_BottomExt_Top",
       "x": 98,
@@ -3267,6 +3492,7 @@
       "height": 30
     },
     {
+      "id": "n225",
       "type": "button",
       "name": "relBtn_BottomExt_Bottom",
       "x": 355,
@@ -3277,6 +3503,7 @@
       "opaque": true,
       "elements": [
         {
+          "id": "n226",
           "type": "graph",
           "width": 48,
           "height": 28,
@@ -3286,6 +3513,7 @@
           "cornerRadius": 4
         },
         {
+          "id": "n227",
           "type": "graph",
           "width": 48,
           "height": 28,
@@ -3302,6 +3530,7 @@
           }
         },
         {
+          "id": "n228",
           "type": "text",
           "name": "title",
           "text": "底",
@@ -3329,6 +3558,7 @@
       "group": "cell_BottomExt_Bottom"
     },
     {
+      "id": "n229",
       "type": "button",
       "name": "pctBtn_BottomExt_Bottom",
       "x": 406,
@@ -3339,6 +3569,7 @@
       "opaque": true,
       "elements": [
         {
+          "id": "n230",
           "type": "graph",
           "width": 26,
           "height": 28,
@@ -3348,6 +3579,7 @@
           "cornerRadius": 4
         },
         {
+          "id": "n231",
           "type": "graph",
           "width": 26,
           "height": 28,
@@ -3364,6 +3596,7 @@
           }
         },
         {
+          "id": "n232",
           "type": "text",
           "name": "title",
           "text": "%",
@@ -3391,6 +3624,7 @@
       "group": "cell_BottomExt_Bottom"
     },
     {
+      "id": "n233",
       "type": "group",
       "name": "cell_BottomExt_Bottom",
       "x": 355,

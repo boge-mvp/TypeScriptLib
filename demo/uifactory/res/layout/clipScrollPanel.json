@@ -1,4 +1,5 @@
 {
+  "id": "n0",
   "type": "panel",
   "name": "tab11ClipScroll",
   "width": 1052,
@@ -13,6 +14,7 @@
   },
   "elements": [
     {
+      "id": "n1",
       "type": "text",
       "name": "pageTitle",
       "x": 20,
@@ -25,6 +27,7 @@
       "color": "#f8fafc"
     },
     {
+      "id": "n2",
       "type": "text",
       "name": "pageSub",
       "x": 20,
@@ -35,8 +38,8 @@
       "fontSize": 13,
       "color": "#94a3b8"
     },
-
     {
+      "id": "n3",
       "type": "graph",
       "name": "cardHiddenBg",
       "x": 20,
@@ -50,6 +53,7 @@
       "cornerRadius": 12
     },
     {
+      "id": "n4",
       "type": "text",
       "name": "cardHiddenTitle",
       "x": 32,
@@ -62,14 +66,15 @@
       "color": "#38bdf8"
     },
     {
+      "id": "n5",
       "type": "panel",
       "name": "overflowHiddenBox",
       "src": "res/layout/clipHiddenBox.json",
       "x": 36,
       "y": 116
     },
-
     {
+      "id": "n6",
       "type": "graph",
       "name": "cardFreeBg",
       "x": 276,
@@ -83,6 +88,7 @@
       "cornerRadius": 12
     },
     {
+      "id": "n7",
       "type": "text",
       "name": "cardFreeTitle",
       "x": 288,
@@ -95,14 +101,15 @@
       "color": "#38bdf8"
     },
     {
+      "id": "n8",
       "type": "panel",
       "name": "freeScrollBox",
       "src": "res/layout/clipFreeScrollBox.json",
       "x": 292,
       "y": 116
     },
-
     {
+      "id": "n9",
       "type": "graph",
       "name": "cardMarginBg",
       "x": 532,
@@ -116,6 +123,7 @@
       "cornerRadius": 12
     },
     {
+      "id": "n10",
       "type": "text",
       "name": "cardMarginTitle",
       "x": 544,
@@ -128,6 +136,7 @@
       "color": "#38bdf8"
     },
     {
+      "id": "n11",
       "type": "graph",
       "name": "marginFrameBg",
       "x": 548,
@@ -140,14 +149,15 @@
       "lineColor": "#334155"
     },
     {
+      "id": "n12",
       "type": "panel",
       "name": "marginScrollBox",
       "src": "res/layout/clipMarginScrollBox.json",
       "x": 548,
       "y": 116
     },
-
     {
+      "id": "n13",
       "type": "graph",
       "name": "cardMaskBg",
       "x": 812,
@@ -161,6 +171,7 @@
       "cornerRadius": 12
     },
     {
+      "id": "n14",
       "type": "text",
       "name": "cardMaskTitle",
       "x": 824,
@@ -173,14 +184,15 @@
       "color": "#34d399"
     },
     {
+      "id": "n15",
       "type": "panel",
       "name": "customMaskBox",
       "src": "res/layout/clipMaskCircleBox.json",
       "x": 832,
       "y": 144
     },
-
     {
+      "id": "n16",
       "type": "graph",
       "name": "cardTxtVtBg",
       "x": 20,
@@ -194,6 +206,7 @@
       "cornerRadius": 16
     },
     {
+      "id": "n17",
       "type": "text",
       "name": "cardTxtVtTitle",
       "x": 32,
@@ -206,6 +219,7 @@
       "color": "#38bdf8"
     },
     {
+      "id": "n18",
       "type": "graph",
       "name": "txtVtFrame",
       "x": 28,
@@ -219,14 +233,15 @@
       "cornerRadius": 8
     },
     {
+      "id": "n19",
       "type": "panel",
       "name": "txtVtScrollBox",
       "src": "res/layout/clipTextVtBox.json",
       "x": 36,
       "y": 428
     },
-
     {
+      "id": "n20",
       "type": "graph",
       "name": "cardTxtLeftBg",
       "x": 364,
@@ -240,6 +255,7 @@
       "cornerRadius": 16
     },
     {
+      "id": "n21",
       "type": "text",
       "name": "cardTxtLeftTitle",
       "x": 376,
@@ -252,6 +268,7 @@
       "color": "#38bdf8"
     },
     {
+      "id": "n22",
       "type": "graph",
       "name": "txtLeftFrame",
       "x": 372,
@@ -265,14 +282,15 @@
       "cornerRadius": 8
     },
     {
+      "id": "n23",
       "type": "panel",
       "name": "txtLeftScrollBox",
       "src": "res/layout/clipTextLeftBox.json",
       "x": 380,
       "y": 428
     },
-
     {
+      "id": "n24",
       "type": "graph",
       "name": "cardTxtHzBg",
       "x": 708,
@@ -286,6 +304,7 @@
       "cornerRadius": 16
     },
     {
+      "id": "n25",
       "type": "text",
       "name": "cardTxtHzTitle",
       "x": 720,
@@ -298,6 +317,7 @@
       "color": "#38bdf8"
     },
     {
+      "id": "n26",
       "type": "graph",
       "name": "txtHzFrame",
       "x": 716,
@@ -311,6 +331,7 @@
       "cornerRadius": 8
     },
     {
+      "id": "n27",
       "type": "panel",
       "name": "txtHzScrollBox",
       "src": "res/layout/clipTextHzBox.json",

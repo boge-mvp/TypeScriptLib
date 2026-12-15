@@ -7,7 +7,7 @@ import { UIFactoryExtensions } from "./UIFactoryExtensions";
 import { UIFactoryPipeline } from "./UIFactoryPipeline";
 
 /**
- * FGUI 五阶段容器构建管线执行器 (从 UIFactory 抽离以保持门面精简)
+ * FGUI 六阶段容器构建管线执行器 (从 UIFactory 抽离以保持门面精简)
  */
 export class UIFactoryPanelBuilder {
 
@@ -99,9 +99,11 @@ export class UIFactoryPanelBuilder {
             let minChildY = Infinity;
             let minChildX = Infinity;
 
+            const configuredIds = new Set<string>();
             // Phase 1: 单遍实例化 + setup_beforeAdd（含 setXY）+ 挂载子节点
             for (let i = 0; i < childElements.length; i++) {
                 const childData = childElements[i];
+                if (childData.id) configuredIds.add(childData.id);
                 const childNode = UIFactory.createElement<fgui.GObject>(childData, initW, initH);
                 if (childNode) {
                     childNode["_underConstruct"] = true;
@@ -126,6 +128,7 @@ export class UIFactoryPanelBuilder {
                     childNodes.push(null);
                 }
             }
+            UIFactoryPipeline.resolveIdCollisions(panelNode, configuredIds);
 
             // Phase 2: setupRelations 独立关系装配
             for (let i = 0; i < childElements.length; i++) {
@@ -135,7 +138,7 @@ export class UIFactoryPanelBuilder {
                     for (const r of childData.relations) {
                         let targetNode: Nullable<fgui.GObject> = panelNode;
                         if (r.target && r.target !== "parent") {
-                            targetNode = panelNode.getChild(r.target);
+                            targetNode = UIFactoryPipeline.resolveChild(panelNode, r.target);
                         }
                         if (targetNode) {
                             let relType = r.type;
@@ -195,7 +198,7 @@ export class UIFactoryPanelBuilder {
             }
 
             if (elData.mask) {
-                const maskObj = panelNode.getChild(elData.mask) || panelNode.getChildByPath(elData.mask);
+                const maskObj = UIFactoryPipeline.resolveChild(panelNode, elData.mask);
                 if (maskObj) {
                     panelNode.setMask(maskObj.displayObject, !!elData.maskInverted);
                 } else {
@@ -203,6 +206,7 @@ export class UIFactoryPanelBuilder {
                 }
             }
 
+            UIFactoryPipeline.resolvePendingChangePageActions(panelNode);
             panelNode.applyAllControllers();
 
             panelNode["_buildingDisplayList"] = false;

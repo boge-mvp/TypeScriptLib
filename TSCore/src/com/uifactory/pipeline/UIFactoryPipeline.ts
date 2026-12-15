@@ -28,6 +28,76 @@ import {GSpineSkeleton} from "../../view/GSpineSkeleton";
  */
 export class UIFactoryPipeline {
 
+    private static _autoIdSeq: number = 0;
+
+    /**
+     * 统一节点寻址：优先按官方物理 id (getChildById) 匹配，兼容 name (getChild) 与路径 (getChildByPath)
+     */
+    public static resolveChild(container: Nullable<fgui.GComponent>, ref: Nullable<string>): Nullable<fgui.GObject> {
+        if (!container || !ref) return null;
+        return container.getChildById(ref) || container.getChild(ref) || container.getChildByPath(ref) || null;
+    }
+
+    /**
+     * 统一页面 ID 解析：优先匹配官方 pageId（已存在于 _pageIds），其次按页面名称 (getPageIdByName) 转换
+     */
+    public static resolvePageId(ctrl: Nullable<fgui.Controller>, ref: Nullable<string>): string {
+        if (!ctrl || !ref) return ref || "";
+        const pageIds = ctrl["_pageIds"] as string[] | undefined;
+        if (pageIds && pageIds.indexOf(ref) !== -1) {
+            return ref;
+        }
+        const pid = ctrl.getPageIdByName ? ctrl.getPageIdByName(ref) : "";
+        return pid ? pid : ref;
+    }
+
+    /**
+     * 容器子元素挂载后执行纯数字自增 _id 防碰撞：
+     * 若显式配置了纯数字 id（如 "1"）且与同容器内未显式配 id 的纯代码自增子节点碰撞，
+     * 则将未显式配 id 的兄弟节点 _id 重映射为 "__auto_<seq>"，确保显式 id 绝对唯一命中。
+     */
+    public static resolveIdCollisions(container: fgui.GComponent, configuredIds: Set<string>): void {
+        if (!container || configuredIds.size === 0) return;
+        const count = container.numChildren;
+        for (let i = 0; i < count; i++) {
+            const child = container.getChildAt(i);
+            if (child && !child["__uiFactoryHasExplicitId"] && configuredIds.has(child.id)) {
+                child["_id"] = `__auto_${UIFactoryPipeline._autoIdSeq++}`;
+            }
+        }
+    }
+
+    /**
+     * 容器子元素全部装配完毕后，统一收口 ChangePageAction 的 objectId 与 targetPage：
+     * - 若 objectId 传入的是子节点 name，归一化为对应子节点的物理 id（对齐 ChangePageAction.enter 的 getChildById）；
+     * - 若 targetPage 非 "~1"/"~2"，则按目标控制器将页面 name 归一化为物理 pageId。
+     */
+    public static resolvePendingChangePageActions(container: fgui.GComponent): void {
+        if (!container || !container.controllers || !fgui.ChangePageAction) return;
+        for (const ctrl of container.controllers) {
+            const actions = ctrl["_actions"] as any[] | undefined;
+            if (!actions) continue;
+            for (const act of actions) {
+                if (act instanceof fgui.ChangePageAction) {
+                    let targetComp: Nullable<fgui.GComponent> = container;
+                    if (act.objectId) {
+                        const resolved = UIFactoryPipeline.resolveChild(container, act.objectId);
+                        if (resolved) {
+                            act.objectId = resolved.id;
+                            targetComp = resolved instanceof fgui.GComponent ? resolved : null;
+                        }
+                    }
+                    if (targetComp && act.controllerName && act.targetPage && act.targetPage !== "~1" && act.targetPage !== "~2") {
+                        const targetCtrl = targetComp.getController(act.controllerName);
+                        if (targetCtrl) {
+                            act.targetPage = UIFactoryPipeline.resolvePageId(targetCtrl, act.targetPage);
+                        }
+                    }
+                }
+            }
+        }
+    }
+
     /**
      * 【官方步骤 1: 纯实例化 (Instantiation)】
      *
@@ -114,7 +184,11 @@ export class UIFactoryPipeline {
     public static setup_beforeAdd(node: fgui.GObject, elData: IElementConfig): void {
         node["_underConstruct"] = true;
 
-        // 1. 全组件通用基础属性 (严格对齐官方 GObject.setup_beforeAdd 顺序：setXY -> setSize(..., true) -> setScale -> setPivot -> alpha/rotation/...)
+        // 1. 全组件通用基础属性 (严格对齐官方 GObject.setup_beforeAdd 顺序：id -> name -> setXY -> setSize(..., true) -> setScale -> setPivot -> alpha/rotation/...)
+        if (elData.id) {
+            node["_id"] = elData.id;
+            node["__uiFactoryHasExplicitId"] = true;
+        }
         if (elData.name) node.name = elData.name;
         if (elData.x !== undefined || elData.y !== undefined) {
             node.setXY(elData.x ?? 0, elData.y ?? 0);
@@ -537,8 +611,7 @@ export class UIFactoryPipeline {
                 if (targetCtrl) {
                     node.relatedController = targetCtrl;
                     if (bConf.pageId) {
-                        const page = targetCtrl.getPageIdByName ? targetCtrl.getPageIdByName(bConf.pageId) : bConf.pageId;
-                        node.relatedPageId = page || bConf.pageId;
+                        node.relatedPageId = UIFactoryPipeline.resolvePageId(targetCtrl, bConf.pageId);
                     }
                     if (bConf.selected !== undefined) {
                         node.selected = bConf.selected;
@@ -687,7 +760,7 @@ export class UIFactoryPipeline {
         // 9. 组关联与通用后置属性绑定 (对齐 GObject.setup_afterAdd 第 1558~1564 行)
         if (elData.tooltips) node.tooltips = elData.tooltips;
         if (elData.group && parentNode) {
-            const grp = parentNode.getChild(elData.group);
+            const grp = UIFactoryPipeline.resolveChild(parentNode, elData.group);
             if (grp instanceof fgui.GGroup) {
                 node.group = grp;
             }

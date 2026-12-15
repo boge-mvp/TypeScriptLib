@@ -1,4 +1,5 @@
 {
+  "id": "n0",
   "type": "panel",
   "name": "clipHiddenBox",
   "width": 208,
@@ -13,6 +14,7 @@
   },
   "elements": [
     {
+      "id": "n1",
       "type": "image",
       "name": "hiddenBigImg",
       "url": "res/symbols/item_1.png",

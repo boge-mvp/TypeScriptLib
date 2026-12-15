@@ -1,4 +1,5 @@
 {
+  "id": "n0",
   "type": "panel",
   "name": "targetBox",
   "width": 160,
@@ -11,6 +12,7 @@
   },
   "elements": [
     {
+      "id": "n1",
       "type": "graph",
       "name": "midLineH",
       "x": 0,
@@ -31,6 +33,7 @@
       ]
     },
     {
+      "id": "n2",
       "type": "graph",
       "name": "midLineV",
       "x": 79,
@@ -51,6 +54,7 @@
       ]
     },
     {
+      "id": "n3",
       "type": "text",
       "name": "targetLabel",
       "x": 0,
@@ -75,11 +79,13 @@
       ]
     },
     {
+      "id": "n4",
       "type": "group",
       "name": "handlesGroup",
       "visible": false
     },
     {
+      "id": "n5",
       "type": "graph",
       "name": "selectionBorder",
       "group": "handlesGroup",
@@ -105,6 +111,7 @@
       ]
     },
     {
+      "id": "n6",
       "type": "button",
       "name": "handle_nw",
       "group": "handlesGroup",
@@ -115,6 +122,7 @@
       "opaque": true,
       "elements": [
         {
+          "id": "n7",
           "type": "graph",
           "x": 5,
           "y": 5,
@@ -128,6 +136,7 @@
       ]
     },
     {
+      "id": "n8",
       "type": "button",
       "name": "handle_n",
       "group": "handlesGroup",
@@ -144,6 +153,7 @@
       ],
       "elements": [
         {
+          "id": "n9",
           "type": "graph",
           "x": 5,
           "y": 5,
@@ -157,6 +167,7 @@
       ]
     },
     {
+      "id": "n10",
       "type": "button",
       "name": "handle_ne",
       "group": "handlesGroup",
@@ -173,6 +184,7 @@
       ],
       "elements": [
         {
+          "id": "n11",
           "type": "graph",
           "x": 5,
           "y": 5,
@@ -186,6 +198,7 @@
       ]
     },
     {
+      "id": "n12",
       "type": "button",
       "name": "handle_e",
       "group": "handlesGroup",
@@ -206,6 +219,7 @@
       ],
       "elements": [
         {
+          "id": "n13",
           "type": "graph",
           "x": 5,
           "y": 5,
@@ -219,6 +233,7 @@
       ]
     },
     {
+      "id": "n14",
       "type": "button",
       "name": "handle_se",
       "group": "handlesGroup",
@@ -239,6 +254,7 @@
       ],
       "elements": [
         {
+          "id": "n15",
           "type": "graph",
           "x": 5,
           "y": 5,
@@ -252,6 +268,7 @@
       ]
     },
     {
+      "id": "n16",
       "type": "button",
       "name": "handle_s",
       "group": "handlesGroup",
@@ -272,6 +289,7 @@
       ],
       "elements": [
         {
+          "id": "n17",
           "type": "graph",
           "x": 5,
           "y": 5,
@@ -285,6 +303,7 @@
       ]
     },
     {
+      "id": "n18",
       "type": "button",
       "name": "handle_sw",
       "group": "handlesGroup",
@@ -301,6 +320,7 @@
       ],
       "elements": [
         {
+          "id": "n19",
           "type": "graph",
           "x": 5,
           "y": 5,
@@ -314,6 +334,7 @@
       ]
     },
     {
+      "id": "n20",
       "type": "button",
       "name": "handle_w",
       "group": "handlesGroup",
@@ -330,6 +351,7 @@
       ],
       "elements": [
         {
+          "id": "n21",
           "type": "graph",
           "x": 5,
           "y": 5,

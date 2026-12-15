@@ -5,11 +5,11 @@ import {ILayoutConfig} from "./ILayoutConfig";
  * Gear 补间缓动通用配置
  */
 export interface IGearTweenConfig {
-    /** 切页时是否执行平滑补间动画，默认为 false */
+    /** 切页时是否执行平滑补间动画（gearXY / gearSize / gearLook 默认为 true，其它齿轮默认为 false） */
     tween?: boolean;
     /** 缓动持续时间（秒），默认为 0.3 */
     duration?: number;
-    /** 缓动方程类型（对应 FGUI EaseType 数字枚举，如 4: QuadOut） */
+    /** 缓动方程类型（对应 FGUI EaseType 数字枚举，如 5: QuadOut） */
     easeType?: number;
     /** 延迟触发时间（秒），默认为 0 */
     delay?: number;
@@ -129,6 +129,8 @@ export interface IColorFilterObjectConfig {
  * 界面所有可视化元组件的通用基础物理排版尺寸与定位配置（基类）
  */
 export type IBaseElementConfig = {
+    /** 组件在 UI 层级中的唯一物理标识符（必选项，对齐官方 FGUI GObject.id，推荐使用如 "n0"、"btn_ok" 等非纯数字语义 ID 以避免与官方自增计数器碰撞） */
+    id: string;
     /** 矢量绘图命令配置组，可针对任意节点或背景绘制任意复杂的 Laya 矢量图 */
     graphics?: IGraphicsCmdConfig[];
     /** 组件在 UI 层级中的唯一命名标识符 (用于底层代码逻辑通过 getChild 获取寻址) */

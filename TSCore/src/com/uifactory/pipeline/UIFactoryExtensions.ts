@@ -288,8 +288,8 @@ export class UIFactoryExtensions {
             if (el && el.type === "scrollbar") {
                 const sbConf = el as IScrollBarConfig;
                 if (!sbConf.target) continue;
-                const sb = (el.name ? panelNode.getChild(el.name) : null) as Nullable<fgui.GScrollBar>;
-                const targetComp = panelNode.getChild(sbConf.target) as Nullable<fgui.GComponent>;
+                const sb = UIFactoryPipeline.resolveChild(panelNode, el.id || el.name) as Nullable<fgui.GScrollBar>;
+                const targetComp = UIFactoryPipeline.resolveChild(panelNode, sbConf.target) as Nullable<fgui.GComponent>;
                 if (sb && sb instanceof fgui.GScrollBar && targetComp && targetComp.scrollPane) {
                     const pane = targetComp.scrollPane;
                     const isVertical = sbConf.vertical !== false;

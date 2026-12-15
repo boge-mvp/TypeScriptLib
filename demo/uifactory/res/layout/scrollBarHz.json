@@ -1,4 +1,5 @@
 {
+  "id": "n0",
   "type": "scrollbar",
   "name": "scrollBarHz",
   "width": 100,
@@ -6,6 +7,7 @@
   "fixedGripSize": false,
   "elements": [
     {
+      "id": "n1",
       "type": "graph",
       "name": "bar",
       "x": 0,
@@ -16,10 +18,14 @@
       "fillColor": "#1e293b",
       "cornerRadius": 7,
       "relations": [
-        { "target": "", "type": "Size" }
+        {
+          "target": "",
+          "type": "Size"
+        }
       ]
     },
     {
+      "id": "n2",
       "type": "graph",
       "name": "grip",
       "x": 0,

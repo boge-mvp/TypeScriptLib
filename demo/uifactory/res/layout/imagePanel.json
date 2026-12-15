@@ -1,4 +1,5 @@
 {
+  "id": "n0",
   "type": "panel",
   "name": "imagePanel",
   "width": 1052,
@@ -24,6 +25,7 @@
   ],
   "elements": [
     {
+      "id": "n1",
       "type": "text",
       "name": "pageTitle",
       "x": 20,
@@ -36,6 +38,7 @@
       "color": "#f8fafc"
     },
     {
+      "id": "n2",
       "type": "text",
       "name": "pageSubtitle",
       "x": 20,
@@ -47,6 +50,7 @@
       "color": "#94a3b8"
     },
     {
+      "id": "n3",
       "type": "panel",
       "name": "scale9Sandbox",
       "src": "res/layout/imageScale9Sandbox.json",
@@ -56,6 +60,7 @@
       "height": 268
     },
     {
+      "id": "n4",
       "type": "graph",
       "name": "cardBgB",
       "x": 16,
@@ -69,6 +74,7 @@
       "cornerRadius": 12
     },
     {
+      "id": "n5",
       "type": "text",
       "name": "titleCardB",
       "x": 32,
@@ -81,6 +87,7 @@
       "color": "#f8fafc"
     },
     {
+      "id": "n6",
       "type": "graph",
       "name": "slotFlipRow",
       "x": 32,
@@ -94,6 +101,7 @@
       "cornerRadius": 8
     },
     {
+      "id": "n7",
       "type": "image",
       "name": "imgFlip_0",
       "x": 44,
@@ -104,6 +112,7 @@
       "flip": "none"
     },
     {
+      "id": "n8",
       "type": "text",
       "name": "lblFlip_0",
       "x": 36,
@@ -116,6 +125,7 @@
       "align": "center"
     },
     {
+      "id": "n9",
       "type": "image",
       "name": "imgFlip_1",
       "x": 118,
@@ -126,6 +136,7 @@
       "flip": "horizontal"
     },
     {
+      "id": "n10",
       "type": "text",
       "name": "lblFlip_1",
       "x": 110,
@@ -138,6 +149,7 @@
       "align": "center"
     },
     {
+      "id": "n11",
       "type": "image",
       "name": "imgFlip_2",
       "x": 192,
@@ -148,6 +160,7 @@
       "flip": "vertical"
     },
     {
+      "id": "n12",
       "type": "text",
       "name": "lblFlip_2",
       "x": 184,
@@ -160,6 +173,7 @@
       "align": "center"
     },
     {
+      "id": "n13",
       "type": "image",
       "name": "imgFlip_3",
       "x": 266,
@@ -170,6 +184,7 @@
       "flip": "both"
     },
     {
+      "id": "n14",
       "type": "text",
       "name": "lblFlip_3",
       "x": 258,
@@ -182,6 +197,7 @@
       "align": "center"
     },
     {
+      "id": "n15",
       "type": "image",
       "name": "imgColorFilterBright",
       "x": 344,
@@ -195,6 +211,7 @@
       }
     },
     {
+      "id": "n16",
       "type": "text",
       "name": "lblColorFilterBright",
       "x": 334,
@@ -207,6 +224,7 @@
       "align": "center"
     },
     {
+      "id": "n17",
       "type": "image",
       "name": "imgColorFilterDark",
       "x": 422,
@@ -222,6 +240,7 @@
       ]
     },
     {
+      "id": "n18",
       "type": "text",
       "name": "lblColorFilterDark",
       "x": 412,
@@ -234,6 +253,7 @@
       "align": "center"
     },
     {
+      "id": "n19",
       "type": "graph",
       "name": "slotFillMatrix",
       "x": 32,
@@ -247,6 +267,7 @@
       "cornerRadius": 8
     },
     {
+      "id": "n20",
       "type": "text",
       "name": "txtFillStatus",
       "x": 44,
@@ -258,6 +279,7 @@
       "color": "#38bdf8"
     },
     {
+      "id": "n21",
       "type": "image",
       "name": "imgFillHoriz",
       "x": 52,
@@ -271,6 +293,7 @@
       "fillAmount": 0.65
     },
     {
+      "id": "n22",
       "type": "text",
       "name": "imgFillHoriz_lbl",
       "x": 42,
@@ -283,6 +306,7 @@
       "align": "center"
     },
     {
+      "id": "n23",
       "type": "image",
       "name": "imgFillVert",
       "x": 144,
@@ -296,6 +320,7 @@
       "fillAmount": 0.65
     },
     {
+      "id": "n24",
       "type": "text",
       "name": "imgFillVert_lbl",
       "x": 134,
@@ -308,6 +333,7 @@
       "align": "center"
     },
     {
+      "id": "n25",
       "type": "image",
       "name": "imgFillR90",
       "x": 236,
@@ -321,6 +347,7 @@
       "fillAmount": 0.65
     },
     {
+      "id": "n26",
       "type": "text",
       "name": "imgFillR90_lbl",
       "x": 226,
@@ -333,6 +360,7 @@
       "align": "center"
     },
     {
+      "id": "n27",
       "type": "image",
       "name": "imgFillR180",
       "x": 328,
@@ -346,6 +374,7 @@
       "fillAmount": 0.65
     },
     {
+      "id": "n28",
       "type": "text",
       "name": "imgFillR180_lbl",
       "x": 318,
@@ -358,6 +387,7 @@
       "align": "center"
     },
     {
+      "id": "n29",
       "type": "image",
       "name": "imgFillR360",
       "x": 420,
@@ -371,6 +401,7 @@
       "fillAmount": 0.65
     },
     {
+      "id": "n30",
       "type": "text",
       "name": "imgFillR360_lbl",
       "x": 410,
@@ -383,6 +414,7 @@
       "align": "center"
     },
     {
+      "id": "n31",
       "type": "button",
       "name": "btnStepFillAmount",
       "x": 32,
@@ -408,6 +440,7 @@
       ],
       "elements": [
         {
+          "id": "n32",
           "type": "graph",
           "name": "bg",
           "x": 0,
@@ -448,6 +481,7 @@
           }
         },
         {
+          "id": "n33",
           "type": "text",
           "name": "title",
           "x": 4,
@@ -470,6 +504,7 @@
       ]
     },
     {
+      "id": "n34",
       "type": "button",
       "name": "btnCycleOrigin",
       "x": 152,
@@ -495,6 +530,7 @@
       ],
       "elements": [
         {
+          "id": "n35",
           "type": "graph",
           "name": "bg",
           "x": 0,
@@ -535,6 +571,7 @@
           }
         },
         {
+          "id": "n36",
           "type": "text",
           "name": "title",
           "x": 4,
@@ -557,6 +594,7 @@
       ]
     },
     {
+      "id": "n37",
       "type": "button",
       "name": "btnToggleCw",
       "x": 272,
@@ -585,6 +623,7 @@
       ],
       "elements": [
         {
+          "id": "n38",
           "type": "graph",
           "name": "bg",
           "x": 0,
@@ -625,6 +664,7 @@
           }
         },
         {
+          "id": "n39",
           "type": "text",
           "name": "title",
           "x": 4,
@@ -647,6 +687,7 @@
       ]
     },
     {
+      "id": "n40",
       "type": "button",
       "name": "btnAutoSweep",
       "x": 392,
@@ -675,6 +716,7 @@
       ],
       "elements": [
         {
+          "id": "n41",
           "type": "graph",
           "name": "bg",
           "x": 0,
@@ -715,6 +757,7 @@
           }
         },
         {
+          "id": "n42",
           "type": "text",
           "name": "title",
           "x": 4,
@@ -737,6 +780,7 @@
       ]
     },
     {
+      "id": "n43",
       "type": "graph",
       "name": "cardBgC",
       "x": 532,
@@ -750,6 +794,7 @@
       "cornerRadius": 12
     },
     {
+      "id": "n44",
       "type": "text",
       "name": "titleCardC",
       "x": 548,
@@ -762,6 +807,7 @@
       "color": "#f8fafc"
     },
     {
+      "id": "n45",
       "type": "graph",
       "name": "slotMaskBlend",
       "x": 548,
@@ -775,6 +821,7 @@
       "cornerRadius": 8
     },
     {
+      "id": "n46",
       "type": "panel",
       "name": "circleMaskRef",
       "src": "res/layout/imageMaskCircleItem.json",
@@ -784,6 +831,7 @@
       "height": 56
     },
     {
+      "id": "n47",
       "type": "text",
       "name": "lblMaskCircle",
       "x": 552,
@@ -796,6 +844,7 @@
       "align": "center"
     },
     {
+      "id": "n48",
       "type": "panel",
       "name": "invertedMaskRef",
       "src": "res/layout/imageMaskInvertedItem.json",
@@ -805,6 +854,7 @@
       "height": 56
     },
     {
+      "id": "n49",
       "type": "text",
       "name": "lblMaskInv",
       "x": 628,
@@ -817,6 +867,7 @@
       "align": "center"
     },
     {
+      "id": "n50",
       "type": "image",
       "name": "imgBlendBase",
       "x": 712,
@@ -826,6 +877,7 @@
       "url": "res/symbols/item_6.png"
     },
     {
+      "id": "n51",
       "type": "image",
       "name": "imgBlendAdd",
       "x": 712,
@@ -837,6 +889,7 @@
       "color": "#38bdf8"
     },
     {
+      "id": "n52",
       "type": "text",
       "name": "lblBlendAdd",
       "x": 704,
@@ -849,6 +902,7 @@
       "align": "center"
     },
     {
+      "id": "n53",
       "type": "graph",
       "name": "slotGearStage",
       "x": 548,
@@ -862,6 +916,7 @@
       "cornerRadius": 8
     },
     {
+      "id": "n54",
       "type": "text",
       "name": "lblGearTitle",
       "x": 560,
@@ -874,6 +929,7 @@
       "color": "#cbd5e1"
     },
     {
+      "id": "n55",
       "type": "image",
       "name": "imgGearTarget",
       "x": 664,
@@ -941,6 +997,7 @@
       }
     },
     {
+      "id": "n56",
       "type": "button",
       "name": "btnGear0",
       "x": 556,
@@ -970,6 +1027,7 @@
       ],
       "elements": [
         {
+          "id": "n57",
           "type": "graph",
           "name": "bg",
           "x": 0,
@@ -1010,6 +1068,7 @@
           }
         },
         {
+          "id": "n58",
           "type": "text",
           "name": "title",
           "x": 2,
@@ -1032,6 +1091,7 @@
       ]
     },
     {
+      "id": "n59",
       "type": "button",
       "name": "btnGear1",
       "x": 630,
@@ -1061,6 +1121,7 @@
       ],
       "elements": [
         {
+          "id": "n60",
           "type": "graph",
           "name": "bg",
           "x": 0,
@@ -1101,6 +1162,7 @@
           }
         },
         {
+          "id": "n61",
           "type": "text",
           "name": "title",
           "x": 2,
@@ -1123,6 +1185,7 @@
       ]
     },
     {
+      "id": "n62",
       "type": "button",
       "name": "btnGear2",
       "x": 704,
@@ -1152,6 +1215,7 @@
       ],
       "elements": [
         {
+          "id": "n63",
           "type": "graph",
           "name": "bg",
           "x": 0,
@@ -1192,6 +1256,7 @@
           }
         },
         {
+          "id": "n64",
           "type": "text",
           "name": "title",
           "x": 2,
@@ -1214,6 +1279,7 @@
       ]
     },
     {
+      "id": "n65",
       "type": "graph",
       "name": "slotPivotStage",
       "x": 788,
@@ -1227,6 +1293,7 @@
       "cornerRadius": 8
     },
     {
+      "id": "n66",
       "type": "text",
       "name": "lblPivotHeader",
       "x": 796,
@@ -1240,6 +1307,7 @@
       "align": "center"
     },
     {
+      "id": "n67",
       "type": "graph",
       "name": "crossCenterH",
       "x": 828,
@@ -1252,6 +1320,7 @@
       "touchable": false
     },
     {
+      "id": "n68",
       "type": "graph",
       "name": "crossCenterV",
       "x": 847,
@@ -1264,6 +1333,7 @@
       "touchable": false
     },
     {
+      "id": "n69",
       "type": "image",
       "name": "imgPivotCenter",
       "x": 848,
@@ -1276,6 +1346,7 @@
       "url": "res/symbols/item_5.png"
     },
     {
+      "id": "n70",
       "type": "text",
       "name": "lblPivotCenter",
       "x": 796,
@@ -1288,6 +1359,7 @@
       "align": "center"
     },
     {
+      "id": "n71",
       "type": "graph",
       "name": "dotOriginPin",
       "x": 952,
@@ -1299,6 +1371,7 @@
       "touchable": false
     },
     {
+      "id": "n72",
       "type": "image",
       "name": "imgPivotTopLeft",
       "x": 956,
@@ -1310,6 +1383,7 @@
       "url": "res/symbols/item_7.png"
     },
     {
+      "id": "n73",
       "type": "text",
       "name": "lblPivotTopLeft",
       "x": 908,
@@ -1322,6 +1396,7 @@
       "align": "center"
     },
     {
+      "id": "n74",
       "type": "text",
       "name": "txtPivotAngle",
       "x": 796,
@@ -1334,6 +1409,7 @@
       "align": "center"
     },
     {
+      "id": "n75",
       "type": "button",
       "name": "btnSpinStep",
       "x": 800,
@@ -1359,6 +1435,7 @@
       ],
       "elements": [
         {
+          "id": "n76",
           "type": "graph",
           "name": "bg",
           "x": 0,
@@ -1399,6 +1476,7 @@
           }
         },
         {
+          "id": "n77",
           "type": "text",
           "name": "title",
           "x": 4,
@@ -1421,6 +1499,7 @@
       ]
     },
     {
+      "id": "n78",
       "type": "button",
       "name": "btnAutoSpin",
       "x": 908,
@@ -1449,6 +1528,7 @@
       ],
       "elements": [
         {
+          "id": "n79",
           "type": "graph",
           "name": "bg",
           "x": 0,
@@ -1489,6 +1569,7 @@
           }
         },
         {
+          "id": "n80",
           "type": "text",
           "name": "title",
           "x": 4,

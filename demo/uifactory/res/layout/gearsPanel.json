@@ -1,4 +1,5 @@
 {
+  "id": "n0",
   "type": "panel",
   "name": "tab6Gears",
   "x": 0,
@@ -62,6 +63,7 @@
   ],
   "elements": [
     {
+      "id": "n1",
       "type": "graph",
       "name": "matrixBg",
       "x": 20,
@@ -74,6 +76,7 @@
       "lineColor": "#1e293b"
     },
     {
+      "id": "n2",
       "type": "graph",
       "name": "inspectorBg",
       "x": 616,
@@ -86,6 +89,7 @@
       "lineColor": "#334155"
     },
     {
+      "id": "n3",
       "type": "text",
       "x": 20,
       "y": 14,
@@ -97,6 +101,7 @@
       "height": 24
     },
     {
+      "id": "n4",
       "type": "text",
       "x": 20,
       "y": 42,
@@ -107,6 +112,7 @@
       "height": 20
     },
     {
+      "id": "n5",
       "type": "button",
       "name": "btnToggleCondA",
       "x": 20,
@@ -119,6 +125,7 @@
       "opaque": true,
       "elements": [
         {
+          "id": "n6",
           "type": "graph",
           "name": "bg",
           "width": 176,
@@ -144,6 +151,7 @@
           }
         },
         {
+          "id": "n7",
           "type": "text",
           "name": "title",
           "text": "条件 A: stateA (点击切 stateB)",
@@ -167,6 +175,7 @@
       ]
     },
     {
+      "id": "n8",
       "type": "button",
       "name": "btnToggleCondB",
       "x": 208,
@@ -179,6 +188,7 @@
       "opaque": true,
       "elements": [
         {
+          "id": "n9",
           "type": "graph",
           "name": "bg",
           "width": 176,
@@ -204,6 +214,7 @@
           }
         },
         {
+          "id": "n10",
           "type": "text",
           "name": "title",
           "text": "条件 B: c1 (点击切 c2)",
@@ -227,6 +238,7 @@
       ]
     },
     {
+      "id": "n11",
       "type": "graph",
       "name": "cardBg_0_0",
       "x": 32,
@@ -239,6 +251,7 @@
       "lineColor": "#334155"
     },
     {
+      "id": "n12",
       "type": "text",
       "x": 42,
       "y": 130,
@@ -250,6 +263,7 @@
       "height": 18
     },
     {
+      "id": "n13",
       "type": "graph",
       "name": "targetObj_0_0",
       "x": 42,
@@ -266,6 +280,7 @@
       }
     },
     {
+      "id": "n14",
       "type": "text",
       "x": 174,
       "y": 154,
@@ -284,6 +299,7 @@
       "height": 34
     },
     {
+      "id": "n15",
       "type": "text",
       "x": 42,
       "y": 194,
@@ -295,6 +311,7 @@
       "height": 18
     },
     {
+      "id": "n16",
       "type": "graph",
       "name": "cardBg_1_0",
       "x": 316,
@@ -307,6 +324,7 @@
       "lineColor": "#334155"
     },
     {
+      "id": "n17",
       "type": "text",
       "x": 326,
       "y": 130,
@@ -318,6 +336,7 @@
       "height": 18
     },
     {
+      "id": "n18",
       "type": "graph",
       "name": "targetObj_1_0",
       "x": 326,
@@ -343,6 +362,7 @@
       }
     },
     {
+      "id": "n19",
       "type": "text",
       "x": 326,
       "y": 194,
@@ -354,6 +374,7 @@
       "height": 18
     },
     {
+      "id": "n20",
       "type": "graph",
       "name": "cardBg_2_0",
       "x": 32,
@@ -366,6 +387,7 @@
       "lineColor": "#334155"
     },
     {
+      "id": "n21",
       "type": "text",
       "x": 42,
       "y": 230,
@@ -377,6 +399,7 @@
       "height": 18
     },
     {
+      "id": "n22",
       "type": "graph",
       "name": "targetObj_2_0",
       "x": 42,
@@ -402,6 +425,7 @@
       }
     },
     {
+      "id": "n23",
       "type": "text",
       "x": 42,
       "y": 294,
@@ -413,6 +437,7 @@
       "height": 18
     },
     {
+      "id": "n24",
       "type": "graph",
       "name": "cardBg_3_0",
       "x": 316,
@@ -425,6 +450,7 @@
       "lineColor": "#334155"
     },
     {
+      "id": "n25",
       "type": "text",
       "x": 326,
       "y": 230,
@@ -436,6 +462,7 @@
       "height": 18
     },
     {
+      "id": "n26",
       "type": "graph",
       "name": "targetObj_3_0",
       "x": 430,
@@ -464,6 +491,7 @@
       }
     },
     {
+      "id": "n27",
       "type": "text",
       "x": 326,
       "y": 294,
@@ -475,6 +503,7 @@
       "height": 18
     },
     {
+      "id": "n28",
       "type": "graph",
       "name": "cardBg_4_0",
       "x": 32,
@@ -487,6 +516,7 @@
       "lineColor": "#334155"
     },
     {
+      "id": "n29",
       "type": "text",
       "x": 42,
       "y": 330,
@@ -498,6 +528,7 @@
       "height": 18
     },
     {
+      "id": "n30",
       "type": "graph",
       "name": "targetObj_4_0",
       "x": 42,
@@ -523,6 +554,7 @@
       }
     },
     {
+      "id": "n31",
       "type": "text",
       "x": 42,
       "y": 394,
@@ -534,6 +566,7 @@
       "height": 18
     },
     {
+      "id": "n32",
       "type": "graph",
       "name": "cardBg_0_1",
       "x": 316,
@@ -546,6 +579,7 @@
       "lineColor": "#334155"
     },
     {
+      "id": "n33",
       "type": "text",
       "x": 326,
       "y": 330,
@@ -557,6 +591,7 @@
       "height": 18
     },
     {
+      "id": "n34",
       "type": "text",
       "name": "animStatus",
       "x": 326,
@@ -576,6 +611,7 @@
       "height": 34
     },
     {
+      "id": "n35",
       "type": "text",
       "x": 326,
       "y": 394,
@@ -587,6 +623,7 @@
       "height": 18
     },
     {
+      "id": "n36",
       "type": "graph",
       "name": "cardBg_1_1",
       "x": 32,
@@ -599,6 +636,7 @@
       "lineColor": "#334155"
     },
     {
+      "id": "n37",
       "type": "text",
       "x": 42,
       "y": 430,
@@ -610,6 +648,7 @@
       "height": 18
     },
     {
+      "id": "n38",
       "type": "text",
       "name": "targetObj_1_1",
       "x": 42,
@@ -630,6 +669,7 @@
       "height": 34
     },
     {
+      "id": "n39",
       "type": "text",
       "x": 42,
       "y": 494,
@@ -641,6 +681,7 @@
       "height": 18
     },
     {
+      "id": "n40",
       "type": "graph",
       "name": "cardBg_2_1",
       "x": 316,
@@ -653,6 +694,7 @@
       "lineColor": "#334155"
     },
     {
+      "id": "n41",
       "type": "text",
       "x": 326,
       "y": 430,
@@ -664,6 +706,7 @@
       "height": 18
     },
     {
+      "id": "n42",
       "type": "text",
       "name": "targetObj_2_1",
       "x": 326,
@@ -684,6 +727,7 @@
       "height": 34
     },
     {
+      "id": "n43",
       "type": "text",
       "x": 326,
       "y": 494,
@@ -695,6 +739,7 @@
       "height": 18
     },
     {
+      "id": "n44",
       "type": "graph",
       "name": "cardBg_3_1",
       "x": 32,
@@ -707,6 +752,7 @@
       "lineColor": "#334155"
     },
     {
+      "id": "n45",
       "type": "text",
       "x": 42,
       "y": 530,
@@ -718,6 +764,7 @@
       "height": 18
     },
     {
+      "id": "n46",
       "type": "button",
       "name": "targetObj_3_1",
       "x": 42,
@@ -734,6 +781,7 @@
       },
       "elements": [
         {
+          "id": "n47",
           "type": "graph",
           "width": 256,
           "height": 34,
@@ -741,6 +789,7 @@
           "cornerRadius": 6
         },
         {
+          "id": "n48",
           "type": "text",
           "width": 256,
           "height": 34,
@@ -754,6 +803,7 @@
       ]
     },
     {
+      "id": "n49",
       "type": "text",
       "name": "condTip",
       "x": 396,
@@ -766,6 +816,7 @@
       "height": 38
     },
     {
+      "id": "n50",
       "type": "text",
       "x": 42,
       "y": 594,
@@ -777,6 +828,7 @@
       "height": 18
     },
     {
+      "id": "n51",
       "type": "graph",
       "name": "cardBg_4_1",
       "x": 316,
@@ -789,6 +841,7 @@
       "lineColor": "#334155"
     },
     {
+      "id": "n52",
       "type": "text",
       "x": 326,
       "y": 530,
@@ -800,6 +853,7 @@
       "height": 18
     },
     {
+      "id": "n53",
       "type": "text",
       "name": "targetObj_4_1",
       "x": 326,
@@ -820,6 +874,7 @@
       "height": 34
     },
     {
+      "id": "n54",
       "type": "text",
       "x": 326,
       "y": 594,
@@ -831,6 +886,7 @@
       "height": 18
     },
     {
+      "id": "n55",
       "type": "group",
       "name": "inspectorGroup",
       "x": 632,
@@ -839,6 +895,7 @@
       "height": 532
     },
     {
+      "id": "n56",
       "type": "text",
       "x": 632,
       "y": 82,
@@ -851,6 +908,7 @@
       "group": "inspectorGroup"
     },
     {
+      "id": "n57",
       "type": "graph",
       "name": "badgeStageBg",
       "x": 632,
@@ -864,6 +922,7 @@
       "group": "inspectorGroup"
     },
     {
+      "id": "n58",
       "type": "graph",
       "name": "badgeBg",
       "x": 764,
@@ -956,6 +1015,7 @@
       }
     },
     {
+      "id": "n59",
       "type": "text",
       "name": "badgeTitle",
       "x": 768,
@@ -1025,6 +1085,7 @@
       "align": "center"
     },
     {
+      "id": "n60",
       "type": "text",
       "name": "badgeStatus",
       "x": 768,
@@ -1085,6 +1146,7 @@
       "align": "center"
     },
     {
+      "id": "n61",
       "type": "text",
       "x": 632,
       "y": 248,
@@ -1097,6 +1159,7 @@
       "group": "inspectorGroup"
     },
     {
+      "id": "n62",
       "type": "button",
       "name": "btnLook_10",
       "x": 632,
@@ -1123,6 +1186,7 @@
       ],
       "elements": [
         {
+          "id": "n63",
           "type": "graph",
           "name": "bg",
           "width": 124,
@@ -1148,6 +1212,7 @@
           }
         },
         {
+          "id": "n64",
           "type": "text",
           "name": "title",
           "width": 124,
@@ -1162,6 +1227,7 @@
       ]
     },
     {
+      "id": "n65",
       "type": "button",
       "name": "btnLook_07",
       "x": 762,
@@ -1187,6 +1253,7 @@
       ],
       "elements": [
         {
+          "id": "n66",
           "type": "graph",
           "name": "bg",
           "width": 124,
@@ -1212,6 +1279,7 @@
           }
         },
         {
+          "id": "n67",
           "type": "text",
           "name": "title",
           "width": 124,
@@ -1225,6 +1293,7 @@
       ]
     },
     {
+      "id": "n68",
       "type": "button",
       "name": "btnLook_03",
       "x": 892,
@@ -1250,6 +1319,7 @@
       ],
       "elements": [
         {
+          "id": "n69",
           "type": "graph",
           "name": "bg",
           "width": 124,
@@ -1275,6 +1345,7 @@
           }
         },
         {
+          "id": "n70",
           "type": "text",
           "name": "title",
           "width": 124,
@@ -1288,6 +1359,7 @@
       ]
     },
     {
+      "id": "n71",
       "type": "text",
       "x": 632,
       "y": 310,
@@ -1300,6 +1372,7 @@
       "group": "inspectorGroup"
     },
     {
+      "id": "n72",
       "type": "button",
       "name": "btnScale_10",
       "x": 632,
@@ -1326,6 +1399,7 @@
       ],
       "elements": [
         {
+          "id": "n73",
           "type": "graph",
           "name": "bg",
           "width": 124,
@@ -1351,6 +1425,7 @@
           }
         },
         {
+          "id": "n74",
           "type": "text",
           "name": "title",
           "width": 124,
@@ -1365,6 +1440,7 @@
       ]
     },
     {
+      "id": "n75",
       "type": "button",
       "name": "btnScale_12",
       "x": 762,
@@ -1390,6 +1466,7 @@
       ],
       "elements": [
         {
+          "id": "n76",
           "type": "graph",
           "name": "bg",
           "width": 124,
@@ -1415,6 +1492,7 @@
           }
         },
         {
+          "id": "n77",
           "type": "text",
           "name": "title",
           "width": 124,
@@ -1428,6 +1506,7 @@
       ]
     },
     {
+      "id": "n78",
       "type": "button",
       "name": "btnScale_08",
       "x": 892,
@@ -1453,6 +1532,7 @@
       ],
       "elements": [
         {
+          "id": "n79",
           "type": "graph",
           "name": "bg",
           "width": 124,
@@ -1478,6 +1558,7 @@
           }
         },
         {
+          "id": "n80",
           "type": "text",
           "name": "title",
           "width": 124,
@@ -1491,6 +1572,7 @@
       ]
     },
     {
+      "id": "n81",
       "type": "text",
       "x": 632,
       "y": 372,
@@ -1503,6 +1585,7 @@
       "group": "inspectorGroup"
     },
     {
+      "id": "n82",
       "type": "button",
       "name": "btnColor_Blue",
       "x": 632,
@@ -1529,6 +1612,7 @@
       ],
       "elements": [
         {
+          "id": "n83",
           "type": "graph",
           "name": "bg",
           "width": 124,
@@ -1554,6 +1638,7 @@
           }
         },
         {
+          "id": "n84",
           "type": "text",
           "name": "title",
           "width": 124,
@@ -1568,6 +1653,7 @@
       ]
     },
     {
+      "id": "n85",
       "type": "button",
       "name": "btnColor_Green",
       "x": 762,
@@ -1593,6 +1679,7 @@
       ],
       "elements": [
         {
+          "id": "n86",
           "type": "graph",
           "name": "bg",
           "width": 124,
@@ -1618,6 +1705,7 @@
           }
         },
         {
+          "id": "n87",
           "type": "text",
           "name": "title",
           "width": 124,
@@ -1631,6 +1719,7 @@
       ]
     },
     {
+      "id": "n88",
       "type": "button",
       "name": "btnColor_Red",
       "x": 892,
@@ -1656,6 +1745,7 @@
       ],
       "elements": [
         {
+          "id": "n89",
           "type": "graph",
           "name": "bg",
           "width": 124,
@@ -1681,6 +1771,7 @@
           }
         },
         {
+          "id": "n90",
           "type": "text",
           "name": "title",
           "width": 124,
@@ -1694,6 +1785,7 @@
       ]
     },
     {
+      "id": "n91",
       "type": "text",
       "x": 632,
       "y": 434,
@@ -1706,6 +1798,7 @@
       "group": "inspectorGroup"
     },
     {
+      "id": "n92",
       "type": "button",
       "name": "btnState_Normal",
       "x": 632,
@@ -1732,6 +1825,7 @@
       ],
       "elements": [
         {
+          "id": "n93",
           "type": "graph",
           "name": "bg",
           "width": 124,
@@ -1757,6 +1851,7 @@
           }
         },
         {
+          "id": "n94",
           "type": "text",
           "name": "title",
           "width": 124,
@@ -1771,6 +1866,7 @@
       ]
     },
     {
+      "id": "n95",
       "type": "button",
       "name": "btnState_Gray",
       "x": 762,
@@ -1796,6 +1892,7 @@
       ],
       "elements": [
         {
+          "id": "n96",
           "type": "graph",
           "name": "bg",
           "width": 124,
@@ -1821,6 +1918,7 @@
           }
         },
         {
+          "id": "n97",
           "type": "text",
           "name": "title",
           "width": 124,
@@ -1834,6 +1932,7 @@
       ]
     },
     {
+      "id": "n98",
       "type": "button",
       "name": "btnState_Touch",
       "x": 892,
@@ -1859,6 +1958,7 @@
       ],
       "elements": [
         {
+          "id": "n99",
           "type": "graph",
           "name": "bg",
           "width": 124,
@@ -1884,6 +1984,7 @@
           }
         },
         {
+          "id": "n100",
           "type": "text",
           "name": "title",
           "width": 124,
@@ -1897,6 +1998,7 @@
       ]
     },
     {
+      "id": "n101",
       "type": "text",
       "name": "inspectorLog",
       "x": 632,

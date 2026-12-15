@@ -1,4 +1,5 @@
 {
+  "id": "n0",
   "type": "panel",
   "name": "clipTextHzBox",
   "width": 296,
@@ -9,6 +10,7 @@
   "hzScrollBar": "res/layout/scrollBarHz.json",
   "elements": [
     {
+      "id": "n1",
       "type": "text",
       "name": "txtHzContent",
       "x": 8,

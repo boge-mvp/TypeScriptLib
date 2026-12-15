@@ -1,4 +1,5 @@
 {
+  "id": "n0",
   "type": "panel",
   "name": "invertedMaskPanel",
   "width": 56,
@@ -9,6 +10,7 @@
   "maskInverted": true,
   "elements": [
     {
+      "id": "n1",
       "type": "image",
       "name": "imgRingBase",
       "url": "res/symbols/scale9_frame.png",
@@ -24,6 +26,7 @@
       ]
     },
     {
+      "id": "n2",
       "type": "graph",
       "name": "centerPunchHole",
       "x": 14,

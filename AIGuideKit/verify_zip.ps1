@@ -30,8 +30,8 @@ try {
         "laya.spine.min.js",
         "spine-core-3.8.min.js",
         "tsCore.min.js",
-        "Laya_FairyGUI_Spine_Guide.md",
-        "纯代码创建UI规则.md"
+        "UIFactory_AI_UI_Creation_Guide.md",
+        "uifactory-layout.schema.json"
     )
 
     # 用来存储实际在 ZIP 根下的文件名

@@ -87,9 +87,11 @@ export class UIFactoryFlexBoxBuilder {
             let wrapHasItemInRow = false;
             const maxLineWidth = (initW > 0 ? initW : 0) - padRight;
 
+            const configuredIds = new Set<string>();
             // Phase 1: 实例化与流式尺寸预测量
             for (let i = 0; i < childElements.length; i++) {
                 const childData = childElements[i];
+                if (childData.id) configuredIds.add(childData.id);
                 const childNode = UIFactory.createElement<fgui.GObject>(childData, childData.width || 0, childData.height || 0);
                 if (childNode) {
                     childNode["_underConstruct"] = true;
@@ -240,6 +242,7 @@ export class UIFactoryFlexBoxBuilder {
                     if (childNode.x < minChildX) minChildX = childNode.x;
                 }
             }
+            UIFactoryPipeline.resolveIdCollisions(flexNode, configuredIds);
 
             // Phase 2.5: Relations 装配
             for (let i = 0; i < childElements.length; i++) {
@@ -249,7 +252,7 @@ export class UIFactoryFlexBoxBuilder {
                     for (const r of childData.relations) {
                         let targetNode: Nullable<fgui.GObject> = flexNode;
                         if (r.target && r.target !== "parent") {
-                            targetNode = flexNode.getChild(r.target);
+                            targetNode = UIFactoryPipeline.resolveChild(flexNode, r.target);
                         }
                         if (targetNode) {
                             let relType = r.type;
@@ -304,12 +307,13 @@ export class UIFactoryFlexBoxBuilder {
             }
 
             if (elData.mask) {
-                const maskObj = flexNode.getChild(elData.mask) || flexNode.getChildByPath(elData.mask);
+                const maskObj = UIFactoryPipeline.resolveChild(flexNode, elData.mask);
                 if (maskObj) {
                     flexNode.setMask(maskObj.displayObject, !!elData.maskInverted);
                 }
             }
 
+            UIFactoryPipeline.resolvePendingChangePageActions(flexNode);
             flexNode.applyAllControllers();
 
             flexNode["_buildingDisplayList"] = false;

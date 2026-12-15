@@ -1,4 +1,5 @@
 {
+  "id": "n0",
   "type": "button",
   "name": "comboItem",
   "width": 144,
@@ -19,6 +20,7 @@
   ],
   "elements": [
     {
+      "id": "n1",
       "type": "graph",
       "name": "bg",
       "width": 144,
@@ -44,6 +46,7 @@
       }
     },
     {
+      "id": "n2",
       "type": "text",
       "name": "title",
       "x": 10,

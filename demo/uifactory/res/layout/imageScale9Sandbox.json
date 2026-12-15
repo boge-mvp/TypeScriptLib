@@ -1,4 +1,5 @@
 {
+  "id": "n0",
   "type": "panel",
   "name": "imageScale9Sandbox",
   "width": 1020,
@@ -23,6 +24,7 @@
   ],
   "elements": [
     {
+      "id": "n1",
       "type": "text",
       "name": "titleSandbox",
       "x": 16,
@@ -35,6 +37,7 @@
       "color": "#f8fafc"
     },
     {
+      "id": "n2",
       "type": "text",
       "name": "txtScale9Telemetry",
       "x": 16,
@@ -46,6 +49,7 @@
       "color": "#38bdf8"
     },
     {
+      "id": "n3",
       "type": "button",
       "name": "btnToggle9Grid",
       "x": 560,
@@ -74,6 +78,7 @@
       ],
       "elements": [
         {
+          "id": "n4",
           "type": "graph",
           "name": "bg",
           "x": 0,
@@ -114,6 +119,7 @@
           }
         },
         {
+          "id": "n5",
           "type": "text",
           "name": "title",
           "x": 4,
@@ -136,6 +142,7 @@
       ]
     },
     {
+      "id": "n6",
       "type": "button",
       "name": "btnToggleTileIndice",
       "x": 724,
@@ -164,6 +171,7 @@
       ],
       "elements": [
         {
+          "id": "n7",
           "type": "graph",
           "name": "bg",
           "x": 0,
@@ -204,6 +212,7 @@
           }
         },
         {
+          "id": "n8",
           "type": "text",
           "name": "title",
           "x": 4,
@@ -241,6 +250,7 @@
       }
     },
     {
+      "id": "n9",
       "type": "button",
       "name": "btnResetScale9",
       "x": 880,
@@ -266,6 +276,7 @@
       ],
       "elements": [
         {
+          "id": "n10",
           "type": "graph",
           "name": "bg",
           "x": 0,
@@ -306,6 +317,7 @@
           }
         },
         {
+          "id": "n11",
           "type": "text",
           "name": "title",
           "x": 4,
@@ -328,6 +340,7 @@
       ]
     },
     {
+      "id": "n12",
       "type": "graph",
       "name": "slotSrcBox",
       "x": 16,
@@ -341,6 +354,7 @@
       "cornerRadius": 8
     },
     {
+      "id": "n13",
       "type": "text",
       "name": "lblSrcHeader",
       "x": 24,
@@ -354,6 +368,7 @@
       "align": "center"
     },
     {
+      "id": "n14",
       "type": "image",
       "name": "srcPreviewImg",
       "x": 56,
@@ -363,6 +378,7 @@
       "url": "res/symbols/scale9_interactive_box.png"
     },
     {
+      "id": "n15",
       "type": "graph",
       "name": "splitRuleLeft",
       "x": 79,
@@ -375,6 +391,7 @@
       "group": "splitLinesGroup"
     },
     {
+      "id": "n16",
       "type": "graph",
       "name": "splitRuleRight",
       "x": 127,
@@ -387,6 +404,7 @@
       "group": "splitLinesGroup"
     },
     {
+      "id": "n17",
       "type": "graph",
       "name": "splitRuleTop",
       "x": 52,
@@ -399,6 +417,7 @@
       "group": "splitLinesGroup"
     },
     {
+      "id": "n18",
       "type": "graph",
       "name": "splitRuleBottom",
       "x": 52,
@@ -411,6 +430,7 @@
       "group": "splitLinesGroup"
     },
     {
+      "id": "n19",
       "type": "button",
       "name": "splitLineLeft",
       "x": 66,
@@ -431,6 +451,7 @@
       ],
       "elements": [
         {
+          "id": "n20",
           "type": "graph",
           "name": "dot",
           "x": 8,
@@ -468,6 +489,7 @@
       "group": "splitLinesGroup"
     },
     {
+      "id": "n21",
       "type": "button",
       "name": "splitLineRight",
       "x": 114,
@@ -488,6 +510,7 @@
       ],
       "elements": [
         {
+          "id": "n22",
           "type": "graph",
           "name": "dot",
           "x": 8,
@@ -525,6 +548,7 @@
       "group": "splitLinesGroup"
     },
     {
+      "id": "n23",
       "type": "button",
       "name": "splitLineTop",
       "x": 32,
@@ -545,6 +569,7 @@
       ],
       "elements": [
         {
+          "id": "n24",
           "type": "graph",
           "name": "dot",
           "x": 8,
@@ -582,6 +607,7 @@
       "group": "splitLinesGroup"
     },
     {
+      "id": "n25",
       "type": "button",
       "name": "splitLineBottom",
       "x": 148,
@@ -602,6 +628,7 @@
       ],
       "elements": [
         {
+          "id": "n26",
           "type": "graph",
           "name": "dot",
           "x": 8,
@@ -639,6 +666,7 @@
       "group": "splitLinesGroup"
     },
     {
+      "id": "n27",
       "type": "group",
       "name": "splitLinesGroup",
       "x": 32,
@@ -653,6 +681,7 @@
       }
     },
     {
+      "id": "n28",
       "type": "text",
       "name": "txtSplitMargins",
       "x": 24,
@@ -665,6 +694,7 @@
       "align": "center"
     },
     {
+      "id": "n29",
       "type": "graph",
       "name": "slotStretchStage",
       "x": 204,
@@ -678,6 +708,7 @@
       "cornerRadius": 8
     },
     {
+      "id": "n30",
       "type": "text",
       "name": "lblStretchHint",
       "x": 216,
@@ -689,6 +720,7 @@
       "color": "#94a3b8"
     },
     {
+      "id": "n31",
       "type": "image",
       "name": "sandboxTargetImg",
       "x": 216,
@@ -704,6 +736,7 @@
       ]
     },
     {
+      "id": "n32",
       "type": "graph",
       "name": "targetOutline",
       "x": 216,
@@ -717,6 +750,7 @@
       "touchable": false
     },
     {
+      "id": "n33",
       "type": "button",
       "name": "resizeHandleE",
       "x": 426,
@@ -737,6 +771,7 @@
       ],
       "elements": [
         {
+          "id": "n34",
           "type": "graph",
           "name": "dot",
           "x": 8,
@@ -773,6 +808,7 @@
       ]
     },
     {
+      "id": "n35",
       "type": "button",
       "name": "resizeHandleS",
       "x": 314,
@@ -793,6 +829,7 @@
       ],
       "elements": [
         {
+          "id": "n36",
           "type": "graph",
           "name": "dot",
           "x": 8,
@@ -829,6 +866,7 @@
       ]
     },
     {
+      "id": "n37",
       "type": "button",
       "name": "resizeHandleSE",
       "x": 426,
@@ -849,6 +887,7 @@
       ],
       "elements": [
         {
+          "id": "n38",
           "type": "graph",
           "name": "dot",
           "x": 8,
@@ -885,6 +924,7 @@
       ]
     },
     {
+      "id": "n39",
       "type": "text",
       "name": "txtTargetSizeBadge",
       "x": 216,
@@ -896,6 +936,7 @@
       "color": "#cbd5e1"
     },
     {
+      "id": "n40",
       "type": "graph",
       "name": "slotTileCompare",
       "x": 708,
@@ -909,6 +950,7 @@
       "cornerRadius": 8
     },
     {
+      "id": "n41",
       "type": "text",
       "name": "lblTileTitle",
       "x": 716,
@@ -922,6 +964,7 @@
       "align": "center"
     },
     {
+      "id": "n42",
       "type": "image",
       "name": "imgFullTile",
       "x": 720,
@@ -932,6 +975,7 @@
       "scaleByTile": true
     },
     {
+      "id": "n43",
       "type": "text",
       "name": "lblTileSub",
       "x": 716,
@@ -944,6 +988,7 @@
       "align": "center"
     },
     {
+      "id": "n44",
       "type": "graph",
       "name": "slotAutoSizeCompare",
       "x": 868,
@@ -957,6 +1002,7 @@
       "cornerRadius": 8
     },
     {
+      "id": "n45",
       "type": "text",
       "name": "lblAutoSizeTitle",
       "x": 876,
@@ -970,6 +1016,7 @@
       "align": "center"
     },
     {
+      "id": "n46",
       "type": "image",
       "name": "imgAutoNativeSize",
       "x": 896,
@@ -977,6 +1024,7 @@
       "url": "res/symbols/item_1.png"
     },
     {
+      "id": "n47",
       "type": "text",
       "name": "txtAutoSizeInfo",
       "x": 874,

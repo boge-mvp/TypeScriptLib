@@ -422,7 +422,7 @@ const rootSchema = {
   $schema: "https://json-schema.org/draft/2020-12/schema",
   $id: "https://raw.githubusercontent.com/boge-mvp/TypeScriptLib/refs/heads/master/AIGuideKit/uifactory-layout.schema.json",
   title: "UIFactory Layout & Element Configuration Schema",
-  description: "Auto-generated from TSCore/src/com/uifactory/I*Config.ts. Do not edit manually; run `node scripts/gen-uifactory-schema.js`.",
+  description: "Auto-generated from TSCore/src/com/uifactory/config/I*Config.ts. Do not edit manually; run `node scripts/gen-uifactory-schema.js`.",
   $ref: "#/$defs/IElementConfig",
   $defs: defs
 };

@@ -775,27 +775,33 @@ export class UIFactory {
             }
         }
 
-        // 3. 映射切页动作链 actions (PlayTransitionAction 等)
+        // 3. 映射切页动作链 actions (PlayTransitionAction / ChangePageAction)
         if (config.actions && Array.isArray(config.actions)) {
             if (!ctrl["_actions"]) ctrl["_actions"] = [];
             for (const actConf of config.actions) {
                 if (actConf.type === "playTransition" && fgui.PlayTransitionAction) {
                     const action = new fgui.PlayTransitionAction();
-                    action.transitionName = actConf.transitionName;
+                    action.transitionName = actConf.transitionName || "";
                     action.playTimes = actConf.playTimes !== undefined ? actConf.playTimes : 1;
                     action.delay = actConf.delay || 0;
                     action.stopOnExit = !!actConf.stopOnExit;
                     if (actConf.fromPage && Array.isArray(actConf.fromPage)) {
-                        action.fromPage = actConf.fromPage.map(p => {
-                            const pid = ctrl.getPageIdByName(p);
-                            return pid ? pid : p;
-                        });
+                        action.fromPage = actConf.fromPage.map(p => UIFactoryPipeline.resolvePageId(ctrl, p));
                     }
                     if (actConf.toPage && Array.isArray(actConf.toPage)) {
-                        action.toPage = actConf.toPage.map(p => {
-                            const pid = ctrl.getPageIdByName(p);
-                            return pid ? pid : p;
-                        });
+                        action.toPage = actConf.toPage.map(p => UIFactoryPipeline.resolvePageId(ctrl, p));
+                    }
+                    ctrl["_actions"].push(action);
+                } else if (actConf.type === "changePage" && fgui.ChangePageAction) {
+                    const action = new fgui.ChangePageAction();
+                    action.objectId = actConf.objectId || "";
+                    action.controllerName = actConf.controllerName || "";
+                    action.targetPage = actConf.targetPage || "";
+                    if (actConf.fromPage && Array.isArray(actConf.fromPage)) {
+                        action.fromPage = actConf.fromPage.map(p => UIFactoryPipeline.resolvePageId(ctrl, p));
+                    }
+                    if (actConf.toPage && Array.isArray(actConf.toPage)) {
+                        action.toPage = actConf.toPage.map(p => UIFactoryPipeline.resolvePageId(ctrl, p));
                     }
                     ctrl["_actions"].push(action);
                 }

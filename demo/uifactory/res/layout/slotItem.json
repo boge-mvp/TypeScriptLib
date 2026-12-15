@@ -1,4 +1,5 @@
 {
+  "id": "n0",
   "type": "panel",
   "name": "slotItem",
   "width": 88,
@@ -13,6 +14,7 @@
   },
   "elements": [
     {
+      "id": "n1",
       "type": "icon",
       "name": "symbolIcon",
       "x": 10,

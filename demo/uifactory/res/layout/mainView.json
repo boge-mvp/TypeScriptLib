@@ -1,4 +1,5 @@
 {
+  "id": "n0",
   "type": "panel",
   "name": "mainView",
   "width": 1280,
@@ -31,6 +32,7 @@
   ],
   "elements": [
     {
+      "id": "n1",
       "type": "panel",
       "name": "header",
       "src": "res/layout/header.json",
@@ -38,10 +40,12 @@
       "y": 0
     },
     {
+      "id": "n2",
       "type": "group",
       "name": "sidebarGroup"
     },
     {
+      "id": "n3",
       "type": "graph",
       "name": "sidebarBg",
       "x": 12,
@@ -56,6 +60,7 @@
       "group": "sidebarGroup"
     },
     {
+      "id": "n4",
       "type": "text",
       "name": "menuHeader",
       "x": 20,
@@ -71,6 +76,7 @@
       "group": "sidebarGroup"
     },
     {
+      "id": "n5",
       "type": "graph",
       "name": "headerDivider",
       "x": 20,
@@ -82,6 +88,7 @@
       "group": "sidebarGroup"
     },
     {
+      "id": "n6",
       "type": "list",
       "name": "tabList",
       "x": 20,
@@ -99,6 +106,7 @@
       "group": "sidebarGroup",
       "elements": [
         {
+          "id": "n7",
           "type": "button",
           "name": "tabBtn_0",
           "width": 176,
@@ -108,6 +116,7 @@
           "opaque": true,
           "elements": [
             {
+              "id": "n8",
               "type": "graph",
               "name": "bg",
               "width": 176,
@@ -135,6 +144,7 @@
               }
             },
             {
+              "id": "n9",
               "type": "graph",
               "name": "indicator",
               "x": 0,
@@ -154,6 +164,7 @@
               }
             },
             {
+              "id": "n10",
               "type": "text",
               "name": "title",
               "text": "1. 基础文本与输入",
@@ -185,6 +196,7 @@
               }
             },
             {
+              "id": "n11",
               "type": "text",
               "name": "subLabel",
               "text": "Text / RichText / TextInput",
@@ -217,6 +229,7 @@
           ]
         },
         {
+          "id": "n12",
           "type": "button",
           "name": "tabBtn_1",
           "width": 176,
@@ -225,6 +238,7 @@
           "opaque": true,
           "elements": [
             {
+              "id": "n13",
               "type": "graph",
               "name": "bg",
               "width": 176,
@@ -252,6 +266,7 @@
               }
             },
             {
+              "id": "n14",
               "type": "graph",
               "name": "indicator",
               "x": 0,
@@ -271,6 +286,7 @@
               }
             },
             {
+              "id": "n15",
               "type": "text",
               "name": "title",
               "text": "2. 矢量图元与着色器",
@@ -302,6 +318,7 @@
               }
             },
             {
+              "id": "n16",
               "type": "text",
               "name": "subLabel",
               "text": "GGraph / 2D Shader / Bridge",
@@ -334,6 +351,7 @@
           ]
         },
         {
+          "id": "n17",
           "type": "button",
           "name": "tabBtn_2",
           "width": 176,
@@ -343,6 +361,7 @@
           "opaque": true,
           "elements": [
             {
+              "id": "n18",
               "type": "graph",
               "name": "bg",
               "width": 176,
@@ -370,6 +389,7 @@
               }
             },
             {
+              "id": "n19",
               "type": "graph",
               "name": "indicator",
               "x": 0,
@@ -389,6 +409,7 @@
               }
             },
             {
+              "id": "n20",
               "type": "text",
               "name": "title",
               "text": "3. 原生图片全属性",
@@ -420,6 +441,7 @@
               }
             },
             {
+              "id": "n21",
               "type": "text",
               "name": "subLabel",
               "text": "GImage 九宫/平铺/裁剪",
@@ -452,6 +474,7 @@
           ]
         },
         {
+          "id": "n22",
           "type": "button",
           "name": "tabBtn_3",
           "width": 176,
@@ -461,6 +484,7 @@
           "opaque": true,
           "elements": [
             {
+              "id": "n23",
               "type": "graph",
               "name": "bg",
               "width": 176,
@@ -488,6 +512,7 @@
               }
             },
             {
+              "id": "n24",
               "type": "graph",
               "name": "indicator",
               "x": 0,
@@ -507,6 +532,7 @@
               }
             },
             {
+              "id": "n25",
               "type": "text",
               "name": "title",
               "text": "4. 装载器与填充对齐",
@@ -538,6 +564,7 @@
               }
             },
             {
+              "id": "n26",
               "type": "text",
               "name": "subLabel",
               "text": "GLoader Full Spec",
@@ -570,6 +597,7 @@
           ]
         },
         {
+          "id": "n27",
           "type": "button",
           "name": "tabBtn_4",
           "width": 176,
@@ -579,6 +607,7 @@
           "opaque": true,
           "elements": [
             {
+              "id": "n28",
               "type": "graph",
               "name": "bg",
               "width": 176,
@@ -606,6 +635,7 @@
               }
             },
             {
+              "id": "n29",
               "type": "graph",
               "name": "indicator",
               "x": 0,
@@ -625,6 +655,7 @@
               }
             },
             {
+              "id": "n30",
               "type": "text",
               "name": "title",
               "text": "5. 裁剪与滚动",
@@ -656,6 +687,7 @@
               }
             },
             {
+              "id": "n31",
               "type": "text",
               "name": "subLabel",
               "text": "Clip & Scroll 官方对照",
@@ -688,6 +720,7 @@
           ]
         },
         {
+          "id": "n32",
           "type": "button",
           "name": "tabBtn_5",
           "width": 176,
@@ -697,6 +730,7 @@
           "opaque": true,
           "elements": [
             {
+              "id": "n33",
               "type": "graph",
               "name": "bg",
               "width": 176,
@@ -724,6 +758,7 @@
               }
             },
             {
+              "id": "n34",
               "type": "graph",
               "name": "indicator",
               "x": 0,
@@ -743,6 +778,7 @@
               }
             },
             {
+              "id": "n35",
               "type": "text",
               "name": "title",
               "text": "6. 帧动画与 Spine",
@@ -774,6 +810,7 @@
               }
             },
             {
+              "id": "n36",
               "type": "text",
               "name": "subLabel",
               "text": "GMovieClip / Spine",
@@ -806,6 +843,7 @@
           ]
         },
         {
+          "id": "n37",
           "type": "button",
           "name": "tabBtn_6",
           "width": 176,
@@ -815,6 +853,7 @@
           "opaque": true,
           "elements": [
             {
+              "id": "n38",
               "type": "graph",
               "name": "bg",
               "width": 176,
@@ -842,6 +881,7 @@
               }
             },
             {
+              "id": "n39",
               "type": "graph",
               "name": "indicator",
               "x": 0,
@@ -861,6 +901,7 @@
               }
             },
             {
+              "id": "n40",
               "type": "text",
               "name": "title",
               "text": "7. 表单基础交互",
@@ -892,6 +933,7 @@
               }
             },
             {
+              "id": "n41",
               "type": "text",
               "name": "subLabel",
               "text": "Button / Slider / Bar",
@@ -924,6 +966,7 @@
           ]
         },
         {
+          "id": "n42",
           "type": "button",
           "name": "tabBtn_7",
           "width": 176,
@@ -933,6 +976,7 @@
           "opaque": true,
           "elements": [
             {
+              "id": "n43",
               "type": "graph",
               "name": "bg",
               "width": 176,
@@ -960,6 +1004,7 @@
               }
             },
             {
+              "id": "n44",
               "type": "graph",
               "name": "indicator",
               "x": 0,
@@ -979,6 +1024,7 @@
               }
             },
             {
+              "id": "n45",
               "type": "text",
               "name": "title",
               "text": "8. 复合导航容器",
@@ -1010,6 +1056,7 @@
               }
             },
             {
+              "id": "n46",
               "type": "text",
               "name": "subLabel",
               "text": "List / Tree / ScrollBar",
@@ -1042,6 +1089,7 @@
           ]
         },
         {
+          "id": "n47",
           "type": "button",
           "name": "tabBtn_8",
           "width": 176,
@@ -1051,6 +1099,7 @@
           "opaque": true,
           "elements": [
             {
+              "id": "n48",
               "type": "graph",
               "name": "bg",
               "width": 176,
@@ -1078,6 +1127,7 @@
               }
             },
             {
+              "id": "n49",
               "type": "graph",
               "name": "indicator",
               "x": 0,
@@ -1097,6 +1147,7 @@
               }
             },
             {
+              "id": "n50",
               "type": "text",
               "name": "title",
               "text": "9. Flexbox 排版",
@@ -1128,6 +1179,7 @@
               }
             },
             {
+              "id": "n51",
               "type": "text",
               "name": "subLabel",
               "text": "流式测量与对齐工作台",
@@ -1160,6 +1212,7 @@
           ]
         },
         {
+          "id": "n52",
           "type": "button",
           "name": "tabBtn_9",
           "width": 176,
@@ -1169,6 +1222,7 @@
           "opaque": true,
           "elements": [
             {
+              "id": "n53",
               "type": "graph",
               "name": "bg",
               "width": 176,
@@ -1196,6 +1250,7 @@
               }
             },
             {
+              "id": "n54",
               "type": "graph",
               "name": "indicator",
               "x": 0,
@@ -1215,6 +1270,7 @@
               }
             },
             {
+              "id": "n55",
               "type": "text",
               "name": "title",
               "text": "10. Relations 关联",
@@ -1246,6 +1302,7 @@
               }
             },
             {
+              "id": "n56",
               "type": "text",
               "name": "subLabel",
               "text": "25 项全矩阵交互检视",
@@ -1278,6 +1335,7 @@
           ]
         },
         {
+          "id": "n57",
           "type": "button",
           "name": "tabBtn_10",
           "width": 176,
@@ -1287,6 +1345,7 @@
           "opaque": true,
           "elements": [
             {
+              "id": "n58",
               "type": "graph",
               "name": "bg",
               "width": 176,
@@ -1314,6 +1373,7 @@
               }
             },
             {
+              "id": "n59",
               "type": "graph",
               "name": "indicator",
               "x": 0,
@@ -1333,6 +1393,7 @@
               }
             },
             {
+              "id": "n60",
               "type": "text",
               "name": "title",
               "text": "11. 状态齿轮系统",
@@ -1364,6 +1425,7 @@
               }
             },
             {
+              "id": "n61",
               "type": "text",
               "name": "subLabel",
               "text": "10 大 Gears 与属性检视",
@@ -1396,6 +1458,7 @@
           ]
         },
         {
+          "id": "n62",
           "type": "button",
           "name": "tabBtn_11",
           "width": 176,
@@ -1405,6 +1468,7 @@
           "opaque": true,
           "elements": [
             {
+              "id": "n63",
               "type": "graph",
               "name": "bg",
               "width": 176,
@@ -1432,6 +1496,7 @@
               }
             },
             {
+              "id": "n64",
               "type": "graph",
               "name": "indicator",
               "x": 0,
@@ -1451,6 +1516,7 @@
               }
             },
             {
+              "id": "n65",
               "type": "text",
               "name": "title",
               "text": "12. 动效时间轴",
@@ -1482,6 +1548,7 @@
               }
             },
             {
+              "id": "n66",
               "type": "text",
               "name": "subLabel",
               "text": "Transition 与缓动曲线",
@@ -1514,6 +1581,7 @@
           ]
         },
         {
+          "id": "n67",
           "type": "button",
           "name": "tabBtn_12",
           "width": 176,
@@ -1523,6 +1591,7 @@
           "opaque": true,
           "elements": [
             {
+              "id": "n68",
               "type": "graph",
               "name": "bg",
               "width": 176,
@@ -1550,6 +1619,7 @@
               }
             },
             {
+              "id": "n69",
               "type": "graph",
               "name": "indicator",
               "x": 0,
@@ -1569,6 +1639,7 @@
               }
             },
             {
+              "id": "n70",
               "type": "text",
               "name": "title",
               "text": "13. 实战与扩展 API",
@@ -1600,6 +1671,7 @@
               }
             },
             {
+              "id": "n71",
               "type": "text",
               "name": "subLabel",
               "text": "Slot / 18 API / 扩展",
@@ -1636,6 +1708,7 @@
       "vtScrollBar": "res/layout/scrollBarVt.json"
     },
     {
+      "id": "n72",
       "type": "panel",
       "name": "tab0",
       "src": "res/layout/textPanel.json",
@@ -1649,6 +1722,7 @@
       }
     },
     {
+      "id": "n73",
       "type": "panel",
       "name": "tab1",
       "src": "res/layout/graphPanel.json",
@@ -1662,6 +1736,7 @@
       }
     },
     {
+      "id": "n74",
       "type": "panel",
       "name": "tab2",
       "src": "res/layout/imagePanel.json",
@@ -1675,6 +1750,7 @@
       }
     },
     {
+      "id": "n75",
       "type": "panel",
       "name": "tab3",
       "src": "res/layout/loaderImagePanel.json",
@@ -1688,6 +1764,7 @@
       }
     },
     {
+      "id": "n76",
       "type": "panel",
       "name": "tab4",
       "src": "res/layout/clipScrollPanel.json",
@@ -1701,6 +1778,7 @@
       }
     },
     {
+      "id": "n77",
       "type": "panel",
       "name": "tab5",
       "src": "res/layout/mediaPanel.json",
@@ -1714,6 +1792,7 @@
       }
     },
     {
+      "id": "n78",
       "type": "panel",
       "name": "tab6",
       "src": "res/layout/formPanel.json",
@@ -1727,6 +1806,7 @@
       }
     },
     {
+      "id": "n79",
       "type": "panel",
       "name": "tab7",
       "src": "res/layout/containersPanel.json",
@@ -1740,6 +1820,7 @@
       }
     },
     {
+      "id": "n80",
       "type": "panel",
       "name": "tab8",
       "src": "res/layout/flexboxWorkbench.json",
@@ -1753,6 +1834,7 @@
       }
     },
     {
+      "id": "n81",
       "type": "panel",
       "name": "tab9",
       "src": "res/layout/relationsWorkbench.json",
@@ -1766,6 +1848,7 @@
       }
     },
     {
+      "id": "n82",
       "type": "panel",
       "name": "tab10",
       "src": "res/layout/gearsPanel.json",
@@ -1779,6 +1862,7 @@
       }
     },
     {
+      "id": "n83",
       "type": "panel",
       "name": "tab11",
       "src": "res/layout/transitionsPanel.json",
@@ -1792,6 +1876,7 @@
       }
     },
     {
+      "id": "n84",
       "type": "panel",
       "name": "tab12",
       "src": "res/layout/showcaseExtensionPanel.json",

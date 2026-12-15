@@ -1,4 +1,5 @@
 {
+  "id": "n0",
   "type": "panel",
   "name": "tab4Containers",
   "width": 1052,
@@ -13,6 +14,7 @@
   },
   "elements": [
     {
+      "id": "n1",
       "type": "text",
       "name": "pageTitle",
       "x": 18,
@@ -25,6 +27,7 @@
       "color": "#f8fafc"
     },
     {
+      "id": "n2",
       "type": "text",
       "name": "pageSub",
       "x": 18,
@@ -36,6 +39,7 @@
       "color": "#94a3b8"
     },
     {
+      "id": "n3",
       "type": "graph",
       "name": "cardListBg",
       "x": 18,
@@ -49,6 +53,7 @@
       "cornerRadius": 12
     },
     {
+      "id": "n4",
       "type": "text",
       "name": "cardListHeader",
       "x": 29,
@@ -61,6 +66,7 @@
       "color": "#38bdf8"
     },
     {
+      "id": "n5",
       "type": "list",
       "name": "demoVirtualList",
       "x": 29,
@@ -76,6 +82,7 @@
       "selectionMode": "Single"
     },
     {
+      "id": "n6",
       "type": "text",
       "name": "listStatusText",
       "x": 29,
@@ -88,6 +95,7 @@
       "valign": "middle"
     },
     {
+      "id": "n7",
       "type": "graph",
       "name": "cardTreeBg",
       "x": 359,
@@ -101,6 +109,7 @@
       "cornerRadius": 12
     },
     {
+      "id": "n8",
       "type": "text",
       "name": "cardTreeHeader",
       "x": 370,
@@ -113,6 +122,7 @@
       "color": "#34d399"
     },
     {
+      "id": "n9",
       "type": "tree",
       "name": "demoTree",
       "x": 370,
@@ -176,6 +186,7 @@
       ]
     },
     {
+      "id": "n10",
       "type": "text",
       "name": "treeStatusText",
       "x": 370,
@@ -188,6 +199,7 @@
       "valign": "middle"
     },
     {
+      "id": "n11",
       "type": "graph",
       "name": "cardScrollBg",
       "x": 699,
@@ -201,6 +213,7 @@
       "cornerRadius": 12
     },
     {
+      "id": "n12",
       "type": "text",
       "name": "cardScrollHeader",
       "x": 711,
@@ -213,6 +226,7 @@
       "color": "#38bdf8"
     },
     {
+      "id": "n13",
       "type": "list",
       "name": "scrollViewport",
       "x": 711,
@@ -234,6 +248,7 @@
       }
     },
     {
+      "id": "n14",
       "type": "group",
       "name": "sbRulesGroup",
       "x": 711,
@@ -244,6 +259,7 @@
       "columnGap": 9
     },
     {
+      "id": "n15",
       "type": "button",
       "name": "btnSbDisplay",
       "group": "sbRulesGroup",
@@ -256,6 +272,7 @@
       "opaque": true,
       "elements": [
         {
+          "id": "n16",
           "type": "graph",
           "name": "bg",
           "width": 109,
@@ -267,6 +284,7 @@
           "cornerRadius": 8
         },
         {
+          "id": "n17",
           "type": "text",
           "name": "title",
           "width": 109,
@@ -279,6 +297,7 @@
       ]
     },
     {
+      "id": "n18",
       "type": "button",
       "name": "btnSbFloating",
       "group": "sbRulesGroup",
@@ -294,6 +313,7 @@
       "opaque": true,
       "elements": [
         {
+          "id": "n19",
           "type": "graph",
           "name": "bg",
           "width": 91,
@@ -326,6 +346,7 @@
           }
         },
         {
+          "id": "n20",
           "type": "text",
           "name": "title",
           "width": 91,
@@ -338,6 +359,7 @@
       ]
     },
     {
+      "id": "n21",
       "type": "button",
       "name": "btnSbLeft",
       "group": "sbRulesGroup",
@@ -353,6 +375,7 @@
       "opaque": true,
       "elements": [
         {
+          "id": "n22",
           "type": "graph",
           "name": "bg",
           "width": 94,
@@ -385,6 +408,7 @@
           }
         },
         {
+          "id": "n23",
           "type": "text",
           "name": "title",
           "width": 94,
@@ -397,6 +421,7 @@
       ]
     },
     {
+      "id": "n24",
       "type": "text",
       "name": "scrollStatusText",
       "x": 711,

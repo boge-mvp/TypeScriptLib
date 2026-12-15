@@ -26,12 +26,12 @@ status: active
 - **基准分辨率 `1280×720` 与禁止滥用 `scale` 缩放适配**：
   - 测试台舞台固定为 `1280×720`（右侧内容区统一为 `1052×648`），所有模块面板均以 `1:1` 原生尺寸构建与挂载。
   - **除非在专门测试缩放功能（如 `GearSize` / `Transition` 缩放动效靶子）的用例中**，否则严禁对任何面板或容器使用 `scaleX` / `scaleY` 进行缩放适配。
-- **按功能语义命名**：布局文件与控制器类按功能职责命名（如 `textGraphPanel.json` / `TextGraphView.ts`、`loaderImagePanel.json` / `LoaderImageView.ts`、`formPanel.json` / `FormView.ts`、`flexboxWorkbench.json`、`relationsWorkbench.json`、`showcaseExtensionPanel.json` / `ShowcaseExtensionView.ts`），禁止使用 `tab1` / `tab2` 等序号前缀。
+- **按功能语义命名**：布局文件与控制器类按功能职责命名（如 `textPanel.json` / `TextView.ts`、`graphPanel.json` / `GraphView.ts`、`imagePanel.json` / `ImageView.ts`、`formPanel.json` / `FormView.ts`、`flexboxWorkbench.json`、`relationsWorkbench.json`、`showcaseExtensionPanel.json` / `ShowcaseExtensionView.ts`），禁止使用 `tab1` / `tab2` 等序号前缀。
 - **Root-Only 与 GGroup 拍平**：`controllers` 与 `transitions` 仅在根面板声明；功能分区使用 `type: "group"` 拍平；`gearColor.pages` 使用内置 `button` 控制器页面名（`"up" | "down" | "over" | "selectedOver"`）及协议字段 `"strokeColor"`。
-- **规范同步**：新增或调整 `TSCore/src/com/uifactory/I*Config.ts` 配置协议时，必须同步更新 `AIGuideKit/UIFactory_AI_UI_Creation_Guide.md`。
+- **规范同步**：新增或调整 `TSCore/src/com/uifactory/config/I*Config.ts` 配置协议时，必须执行 `npm run schema:uifactory` 刷新 Schema 并校验全量 Demo JSON，同时更新 `AIGuideKit/UIFactory_AI_UI_Creation_Guide.md`。
 
 ## 4. 构建与实机验证基线
 
-1. 若修改了 `TSCore/src/com/uifactory/`，必须先在仓库根目录执行 `npm run build:tscore`（确认 `117 js / 117 dts` 零报错）。
+1. 若修改了 `TSCore/src/com/uifactory/`，必须先在仓库根目录执行 `npm run build:tscore`（确认 `127 js / 127 dts` 零报错）。
 2. 执行 `node demo/uifactory/build.js` 打包 `ui_bundle.bin` 并编译 `bin/uifactoryTestApp.js`（确认 0 报错）。
 3. 通过 IntelliJ IDEA 内置 Web 服务访问 `http://localhost:63342/TypeScriptLib/demo/uifactory/bin/index.html` 进行实机交互与截图验证（严禁私起外部 HTTP 服务）。

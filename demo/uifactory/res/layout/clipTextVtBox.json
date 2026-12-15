@@ -1,4 +1,5 @@
 {
+  "id": "n0",
   "type": "panel",
   "name": "clipTextVtBox",
   "width": 296,
@@ -9,6 +10,7 @@
   "vtScrollBar": "res/layout/scrollBarVt.json",
   "elements": [
     {
+      "id": "n1",
       "type": "text",
       "name": "txtVtContent",
       "x": 8,

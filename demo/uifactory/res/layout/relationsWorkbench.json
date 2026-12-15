@@ -1,4 +1,5 @@
 {
+  "id": "n0",
   "type": "panel",
   "name": "tab5RelationsWorkbench",
   "x": 0,
@@ -11,6 +12,7 @@
   },
   "elements": [
     {
+      "id": "n1",
       "type": "text",
       "x": 21,
       "y": 14,
@@ -21,6 +23,7 @@
       "width": 1004
     },
     {
+      "id": "n2",
       "type": "text",
       "x": 21,
       "y": 36,
@@ -30,6 +33,7 @@
       "width": 1011
     },
     {
+      "id": "n3",
       "type": "panel",
       "name": "sandboxStage",
       "src": "res/layout/relationsSandboxStage.json",
@@ -40,6 +44,7 @@
       "group": "leftWorkbench"
     },
     {
+      "id": "n4",
       "type": "graph",
       "name": "telemetryBarBg",
       "x": 20,
@@ -54,6 +59,7 @@
       "group": "leftWorkbench"
     },
     {
+      "id": "n5",
       "type": "text",
       "name": "telemetryText",
       "x": 30,
@@ -66,6 +72,7 @@
       "group": "leftWorkbench"
     },
     {
+      "id": "n6",
       "type": "flexbox",
       "name": "layoutModeRow",
       "src": "res/layout/relationsModeBar.json",
@@ -76,6 +83,7 @@
       "group": "leftWorkbench"
     },
     {
+      "id": "n7",
       "type": "group",
       "name": "leftWorkbench",
       "x": 20,
@@ -84,6 +92,7 @@
       "height": 570
     },
     {
+      "id": "n8",
       "type": "graph",
       "name": "rightMatrixPanelBg",
       "x": 516,
@@ -98,6 +107,7 @@
       "group": "rightMatrixPanel"
     },
     {
+      "id": "n9",
       "type": "text",
       "x": 530,
       "y": 68,
@@ -109,6 +119,7 @@
       "group": "rightMatrixPanel"
     },
     {
+      "id": "n10",
       "type": "flexbox",
       "name": "presetRow1",
       "x": 530,
@@ -119,6 +130,7 @@
       "gap": 5,
       "elements": [
         {
+          "id": "n11",
           "type": "button",
           "name": "btnPresetFollowRight",
           "width": 93,
@@ -126,6 +138,7 @@
           "opaque": true,
           "elements": [
             {
+              "id": "n12",
               "type": "graph",
               "width": 93,
               "height": 28,
@@ -133,6 +146,7 @@
               "cornerRadius": 4
             },
             {
+              "id": "n13",
               "type": "text",
               "name": "title",
               "text": "左->右(伴生右推)",
@@ -147,6 +161,7 @@
           ]
         },
         {
+          "id": "n14",
           "type": "button",
           "name": "btnPresetSize",
           "width": 82,
@@ -154,6 +169,7 @@
           "opaque": true,
           "elements": [
             {
+              "id": "n15",
               "type": "graph",
               "width": 82,
               "height": 28,
@@ -161,6 +177,7 @@
               "cornerRadius": 4
             },
             {
+              "id": "n16",
               "type": "text",
               "name": "title",
               "text": "宽->宽+高->高",
@@ -175,6 +192,7 @@
           ]
         },
         {
+          "id": "n17",
           "type": "button",
           "name": "btnPresetCenter",
           "width": 82,
@@ -182,6 +200,7 @@
           "opaque": true,
           "elements": [
             {
+              "id": "n18",
               "type": "graph",
               "width": 82,
               "height": 28,
@@ -189,6 +208,7 @@
               "cornerRadius": 4
             },
             {
+              "id": "n19",
               "type": "text",
               "name": "title",
               "text": "左右+上下居中",
@@ -203,6 +223,7 @@
           ]
         },
         {
+          "id": "n20",
           "type": "button",
           "name": "btnPresetExtH",
           "width": 82,
@@ -210,6 +231,7 @@
           "opaque": true,
           "elements": [
             {
+              "id": "n21",
               "type": "graph",
               "width": 82,
               "height": 28,
@@ -217,6 +239,7 @@
               "cornerRadius": 4
             },
             {
+              "id": "n22",
               "type": "text",
               "name": "title",
               "text": "左延展+右延展",
@@ -231,6 +254,7 @@
           ]
         },
         {
+          "id": "n23",
           "type": "button",
           "name": "btnPresetExtV",
           "width": 82,
@@ -238,6 +262,7 @@
           "opaque": true,
           "elements": [
             {
+              "id": "n24",
               "type": "graph",
               "width": 82,
               "height": 28,
@@ -245,6 +270,7 @@
               "cornerRadius": 4
             },
             {
+              "id": "n25",
               "type": "text",
               "name": "title",
               "text": "顶延展+底延展",
@@ -259,6 +285,7 @@
           ]
         },
         {
+          "id": "n26",
           "type": "button",
           "name": "btnClearRelations",
           "width": 38,
@@ -266,6 +293,7 @@
           "opaque": true,
           "elements": [
             {
+              "id": "n27",
               "type": "graph",
               "width": 38,
               "height": 28,
@@ -273,6 +301,7 @@
               "cornerRadius": 4
             },
             {
+              "id": "n28",
               "type": "text",
               "name": "title",
               "text": "清空",
@@ -290,6 +319,7 @@
       "group": "rightMatrixPanel"
     },
     {
+      "id": "n29",
       "type": "panel",
       "name": "fguiInspectorBox",
       "src": "res/layout/relationsInspectorBox.json",
@@ -300,6 +330,7 @@
       "group": "rightMatrixPanel"
     },
     {
+      "id": "n30",
       "type": "graph",
       "name": "configPreviewBg",
       "x": 530,
@@ -314,6 +345,7 @@
       "group": "rightMatrixPanel"
     },
     {
+      "id": "n31",
       "type": "text",
       "name": "configPreviewText",
       "x": 540,
@@ -327,6 +359,7 @@
       "group": "rightMatrixPanel"
     },
     {
+      "id": "n32",
       "type": "group",
       "name": "rightMatrixPanel",
       "x": 516,

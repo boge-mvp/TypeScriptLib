@@ -3,7 +3,7 @@
 ## 工作区定位
 
 - **场景类型**：代码开发与工程构建。
-- **架构概况**：LayaAir 游戏开发框架（npm 包 `@boge-mvp/game-lib`，发布于 GitHub Packages），采用 pnpm workspace 三包自举架构：根构建工具链（`lib/` + `index.js` 导出 22 个 API）+ `TSCore/`（核心框架）+ `GameLib/`（业务与 Slot 库）。
+- **架构概况**：LayaAir 游戏开发框架（npm 包 `@boge-mvp/game-lib`，发布于 GitHub Packages），采用 pnpm workspace 三包自举架构：根构建工具链（`lib/` + `index.js` 导出 24 个 API）+ `TSCore/`（核心框架）+ `GameLib/`（业务与 Slot 库）。
 
 ## 首查指针（强制）
 
@@ -22,9 +22,9 @@
 
 - `npm run build:tscore` — 日常 TSCore 源码快速验证闭环（产物 `TSCore/bin/tsCore.js/.min.js/.d.ts`）
 - `npm run build:gamelib` — 构建业务库（前置依赖 `build:tscore`）
-- `npm run build` — 完整发布链：`clean` → `tscore` → `gamelib` → `packResources`（刷新根 `bin/ dist/ webp/ assets/`）
+- `npm run build` — 完整发布链：`clean` → `tscore` → `gamelib` → `packResources`（刷新根 `bin/ dist/ docs/`）
 - `npm run pack` — 完整构建并执行 `npm pack`
-- `npm run schema:uifactory` — 从 `TSCore/src/com/uifactory/I*Config.ts` 生成 Schema 并校验 demo 布局 JSON
+- `npm run schema:uifactory` — 从 `TSCore/src/com/uifactory/config/I*Config.ts` 生成 Schema 并校验 demo 布局 JSON
 - `npm run build:demo` — 构建 demo 示例工程
 
 ## 关键目录速览

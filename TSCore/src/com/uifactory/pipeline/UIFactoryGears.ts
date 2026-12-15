@@ -1,4 +1,5 @@
 import { IElementConfig } from "../config/IElementConfig";
+import { UIFactoryPipeline } from "./UIFactoryPipeline";
 
 /**
  * UIFactory 官方状态机与齿轮装配引擎
@@ -40,8 +41,7 @@ export class UIFactoryGears {
         };
 
         const mapPageNameToId = (ctrl: fgui.Controller, pageName: string): string => {
-            const pid = ctrl.getPageIdByName(pageName);
-            return pid ? pid : pageName;
+            return UIFactoryPipeline.resolvePageId(ctrl, pageName);
         };
 
         // 0. GearDisplay (显隐)

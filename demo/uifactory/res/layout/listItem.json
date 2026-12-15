@@ -1,4 +1,5 @@
 {
+  "id": "n0",
   "type": "button",
   "name": "listItem",
   "width": 286,
@@ -19,6 +20,7 @@
   ],
   "elements": [
     {
+      "id": "n1",
       "type": "graph",
       "name": "bg",
       "width": 286,
@@ -51,6 +53,7 @@
       }
     },
     {
+      "id": "n2",
       "type": "icon",
       "name": "icon",
       "x": 10,
@@ -61,6 +64,7 @@
       "url": "res/symbols/item_1.png"
     },
     {
+      "id": "n3",
       "type": "text",
       "name": "title",
       "x": 56,
@@ -74,6 +78,7 @@
       "text": "列表项"
     },
     {
+      "id": "n4",
       "type": "text",
       "name": "badge",
       "x": 212,

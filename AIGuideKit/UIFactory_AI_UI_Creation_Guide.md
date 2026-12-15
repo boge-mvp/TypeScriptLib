@@ -7,7 +7,7 @@ status: active
 # UIFactory 纯代码 UI 构建与多端自适应指南 (面向 AI 界面构建与代码生成)
 
 > **文档性质**：面向代码生成智能体（AI Agent）及开发者的 **UIFactory 架构与语义契约实战指南**。
-> **JSON Schema 单一字段事实源**：同级目录下的 [`uifactory-layout.schema.json`](./uifactory-layout.schema.json)（发布包中位于 `docs/uifactory-layout.schema.json`；框架源码仓库中位于 `AIGuideKit/uifactory-layout.schema.json`，由 `TSCore/src/com/uifactory/I*Config.ts` 通过 `node scripts/gen-uifactory-schema.js` 自动生成）。所有组件字段名、必填项、数字/字符串枚举值以该 Schema 为唯一事实源，本文档聚焦 **Schema 无法表达的架构选型、标准构建流水线与运行期契约**。
+> **JSON Schema 单一字段事实源**：同级目录下的 [`uifactory-layout.schema.json`](./uifactory-layout.schema.json)（发布包中位于 `docs/uifactory-layout.schema.json`；框架源码仓库中位于 `AIGuideKit/uifactory-layout.schema.json`，由 `TSCore/src/com/uifactory/config/I*Config.ts` 通过 `node scripts/gen-uifactory-schema.js` 自动生成）。所有组件字段名、必填项、数字/字符串枚举值以该 Schema 为唯一事实源，本文档聚焦 **Schema 无法表达的架构选型、标准构建流水线与运行期契约**。
 > **命名空间约定**：纯代码工厂入口在全局或框架中以 `UIFactory` 命名暴露，本文示例直接以 `UIFactory.xxx` 语法示范。
 
 ---
@@ -47,11 +47,11 @@ status: active
                             需要创建 UI 元素 / 组件
                                        │
           ┌───────────────────────────┴───────────────────────────┐
-  ① 优先命中：属于 text/icon/graph/panel/flexbox/list/button？     ② 兜底：属于进度条/滑条/输入框/动效/控制器？
+  ① 优先命中：UIFactory 支持的 18 类组件与声明式控制器/动效？       ② 兜底：自定义原生显示对象（粒子/自定义 Sprite）？
           │                                                       │
           ▼                                                       ▼
-   【使用 UIFactory 工厂配置化创建】                          【使用 fgui 原生组件类实例化并挂载】
-   UIFactory.createElement / createPanel / createFlexBox     new fgui.GProgressBar() / GSlider / Controller
+   【使用 UIFactory 工厂配置化创建】                          【GGraph.setNativeObject 桥接挂载】
+   UIFactory.createElement / createPanel / createFlexBox     在 JSON 中声明 graph 占位，运行期创建原生对象并桥接
    （标准容器单遍定位；flexbox 自动执行两遍流式排版）              （保持在 FGUI 命名空间，与工厂产物无缝混排）
 ```
 
@@ -75,7 +75,7 @@ status: active
    - **流式换行前置条件**：配置 `type: "flexbox"` 且 `layoutType: "horizontal"`、`flexWrap: true` 时，**父容器必须显式声明 `width`**（百分比或物理像素），以便引擎推算单行折行阈值并自动撑开总高度。
 3. **1:1 视口布局与独立工厂定位契约**：
    - 面板容器直接按目标视口 `1:1` 布局（包含 `GComboBox` 等弹窗组件的面板若使用 `scaleX/scaleY` 缩放，会导致挂载于 `GRoot` 的下拉弹窗宽度失配，仅缩放测试靶子本身按需配置 `scale`）；
-   - 独立调用 `UIFactory.create*`（如 `createSlider`、`createProgressBar`、`createPanel`）返回的对象默认坐标为 `(0, 0)`，挂载到父容器前须显式调用 `inst.setXY(conf.x ?? 0, conf.y ?? 0)`。
+   - `UIFactoryPipeline.setup_beforeAdd` 与 `createPanel` / `createFlexBox` 已自动应用 `elData.x` / `elData.y`；若调用方未传 `x/y` 或需相对容器重排，挂载前可按需调用 `inst.setXY(...)`。
 
 ### 2.2 人机工程学空间网格与触控交互规范
 
@@ -137,7 +137,7 @@ status: active
 
 ## 三、 声明式组件模型与运行时契约 (Declarative Component Model)
 
-### 3.1 元素多态路由表 (19 大原生组件 + Flexbox)
+### 3.1 元素多态路由表 (18 类组件 / 20 种实例化路由)
 
 | `type` 配置值 | 产出 FGUI 对象 | 创建函数 | 典型适用场景 |
 |---|---|---|---|
@@ -157,10 +157,14 @@ status: active
 | `"label"` | `fgui.GLabel` | `createLabel` | 官方标准复合标签，支持内置 `title` 与 `icon` |
 | `"combobox"` | `fgui.GComboBox` | `createComboBox` | 原生下拉菜单选框，支持双向绑定 `selectionController` |
 | `"scrollbar"` | `fgui.GScrollBar` | `createScrollBar` | 原生独立滚动条（`grip` + `bar` + `arrow1`/`arrow2`） |
-| `"tree"` | `fgui.GTree` | `createTree` | 原生树形组件（继承 `GList`，支持多级缩进与展开折叠） |
+| `"tree"` | `PureTree` (`fgui.GTree`) | `createTree` | 原生树形组件（继承 `GList`，支持多级缩进与展开折叠） |
 | `"movieclip"` | `fgui.GMovieClip` | `createMovieClip` | 原生序列帧动画播放组件（`frame`/`timeScale`/`playing`） |
 | `"spine"` | `GSpineSkeleton` | `createSpine` | Spine 骨骼动画渲染器（支持多格式 `play`、换肤与倍速控制） |
 | `"image"` | `fgui.GImage` | `createImage` | 原生静态图片组件（支持九宫格 `scale9Grid` / 平铺 `scaleByTile` / 翻转 / 裁剪填充） |
+
+> **组件必填 `id` 与容器继承边界**：
+> - **唯一物理 `id` 必填约定**：所有元素（含根节点与 `elements` 子节点）均必须声明唯一的 `id`（对齐官方 `GObject._id`）；规范要求使用 `"n0"`、`"btn_ok"` 等**非纯数字语义 ID**，以天然避开官方自增计数器 `_gInstanceCounter++`（`"0"`, `"1"`, ...），且引擎会在容器构建期自动消解同级自增冲突；节点引用（`relations[].target`、`group`、`mask`、`transitions[].items[].targetId/target`、`actions[].objectId`）均优先按 `id` 寻址并兼容 `name` / 路径。
+> - **容器继承与 `IContainerConfig` 边界**：`IButtonConfig`、`ILabelConfig`、`IListConfig`、`IFlexBoxConfig`、`IComboBoxConfig`、`IProgressBarConfig`、`IScrollBarConfig`、`ISliderConfig`、`ISpineConfig` 均通过 `Omit<IPanelConfig, "type">` 继承完整容器能力（`elements`、`overflow`、`mask`、`scrollBar*`、`layout` 等）；上述容器类型统一汇总为联合类型 `IContainerConfig`，并作为 `IListConfig.elements` 的标准子项类型。
 
 ### 3.2 原生扩展部件语义与构造期前置条件（字段详情见 `uifactory-layout.schema.json`）
 
@@ -175,12 +179,16 @@ status: active
    - **满宽关联前置条件**：`GSlider` 的 `grip` 依托 `Relations` 跟随 `bar` 位移，须在 `bar` 处于设计满宽（`_barMaxWidth`）状态下建立关联后再设置 `value`：正向滑块 `grip` 初始置于 `bar` **右/底端**；`reverse: true` 时 `grip` 初始置于 `bar` **左/顶端**（引擎绑定 `Left_Left` / `Top_Top`）。
    - `GProgressBar` 运行期通过 `progress.tweenValue(val, duration)` 触发平滑过渡。
 3. **`GImage` vs `GLoader`**：
-   - `GImage` (`"image"`) 与 `GLoader` (`"icon"`) 均使用 `url`（枚举以 `uifactory-layout.schema.json` 为准；`GImage` 的 `flip` 与 `fillMethod` 同时兼容数字与语义字符串；`GLoader` 必填 `url`）。
+   - `GImage` (`"image"`) 与 `GLoader` (`"icon"`) 均使用 `url`（枚举以 `uifactory-layout.schema.json` 为准；`GImage` 的 `flip` 与 `fillMethod` 同时兼容数字与语义字符串；`GLoader` 静态图标应声明 `url`，作为运行期动态赋值的占位图元时支持省略 `url`）。
    - **`GImage` 九宫格与平铺**：`scale9Grid` 对齐官方 `PackageItem.scale9Grid`（`Laya.Rectangle`），语义为 `[x, y, width, height]` 中心可拉伸区域（`x/y` 为左/上保留角宽，`width/height` 为中间可拉伸宽高）；`tileGridIndice`（非 `0` 时将边/心由拉伸切换为重复平铺）依赖 `scale9Grid` 生效；整图无缝重复平铺使用 `scaleByTile: true`。
    - **`GImage` 原尺寸同步与重建**：省略 `width` 或 `height` 时，管线在纹理就绪后自动同步 `sourceWidth / sourceHeight / initWidth / initHeight` 并补齐；因原生 `GImage` 无运行期 `url` / `icon` 属性，运行期需动态更换贴图时使用 `GLoader` (`"icon"`)，或按 3.2.6 节克隆 `IImageConfig` 后调用 `UIFactory.createImage` 重建替换。
+   - **静态色彩与亮度滤镜 (`colorFilter` vs `color` vs `grayed`)**：
+     - `color` 属于 RGB 乘性染色（仅能偏色或变暗，无法将原图提亮）；
+     - 需调节亮度、对比度、饱和度、色相或对图标做高亮发光时，在任意图元声明通用 `colorFilter`：`[brightness, contrast, saturation, hue]` 四元组或 `{ brightness, contrast, saturation, hue }` 对象（各分量范围 `[-1, 1]`，例如 `[0.35, 0, 0, 0]` 提亮，`[-0.35, 0, 0, 0]` 变暗）；
+     - **`grayed` 与 `colorFilter` 互斥**：`grayed: true` 会应用官方置灰矩阵并覆盖 `colorFilter`；仅当 `!grayed` 时静态 `colorFilter` 生效。
 4. **`GList` / `GComboBox` / `ScrollPane` / `GScrollBar` / `GTree`**：
    - **`ScrollPane` 容器边界与子级定位**：官方 FGUI 体系中仅容器组件（`panel` / `list` / `tree` / `flexbox` 等 `GComponent` 子类）原生支持 `ScrollPane` 与 `overflow: "scroll"`；让文本或大图支持滚动时，由外层 `panel`（配置 `overflow: "scroll"` 与滚动条）包裹。**滚动容器的直接子节点使用流式布局（`flexbox` `layoutType: "vertical"`）或纯绝对坐标（`x/y`）**，避免与 `ScrollPane` 视口偏移发生 `Center_Center` 关联拉扯；局部居中元素包裹在内层定宽定高容器中完成。
-   - **`GList` (`"list"`)**：行卡片需随滚动条占位/悬浮自适应宽度时，使用 `type: "list"` + `autoResizeItem: true` 并配合行模板内部 `relations`。
+   - **`GList` (`"list"`) 静态/动态子项与自适应**：行卡片需随滚动条占位/悬浮自适应宽度时，使用 `type: "list"` + `autoResizeItem: true` 并配合行模板内部 `relations`。静态固定列表项直接声明在 `elements: IContainerConfig[]` 中（由构建器实例化并 `addChild`）；动态数据列表则使用 `defaultItem` + `PureList` 对象池（已移除未使用的旧版 `items` 字段）。
    - **`GComboBox` (`"combobox"`)**：`dropdown` 内 `list` 与 `defaultItem` 宽度须与主按钮一致。
    - **`ScrollPane` 与 `GScrollBar`**：滚动容器直接配置 `vtScrollBar` / `hzScrollBar` / `scrollBarDisplay`（`visible` / `auto` / `hidden`）/ `scrollBarFloating` / `scrollBarDisplayOnLeft` / `scrollBarMargin`，亦可用独立 `scrollbar` + `target` 同级绑定。
    - **高密度微图元封装**：超过 50 个的密集微小图元（如点阵网格、散落碎片）封装为独立子 `panel`，由局部容器管理显示列表与脏标记。
@@ -335,7 +343,8 @@ status: active
       "pages": ["hidden", "shown"],
       "selectedIndex": 0,
       "actions": [
-        { "type": "playTransition", "fromPage": ["hidden"], "toPage": ["shown"], "transitionName": "enterAnim", "playTimes": 1, "delay": 0 }
+        { "type": "playTransition", "fromPage": ["hidden"], "toPage": ["shown"], "transitionName": "enterAnim", "playTimes": 1, "delay": 0 },
+        { "type": "changePage", "fromPage": ["hidden"], "toPage": ["shown"], "objectId": "n_subPanel", "controllerName": "tab", "targetPage": "~2" }
       ]
     }
   ]
@@ -387,8 +396,20 @@ obj.on(fgui.Events.GEAR_STOP, this, this.onGearTweenStop); // 监听齿轮缓动
 1. **Root-Only 声明**：与 `controllers` 相同，`transitions` 仅在页面或独立组件 JSON 根节点声明。
 2. **载体与轴心点前置条件**：
    - `GGroup` 仅支持**位移（`xy`）与透明度（`alpha`）**联动广播；
-   - 涉及**缩放（`scale`）、旋转（`rotation`）、倾斜（`skew`）、大小（`size`）或颜色滤镜**的动效目标，须使用 `panel`（`GComponent`）或具体图元，并显式配置几何中心轴心点 `pivotX: 0.5, pivotY: 0.5, asAnchor: true`，确保缩放/旋转围绕中心点执行。
+   - 涉及**缩放（`scale`）、旋转（`rotation`）、倾斜（`skew`）、大小（`size`）或颜色滤镜（`colorFilter`）**的动效目标，须使用 `panel`（`GComponent`）或具体图元，并显式配置几何中心轴心点 `pivotX: 0.5, pivotY: 0.5, asAnchor: true`，确保缩放/旋转围绕中心点执行。
 3. **常用 `easeType`**：`0: Linear`、`5: QuadOut`、`23: ElasticOut`、`26: BackOut`、`29: BounceOut`（完整 `items[].type` 枚举见 Schema `ITransitionItemConfig`）。
+4. **全量 16 种动作类型与参数格式**（严格对齐官方 `fgui.Transition.decodeValue / applyValue`）：
+   - **补间数值类**（支持 `tween: true` / `duration` + `startValue` / `endValue`）：
+     - `xy`：`[x, y]` 或 `{ x, y, percent? }`（`percent: true` 启用百分比坐标，可选 `path: ITransitionPathPointConfig[]` 贝塞尔路径动画）；
+     - `size`：`[w, h]` 或 `{ width, height }`；`scale`：`[sx, sy]` 或单数字；`pivot`：`[px, py]`；`skew`：`[kx, ky]` 或 `{ skewX, skewY }`；
+     - `alpha` / `rotation`：单数字（如 `0` → `1`、`-90` → `0`）；
+     - `color`：十六进制颜色字符串（如 `"#ffffff"` → `"#ff0000"`）或 32 位颜色整数；
+     - `colorFilter`：`[brightness, contrast, saturation, hue]` 四元组或 `{ brightness, contrast, saturation, hue }` 对象（如 `[0, 0, 0, 0]` → `[0.45, 0.1, 0, 0]`）。
+   - **单帧指令与震动类**（使用 `value` 或 `shake`）：
+     - `visible`：`boolean`；`text` / `icon`：`string`；
+     - `animation`：`{ playing: boolean, frame: number }`；`sound`：`{ sound: string, volume?: number }`；
+     - `transition`（嵌套播放子动效）：`{ transName: string, playTimes?: number, stopTime?: number }`；
+     - `shake`：通过 `shake: { amplitude, duration }` 配置振幅与持续时长。
 
 ### 6.2 JSON 声明式范例
 
@@ -397,12 +418,14 @@ obj.on(fgui.Events.GEAR_STOP, this, this.onGearTweenStop); // 监听齿轮缓动
   "transitions": [
     {
       "name": "enterAnim",
+      "options": 0,
       "autoPlay": false,
       "autoPlayTimes": 1,
       "autoPlayDelay": 0,
       "items": [
-        { "time": 0, "type": "alpha", "target": "cardBox", "tween": true, "duration": 0.35, "startValue": 0, "endValue": 1, "easeType": 5 },
-        { "time": 0, "type": "scale", "target": "cardBox", "tween": true, "duration": 0.4, "startValue": [0.85, 0.85], "endValue": [1, 1], "easeType": 26 }
+        { "time": 0, "label": "fadeIn", "type": "alpha", "target": "cardBox", "tween": true, "duration": 0.35, "startValue": 0, "endValue": 1, "easeType": 5 },
+        { "time": 0, "type": "scale", "target": "cardBox", "tween": true, "duration": 0.4, "startValue": [0.85, 0.85], "endValue": [1, 1], "easeType": 26, "endLabel": "scaleDone" },
+        { "time": 0.4, "type": "colorFilter", "target": "cardIcon", "tween": true, "duration": 0.3, "startValue": [0, 0, 0, 0], "endValue": [0.35, 0, 0, 0] }
       ]
     }
   ]
@@ -413,7 +436,8 @@ obj.on(fgui.Events.GEAR_STOP, this, this.onGearTweenStop); // 监听齿轮缓动
 
 1. **播放完毕停留在最后一帧**：UI 动效播完后不会自动复原到初始帧（例如透明度从 `1` 渐变到 `0` 后停留在 `0`）；需要复原时在时间轴末尾追加关键帧重设目标属性。
 2. **往返循环 (`yoyo`)**：设置循环播放（`repeat: -1`）并开启 `yoyo: true` 实现起点↔终点平滑往返，无需手写正反两段关键帧。
-3. **与显示控制器协同**：`UIFactory` 运行期不提供 `ignoreDisplayController` 配置；若动效目标受 `gearDisplay` 控制，先将控制器切换至目标可见页再播放动效，退场动效则在 `trans.play(callback)` 完成后再切换至隐藏页。
+3. **显示控制器与播放选项 (`options`)**：支持配置 `options` 位掩码（`1`: 忽略显示控制器 `OPTION_IGNORE_DISPLAY_CONTROLLER`；`2`: 禁止自动停止；`4`: 结束时自动停止）；默认 `options: 0` 时若动效目标受 `gearDisplay` 控制，需先切换控制器至可见页再播放动效。
+4. **标签与回调钩子 (`label` / `endLabel` / `hook` / `endHook`)**：可在 JSON 中声明 `label` / `endLabel` 供运行期 `trans.setHook(...)` / `trans.setValue(...)` 检索，或在 TS 代码创建动效时直接传入 `hook` / `endHook`（支持普通函数或 `Laya.Handler`）。
 
 ### 6.4 运行期控制 API
 
@@ -526,9 +550,11 @@ spineAnim.y = holder.height;
   });
   ```
 
+  2. 布局 JSON 中纯声明式配置多矢量分层 + 多 Pass 着色器 + 自定义光栅化顺序：
+
   ```json
-  // 2. 布局 JSON 中纯声明式配置多矢量分层 + 多 Pass 着色器 + 自定义光栅化顺序
   {
+    "id": "n_heroShaderCard",
     "type": "shadergraph",
     "name": "heroShaderCard",
     "width": 280,
@@ -567,7 +593,7 @@ spineAnim.y = holder.height;
 
 ### 7.2 自定义扩展类绑定 (`userClass` 与 `setExtension`)
 
-UIFactory 全系创建入口（`createFromConfig`、`createPanel`、`createFlexBox`、`createElement` 及全部 17 个 `create*` 快捷方法）均支持绑定自定义扩展类（等价于官方 `UIObjectFactory.setExtension`）：
+UIFactory 全系创建入口（`createFromConfig`、`createPanel`、`createFlexBox`、`createElement` 及全部 `create*` 快捷方法）均支持绑定自定义扩展类（等价于官方 `UIObjectFactory.setExtension`）：
 
 1. **单次显式传入 `userClass`（最高优先级）**：
    ```typescript
@@ -598,7 +624,7 @@ UIFactory 全系创建入口（`createFromConfig`、`createPanel`、`createFlexB
 
 ### 8.1 运行期前置条件与构建管线契约
 
-1. **元数据与编译器前提**：宿主工程的 `tsconfig.json` 启用 `experimentalDecorators: true` 与 `emitDecoratorMetadata: true`，并在 `index.html` 中按顺序先加载 `reflect.min.js`（提供全局 `Reflect.getMetadata`），再加载框架库与业务脚本。
+1. **元数据与编译器前提**：宿主工程的 `tsconfig.json` 启用 `experimentalDecorators: true` 与 `emitDecoratorMetadata: true`，并在 `index.html` 中按顺序先加载 `reflect.min.js`（提供全局 `Reflect.getMetadata`），再加载框架库与业务脚本。同时，构建插件（`typescript-parse.js`）会在编译期为 `@Component` / `@UIBindView` / `@FguiBindView` / `@AppMain` 自动注入静态唯一属性 `[Symbol.for("tsCore:className")]`，确保 `@Actions`、`@OnResize` 与 Bean 注册在代码混淆压缩后仍保持类隔离与精确匹配（不依赖易碰撞的 `Function.name`）。
 2. **异步预加载与启动时序**：`App.run` 遵循 `onRun` ➔ `Laya.init` ➔ `onEngine`（执行 `await UIFactory.loadBundle(...)` 或预注册配置）➔ `onEnd`（执行 `runApplication()`）的启动序列。确保所有 `@Component({ createUi })` 声明的布局资源在 `onEngine` 阶段就绪后再进入 Bean 装配。
 
 ### 8.2 视图类与入口生命周期选型矩阵
@@ -651,7 +677,7 @@ const settingDialogConfig: IFlexBoxConfig = {
         fillColor: "#0f172a",
         lineColor: "#334155",
         lineSize: 2,
-        cornerRadius: 16 // 符合嵌套圆角公式：R_outer (16) = R_inner (8) + Padding (8)
+        cornerRadius: 16 // 外层圆角示例 16（若内层圆角为 8、内边距为 8，满足 R_outer = R_inner + Padding = 16）
     },
     controllers: [
         { name: "radioCtrl", pages: ["speedFast", "speedNormal"], selectedIndex: 0 }

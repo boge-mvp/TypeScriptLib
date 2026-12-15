@@ -1,4 +1,5 @@
 {
+  "id": "n0",
   "type": "panel",
   "name": "tab7Transitions",
   "x": 0,
@@ -144,6 +145,7 @@
   ],
   "elements": [
     {
+      "id": "n1",
       "type": "text",
       "x": 20,
       "y": 14,
@@ -155,6 +157,7 @@
       "height": 24
     },
     {
+      "id": "n2",
       "type": "text",
       "x": 20,
       "y": 42,
@@ -165,6 +168,7 @@
       "height": 20
     },
     {
+      "id": "n3",
       "type": "graph",
       "name": "aniStageBg",
       "x": 20,
@@ -178,10 +182,12 @@
       "group": "stageGroup"
     },
     {
+      "id": "n4",
       "type": "group",
       "name": "stageGroup"
     },
     {
+      "id": "n5",
       "type": "panel",
       "name": "goldChest",
       "src": "res/layout/goldChestItem.json",
@@ -195,6 +201,7 @@
       "group": "stageGroup"
     },
     {
+      "id": "n6",
       "type": "graph",
       "name": "transWorkbenchBg",
       "x": 508,
@@ -208,6 +215,7 @@
       "group": "workbenchGroup"
     },
     {
+      "id": "n7",
       "type": "group",
       "name": "workbenchGroup",
       "x": 524,
@@ -216,6 +224,7 @@
       "height": 530
     },
     {
+      "id": "n8",
       "type": "text",
       "x": 524,
       "y": 84,
@@ -228,6 +237,7 @@
       "height": 18
     },
     {
+      "id": "n9",
       "type": "button",
       "name": "btnEase_QuadOut",
       "x": 524,
@@ -254,6 +264,7 @@
       ],
       "elements": [
         {
+          "id": "n10",
           "type": "graph",
           "name": "bg",
           "width": 92,
@@ -276,6 +287,7 @@
           }
         },
         {
+          "id": "n11",
           "type": "text",
           "name": "title",
           "text": "QuadOut",
@@ -290,6 +302,7 @@
       ]
     },
     {
+      "id": "n12",
       "type": "button",
       "name": "btnEase_ElasticOut",
       "x": 624,
@@ -315,6 +328,7 @@
       ],
       "elements": [
         {
+          "id": "n13",
           "type": "graph",
           "name": "bg",
           "width": 92,
@@ -337,6 +351,7 @@
           }
         },
         {
+          "id": "n14",
           "type": "text",
           "name": "title",
           "text": "ElasticOut",
@@ -350,6 +365,7 @@
       ]
     },
     {
+      "id": "n15",
       "type": "button",
       "name": "btnEase_BounceOut",
       "x": 724,
@@ -375,6 +391,7 @@
       ],
       "elements": [
         {
+          "id": "n16",
           "type": "graph",
           "name": "bg",
           "width": 92,
@@ -397,6 +414,7 @@
           }
         },
         {
+          "id": "n17",
           "type": "text",
           "name": "title",
           "text": "BounceOut",
@@ -410,6 +428,7 @@
       ]
     },
     {
+      "id": "n18",
       "type": "button",
       "name": "btnEase_BackOut",
       "x": 824,
@@ -435,6 +454,7 @@
       ],
       "elements": [
         {
+          "id": "n19",
           "type": "graph",
           "name": "bg",
           "width": 92,
@@ -457,6 +477,7 @@
           }
         },
         {
+          "id": "n20",
           "type": "text",
           "name": "title",
           "text": "BackOut",
@@ -470,6 +491,7 @@
       ]
     },
     {
+      "id": "n21",
       "type": "button",
       "name": "btnEase_Linear",
       "x": 924,
@@ -495,6 +517,7 @@
       ],
       "elements": [
         {
+          "id": "n22",
           "type": "graph",
           "name": "bg",
           "width": 92,
@@ -517,6 +540,7 @@
           }
         },
         {
+          "id": "n23",
           "type": "text",
           "name": "title",
           "text": "Linear",
@@ -530,6 +554,7 @@
       ]
     },
     {
+      "id": "n24",
       "type": "text",
       "x": 524,
       "y": 146,
@@ -542,6 +567,7 @@
       "height": 18
     },
     {
+      "id": "n25",
       "type": "button",
       "name": "btnAct_scale",
       "x": 524,
@@ -568,6 +594,7 @@
       ],
       "elements": [
         {
+          "id": "n26",
           "type": "graph",
           "name": "bg",
           "width": 92,
@@ -590,6 +617,7 @@
           }
         },
         {
+          "id": "n27",
           "type": "text",
           "name": "title",
           "text": "Scale 缩放",
@@ -604,6 +632,7 @@
       ]
     },
     {
+      "id": "n28",
       "type": "button",
       "name": "btnAct_xy",
       "x": 624,
@@ -629,6 +658,7 @@
       ],
       "elements": [
         {
+          "id": "n29",
           "type": "graph",
           "name": "bg",
           "width": 92,
@@ -651,6 +681,7 @@
           }
         },
         {
+          "id": "n30",
           "type": "text",
           "name": "title",
           "text": "XY 滑动",
@@ -664,6 +695,7 @@
       ]
     },
     {
+      "id": "n31",
       "type": "button",
       "name": "btnAct_alpha",
       "x": 724,
@@ -689,6 +721,7 @@
       ],
       "elements": [
         {
+          "id": "n32",
           "type": "graph",
           "name": "bg",
           "width": 92,
@@ -711,6 +744,7 @@
           }
         },
         {
+          "id": "n33",
           "type": "text",
           "name": "title",
           "text": "Alpha 淡入",
@@ -724,6 +758,7 @@
       ]
     },
     {
+      "id": "n34",
       "type": "button",
       "name": "btnAct_rotate",
       "x": 824,
@@ -749,6 +784,7 @@
       ],
       "elements": [
         {
+          "id": "n35",
           "type": "graph",
           "name": "bg",
           "width": 92,
@@ -771,6 +807,7 @@
           }
         },
         {
+          "id": "n36",
           "type": "text",
           "name": "title",
           "text": "Rotate 旋转",
@@ -784,6 +821,7 @@
       ]
     },
     {
+      "id": "n37",
       "type": "button",
       "name": "btnAct_colorFilter",
       "x": 924,
@@ -809,6 +847,7 @@
       ],
       "elements": [
         {
+          "id": "n38",
           "type": "graph",
           "name": "bg",
           "width": 92,
@@ -831,6 +870,7 @@
           }
         },
         {
+          "id": "n39",
           "type": "text",
           "name": "title",
           "text": "Filter 滤镜",
@@ -844,6 +884,7 @@
       ]
     },
     {
+      "id": "n40",
       "type": "text",
       "x": 524,
       "y": 208,
@@ -856,6 +897,7 @@
       "height": 18
     },
     {
+      "id": "n41",
       "type": "button",
       "name": "btnDur_03",
       "x": 524,
@@ -881,6 +923,7 @@
       ],
       "elements": [
         {
+          "id": "n42",
           "type": "graph",
           "name": "bg",
           "width": 114,
@@ -903,6 +946,7 @@
           }
         },
         {
+          "id": "n43",
           "type": "text",
           "name": "title",
           "text": "0.3 秒",
@@ -916,6 +960,7 @@
       ]
     },
     {
+      "id": "n44",
       "type": "button",
       "name": "btnDur_05",
       "x": 650,
@@ -942,6 +987,7 @@
       ],
       "elements": [
         {
+          "id": "n45",
           "type": "graph",
           "name": "bg",
           "width": 114,
@@ -964,6 +1010,7 @@
           }
         },
         {
+          "id": "n46",
           "type": "text",
           "name": "title",
           "text": "0.5 秒 (默认)",
@@ -978,6 +1025,7 @@
       ]
     },
     {
+      "id": "n47",
       "type": "button",
       "name": "btnDur_10",
       "x": 776,
@@ -1003,6 +1051,7 @@
       ],
       "elements": [
         {
+          "id": "n48",
           "type": "graph",
           "name": "bg",
           "width": 114,
@@ -1025,6 +1074,7 @@
           }
         },
         {
+          "id": "n49",
           "type": "text",
           "name": "title",
           "text": "1.0 秒",
@@ -1038,6 +1088,7 @@
       ]
     },
     {
+      "id": "n50",
       "type": "button",
       "name": "btnDur_15",
       "x": 902,
@@ -1063,6 +1114,7 @@
       ],
       "elements": [
         {
+          "id": "n51",
           "type": "graph",
           "name": "bg",
           "width": 114,
@@ -1085,6 +1137,7 @@
           }
         },
         {
+          "id": "n52",
           "type": "text",
           "name": "title",
           "text": "1.5 秒",
@@ -1098,6 +1151,7 @@
       ]
     },
     {
+      "id": "n53",
       "type": "button",
       "name": "btnPlayCustom",
       "x": 524,
@@ -1108,6 +1162,7 @@
       "opaque": true,
       "elements": [
         {
+          "id": "n54",
           "type": "graph",
           "width": 238,
           "height": 34,
@@ -1115,6 +1170,7 @@
           "cornerRadius": 8
         },
         {
+          "id": "n55",
           "type": "text",
           "name": "title",
           "text": "▶ 立即播放定制动效",
@@ -1129,6 +1185,7 @@
       ]
     },
     {
+      "id": "n56",
       "type": "button",
       "name": "btnTriggerPageTrans",
       "x": 778,
@@ -1139,6 +1196,7 @@
       "opaque": true,
       "elements": [
         {
+          "id": "n57",
           "type": "graph",
           "width": 238,
           "height": 34,
@@ -1146,6 +1204,7 @@
           "cornerRadius": 8
         },
         {
+          "id": "n58",
           "type": "text",
           "name": "title",
           "text": "⚡ 触发切页 (PlayTransitionAction)",
@@ -1160,6 +1219,7 @@
       ]
     },
     {
+      "id": "n59",
       "type": "panel",
       "name": "slideCardContainer",
       "src": "res/layout/slideCardPanel.json",
@@ -1170,6 +1230,7 @@
       "group": "workbenchGroup"
     },
     {
+      "id": "n60",
       "type": "text",
       "name": "transLog",
       "x": 524,

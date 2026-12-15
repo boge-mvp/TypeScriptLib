@@ -10,7 +10,7 @@ status: active
 
 ## 1. `index.js` 导出入口与 Rollup 插件
 
-- `index.js` — 工具链主入口，汇总导出 22 个 API（打包、插件、管线原子能力与辅助工具）
+- `index.js` — 工具链主入口，汇总导出 24 个 API（打包、插件、管线原子能力与辅助工具）
   - 打包入口：`buildLibrary`、`rollupPack`、`compile`、`bundleLayouts`
   - 插件与 AST：`rollupRename`、`generics`、`decorators`、`addMetadata`、`createNamespaceTransformer`、`scanNode`
   - 管线原子：`buildPolyfillBundle`、`buildTslibHelpers`、`concatSource`、`namespaceAssign`、`namespaceConverge`、`astDependencies`
@@ -35,8 +35,8 @@ status: active
 
 ## 3. `scripts/` 与 `webp/` 工具
 
-- `scripts/packNpmLib.js :: removeTemp, packResources` — npm 发布前资源打包（刷新根 `bin/`、`dist/`、`webp/`、`assets/`）与临时目录清理
-- `scripts/gen-uifactory-schema.js :: typeNodeToSchema, collectAllMembers, validateValue, validatePanelLayoutSemantics` — 从 `TSCore/src/com/uifactory/I*Config.ts` 生成 `AIGuideKit/uifactory-layout.schema.json` 并校验 Demo 布局 JSON
+- `scripts/packNpmLib.js :: removeTemp, packResources` — npm 发布前资源打包（刷新根 `bin/`、`dist/`、`docs/`）与临时目录清理
+- `scripts/gen-uifactory-schema.js :: typeNodeToSchema, collectAllMembers, validateValue, validatePanelLayoutSemantics` — 从 `TSCore/src/com/uifactory/config/I*Config.ts`（含 `TSCore/src/entity.d.ts`）生成 `AIGuideKit/uifactory-layout.schema.json` 并校验 Demo 布局 JSON
 - `scripts/dts-transformer.js :: transformDts, findTargets, computeEditsForRule` — 声明文件 AST 级补丁转换器
 - `scripts/dts-patches.js` — 第三方/引擎 `.d.ts` 补丁规则映射表（供 `packNpmLib.js` 调用）
 - `webp/ToWebp.js :: Webp` — libwebp v1.3.0 多平台二进制封装（`cwebp`、`str2webpstr`、`buffer2webpbuffer`、`grant_permission`）
@@ -46,7 +46,7 @@ status: active
 - `demo/build.js :: main` — 示例工程总构建入口，依次串联以下子构建：
   - `demo/slot/build.js :: buildSlot` — Slot 示例打包
   - `demo/loader/build.js :: buildLoader` — Loader 示例打包
-  - `demo/uifactory/build.js :: buildUIFactory` — UIFactory 示例布局打包（`ui_bundle.bin`）与代码编译
+  - `demo/uifactory/build.js :: buildUIFactory` — UIFactory 示例布局打包（`ui_bundle.bin` / `ui_bundle.json`）与代码编译
 - `demo/loader/src/LoaderTestApp.ts :: LoaderTestApp` — 资源加载器测试台入口
 - `demo/slot/src/SlotTestApp.ts :: SlotTestApp` — 老虎机滚动策略与连线测试台入口
 - `demo/uifactory/src/UIFactoryTestApp.ts :: UIFactoryTestApp` — UIFactory 全功能交互检视测试台入口（开发与实机测试规范见 `demo/uifactory/README.md`）
