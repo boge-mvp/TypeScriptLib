@@ -1,10 +1,10 @@
-import { IBaseElementConfig } from "./IBaseElementConfig";
+import {IPanelConfig} from "./IPanelConfig";
 
 /**
  * Spine 骨骼动画组件配置 (GSpineSkeleton)
  * 支持单动画名/索引、多段帧序列数组及完整 ISkeletonPlay 调度对象
  */
-export interface ISpineConfig extends IBaseElementConfig {
+export interface ISpineConfig extends Omit<IPanelConfig, "type"> {
     /** 元素类型：固定为 "spine" */
     type: "spine";
     /** Spine 骨骼动画资源地址 (.json / .skel) */

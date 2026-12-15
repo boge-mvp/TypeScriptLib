@@ -164,6 +164,16 @@ function typeNodeToSchema(typeNode, depth = 0) {
         additionalProperties: typeNodeToSchema(typeNode.typeArguments[1], depth + 1)
       };
     }
+    if (name === "Omit" && typeNode.typeArguments && typeNode.typeArguments.length === 2) {
+      const omitKeys = extractLiteralKeys(typeNode.typeArguments[1]);
+      const baseMembers = collectMembersFromTypeNode(typeNode.typeArguments[0]);
+      const filteredMembers = baseMembers.filter((m) => {
+        if (!ts.isPropertySignature(m) || !m.name) return true;
+        const propName = ts.isIdentifier(m.name) ? m.name.text : m.name.getText().replace(/['"]/g, "");
+        return !omitKeys.has(propName);
+      });
+      return membersToObjectSchema(filteredMembers, depth + 1);
+    }
     if (
       name.startsWith("fgui.") ||
       name.startsWith("Laya.") ||
@@ -230,7 +240,7 @@ function typeNodeToSchema(typeNode, depth = 0) {
 
 function membersToObjectSchema(members, depth = 0) {
   const properties = {};
-  const required = [];
+  const required = new Set();
   let additionalProperties;
 
   for (const m of members) {
@@ -248,14 +258,67 @@ function membersToObjectSchema(members, depth = 0) {
 
     properties[propName] = propSchema;
     if (!m.questionToken) {
-      required.push(propName);
+      required.add(propName);
+    } else {
+      required.delete(propName);
     }
   }
 
   const obj = { type: "object", properties };
-  if (required.length > 0) obj.required = required;
+  if (required.size > 0) obj.required = Array.from(required);
   if (additionalProperties !== undefined) obj.additionalProperties = additionalProperties;
   return obj;
+}
+
+function extractLiteralKeys(typeNode) {
+  const keys = new Set();
+  if (!typeNode) return keys;
+  if (ts.isLiteralTypeNode(typeNode) && ts.isStringLiteral(typeNode.literal)) {
+    keys.add(typeNode.literal.text);
+  } else if (ts.isUnionTypeNode(typeNode)) {
+    for (const t of typeNode.types) {
+      for (const k of extractLiteralKeys(t)) keys.add(k);
+    }
+  }
+  return keys;
+}
+
+function collectMembersFromTypeNode(typeNode, visited = new Set()) {
+  if (!typeNode) return [];
+  if (ts.isParenthesizedTypeNode(typeNode)) {
+    return collectMembersFromTypeNode(typeNode.type, visited);
+  }
+  if (ts.isTypeLiteralNode(typeNode)) {
+    return Array.from(typeNode.members);
+  }
+  if (ts.isIntersectionTypeNode(typeNode)) {
+    let members = [];
+    for (const part of typeNode.types) {
+      members = members.concat(collectMembersFromTypeNode(part, visited));
+    }
+    return members;
+  }
+  if (ts.isTypeReferenceNode(typeNode)) {
+    const name = typeNode.typeName.getText();
+    if (name === "Omit" && typeNode.typeArguments && typeNode.typeArguments.length === 2) {
+      const omitKeys = extractLiteralKeys(typeNode.typeArguments[1]);
+      return collectMembersFromTypeNode(typeNode.typeArguments[0], visited).filter((m) => {
+        if (!ts.isPropertySignature(m) || !m.name) return true;
+        const propName = ts.isIdentifier(m.name) ? m.name.text : m.name.getText().replace(/['"]/g, "");
+        return !omitKeys.has(propName);
+      });
+    }
+    const baseIface = interfaceMap.get(name) || externalInterfaceMap.get(name);
+    if (baseIface) {
+      return collectAllMembers(baseIface, visited);
+    }
+    const baseAlias = typeAliasMap.get(name) || externalTypeAliasMap.get(name);
+    if (baseAlias && !visited.has(name)) {
+      visited.add(name);
+      return collectMembersFromTypeNode(baseAlias.type, visited);
+    }
+  }
+  return [];
 }
 
 function collectAllMembers(iface, visited = new Set()) {
@@ -268,6 +331,16 @@ function collectAllMembers(iface, visited = new Set()) {
       if (hc.token === ts.SyntaxKind.ExtendsKeyword) {
         for (const t of hc.types) {
           const baseName = t.expression.getText();
+          if (baseName === "Omit" && t.typeArguments && t.typeArguments.length === 2) {
+            const omitKeys = extractLiteralKeys(t.typeArguments[1]);
+            const omittedBaseMembers = collectMembersFromTypeNode(t.typeArguments[0], visited).filter((m) => {
+              if (!ts.isPropertySignature(m) || !m.name) return true;
+              const propName = ts.isIdentifier(m.name) ? m.name.text : m.name.getText().replace(/['"]/g, "");
+              return !omitKeys.has(propName);
+            });
+            members = members.concat(omittedBaseMembers);
+            continue;
+          }
           const baseIface = interfaceMap.get(baseName) || externalInterfaceMap.get(baseName);
           if (baseIface) {
             members = members.concat(collectAllMembers(baseIface, visited));

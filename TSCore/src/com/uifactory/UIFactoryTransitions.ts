@@ -243,6 +243,19 @@ export class UIFactoryTransitions {
                 target.f1 = src.amplitude !== undefined ? Number(src.amplitude) : (src.f1 !== undefined ? Number(src.f1) : 0);
                 target.f2 = src.duration !== undefined ? Number(src.duration) : (src.f2 !== undefined ? Number(src.f2) : 0);
                 break;
+            case 12: // ColorFilter
+                if (Array.isArray(source)) {
+                    target.f1 = Number(source[0]) || 0;
+                    target.f2 = Number(source[1]) || 0;
+                    target.f3 = Number(source[2]) || 0;
+                    target.f4 = Number(source[3]) || 0;
+                } else {
+                    target.f1 = src.brightness !== undefined ? Number(src.brightness) : (src.f1 !== undefined ? Number(src.f1) : 0);
+                    target.f2 = src.contrast !== undefined ? Number(src.contrast) : (src.f2 !== undefined ? Number(src.f2) : 0);
+                    target.f3 = src.saturation !== undefined ? Number(src.saturation) : (src.f3 !== undefined ? Number(src.f3) : 0);
+                    target.f4 = src.hue !== undefined ? Number(src.hue) : (src.f4 !== undefined ? Number(src.f4) : 0);
+                }
+                break;
             case 14: // Text
                 target.s = typeof source === "string" ? source : String(src.text || src.s || "");
                 break;

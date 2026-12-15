@@ -472,6 +472,15 @@ export class UIFactoryPipeline {
                 }
             }
         }
+
+        // 3. 通用颜色滤镜（置于子类 color 赋值之后，避免被默认值覆盖；置灰态下优先保留置灰）
+        if (elData.colorFilter && node.displayObject && !elData.grayed) {
+            const cf = elData.colorFilter;
+            const arr: [number, number, number, number] = Array.isArray(cf)
+                ? [Number(cf[0]) || 0, Number(cf[1]) || 0, Number(cf[2]) || 0, Number(cf[3]) || 0]
+                : [Number(cf.brightness) || 0, Number(cf.contrast) || 0, Number(cf.saturation) || 0, Number(cf.hue) || 0];
+            fgui.ToolSet.setColorFilter(node.displayObject, arr);
+        }
     }
 
     /**

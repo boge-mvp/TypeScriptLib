@@ -1,11 +1,10 @@
-import {IBaseElementConfig} from "./IBaseElementConfig";
+import {IContainerConfig} from "./IContainerConfig";
 import {IPanelConfig} from "./IPanelConfig";
-import {IViewConfig} from "./IViewConfig";
 
 /**
  * 动态网格/滚动列表配置
  */
-export type IListConfig = IBaseElementConfig & IViewConfig & {
+export type IListConfig = Omit<IPanelConfig, "type"> & {
     /** 元素类型：固定为 "list" */
     type: "list";
     /** 默认子项资源 URL */
@@ -28,8 +27,8 @@ export type IListConfig = IBaseElementConfig & IViewConfig & {
     align?: "left" | "center" | "right";
     /** 列表整体在垂直方向的对齐方式 */
     verticalAlign?: "top" | "middle" | "bottom";
-    /** 列表静态填充的数据子项列表 (通过 itemRenderer 递归填充) */
-    items?: IPanelConfig[];
+    /** 面板内部嵌套的一维层级容器/面板子级元件列表 */
+    elements?: IContainerConfig[];
     /** 列表项行数，仅在 listLayout 为 Pagination 或 FlowVertical 时有效 */
     lineCount?: number;
     /** 列表项列数，仅在 listLayout 为 FlowHorizontal 或 Pagination 时有效 */

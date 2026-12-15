@@ -1,5 +1,4 @@
-import {IBaseElementConfig} from "./IBaseElementConfig";
-import {IViewConfig} from "./IViewConfig";
+import {IPanelConfig} from "./IPanelConfig";
 
 /**
  * 原生 GSlider 滑动条组件配置定义
@@ -9,7 +8,7 @@ import {IViewConfig} from "./IViewConfig";
  *   - grip: 拖拽滑动小手柄 (必须命名为 grip)
  *   - title: (可选) 数值或百分比文本标签 (命名为 title)
  */
-export interface ISliderConfig extends IBaseElementConfig, IViewConfig {
+export interface ISliderConfig extends Omit<IPanelConfig, "type"> {
     type: "slider";
     /** 当前值 (默认为 50) */
     value?: number;

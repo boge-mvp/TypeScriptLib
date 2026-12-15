@@ -112,6 +112,20 @@ export interface IGearFontSizeConfig {
 }
 
 /**
+ * 颜色滤镜对象配置（对齐 FairyGUI ColorMatrix 4 参数）
+ */
+export interface IColorFilterObjectConfig {
+    /** 亮度 (-1 ~ 1，负值变暗，正值提亮，默认 0) */
+    brightness?: number;
+    /** 对比度 (-1 ~ 1，默认 0) */
+    contrast?: number;
+    /** 饱和度 (-1 ~ 1，默认 0) */
+    saturation?: number;
+    /** 色相 (-1 ~ 1，默认 0) */
+    hue?: number;
+}
+
+/**
  * 界面所有可视化元组件的通用基础物理排版尺寸与定位配置（基类）
  */
 export type IBaseElementConfig = {
@@ -162,6 +176,8 @@ export type IBaseElementConfig = {
     draggable?: boolean;
     /** 是否置灰 */
     grayed?: boolean;
+    /** 颜色滤镜：[亮度, 对比度, 饱和度, 色相]（范围 -1 ~ 1）或语义化对象 */
+    colorFilter?: [number, number, number, number] | IColorFilterObjectConfig;
     /** 弹性对齐与自适应百分比排版对齐定位 (优先于绝对定位属性 x/y) */
     layout?: ILayoutConfig;
     /** 绝对定位像素 X 坐标 (一旦配置该项，将忽略 layout 排版对齐) */

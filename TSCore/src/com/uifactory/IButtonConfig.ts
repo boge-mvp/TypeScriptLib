@@ -1,11 +1,10 @@
-import {IBaseElementConfig} from "./IBaseElementConfig";
-import {IViewConfig} from "./IViewConfig";
+import {IPanelConfig} from "./IPanelConfig";
 
 /**
  * 按钮元素配置
  * 对齐 FGUI 原生 constructExtension 与 setup_afterAdd 属性定义
  */
-export type IButtonConfig = IBaseElementConfig & IViewConfig & {
+export type IButtonConfig = Omit<IPanelConfig, "type"> & {
     /** 元素类型：固定为 "button" */
     type: "button";
     /** 按钮组件皮肤 (FGUI Package 资源路径) */

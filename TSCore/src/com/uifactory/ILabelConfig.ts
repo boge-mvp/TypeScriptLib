@@ -1,5 +1,4 @@
-import { IBaseElementConfig } from "./IBaseElementConfig";
-import { IViewConfig } from "./IViewConfig";
+import {IPanelConfig} from "./IPanelConfig";
 
 /**
  * 原生标签组件配置 (fgui.GLabel)
@@ -8,7 +7,7 @@ import { IViewConfig } from "./IViewConfig";
  * 官方标准复合组件，内部自动映射 titleObject 与 iconObject，
  * 具备自动文本内容更新与齿轮绑定能力。
  */
-export interface ILabelConfig extends IBaseElementConfig, IViewConfig {
+export interface ILabelConfig extends Omit<IPanelConfig, "type"> {
     /** 元素类型：固定为 "label" */
     type: "label";
     /** 标签标题文本 (映射至内部 "title" 组件) */

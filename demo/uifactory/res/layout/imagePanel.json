@@ -75,7 +75,7 @@
       "y": 348,
       "width": 472,
       "height": 20,
-      "text": "2.2 4 态镜像翻转与全向裁剪矩阵 (flip / fillMethod / Origin / Clockwise)",
+      "text": "2.2 4 态镜像、颜色滤镜 (colorFilter) 与全向裁剪矩阵",
       "fontSize": 14,
       "bold": true,
       "color": "#f8fafc"
@@ -96,7 +96,7 @@
     {
       "type": "image",
       "name": "imgFlip_0",
-      "x": 56,
+      "x": 44,
       "y": 380,
       "width": 52,
       "height": 52,
@@ -106,19 +106,19 @@
     {
       "type": "text",
       "name": "lblFlip_0",
-      "x": 42,
+      "x": 36,
       "y": 436,
-      "width": 80,
+      "width": 68,
       "height": 16,
       "text": "None (0)",
-      "fontSize": 11,
+      "fontSize": 10,
       "color": "#cbd5e1",
       "align": "center"
     },
     {
       "type": "image",
       "name": "imgFlip_1",
-      "x": 172,
+      "x": 118,
       "y": 380,
       "width": 52,
       "height": 52,
@@ -128,19 +128,19 @@
     {
       "type": "text",
       "name": "lblFlip_1",
-      "x": 158,
+      "x": 110,
       "y": 436,
-      "width": 80,
+      "width": 68,
       "height": 16,
       "text": "Horiz (1)",
-      "fontSize": 11,
+      "fontSize": 10,
       "color": "#cbd5e1",
       "align": "center"
     },
     {
       "type": "image",
       "name": "imgFlip_2",
-      "x": 288,
+      "x": 192,
       "y": 380,
       "width": 52,
       "height": 52,
@@ -150,19 +150,19 @@
     {
       "type": "text",
       "name": "lblFlip_2",
-      "x": 274,
+      "x": 184,
       "y": 436,
-      "width": 80,
+      "width": 68,
       "height": 16,
       "text": "Vert (2)",
-      "fontSize": 11,
+      "fontSize": 10,
       "color": "#cbd5e1",
       "align": "center"
     },
     {
       "type": "image",
       "name": "imgFlip_3",
-      "x": 404,
+      "x": 266,
       "y": 380,
       "width": 52,
       "height": 52,
@@ -172,13 +172,65 @@
     {
       "type": "text",
       "name": "lblFlip_3",
-      "x": 390,
+      "x": 258,
       "y": 436,
-      "width": 80,
+      "width": 68,
       "height": 16,
       "text": "Both (3)",
-      "fontSize": 11,
+      "fontSize": 10,
       "color": "#cbd5e1",
+      "align": "center"
+    },
+    {
+      "type": "image",
+      "name": "imgColorFilterBright",
+      "x": 344,
+      "y": 380,
+      "width": 52,
+      "height": 52,
+      "url": "res/symbols/item_2.png",
+      "colorFilter": {
+        "brightness": 0.45,
+        "contrast": 0.2
+      }
+    },
+    {
+      "type": "text",
+      "name": "lblColorFilterBright",
+      "x": 334,
+      "y": 436,
+      "width": 72,
+      "height": 16,
+      "text": "Filter +亮",
+      "fontSize": 10,
+      "color": "#facc15",
+      "align": "center"
+    },
+    {
+      "type": "image",
+      "name": "imgColorFilterDark",
+      "x": 422,
+      "y": 380,
+      "width": 52,
+      "height": 52,
+      "url": "res/symbols/item_2.png",
+      "colorFilter": [
+        -0.45,
+        0.15,
+        -0.4,
+        0.35
+      ]
+    },
+    {
+      "type": "text",
+      "name": "lblColorFilterDark",
+      "x": 412,
+      "y": 436,
+      "width": 72,
+      "height": 16,
+      "text": "Filter -暗",
+      "fontSize": 10,
+      "color": "#38bdf8",
       "align": "center"
     },
     {

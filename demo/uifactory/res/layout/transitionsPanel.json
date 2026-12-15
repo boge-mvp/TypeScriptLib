@@ -27,7 +27,8 @@
         "scale",
         "xy",
         "alpha",
-        "rotate"
+        "rotate",
+        "colorFilter"
       ],
       "selectedIndex": 0
     },
@@ -112,6 +113,31 @@
           "easeType": 4,
           "startValue": -90,
           "endValue": 0
+        }
+      ]
+    },
+    {
+      "name": "trans_colorFilter",
+      "autoPlay": false,
+      "items": [
+        {
+          "type": "colorFilter",
+          "target": "goldChest",
+          "time": 0,
+          "duration": 0.5,
+          "easeType": 4,
+          "startValue": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "endValue": {
+            "brightness": 0.65,
+            "contrast": 0.25,
+            "saturation": 0.4,
+            "hue": 0
+          }
         }
       ]
     }
@@ -520,7 +546,7 @@
       "name": "btnAct_scale",
       "x": 524,
       "y": 168,
-      "width": 114,
+      "width": 92,
       "height": 32,
       "mode": "Radio",
       "relatedController": "actionCtrl",
@@ -544,7 +570,7 @@
         {
           "type": "graph",
           "name": "bg",
-          "width": 114,
+          "width": 92,
           "height": 32,
           "fillColor": "#2563eb",
           "cornerRadius": 6,
@@ -567,7 +593,7 @@
           "type": "text",
           "name": "title",
           "text": "Scale 缩放",
-          "width": 114,
+          "width": 92,
           "height": 32,
           "align": "center",
           "valign": "middle",
@@ -580,9 +606,9 @@
     {
       "type": "button",
       "name": "btnAct_xy",
-      "x": 650,
+      "x": 624,
       "y": 168,
-      "width": 114,
+      "width": 92,
       "height": 32,
       "mode": "Radio",
       "relatedController": "actionCtrl",
@@ -605,7 +631,7 @@
         {
           "type": "graph",
           "name": "bg",
-          "width": 114,
+          "width": 92,
           "height": 32,
           "fillColor": "#334155",
           "cornerRadius": 6,
@@ -628,7 +654,7 @@
           "type": "text",
           "name": "title",
           "text": "XY 滑动",
-          "width": 114,
+          "width": 92,
           "height": 32,
           "align": "center",
           "valign": "middle",
@@ -640,9 +666,9 @@
     {
       "type": "button",
       "name": "btnAct_alpha",
-      "x": 776,
+      "x": 724,
       "y": 168,
-      "width": 114,
+      "width": 92,
       "height": 32,
       "mode": "Radio",
       "relatedController": "actionCtrl",
@@ -665,7 +691,7 @@
         {
           "type": "graph",
           "name": "bg",
-          "width": 114,
+          "width": 92,
           "height": 32,
           "fillColor": "#334155",
           "cornerRadius": 6,
@@ -688,7 +714,7 @@
           "type": "text",
           "name": "title",
           "text": "Alpha 淡入",
-          "width": 114,
+          "width": 92,
           "height": 32,
           "align": "center",
           "valign": "middle",
@@ -700,9 +726,9 @@
     {
       "type": "button",
       "name": "btnAct_rotate",
-      "x": 902,
+      "x": 824,
       "y": 168,
-      "width": 114,
+      "width": 92,
       "height": 32,
       "mode": "Radio",
       "relatedController": "actionCtrl",
@@ -725,7 +751,7 @@
         {
           "type": "graph",
           "name": "bg",
-          "width": 114,
+          "width": 92,
           "height": 32,
           "fillColor": "#334155",
           "cornerRadius": 6,
@@ -748,7 +774,67 @@
           "type": "text",
           "name": "title",
           "text": "Rotate 旋转",
-          "width": 114,
+          "width": 92,
+          "height": 32,
+          "align": "center",
+          "valign": "middle",
+          "color": "#cbd5e1",
+          "fontSize": 11
+        }
+      ]
+    },
+    {
+      "type": "button",
+      "name": "btnAct_colorFilter",
+      "x": 924,
+      "y": 168,
+      "width": 92,
+      "height": 32,
+      "mode": "Radio",
+      "relatedController": "actionCtrl",
+      "pageId": "colorFilter",
+      "group": "workbenchGroup",
+      "opaque": true,
+      "controllers": [
+        {
+          "name": "button",
+          "pages": [
+            "up",
+            "down",
+            "over",
+            "selectedOver"
+          ],
+          "selectedIndex": 0
+        }
+      ],
+      "elements": [
+        {
+          "type": "graph",
+          "name": "bg",
+          "width": 92,
+          "height": 32,
+          "fillColor": "#334155",
+          "cornerRadius": 6,
+          "gearColor": {
+            "controller": "button",
+            "pages": {
+              "up": {
+                "color": "#334155"
+              },
+              "down": {
+                "color": "#2563eb"
+              },
+              "selectedOver": {
+                "color": "#2563eb"
+              }
+            }
+          }
+        },
+        {
+          "type": "text",
+          "name": "title",
+          "text": "Filter 滤镜",
+          "width": 92,
           "height": 32,
           "align": "center",
           "valign": "middle",

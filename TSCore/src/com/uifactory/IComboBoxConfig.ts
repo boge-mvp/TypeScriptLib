@@ -1,5 +1,4 @@
-import { IBaseElementConfig } from "./IBaseElementConfig";
-import { IViewConfig } from "./IViewConfig";
+import {IPanelConfig} from "./IPanelConfig";
 
 /**
  * 原生下拉菜单/下拉选框配置 (fgui.GComboBox)
@@ -8,7 +7,7 @@ import { IViewConfig } from "./IViewConfig";
  * 包含弹出列表 (dropdown)、文本标题 (title)、图标 (icon) 及选项数据绑定；
  * 支持绑定 selectionController 属性控制器，选项切换时双向同步控制器状态。
  */
-export interface IComboBoxConfig extends IBaseElementConfig, IViewConfig {
+export interface IComboBoxConfig extends Omit<IPanelConfig, "type"> {
     /** 元素类型：固定为 "combobox" */
     type: "combobox";
     /** 文本显示列表 */

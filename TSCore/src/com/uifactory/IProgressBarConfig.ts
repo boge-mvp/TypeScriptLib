@@ -1,5 +1,4 @@
-import {IBaseElementConfig} from "./IBaseElementConfig";
-import {IViewConfig} from "./IViewConfig";
+import {IPanelConfig} from "./IPanelConfig";
 
 /**
  * 原生 GProgressBar 进度条组件配置定义
@@ -9,7 +8,7 @@ import {IViewConfig} from "./IViewConfig";
  *   - title: (可选) 数值或百分比文本标签 (命名为 title)
  *   - ani: (可选) 动画帧指示元件
  */
-export interface IProgressBarConfig extends IBaseElementConfig, IViewConfig {
+export interface IProgressBarConfig extends Omit<IPanelConfig, "type"> {
     type: "progressbar";
     /** 当前值 (默认为 50) */
     value?: number;

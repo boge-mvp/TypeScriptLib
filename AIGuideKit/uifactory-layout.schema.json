@@ -646,6 +646,33 @@
           "type": "boolean",
           "description": "是否置灰"
         },
+        "colorFilter": {
+          "anyOf": [
+            {
+              "type": "array",
+              "items": [
+                {
+                  "type": "number"
+                },
+                {
+                  "type": "number"
+                },
+                {
+                  "type": "number"
+                },
+                {
+                  "type": "number"
+                }
+              ],
+              "minItems": 4,
+              "maxItems": 4
+            },
+            {
+              "$ref": "#/$defs/IColorFilterObjectConfig"
+            }
+          ],
+          "description": "颜色滤镜：[亮度, 对比度, 饱和度, 色相]（范围 -1 ~ 1）或语义化对象"
+        },
         "layout": {
           "$ref": "#/$defs/ILayoutConfig",
           "description": "弹性对齐与自适应百分比排版对齐定位 (优先于绝对定位属性 x/y)"
@@ -917,154 +944,985 @@
             }
           },
           "required": [
-            "type",
-            "url"
+            "type"
           ]
         }
       ],
       "description": "图片/装载器元素配置"
     },
-    "IPanelConfig": {
-      "allOf": [
-        {
-          "$ref": "#/$defs/IBaseElementConfig"
-        },
-        {
-          "$ref": "#/$defs/IViewConfig"
-        },
-        {
-          "type": "object",
-          "properties": {
-            "type": {
-              "type": "string",
-              "const": "panel",
-              "description": "元素类型：固定为 \"panel\""
-            }
+    "IFlexBoxConfig": {
+      "type": "object",
+      "properties": {
+        "graphics": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/IGraphicsCmdConfig"
           },
-          "required": [
-            "type"
-          ]
-        }
-      ],
-      "description": "面板容器组件配置 (支持递归嵌套 elements 形成独立层级)"
-    },
-    "IListConfig": {
-      "allOf": [
-        {
-          "$ref": "#/$defs/IBaseElementConfig"
+          "description": "矢量绘图命令配置组，可针对任意节点或背景绘制任意复杂的 Laya 矢量图"
         },
-        {
-          "$ref": "#/$defs/IViewConfig"
+        "name": {
+          "type": "string",
+          "description": "组件在 UI 层级中的唯一命名标识符 (用于底层代码逻辑通过 getChild 获取寻址)"
         },
-        {
-          "type": "object",
-          "properties": {
-            "type": {
-              "type": "string",
-              "const": "list",
-              "description": "元素类型：固定为 \"list\""
-            },
-            "defaultItem": {
-              "type": "string",
-              "description": "默认子项资源 URL"
-            },
-            "listLayout": {
-              "type": "string",
-              "enum": [
-                "SingleColumn",
-                "SingleRow",
-                "FlowHorizontal",
-                "FlowVertical",
-                "Pagination"
-              ],
-              "description": "列表项排列布局"
-            },
-            "selectionMode": {
-              "anyOf": [
+        "src": {
+          "type": "string",
+          "description": "外部组件/独立页面模板的引用地址或注册标识 (对齐官方 FGUI 的 src 属性) 官方核心设计原则： 1. 独立页面组件化：页面之间可以任意相互引用，父页面仅持有对子页面的引用标识 (src)， 父页面完全无需（也绝不应）内联定义子页面的内部子节点结构； 2. 容器多态解耦：页面内的容器节点要么是空白容器，要么是通过 src 引用其他独立页面配置， 彻底消除单文件深层嵌套地狱，实现组件的高内聚与跨页面复用； 3. 实例重写能力：父页面可通过 width、height、x、y、relations、gears 等属性对引用组件的实例表现进行微调重写。"
+        },
+        "width": {
+          "type": "number",
+          "description": "物理包裹或固定的像素宽度 (不配或配 0 则高度自适应或自动撑开)"
+        },
+        "height": {
+          "type": "number",
+          "description": "物理包裹或固定的像素高度 (不配或配 0 则高度自适应或自动撑开)"
+        },
+        "scale": {
+          "type": "number",
+          "description": "整体物理缩放系数 (等同于同时对 scaleX/scaleY 设置相同的值)"
+        },
+        "scaleX": {
+          "type": "number",
+          "description": "水平缩放系数"
+        },
+        "scaleY": {
+          "type": "number",
+          "description": "垂直缩放系数"
+        },
+        "pivotX": {
+          "type": "number",
+          "description": "锚点 X 坐标百分比 (0 ~ 1，决定旋转与位移的基准点)"
+        },
+        "pivotY": {
+          "type": "number",
+          "description": "锚点 Y 坐标百分比 (0 ~ 1，决定旋转与位移的基准点)"
+        },
+        "asAnchor": {
+          "type": "boolean",
+          "description": "是否将轴心点(pivotX, pivotY)作为定位的锚点 (Anchor) - `false`（默认/缺省）：组件的定位坐标 `x, y` 仍然是代表其左上角 (Top-Left) 位置。 - `true`：组件的定位坐标 `x, y` 对应的将是其轴心点在父容器中的物理像素位置。"
+        },
+        "alpha": {
+          "type": "number",
+          "description": "整体不透明度 (0 ~ 1)"
+        },
+        "rotation": {
+          "type": "number",
+          "description": "旋转角度 (0 ~ 360 度)"
+        },
+        "visible": {
+          "type": "boolean",
+          "description": "是否可见"
+        },
+        "touchable": {
+          "type": "boolean",
+          "description": "是否可交互"
+        },
+        "draggable": {
+          "type": "boolean",
+          "description": "是否支持原生拖拽 (FGUI draggable)"
+        },
+        "grayed": {
+          "type": "boolean",
+          "description": "是否置灰"
+        },
+        "colorFilter": {
+          "anyOf": [
+            {
+              "type": "array",
+              "items": [
                 {
                   "type": "number"
                 },
                 {
-                  "type": "string",
-                  "const": "Single"
+                  "type": "number"
                 },
                 {
-                  "type": "string",
-                  "const": "Multiple"
+                  "type": "number"
                 },
                 {
-                  "type": "string",
-                  "const": "Multiple_SingleClick"
-                },
-                {
-                  "type": "string",
-                  "const": "None"
+                  "type": "number"
                 }
               ],
-              "description": "列表单选/多选交互模式 (\"Single\" | \"Multiple\" | \"Multiple_SingleClick\" | \"None\" 或数字)"
+              "minItems": 4,
+              "maxItems": 4
             },
-            "selectedIndex": {
-              "type": "number",
-              "description": "初始默认选中的子项索引 (默认为 -1 或 0)"
-            },
-            "selectionController": {
+            {
+              "$ref": "#/$defs/IColorFilterObjectConfig"
+            }
+          ],
+          "description": "颜色滤镜：[亮度, 对比度, 饱和度, 色相]（范围 -1 ~ 1）或语义化对象"
+        },
+        "layout": {
+          "$ref": "#/$defs/ILayoutConfig",
+          "description": "弹性对齐与自适应百分比排版对齐定位 (优先于绝对定位属性 x/y)"
+        },
+        "x": {
+          "type": "number",
+          "description": "绝对定位像素 X 坐标 (一旦配置该项，将忽略 layout 排版对齐)"
+        },
+        "y": {
+          "type": "number",
+          "description": "绝对定位像素 Y 坐标 (一旦配置该项，将忽略 layout 排版对齐)"
+        },
+        "position": {
+          "type": "string",
+          "const": "absolute",
+          "description": "定位模式: \"absolute\" 表示脱离父容器流式布局，不受 alignItems/justifyContent 影响"
+        },
+        "gearDisplay": {
+          "type": "object",
+          "properties": {
+            "controller": {
               "type": "string",
-              "description": "双向绑定的选择状态控制器 (名称或 Controller 实例)"
+              "description": "绑定的控制器名称，缺省时自动匹配父容器名为 \"button\" 的控制器或首个可用控制器"
             },
-            "pageController": {
-              "type": "string",
-              "description": "双向绑定的滚动分页控制器 (名称或 Controller 实例，挂载至 scrollPane.pageController)"
-            },
-            "lineGap": {
-              "type": "number",
-              "description": "行间距"
-            },
-            "columnGap": {
-              "type": "number",
-              "description": "列间距"
-            },
-            "align": {
-              "type": "string",
-              "enum": [
-                "left",
-                "center",
-                "right"
-              ],
-              "description": "列表整体在水平方向的对齐方式"
-            },
-            "verticalAlign": {
-              "type": "string",
-              "enum": [
-                "top",
-                "middle",
-                "bottom"
-              ],
-              "description": "列表整体在垂直方向的对齐方式"
-            },
-            "items": {
+            "pages": {
               "type": "array",
               "items": {
-                "$ref": "#/$defs/IPanelConfig"
+                "type": "string"
               },
-              "description": "列表静态填充的数据子项列表 (通过 itemRenderer 递归填充)"
-            },
-            "lineCount": {
-              "type": "number",
-              "description": "列表项行数，仅在 listLayout 为 Pagination 或 FlowVertical 时有效"
-            },
-            "columnCount": {
-              "type": "number",
-              "description": "列表项列数，仅在 listLayout 为 FlowHorizontal 或 Pagination 时有效"
-            },
-            "autoResizeItem": {
-              "type": "boolean",
-              "description": "是否随列表视口尺寸变化自动调整子项大小（对应 fgui.GList.autoResizeItem）"
+              "description": "在控制器的哪些页面下显示（页面名称列表，如 [\"up\", \"down\"]）"
             }
           },
           "required": [
-            "type"
-          ]
+            "pages"
+          ],
+          "description": "控制器页面显隐状态绑定（GearDisplay：指定在控制器的哪些页面下保持可见）"
+        },
+        "gearXY": {
+          "$ref": "#/$defs/IGearXYConfig",
+          "description": "位置随控制器联动 (GearXY)"
+        },
+        "gearSize": {
+          "$ref": "#/$defs/IGearSizeConfig",
+          "description": "尺寸与缩放随控制器联动 (GearSize)"
+        },
+        "gearLook": {
+          "$ref": "#/$defs/IGearLookConfig",
+          "description": "视觉外观（透明/旋转/置灰）随控制器联动 (GearLook)"
+        },
+        "gearColor": {
+          "$ref": "#/$defs/IGearColorConfig",
+          "description": "颜色随控制器联动 (GearColor)"
+        },
+        "gearText": {
+          "$ref": "#/$defs/IGearTextConfig",
+          "description": "文本随控制器联动 (GearText)"
+        },
+        "gearIcon": {
+          "$ref": "#/$defs/IGearIconConfig",
+          "description": "图标随控制器联动 (GearIcon)"
+        },
+        "gearAnimation": {
+          "$ref": "#/$defs/IGearAnimationConfig",
+          "description": "动画状态随控制器联动 (GearAnimation)"
+        },
+        "gearDisplay2": {
+          "$ref": "#/$defs/IGearDisplay2Config",
+          "description": "复合条件显隐随控制器联动 (GearDisplay2)"
+        },
+        "gearFontSize": {
+          "$ref": "#/$defs/IGearFontSizeConfig",
+          "description": "字体大小随控制器联动 (GearFontSize)"
+        },
+        "tooltips": {
+          "type": "string",
+          "description": "鼠标悬浮提示文本 (tooltips)"
+        },
+        "data": {
+          "description": "用户自定义业务数据对象 (data)"
+        },
+        "blendMode": {
+          "type": "string",
+          "description": "混合模式 (如 \"normal\", \"add\", \"multiply\", \"screen\" 等)"
+        },
+        "group": {
+          "type": "string",
+          "description": "所属的 GGroup 组名称，在同一直接父容器内自动归属于对应 GGroup 元件"
+        },
+        "relations": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "target": {
+                "type": "string",
+                "description": "目标组件名称；若不填或为 \"parent\" 则关联到当前直接父容器"
+              },
+              "type": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "number"
+                  }
+                ],
+                "description": "关联规则类型 (如 \"Right_Right\", \"Left_Right\", \"Size\", \"Width\", \"Height\", \"Center_Center\", \"Bottom_Bottom\") 或数字枚举"
+              },
+              "usePercent": {
+                "type": "boolean",
+                "description": "是否使用百分比距离 (默认 false)"
+              }
+            },
+            "required": [
+              "type"
+            ]
+          },
+          "description": "FGUI 原生关联系统配置 (Relations) 支持将自身与容器、父级或同级兄弟组件建立自动联动 (如左左、左右、右右、顶顶、高宽拉伸等)"
+        },
+        "controllers": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/IControllerConfig"
+          },
+          "description": "容器挂载的控制器列表（支持多页面状态机与单选组控制）"
+        },
+        "transitions": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/ITransitionConfig"
+          },
+          "description": "容器挂载的动效列表（支持补间动画与自动播放）"
+        },
+        "background": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "$ref": "#/$defs/IIconConfig"
+            },
+            {
+              "$ref": "#/$defs/IGraphConfig"
+            },
+            {
+              "type": "object",
+              "properties": {
+                "color": {
+                  "type": "string"
+                },
+                "fillColor": {
+                  "type": "string"
+                },
+                "cornerRadius": {
+                  "anyOf": [
+                    {
+                      "type": "number"
+                    },
+                    {
+                      "type": "array",
+                      "items": {
+                        "type": "number"
+                      }
+                    }
+                  ]
+                },
+                "lineSize": {
+                  "type": "number"
+                },
+                "lineColor": {
+                  "type": "string"
+                }
+              }
+            }
+          ],
+          "description": "面板背景：可以是纯图片 URL、颜色值、也可以是嵌套的 icon/graph 元素配置或背景样式简写"
+        },
+        "elements": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/IElementConfig"
+          },
+          "description": "面板内部嵌套的一维层级 Elements 子级元件列表"
+        },
+        "padding": {
+          "$ref": "#/$defs/IPaddingConfig",
+          "description": "面板的安全内边距，主要在滚动时使用"
+        },
+        "scrollType": {
+          "type": "number",
+          "description": "面板内容的滚动方式 (0 - 横向, 1 - 纵向, 2 - 双向)"
+        },
+        "pageController": {
+          "type": "string",
+          "description": "滚动容器双向绑定的分页控制器 (名称或 Controller 实例，挂载至 scrollPane.pageController)"
+        },
+        "vtScrollBar": {
+          "type": "string",
+          "description": "垂直滚动条资源路径或配置名称 (1:1 对齐官方 ScrollPane vtScrollBarRes)"
+        },
+        "hzScrollBar": {
+          "type": "string",
+          "description": "水平滚动条资源路径或配置名称 (1:1 对齐官方 ScrollPane hzScrollBarRes)"
+        },
+        "scrollBarDisplay": {
+          "type": "string",
+          "enum": [
+            "default",
+            "visible",
+            "auto",
+            "hidden"
+          ],
+          "description": "滚动条显示模式 (\"default\" | \"visible\" | \"auto\" | \"hidden\")"
+        },
+        "scrollBarFloating": {
+          "type": "boolean",
+          "description": "滚动条是否浮动于视口之上 (不扣减视口宽高)"
+        },
+        "scrollBarDisplayOnLeft": {
+          "type": "boolean",
+          "description": "垂直滚动条是否显示在左侧"
+        },
+        "scrollBarMargin": {
+          "type": "object",
+          "properties": {
+            "top": {
+              "type": "number"
+            },
+            "bottom": {
+              "type": "number"
+            },
+            "left": {
+              "type": "number"
+            },
+            "right": {
+              "type": "number"
+            }
+          },
+          "description": "滚动条内边距"
+        },
+        "touchEffect": {
+          "type": "boolean",
+          "description": "是否启用触控拖拽滚动（未设置时继承 fgui.UIConfig.defaultScrollTouchEffect）"
+        },
+        "bouncebackEffect": {
+          "type": "boolean",
+          "description": "是否启用边缘回弹效果（未设置时继承 fgui.UIConfig.defaultScrollBounceEffect）"
+        },
+        "inertiaDisabled": {
+          "type": "boolean",
+          "description": "是否禁用惯性滚动"
+        },
+        "snapToItem": {
+          "type": "boolean",
+          "description": "滚动结束时是否自动对齐到最近子项"
+        },
+        "pageMode": {
+          "type": "boolean",
+          "description": "是否启用分页滚动模式"
+        },
+        "displayInDemand": {
+          "type": "boolean",
+          "description": "是否按需显示滚动条（内容未超出视口时隐藏）"
+        },
+        "dontClipMargin": {
+          "type": "boolean",
+          "description": "是否禁用滚动容器内边距裁剪"
+        },
+        "clipDisabled": {
+          "type": "boolean",
+          "description": "是否禁用 scrollRect 裁剪（默认 false 开启裁剪）"
+        },
+        "overflow": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "string"
+            }
+          ],
+          "description": "容器溢出裁剪状态 (0 - Visible, 1 - Hidden, 2 - Scroll)"
+        },
+        "mask": {
+          "type": "string",
+          "description": "容器自定义遮罩目标（子元件名称或路径）"
+        },
+        "maskInverted": {
+          "type": "boolean",
+          "description": "遮罩是否反向（反向遮罩/镂空效果）"
+        },
+        "opaque": {
+          "type": "boolean",
+          "description": "容器是否拦截空白区域点击事件（true 时建立覆盖容器宽高的矩形命中区且 mouseThrough=false；纯代码无 skin 的 button 默认 true，其余容器默认对齐 FGUI 原生）"
+        },
+        "type": {
+          "type": "string",
+          "const": "flexbox",
+          "description": "组件类型标识"
+        },
+        "layoutType": {
+          "type": "string",
+          "enum": [
+            "none",
+            "vertical",
+            "horizontal"
+          ],
+          "description": "子级元件的流式排版方向： - \"none\": 传统绝对定位（默认） - \"vertical\": 纵向流式自动向下累加排布 - \"horizontal\": 横向流式自动向右累加排布"
+        },
+        "gap": {
+          "type": "number",
+          "description": "流式布局子元件固定像素间距"
+        },
+        "flexWrap": {
+          "type": "boolean",
+          "description": "是否在 layoutType 为 \"horizontal\" 时启用弹性自适应折行 (Flex Wrap)"
+        },
+        "alignItems": {
+          "type": "string",
+          "enum": [
+            "flex-start",
+            "center",
+            "flex-end",
+            "stretch"
+          ],
+          "description": "交叉轴子元件对齐方式"
+        },
+        "justifyContent": {
+          "type": "string",
+          "enum": [
+            "flex-start",
+            "center",
+            "flex-end",
+            "space-between",
+            "space-around",
+            "space-evenly"
+          ],
+          "description": "主轴子元件排列对齐方式"
         }
+      },
+      "required": [
+        "type"
+      ],
+      "description": "独立弹性流式布局容器配置协议 (`type: \"flexbox\"`)"
+    },
+    "IContainerConfig": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/IPanelConfig"
+        },
+        {
+          "$ref": "#/$defs/IButtonConfig"
+        },
+        {
+          "$ref": "#/$defs/ILabelConfig"
+        },
+        {
+          "$ref": "#/$defs/IFlexBoxConfig"
+        },
+        {
+          "$ref": "#/$defs/IListConfig"
+        },
+        {
+          "$ref": "#/$defs/IComboBoxConfig"
+        },
+        {
+          "$ref": "#/$defs/IProgressBarConfig"
+        },
+        {
+          "$ref": "#/$defs/IScrollBarConfig"
+        },
+        {
+          "$ref": "#/$defs/ISliderConfig"
+        },
+        {
+          "$ref": "#/$defs/ISpineConfig"
+        },
+        {
+          "$ref": "#/$defs/ITreeConfig"
+        }
+      ],
+      "description": "面板/容器类组件配置联合类型（包含所有具备独立容器或复合面板能力的组件）"
+    },
+    "IListConfig": {
+      "type": "object",
+      "properties": {
+        "graphics": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/IGraphicsCmdConfig"
+          },
+          "description": "矢量绘图命令配置组，可针对任意节点或背景绘制任意复杂的 Laya 矢量图"
+        },
+        "name": {
+          "type": "string",
+          "description": "组件在 UI 层级中的唯一命名标识符 (用于底层代码逻辑通过 getChild 获取寻址)"
+        },
+        "src": {
+          "type": "string",
+          "description": "外部组件/独立页面模板的引用地址或注册标识 (对齐官方 FGUI 的 src 属性) 官方核心设计原则： 1. 独立页面组件化：页面之间可以任意相互引用，父页面仅持有对子页面的引用标识 (src)， 父页面完全无需（也绝不应）内联定义子页面的内部子节点结构； 2. 容器多态解耦：页面内的容器节点要么是空白容器，要么是通过 src 引用其他独立页面配置， 彻底消除单文件深层嵌套地狱，实现组件的高内聚与跨页面复用； 3. 实例重写能力：父页面可通过 width、height、x、y、relations、gears 等属性对引用组件的实例表现进行微调重写。"
+        },
+        "width": {
+          "type": "number",
+          "description": "物理包裹或固定的像素宽度 (不配或配 0 则高度自适应或自动撑开)"
+        },
+        "height": {
+          "type": "number",
+          "description": "物理包裹或固定的像素高度 (不配或配 0 则高度自适应或自动撑开)"
+        },
+        "scale": {
+          "type": "number",
+          "description": "整体物理缩放系数 (等同于同时对 scaleX/scaleY 设置相同的值)"
+        },
+        "scaleX": {
+          "type": "number",
+          "description": "水平缩放系数"
+        },
+        "scaleY": {
+          "type": "number",
+          "description": "垂直缩放系数"
+        },
+        "pivotX": {
+          "type": "number",
+          "description": "锚点 X 坐标百分比 (0 ~ 1，决定旋转与位移的基准点)"
+        },
+        "pivotY": {
+          "type": "number",
+          "description": "锚点 Y 坐标百分比 (0 ~ 1，决定旋转与位移的基准点)"
+        },
+        "asAnchor": {
+          "type": "boolean",
+          "description": "是否将轴心点(pivotX, pivotY)作为定位的锚点 (Anchor) - `false`（默认/缺省）：组件的定位坐标 `x, y` 仍然是代表其左上角 (Top-Left) 位置。 - `true`：组件的定位坐标 `x, y` 对应的将是其轴心点在父容器中的物理像素位置。"
+        },
+        "alpha": {
+          "type": "number",
+          "description": "整体不透明度 (0 ~ 1)"
+        },
+        "rotation": {
+          "type": "number",
+          "description": "旋转角度 (0 ~ 360 度)"
+        },
+        "visible": {
+          "type": "boolean",
+          "description": "是否可见"
+        },
+        "touchable": {
+          "type": "boolean",
+          "description": "是否可交互"
+        },
+        "draggable": {
+          "type": "boolean",
+          "description": "是否支持原生拖拽 (FGUI draggable)"
+        },
+        "grayed": {
+          "type": "boolean",
+          "description": "是否置灰"
+        },
+        "colorFilter": {
+          "anyOf": [
+            {
+              "type": "array",
+              "items": [
+                {
+                  "type": "number"
+                },
+                {
+                  "type": "number"
+                },
+                {
+                  "type": "number"
+                },
+                {
+                  "type": "number"
+                }
+              ],
+              "minItems": 4,
+              "maxItems": 4
+            },
+            {
+              "$ref": "#/$defs/IColorFilterObjectConfig"
+            }
+          ],
+          "description": "颜色滤镜：[亮度, 对比度, 饱和度, 色相]（范围 -1 ~ 1）或语义化对象"
+        },
+        "layout": {
+          "$ref": "#/$defs/ILayoutConfig",
+          "description": "弹性对齐与自适应百分比排版对齐定位 (优先于绝对定位属性 x/y)"
+        },
+        "x": {
+          "type": "number",
+          "description": "绝对定位像素 X 坐标 (一旦配置该项，将忽略 layout 排版对齐)"
+        },
+        "y": {
+          "type": "number",
+          "description": "绝对定位像素 Y 坐标 (一旦配置该项，将忽略 layout 排版对齐)"
+        },
+        "position": {
+          "type": "string",
+          "const": "absolute",
+          "description": "定位模式: \"absolute\" 表示脱离父容器流式布局，不受 alignItems/justifyContent 影响"
+        },
+        "gearDisplay": {
+          "type": "object",
+          "properties": {
+            "controller": {
+              "type": "string",
+              "description": "绑定的控制器名称，缺省时自动匹配父容器名为 \"button\" 的控制器或首个可用控制器"
+            },
+            "pages": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              },
+              "description": "在控制器的哪些页面下显示（页面名称列表，如 [\"up\", \"down\"]）"
+            }
+          },
+          "required": [
+            "pages"
+          ],
+          "description": "控制器页面显隐状态绑定（GearDisplay：指定在控制器的哪些页面下保持可见）"
+        },
+        "gearXY": {
+          "$ref": "#/$defs/IGearXYConfig",
+          "description": "位置随控制器联动 (GearXY)"
+        },
+        "gearSize": {
+          "$ref": "#/$defs/IGearSizeConfig",
+          "description": "尺寸与缩放随控制器联动 (GearSize)"
+        },
+        "gearLook": {
+          "$ref": "#/$defs/IGearLookConfig",
+          "description": "视觉外观（透明/旋转/置灰）随控制器联动 (GearLook)"
+        },
+        "gearColor": {
+          "$ref": "#/$defs/IGearColorConfig",
+          "description": "颜色随控制器联动 (GearColor)"
+        },
+        "gearText": {
+          "$ref": "#/$defs/IGearTextConfig",
+          "description": "文本随控制器联动 (GearText)"
+        },
+        "gearIcon": {
+          "$ref": "#/$defs/IGearIconConfig",
+          "description": "图标随控制器联动 (GearIcon)"
+        },
+        "gearAnimation": {
+          "$ref": "#/$defs/IGearAnimationConfig",
+          "description": "动画状态随控制器联动 (GearAnimation)"
+        },
+        "gearDisplay2": {
+          "$ref": "#/$defs/IGearDisplay2Config",
+          "description": "复合条件显隐随控制器联动 (GearDisplay2)"
+        },
+        "gearFontSize": {
+          "$ref": "#/$defs/IGearFontSizeConfig",
+          "description": "字体大小随控制器联动 (GearFontSize)"
+        },
+        "tooltips": {
+          "type": "string",
+          "description": "鼠标悬浮提示文本 (tooltips)"
+        },
+        "data": {
+          "description": "用户自定义业务数据对象 (data)"
+        },
+        "blendMode": {
+          "type": "string",
+          "description": "混合模式 (如 \"normal\", \"add\", \"multiply\", \"screen\" 等)"
+        },
+        "group": {
+          "type": "string",
+          "description": "所属的 GGroup 组名称，在同一直接父容器内自动归属于对应 GGroup 元件"
+        },
+        "relations": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "target": {
+                "type": "string",
+                "description": "目标组件名称；若不填或为 \"parent\" 则关联到当前直接父容器"
+              },
+              "type": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "number"
+                  }
+                ],
+                "description": "关联规则类型 (如 \"Right_Right\", \"Left_Right\", \"Size\", \"Width\", \"Height\", \"Center_Center\", \"Bottom_Bottom\") 或数字枚举"
+              },
+              "usePercent": {
+                "type": "boolean",
+                "description": "是否使用百分比距离 (默认 false)"
+              }
+            },
+            "required": [
+              "type"
+            ]
+          },
+          "description": "FGUI 原生关联系统配置 (Relations) 支持将自身与容器、父级或同级兄弟组件建立自动联动 (如左左、左右、右右、顶顶、高宽拉伸等)"
+        },
+        "controllers": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/IControllerConfig"
+          },
+          "description": "容器挂载的控制器列表（支持多页面状态机与单选组控制）"
+        },
+        "transitions": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/ITransitionConfig"
+          },
+          "description": "容器挂载的动效列表（支持补间动画与自动播放）"
+        },
+        "background": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "$ref": "#/$defs/IIconConfig"
+            },
+            {
+              "$ref": "#/$defs/IGraphConfig"
+            },
+            {
+              "type": "object",
+              "properties": {
+                "color": {
+                  "type": "string"
+                },
+                "fillColor": {
+                  "type": "string"
+                },
+                "cornerRadius": {
+                  "anyOf": [
+                    {
+                      "type": "number"
+                    },
+                    {
+                      "type": "array",
+                      "items": {
+                        "type": "number"
+                      }
+                    }
+                  ]
+                },
+                "lineSize": {
+                  "type": "number"
+                },
+                "lineColor": {
+                  "type": "string"
+                }
+              }
+            }
+          ],
+          "description": "面板背景：可以是纯图片 URL、颜色值、也可以是嵌套的 icon/graph 元素配置或背景样式简写"
+        },
+        "elements": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/IContainerConfig"
+          },
+          "description": "面板内部嵌套的一维层级容器/面板子级元件列表"
+        },
+        "padding": {
+          "$ref": "#/$defs/IPaddingConfig",
+          "description": "面板的安全内边距，主要在滚动时使用"
+        },
+        "scrollType": {
+          "type": "number",
+          "description": "面板内容的滚动方式 (0 - 横向, 1 - 纵向, 2 - 双向)"
+        },
+        "pageController": {
+          "type": "string",
+          "description": "双向绑定的滚动分页控制器 (名称或 Controller 实例，挂载至 scrollPane.pageController)"
+        },
+        "vtScrollBar": {
+          "type": "string",
+          "description": "垂直滚动条资源路径或配置名称 (1:1 对齐官方 ScrollPane vtScrollBarRes)"
+        },
+        "hzScrollBar": {
+          "type": "string",
+          "description": "水平滚动条资源路径或配置名称 (1:1 对齐官方 ScrollPane hzScrollBarRes)"
+        },
+        "scrollBarDisplay": {
+          "type": "string",
+          "enum": [
+            "default",
+            "visible",
+            "auto",
+            "hidden"
+          ],
+          "description": "滚动条显示模式 (\"default\" | \"visible\" | \"auto\" | \"hidden\")"
+        },
+        "scrollBarFloating": {
+          "type": "boolean",
+          "description": "滚动条是否浮动于视口之上 (不扣减视口宽高)"
+        },
+        "scrollBarDisplayOnLeft": {
+          "type": "boolean",
+          "description": "垂直滚动条是否显示在左侧"
+        },
+        "scrollBarMargin": {
+          "type": "object",
+          "properties": {
+            "top": {
+              "type": "number"
+            },
+            "bottom": {
+              "type": "number"
+            },
+            "left": {
+              "type": "number"
+            },
+            "right": {
+              "type": "number"
+            }
+          },
+          "description": "滚动条内边距"
+        },
+        "touchEffect": {
+          "type": "boolean",
+          "description": "是否启用触控拖拽滚动（未设置时继承 fgui.UIConfig.defaultScrollTouchEffect）"
+        },
+        "bouncebackEffect": {
+          "type": "boolean",
+          "description": "是否启用边缘回弹效果（未设置时继承 fgui.UIConfig.defaultScrollBounceEffect）"
+        },
+        "inertiaDisabled": {
+          "type": "boolean",
+          "description": "是否禁用惯性滚动"
+        },
+        "snapToItem": {
+          "type": "boolean",
+          "description": "滚动结束时是否自动对齐到最近子项"
+        },
+        "pageMode": {
+          "type": "boolean",
+          "description": "是否启用分页滚动模式"
+        },
+        "displayInDemand": {
+          "type": "boolean",
+          "description": "是否按需显示滚动条（内容未超出视口时隐藏）"
+        },
+        "dontClipMargin": {
+          "type": "boolean",
+          "description": "是否禁用滚动容器内边距裁剪"
+        },
+        "clipDisabled": {
+          "type": "boolean",
+          "description": "是否禁用 scrollRect 裁剪（默认 false 开启裁剪）"
+        },
+        "overflow": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "string"
+            }
+          ],
+          "description": "容器溢出裁剪状态 (0 - Visible, 1 - Hidden, 2 - Scroll)"
+        },
+        "mask": {
+          "type": "string",
+          "description": "容器自定义遮罩目标（子元件名称或路径）"
+        },
+        "maskInverted": {
+          "type": "boolean",
+          "description": "遮罩是否反向（反向遮罩/镂空效果）"
+        },
+        "opaque": {
+          "type": "boolean",
+          "description": "容器是否拦截空白区域点击事件（true 时建立覆盖容器宽高的矩形命中区且 mouseThrough=false；纯代码无 skin 的 button 默认 true，其余容器默认对齐 FGUI 原生）"
+        },
+        "type": {
+          "type": "string",
+          "const": "list",
+          "description": "元素类型：固定为 \"list\""
+        },
+        "defaultItem": {
+          "type": "string",
+          "description": "默认子项资源 URL"
+        },
+        "listLayout": {
+          "type": "string",
+          "enum": [
+            "SingleColumn",
+            "SingleRow",
+            "FlowHorizontal",
+            "FlowVertical",
+            "Pagination"
+          ],
+          "description": "列表项排列布局"
+        },
+        "selectionMode": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "string",
+              "const": "Single"
+            },
+            {
+              "type": "string",
+              "const": "Multiple"
+            },
+            {
+              "type": "string",
+              "const": "Multiple_SingleClick"
+            },
+            {
+              "type": "string",
+              "const": "None"
+            }
+          ],
+          "description": "列表单选/多选交互模式 (\"Single\" | \"Multiple\" | \"Multiple_SingleClick\" | \"None\" 或数字)"
+        },
+        "selectedIndex": {
+          "type": "number",
+          "description": "初始默认选中的子项索引 (默认为 -1 或 0)"
+        },
+        "selectionController": {
+          "type": "string",
+          "description": "双向绑定的选择状态控制器 (名称或 Controller 实例)"
+        },
+        "lineGap": {
+          "type": "number",
+          "description": "行间距"
+        },
+        "columnGap": {
+          "type": "number",
+          "description": "列间距"
+        },
+        "align": {
+          "type": "string",
+          "enum": [
+            "left",
+            "center",
+            "right"
+          ],
+          "description": "列表整体在水平方向的对齐方式"
+        },
+        "verticalAlign": {
+          "type": "string",
+          "enum": [
+            "top",
+            "middle",
+            "bottom"
+          ],
+          "description": "列表整体在垂直方向的对齐方式"
+        },
+        "lineCount": {
+          "type": "number",
+          "description": "列表项行数，仅在 listLayout 为 Pagination 或 FlowVertical 时有效"
+        },
+        "columnCount": {
+          "type": "number",
+          "description": "列表项列数，仅在 listLayout 为 FlowHorizontal 或 Pagination 时有效"
+        },
+        "autoResizeItem": {
+          "type": "boolean",
+          "description": "是否随列表视口尺寸变化自动调整子项大小（对应 fgui.GList.autoResizeItem）"
+        }
+      },
+      "required": [
+        "type"
       ],
       "description": "动态网格/滚动列表配置"
     },
@@ -1187,69 +2045,6 @@
         }
       ],
       "description": "文本元素配置"
-    },
-    "IFlexBoxConfig": {
-      "allOf": [
-        {
-          "$ref": "#/$defs/IBaseElementConfig"
-        },
-        {
-          "$ref": "#/$defs/IViewConfig"
-        },
-        {
-          "type": "object",
-          "properties": {
-            "type": {
-              "type": "string",
-              "const": "flexbox",
-              "description": "组件类型标识"
-            },
-            "layoutType": {
-              "type": "string",
-              "enum": [
-                "none",
-                "vertical",
-                "horizontal"
-              ],
-              "description": "子级元件的流式排版方向： - \"none\": 传统绝对定位（默认） - \"vertical\": 纵向流式自动向下累加排布 - \"horizontal\": 横向流式自动向右累加排布"
-            },
-            "gap": {
-              "type": "number",
-              "description": "流式布局子元件固定像素间距"
-            },
-            "flexWrap": {
-              "type": "boolean",
-              "description": "是否在 layoutType 为 \"horizontal\" 时启用弹性自适应折行 (Flex Wrap)"
-            },
-            "alignItems": {
-              "type": "string",
-              "enum": [
-                "flex-start",
-                "center",
-                "flex-end",
-                "stretch"
-              ],
-              "description": "交叉轴子元件对齐方式"
-            },
-            "justifyContent": {
-              "type": "string",
-              "enum": [
-                "flex-start",
-                "center",
-                "flex-end",
-                "space-between",
-                "space-around",
-                "space-evenly"
-              ],
-              "description": "主轴子元件排列对齐方式"
-            }
-          },
-          "required": [
-            "type"
-          ]
-        }
-      ],
-      "description": "独立弹性流式布局容器配置协议 (`type: \"flexbox\"`)"
     },
     "IShaderGraphVectorItem": {
       "anyOf": [
@@ -1562,7 +2357,7 @@
       },
       "description": "容器视图通用配置（背景、子级、滚动、流式布局、控制器与动效）"
     },
-    "IButtonConfig": {
+    "IPanelConfig": {
       "allOf": [
         {
           "$ref": "#/$defs/IBaseElementConfig"
@@ -1575,93 +2370,500 @@
           "properties": {
             "type": {
               "type": "string",
-              "const": "button",
-              "description": "元素类型：固定为 \"button\""
-            },
-            "skin": {
-              "type": "string",
-              "description": "按钮组件皮肤 (FGUI Package 资源路径)"
-            },
-            "mode": {
-              "anyOf": [
-                {
-                  "type": "number"
-                },
-                {
-                  "type": "string",
-                  "const": "Common"
-                },
-                {
-                  "type": "string",
-                  "const": "Check"
-                },
-                {
-                  "type": "string",
-                  "const": "Radio"
-                },
-                {
-                  "type": "string"
-                }
-              ],
-              "description": "按钮模式：0: Common(普通按钮), 1: Check(多选/开关), 2: Radio(单选按钮) 或字符串 \"Common\" | \"Check\" | \"Radio\""
-            },
-            "downEffect": {
-              "type": "number",
-              "description": "按下效果：0: None(无效果), 1: Darken(变暗), 2: Scale(居中缩放)"
-            },
-            "downEffectValue": {
-              "type": "number",
-              "description": "按下效果强度数值：当 downEffect=1(变暗) 时表示 RGB 缩放比例(默认 0.8)；当 downEffect=2(缩放) 时表示尺寸缩放比例(默认 0.95)"
-            },
-            "sound": {
-              "type": "string",
-              "description": "按钮音效资源路径 (例如 \"res/sound/click.mp3\")"
-            },
-            "soundVolumeScale": {
-              "type": "number",
-              "description": "按钮音效音量缩放 (默认 1.0)"
-            },
-            "title": {
-              "type": "string",
-              "description": "默认标题文本 (映射至子级 \"title\" 文本组件)"
-            },
-            "icon": {
-              "type": "string",
-              "description": "默认图标路径 (映射至子级 \"icon\" 图标组件)"
-            },
-            "selectedTitle": {
-              "type": "string",
-              "description": "选中态标题文本 (Check/Radio 模式)"
-            },
-            "selectedIcon": {
-              "type": "string",
-              "description": "选中态图标路径 (Check/Radio 模式)"
-            },
-            "titleColor": {
-              "type": "string",
-              "description": "标题颜色"
-            },
-            "titleFontSize": {
-              "type": "number",
-              "description": "标题字号"
-            },
-            "selected": {
-              "type": "boolean",
-              "description": "初始是否选中 (Check/Radio 模式)"
-            },
-            "relatedController": {
-              "type": "string",
-              "description": "联动单选控制器 (Radio 模式，可传控制器名称或实例)"
-            },
-            "pageId": {
-              "type": "string",
-              "description": "关联控制器页面 ID (Radio 模式)"
+              "const": "panel",
+              "description": "元素类型：固定为 \"panel\""
             }
           },
           "required": [
             "type"
           ]
         }
+      ],
+      "description": "面板容器组件配置 (支持递归嵌套 elements 形成独立层级)"
+    },
+    "IButtonConfig": {
+      "type": "object",
+      "properties": {
+        "graphics": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/IGraphicsCmdConfig"
+          },
+          "description": "矢量绘图命令配置组，可针对任意节点或背景绘制任意复杂的 Laya 矢量图"
+        },
+        "name": {
+          "type": "string",
+          "description": "组件在 UI 层级中的唯一命名标识符 (用于底层代码逻辑通过 getChild 获取寻址)"
+        },
+        "src": {
+          "type": "string",
+          "description": "外部组件/独立页面模板的引用地址或注册标识 (对齐官方 FGUI 的 src 属性) 官方核心设计原则： 1. 独立页面组件化：页面之间可以任意相互引用，父页面仅持有对子页面的引用标识 (src)， 父页面完全无需（也绝不应）内联定义子页面的内部子节点结构； 2. 容器多态解耦：页面内的容器节点要么是空白容器，要么是通过 src 引用其他独立页面配置， 彻底消除单文件深层嵌套地狱，实现组件的高内聚与跨页面复用； 3. 实例重写能力：父页面可通过 width、height、x、y、relations、gears 等属性对引用组件的实例表现进行微调重写。"
+        },
+        "width": {
+          "type": "number",
+          "description": "物理包裹或固定的像素宽度 (不配或配 0 则高度自适应或自动撑开)"
+        },
+        "height": {
+          "type": "number",
+          "description": "物理包裹或固定的像素高度 (不配或配 0 则高度自适应或自动撑开)"
+        },
+        "scale": {
+          "type": "number",
+          "description": "整体物理缩放系数 (等同于同时对 scaleX/scaleY 设置相同的值)"
+        },
+        "scaleX": {
+          "type": "number",
+          "description": "水平缩放系数"
+        },
+        "scaleY": {
+          "type": "number",
+          "description": "垂直缩放系数"
+        },
+        "pivotX": {
+          "type": "number",
+          "description": "锚点 X 坐标百分比 (0 ~ 1，决定旋转与位移的基准点)"
+        },
+        "pivotY": {
+          "type": "number",
+          "description": "锚点 Y 坐标百分比 (0 ~ 1，决定旋转与位移的基准点)"
+        },
+        "asAnchor": {
+          "type": "boolean",
+          "description": "是否将轴心点(pivotX, pivotY)作为定位的锚点 (Anchor) - `false`（默认/缺省）：组件的定位坐标 `x, y` 仍然是代表其左上角 (Top-Left) 位置。 - `true`：组件的定位坐标 `x, y` 对应的将是其轴心点在父容器中的物理像素位置。"
+        },
+        "alpha": {
+          "type": "number",
+          "description": "整体不透明度 (0 ~ 1)"
+        },
+        "rotation": {
+          "type": "number",
+          "description": "旋转角度 (0 ~ 360 度)"
+        },
+        "visible": {
+          "type": "boolean",
+          "description": "是否可见"
+        },
+        "touchable": {
+          "type": "boolean",
+          "description": "是否可交互"
+        },
+        "draggable": {
+          "type": "boolean",
+          "description": "是否支持原生拖拽 (FGUI draggable)"
+        },
+        "grayed": {
+          "type": "boolean",
+          "description": "是否置灰"
+        },
+        "colorFilter": {
+          "anyOf": [
+            {
+              "type": "array",
+              "items": [
+                {
+                  "type": "number"
+                },
+                {
+                  "type": "number"
+                },
+                {
+                  "type": "number"
+                },
+                {
+                  "type": "number"
+                }
+              ],
+              "minItems": 4,
+              "maxItems": 4
+            },
+            {
+              "$ref": "#/$defs/IColorFilterObjectConfig"
+            }
+          ],
+          "description": "颜色滤镜：[亮度, 对比度, 饱和度, 色相]（范围 -1 ~ 1）或语义化对象"
+        },
+        "layout": {
+          "$ref": "#/$defs/ILayoutConfig",
+          "description": "弹性对齐与自适应百分比排版对齐定位 (优先于绝对定位属性 x/y)"
+        },
+        "x": {
+          "type": "number",
+          "description": "绝对定位像素 X 坐标 (一旦配置该项，将忽略 layout 排版对齐)"
+        },
+        "y": {
+          "type": "number",
+          "description": "绝对定位像素 Y 坐标 (一旦配置该项，将忽略 layout 排版对齐)"
+        },
+        "position": {
+          "type": "string",
+          "const": "absolute",
+          "description": "定位模式: \"absolute\" 表示脱离父容器流式布局，不受 alignItems/justifyContent 影响"
+        },
+        "gearDisplay": {
+          "type": "object",
+          "properties": {
+            "controller": {
+              "type": "string",
+              "description": "绑定的控制器名称，缺省时自动匹配父容器名为 \"button\" 的控制器或首个可用控制器"
+            },
+            "pages": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              },
+              "description": "在控制器的哪些页面下显示（页面名称列表，如 [\"up\", \"down\"]）"
+            }
+          },
+          "required": [
+            "pages"
+          ],
+          "description": "控制器页面显隐状态绑定（GearDisplay：指定在控制器的哪些页面下保持可见）"
+        },
+        "gearXY": {
+          "$ref": "#/$defs/IGearXYConfig",
+          "description": "位置随控制器联动 (GearXY)"
+        },
+        "gearSize": {
+          "$ref": "#/$defs/IGearSizeConfig",
+          "description": "尺寸与缩放随控制器联动 (GearSize)"
+        },
+        "gearLook": {
+          "$ref": "#/$defs/IGearLookConfig",
+          "description": "视觉外观（透明/旋转/置灰）随控制器联动 (GearLook)"
+        },
+        "gearColor": {
+          "$ref": "#/$defs/IGearColorConfig",
+          "description": "颜色随控制器联动 (GearColor)"
+        },
+        "gearText": {
+          "$ref": "#/$defs/IGearTextConfig",
+          "description": "文本随控制器联动 (GearText)"
+        },
+        "gearIcon": {
+          "$ref": "#/$defs/IGearIconConfig",
+          "description": "图标随控制器联动 (GearIcon)"
+        },
+        "gearAnimation": {
+          "$ref": "#/$defs/IGearAnimationConfig",
+          "description": "动画状态随控制器联动 (GearAnimation)"
+        },
+        "gearDisplay2": {
+          "$ref": "#/$defs/IGearDisplay2Config",
+          "description": "复合条件显隐随控制器联动 (GearDisplay2)"
+        },
+        "gearFontSize": {
+          "$ref": "#/$defs/IGearFontSizeConfig",
+          "description": "字体大小随控制器联动 (GearFontSize)"
+        },
+        "tooltips": {
+          "type": "string",
+          "description": "鼠标悬浮提示文本 (tooltips)"
+        },
+        "data": {
+          "description": "用户自定义业务数据对象 (data)"
+        },
+        "blendMode": {
+          "type": "string",
+          "description": "混合模式 (如 \"normal\", \"add\", \"multiply\", \"screen\" 等)"
+        },
+        "group": {
+          "type": "string",
+          "description": "所属的 GGroup 组名称，在同一直接父容器内自动归属于对应 GGroup 元件"
+        },
+        "relations": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "target": {
+                "type": "string",
+                "description": "目标组件名称；若不填或为 \"parent\" 则关联到当前直接父容器"
+              },
+              "type": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "number"
+                  }
+                ],
+                "description": "关联规则类型 (如 \"Right_Right\", \"Left_Right\", \"Size\", \"Width\", \"Height\", \"Center_Center\", \"Bottom_Bottom\") 或数字枚举"
+              },
+              "usePercent": {
+                "type": "boolean",
+                "description": "是否使用百分比距离 (默认 false)"
+              }
+            },
+            "required": [
+              "type"
+            ]
+          },
+          "description": "FGUI 原生关联系统配置 (Relations) 支持将自身与容器、父级或同级兄弟组件建立自动联动 (如左左、左右、右右、顶顶、高宽拉伸等)"
+        },
+        "controllers": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/IControllerConfig"
+          },
+          "description": "容器挂载的控制器列表（支持多页面状态机与单选组控制）"
+        },
+        "transitions": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/ITransitionConfig"
+          },
+          "description": "容器挂载的动效列表（支持补间动画与自动播放）"
+        },
+        "background": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "$ref": "#/$defs/IIconConfig"
+            },
+            {
+              "$ref": "#/$defs/IGraphConfig"
+            },
+            {
+              "type": "object",
+              "properties": {
+                "color": {
+                  "type": "string"
+                },
+                "fillColor": {
+                  "type": "string"
+                },
+                "cornerRadius": {
+                  "anyOf": [
+                    {
+                      "type": "number"
+                    },
+                    {
+                      "type": "array",
+                      "items": {
+                        "type": "number"
+                      }
+                    }
+                  ]
+                },
+                "lineSize": {
+                  "type": "number"
+                },
+                "lineColor": {
+                  "type": "string"
+                }
+              }
+            }
+          ],
+          "description": "面板背景：可以是纯图片 URL、颜色值、也可以是嵌套的 icon/graph 元素配置或背景样式简写"
+        },
+        "elements": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/IElementConfig"
+          },
+          "description": "面板内部嵌套的一维层级 Elements 子级元件列表"
+        },
+        "padding": {
+          "$ref": "#/$defs/IPaddingConfig",
+          "description": "面板的安全内边距，主要在滚动时使用"
+        },
+        "scrollType": {
+          "type": "number",
+          "description": "面板内容的滚动方式 (0 - 横向, 1 - 纵向, 2 - 双向)"
+        },
+        "pageController": {
+          "type": "string",
+          "description": "滚动容器双向绑定的分页控制器 (名称或 Controller 实例，挂载至 scrollPane.pageController)"
+        },
+        "vtScrollBar": {
+          "type": "string",
+          "description": "垂直滚动条资源路径或配置名称 (1:1 对齐官方 ScrollPane vtScrollBarRes)"
+        },
+        "hzScrollBar": {
+          "type": "string",
+          "description": "水平滚动条资源路径或配置名称 (1:1 对齐官方 ScrollPane hzScrollBarRes)"
+        },
+        "scrollBarDisplay": {
+          "type": "string",
+          "enum": [
+            "default",
+            "visible",
+            "auto",
+            "hidden"
+          ],
+          "description": "滚动条显示模式 (\"default\" | \"visible\" | \"auto\" | \"hidden\")"
+        },
+        "scrollBarFloating": {
+          "type": "boolean",
+          "description": "滚动条是否浮动于视口之上 (不扣减视口宽高)"
+        },
+        "scrollBarDisplayOnLeft": {
+          "type": "boolean",
+          "description": "垂直滚动条是否显示在左侧"
+        },
+        "scrollBarMargin": {
+          "type": "object",
+          "properties": {
+            "top": {
+              "type": "number"
+            },
+            "bottom": {
+              "type": "number"
+            },
+            "left": {
+              "type": "number"
+            },
+            "right": {
+              "type": "number"
+            }
+          },
+          "description": "滚动条内边距"
+        },
+        "touchEffect": {
+          "type": "boolean",
+          "description": "是否启用触控拖拽滚动（未设置时继承 fgui.UIConfig.defaultScrollTouchEffect）"
+        },
+        "bouncebackEffect": {
+          "type": "boolean",
+          "description": "是否启用边缘回弹效果（未设置时继承 fgui.UIConfig.defaultScrollBounceEffect）"
+        },
+        "inertiaDisabled": {
+          "type": "boolean",
+          "description": "是否禁用惯性滚动"
+        },
+        "snapToItem": {
+          "type": "boolean",
+          "description": "滚动结束时是否自动对齐到最近子项"
+        },
+        "pageMode": {
+          "type": "boolean",
+          "description": "是否启用分页滚动模式"
+        },
+        "displayInDemand": {
+          "type": "boolean",
+          "description": "是否按需显示滚动条（内容未超出视口时隐藏）"
+        },
+        "dontClipMargin": {
+          "type": "boolean",
+          "description": "是否禁用滚动容器内边距裁剪"
+        },
+        "clipDisabled": {
+          "type": "boolean",
+          "description": "是否禁用 scrollRect 裁剪（默认 false 开启裁剪）"
+        },
+        "overflow": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "string"
+            }
+          ],
+          "description": "容器溢出裁剪状态 (0 - Visible, 1 - Hidden, 2 - Scroll)"
+        },
+        "mask": {
+          "type": "string",
+          "description": "容器自定义遮罩目标（子元件名称或路径）"
+        },
+        "maskInverted": {
+          "type": "boolean",
+          "description": "遮罩是否反向（反向遮罩/镂空效果）"
+        },
+        "opaque": {
+          "type": "boolean",
+          "description": "容器是否拦截空白区域点击事件（true 时建立覆盖容器宽高的矩形命中区且 mouseThrough=false；纯代码无 skin 的 button 默认 true，其余容器默认对齐 FGUI 原生）"
+        },
+        "type": {
+          "type": "string",
+          "const": "button",
+          "description": "元素类型：固定为 \"button\""
+        },
+        "skin": {
+          "type": "string",
+          "description": "按钮组件皮肤 (FGUI Package 资源路径)"
+        },
+        "mode": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "string",
+              "const": "Common"
+            },
+            {
+              "type": "string",
+              "const": "Check"
+            },
+            {
+              "type": "string",
+              "const": "Radio"
+            },
+            {
+              "type": "string"
+            }
+          ],
+          "description": "按钮模式：0: Common(普通按钮), 1: Check(多选/开关), 2: Radio(单选按钮) 或字符串 \"Common\" | \"Check\" | \"Radio\""
+        },
+        "downEffect": {
+          "type": "number",
+          "description": "按下效果：0: None(无效果), 1: Darken(变暗), 2: Scale(居中缩放)"
+        },
+        "downEffectValue": {
+          "type": "number",
+          "description": "按下效果强度数值：当 downEffect=1(变暗) 时表示 RGB 缩放比例(默认 0.8)；当 downEffect=2(缩放) 时表示尺寸缩放比例(默认 0.95)"
+        },
+        "sound": {
+          "type": "string",
+          "description": "按钮音效资源路径 (例如 \"res/sound/click.mp3\")"
+        },
+        "soundVolumeScale": {
+          "type": "number",
+          "description": "按钮音效音量缩放 (默认 1.0)"
+        },
+        "title": {
+          "type": "string",
+          "description": "默认标题文本 (映射至子级 \"title\" 文本组件)"
+        },
+        "icon": {
+          "type": "string",
+          "description": "默认图标路径 (映射至子级 \"icon\" 图标组件)"
+        },
+        "selectedTitle": {
+          "type": "string",
+          "description": "选中态标题文本 (Check/Radio 模式)"
+        },
+        "selectedIcon": {
+          "type": "string",
+          "description": "选中态图标路径 (Check/Radio 模式)"
+        },
+        "titleColor": {
+          "type": "string",
+          "description": "标题颜色"
+        },
+        "titleFontSize": {
+          "type": "number",
+          "description": "标题字号"
+        },
+        "selected": {
+          "type": "boolean",
+          "description": "初始是否选中 (Check/Radio 模式)"
+        },
+        "relatedController": {
+          "type": "string",
+          "description": "联动单选控制器 (Radio 模式，可传控制器名称或实例)"
+        },
+        "pageId": {
+          "type": "string",
+          "description": "关联控制器页面 ID (Radio 模式)"
+        }
+      },
+      "required": [
+        "type"
       ],
       "description": "按钮元素配置 对齐 FGUI 原生 constructExtension 与 setup_afterAdd 属性定义"
     },
@@ -2027,6 +3229,28 @@
       ],
       "description": "字体大小随控制器页面联动配置 (GearFontSize)"
     },
+    "IColorFilterObjectConfig": {
+      "type": "object",
+      "properties": {
+        "brightness": {
+          "type": "number",
+          "description": "亮度 (-1 ~ 1，负值变暗，正值提亮，默认 0)"
+        },
+        "contrast": {
+          "type": "number",
+          "description": "对比度 (-1 ~ 1，默认 0)"
+        },
+        "saturation": {
+          "type": "number",
+          "description": "饱和度 (-1 ~ 1，默认 0)"
+        },
+        "hue": {
+          "type": "number",
+          "description": "色相 (-1 ~ 1，默认 0)"
+        }
+      },
+      "description": "颜色滤镜对象配置（对齐 FairyGUI ColorMatrix 4 参数）"
+    },
     "IControllerActionConfig": {
       "type": "object",
       "properties": {
@@ -2146,179 +3370,402 @@
       ],
       "description": "页面/组件控制器配置协议"
     },
-    "ISliderConfig": {
+    "IComboBoxConfig": {
       "type": "object",
       "properties": {
-        "type": {
+        "graphics": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/IGraphicsCmdConfig"
+          },
+          "description": "矢量绘图命令配置组，可针对任意节点或背景绘制任意复杂的 Laya 矢量图"
+        },
+        "name": {
           "type": "string",
-          "const": "slider"
+          "description": "组件在 UI 层级中的唯一命名标识符 (用于底层代码逻辑通过 getChild 获取寻址)"
         },
-        "value": {
-          "type": "number",
-          "description": "当前值 (默认为 50)"
-        },
-        "min": {
-          "type": "number",
-          "description": "最小值 (默认为 0)"
-        },
-        "max": {
-          "type": "number",
-          "description": "最大值 (默认为 100)"
-        },
-        "wholeNumbers": {
-          "type": "boolean",
-          "description": "是否只允许整数步进"
-        },
-        "changeOnClick": {
-          "type": "boolean",
-          "description": "点击轨道时是否自动跳转定位 (默认为 true)"
-        },
-        "titleType": {
-          "type": "number",
-          "description": "标签显示模式 (0 - Percent, 1 - ValueAndMax, 2 - Value, 3 - Max)"
-        },
-        "reverse": {
-          "type": "boolean",
-          "description": "是否反向滑动"
-        }
-      },
-      "required": [
-        "type"
-      ],
-      "description": "原生 GSlider 滑动条组件配置定义 完全遵循 FGUI 官方 GSlider 规范： 内部部件： - bar: 滑动条轨道底图或进度指示条 (必须命名为 bar) - grip: 拖拽滑动小手柄 (必须命名为 grip) - title: (可选) 数值或百分比文本标签 (命名为 title)"
-    },
-    "IProgressBarConfig": {
-      "type": "object",
-      "properties": {
-        "type": {
+        "src": {
           "type": "string",
-          "const": "progressbar"
+          "description": "外部组件/独立页面模板的引用地址或注册标识 (对齐官方 FGUI 的 src 属性) 官方核心设计原则： 1. 独立页面组件化：页面之间可以任意相互引用，父页面仅持有对子页面的引用标识 (src)， 父页面完全无需（也绝不应）内联定义子页面的内部子节点结构； 2. 容器多态解耦：页面内的容器节点要么是空白容器，要么是通过 src 引用其他独立页面配置， 彻底消除单文件深层嵌套地狱，实现组件的高内聚与跨页面复用； 3. 实例重写能力：父页面可通过 width、height、x、y、relations、gears 等属性对引用组件的实例表现进行微调重写。"
         },
-        "value": {
+        "width": {
           "type": "number",
-          "description": "当前值 (默认为 50)"
+          "description": "物理包裹或固定的像素宽度 (不配或配 0 则高度自适应或自动撑开)"
         },
-        "min": {
+        "height": {
           "type": "number",
-          "description": "最小值 (默认为 0)"
+          "description": "物理包裹或固定的像素高度 (不配或配 0 则高度自适应或自动撑开)"
         },
-        "max": {
+        "scale": {
           "type": "number",
-          "description": "最大值 (默认为 100)"
+          "description": "整体物理缩放系数 (等同于同时对 scaleX/scaleY 设置相同的值)"
         },
-        "titleType": {
+        "scaleX": {
           "type": "number",
-          "description": "标签显示模式 (0 - Percent, 1 - ValueAndMax, 2 - Value, 3 - Max)"
+          "description": "水平缩放系数"
         },
-        "reverse": {
+        "scaleY": {
+          "type": "number",
+          "description": "垂直缩放系数"
+        },
+        "pivotX": {
+          "type": "number",
+          "description": "锚点 X 坐标百分比 (0 ~ 1，决定旋转与位移的基准点)"
+        },
+        "pivotY": {
+          "type": "number",
+          "description": "锚点 Y 坐标百分比 (0 ~ 1，决定旋转与位移的基准点)"
+        },
+        "asAnchor": {
           "type": "boolean",
-          "description": "是否反向填充"
-        }
-      },
-      "required": [
-        "type"
-      ],
-      "description": "原生 GProgressBar 进度条组件配置定义 完全遵循 FGUI 官方 GProgressBar 规范： 内部部件： - bar: 进度指示条 (必须命名为 bar) - title: (可选) 数值或百分比文本标签 (命名为 title) - ani: (可选) 动画帧指示元件"
-    },
-    "IGroupConfig": {
-      "type": "object",
-      "properties": {
-        "type": {
-          "type": "string",
-          "const": "group",
-          "description": "元素类型：固定为 \"group\""
+          "description": "是否将轴心点(pivotX, pivotY)作为定位的锚点 (Anchor) - `false`（默认/缺省）：组件的定位坐标 `x, y` 仍然是代表其左上角 (Top-Left) 位置。 - `true`：组件的定位坐标 `x, y` 对应的将是其轴心点在父容器中的物理像素位置。"
         },
-        "groupLayout": {
+        "alpha": {
+          "type": "number",
+          "description": "整体不透明度 (0 ~ 1)"
+        },
+        "rotation": {
+          "type": "number",
+          "description": "旋转角度 (0 ~ 360 度)"
+        },
+        "visible": {
+          "type": "boolean",
+          "description": "是否可见"
+        },
+        "touchable": {
+          "type": "boolean",
+          "description": "是否可交互"
+        },
+        "draggable": {
+          "type": "boolean",
+          "description": "是否支持原生拖拽 (FGUI draggable)"
+        },
+        "grayed": {
+          "type": "boolean",
+          "description": "是否置灰"
+        },
+        "colorFilter": {
+          "anyOf": [
+            {
+              "type": "array",
+              "items": [
+                {
+                  "type": "number"
+                },
+                {
+                  "type": "number"
+                },
+                {
+                  "type": "number"
+                },
+                {
+                  "type": "number"
+                }
+              ],
+              "minItems": 4,
+              "maxItems": 4
+            },
+            {
+              "$ref": "#/$defs/IColorFilterObjectConfig"
+            }
+          ],
+          "description": "颜色滤镜：[亮度, 对比度, 饱和度, 色相]（范围 -1 ~ 1）或语义化对象"
+        },
+        "layout": {
+          "$ref": "#/$defs/ILayoutConfig",
+          "description": "弹性对齐与自适应百分比排版对齐定位 (优先于绝对定位属性 x/y)"
+        },
+        "x": {
+          "type": "number",
+          "description": "绝对定位像素 X 坐标 (一旦配置该项，将忽略 layout 排版对齐)"
+        },
+        "y": {
+          "type": "number",
+          "description": "绝对定位像素 Y 坐标 (一旦配置该项，将忽略 layout 排版对齐)"
+        },
+        "position": {
+          "type": "string",
+          "const": "absolute",
+          "description": "定位模式: \"absolute\" 表示脱离父容器流式布局，不受 alignItems/justifyContent 影响"
+        },
+        "gearDisplay": {
+          "type": "object",
+          "properties": {
+            "controller": {
+              "type": "string",
+              "description": "绑定的控制器名称，缺省时自动匹配父容器名为 \"button\" 的控制器或首个可用控制器"
+            },
+            "pages": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              },
+              "description": "在控制器的哪些页面下显示（页面名称列表，如 [\"up\", \"down\"]）"
+            }
+          },
+          "required": [
+            "pages"
+          ],
+          "description": "控制器页面显隐状态绑定（GearDisplay：指定在控制器的哪些页面下保持可见）"
+        },
+        "gearXY": {
+          "$ref": "#/$defs/IGearXYConfig",
+          "description": "位置随控制器联动 (GearXY)"
+        },
+        "gearSize": {
+          "$ref": "#/$defs/IGearSizeConfig",
+          "description": "尺寸与缩放随控制器联动 (GearSize)"
+        },
+        "gearLook": {
+          "$ref": "#/$defs/IGearLookConfig",
+          "description": "视觉外观（透明/旋转/置灰）随控制器联动 (GearLook)"
+        },
+        "gearColor": {
+          "$ref": "#/$defs/IGearColorConfig",
+          "description": "颜色随控制器联动 (GearColor)"
+        },
+        "gearText": {
+          "$ref": "#/$defs/IGearTextConfig",
+          "description": "文本随控制器联动 (GearText)"
+        },
+        "gearIcon": {
+          "$ref": "#/$defs/IGearIconConfig",
+          "description": "图标随控制器联动 (GearIcon)"
+        },
+        "gearAnimation": {
+          "$ref": "#/$defs/IGearAnimationConfig",
+          "description": "动画状态随控制器联动 (GearAnimation)"
+        },
+        "gearDisplay2": {
+          "$ref": "#/$defs/IGearDisplay2Config",
+          "description": "复合条件显隐随控制器联动 (GearDisplay2)"
+        },
+        "gearFontSize": {
+          "$ref": "#/$defs/IGearFontSizeConfig",
+          "description": "字体大小随控制器联动 (GearFontSize)"
+        },
+        "tooltips": {
+          "type": "string",
+          "description": "鼠标悬浮提示文本 (tooltips)"
+        },
+        "data": {
+          "description": "用户自定义业务数据对象 (data)"
+        },
+        "blendMode": {
+          "type": "string",
+          "description": "混合模式 (如 \"normal\", \"add\", \"multiply\", \"screen\" 等)"
+        },
+        "group": {
+          "type": "string",
+          "description": "所属的 GGroup 组名称，在同一直接父容器内自动归属于对应 GGroup 元件"
+        },
+        "relations": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "target": {
+                "type": "string",
+                "description": "目标组件名称；若不填或为 \"parent\" 则关联到当前直接父容器"
+              },
+              "type": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "number"
+                  }
+                ],
+                "description": "关联规则类型 (如 \"Right_Right\", \"Left_Right\", \"Size\", \"Width\", \"Height\", \"Center_Center\", \"Bottom_Bottom\") 或数字枚举"
+              },
+              "usePercent": {
+                "type": "boolean",
+                "description": "是否使用百分比距离 (默认 false)"
+              }
+            },
+            "required": [
+              "type"
+            ]
+          },
+          "description": "FGUI 原生关联系统配置 (Relations) 支持将自身与容器、父级或同级兄弟组件建立自动联动 (如左左、左右、右右、顶顶、高宽拉伸等)"
+        },
+        "controllers": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/IControllerConfig"
+          },
+          "description": "容器挂载的控制器列表（支持多页面状态机与单选组控制）"
+        },
+        "transitions": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/ITransitionConfig"
+          },
+          "description": "容器挂载的动效列表（支持补间动画与自动播放）"
+        },
+        "background": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "$ref": "#/$defs/IIconConfig"
+            },
+            {
+              "$ref": "#/$defs/IGraphConfig"
+            },
+            {
+              "type": "object",
+              "properties": {
+                "color": {
+                  "type": "string"
+                },
+                "fillColor": {
+                  "type": "string"
+                },
+                "cornerRadius": {
+                  "anyOf": [
+                    {
+                      "type": "number"
+                    },
+                    {
+                      "type": "array",
+                      "items": {
+                        "type": "number"
+                      }
+                    }
+                  ]
+                },
+                "lineSize": {
+                  "type": "number"
+                },
+                "lineColor": {
+                  "type": "string"
+                }
+              }
+            }
+          ],
+          "description": "面板背景：可以是纯图片 URL、颜色值、也可以是嵌套的 icon/graph 元素配置或背景样式简写"
+        },
+        "elements": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/IElementConfig"
+          },
+          "description": "面板内部嵌套的一维层级 Elements 子级元件列表"
+        },
+        "padding": {
+          "$ref": "#/$defs/IPaddingConfig",
+          "description": "面板的安全内边距，主要在滚动时使用"
+        },
+        "scrollType": {
+          "type": "number",
+          "description": "面板内容的滚动方式 (0 - 横向, 1 - 纵向, 2 - 双向)"
+        },
+        "pageController": {
+          "type": "string",
+          "description": "滚动容器双向绑定的分页控制器 (名称或 Controller 实例，挂载至 scrollPane.pageController)"
+        },
+        "vtScrollBar": {
+          "type": "string",
+          "description": "垂直滚动条资源路径或配置名称 (1:1 对齐官方 ScrollPane vtScrollBarRes)"
+        },
+        "hzScrollBar": {
+          "type": "string",
+          "description": "水平滚动条资源路径或配置名称 (1:1 对齐官方 ScrollPane hzScrollBarRes)"
+        },
+        "scrollBarDisplay": {
+          "type": "string",
+          "enum": [
+            "default",
+            "visible",
+            "auto",
+            "hidden"
+          ],
+          "description": "滚动条显示模式 (\"default\" | \"visible\" | \"auto\" | \"hidden\")"
+        },
+        "scrollBarFloating": {
+          "type": "boolean",
+          "description": "滚动条是否浮动于视口之上 (不扣减视口宽高)"
+        },
+        "scrollBarDisplayOnLeft": {
+          "type": "boolean",
+          "description": "垂直滚动条是否显示在左侧"
+        },
+        "scrollBarMargin": {
+          "type": "object",
+          "properties": {
+            "top": {
+              "type": "number"
+            },
+            "bottom": {
+              "type": "number"
+            },
+            "left": {
+              "type": "number"
+            },
+            "right": {
+              "type": "number"
+            }
+          },
+          "description": "滚动条内边距"
+        },
+        "touchEffect": {
+          "type": "boolean",
+          "description": "是否启用触控拖拽滚动（未设置时继承 fgui.UIConfig.defaultScrollTouchEffect）"
+        },
+        "bouncebackEffect": {
+          "type": "boolean",
+          "description": "是否启用边缘回弹效果（未设置时继承 fgui.UIConfig.defaultScrollBounceEffect）"
+        },
+        "inertiaDisabled": {
+          "type": "boolean",
+          "description": "是否禁用惯性滚动"
+        },
+        "snapToItem": {
+          "type": "boolean",
+          "description": "滚动结束时是否自动对齐到最近子项"
+        },
+        "pageMode": {
+          "type": "boolean",
+          "description": "是否启用分页滚动模式"
+        },
+        "displayInDemand": {
+          "type": "boolean",
+          "description": "是否按需显示滚动条（内容未超出视口时隐藏）"
+        },
+        "dontClipMargin": {
+          "type": "boolean",
+          "description": "是否禁用滚动容器内边距裁剪"
+        },
+        "clipDisabled": {
+          "type": "boolean",
+          "description": "是否禁用 scrollRect 裁剪（默认 false 开启裁剪）"
+        },
+        "overflow": {
           "anyOf": [
             {
               "type": "number"
             },
             {
-              "type": "string",
-              "const": "None"
-            },
-            {
-              "type": "string",
-              "const": "Horizontal"
-            },
-            {
-              "type": "string",
-              "const": "Vertical"
+              "type": "string"
             }
           ],
-          "description": "组内子项流动布局方式 (0 - None, 1 - Horizontal, 2 - Vertical)"
+          "description": "容器溢出裁剪状态 (0 - Visible, 1 - Hidden, 2 - Scroll)"
         },
-        "lineGap": {
-          "type": "number",
-          "description": "行间距"
+        "mask": {
+          "type": "string",
+          "description": "容器自定义遮罩目标（子元件名称或路径）"
         },
-        "columnGap": {
-          "type": "number",
-          "description": "列间距"
-        },
-        "excludeInvisibles": {
+        "maskInverted": {
           "type": "boolean",
-          "description": "计算组包围盒时是否自动排除不可见元件 (默认为 false)"
+          "description": "遮罩是否反向（反向遮罩/镂空效果）"
         },
-        "autoSizeDisabled": {
+        "opaque": {
           "type": "boolean",
-          "description": "是否禁用自动调整组尺寸 (默认为 false)"
+          "description": "容器是否拦截空白区域点击事件（true 时建立覆盖容器宽高的矩形命中区且 mouseThrough=false；纯代码无 skin 的 button 默认 true，其余容器默认对齐 FGUI 原生）"
         },
-        "mainGridIndex": {
-          "type": "number",
-          "description": "主格索引 (布局使用)"
-        },
-        "mainGridMinSize": {
-          "type": "number",
-          "description": "主格最小尺寸 (布局使用)"
-        }
-      },
-      "required": [
-        "type"
-      ],
-      "description": "组容器组件配置 (fgui.GGroup) 核心特性： 1. 逻辑与排版分组：将多个子元件归属到同一个逻辑组中，通过组进行整体显隐、移动或透明度控制； 2. 自动包围盒与排除隐藏：支持 excludeInvisibles（自动剔除隐藏元件计算组包围盒）与 autoSizeDisabled。"
-    },
-    "ILabelConfig": {
-      "type": "object",
-      "properties": {
-        "type": {
-          "type": "string",
-          "const": "label",
-          "description": "元素类型：固定为 \"label\""
-        },
-        "title": {
-          "type": "string",
-          "description": "标签标题文本 (映射至内部 \"title\" 组件)"
-        },
-        "icon": {
-          "type": "string",
-          "description": "标签图标路径 (映射至内部 \"icon\" 组件)"
-        },
-        "titleColor": {
-          "type": "string",
-          "description": "标题文本颜色"
-        },
-        "titleFontSize": {
-          "type": "number",
-          "description": "标题文本字号"
-        },
-        "color": {
-          "type": "string",
-          "description": "整体颜色"
-        },
-        "editable": {
-          "type": "boolean",
-          "description": "文本是否可编辑"
-        }
-      },
-      "required": [
-        "type"
-      ],
-      "description": "原生标签组件配置 (fgui.GLabel) 核心特性： 官方标准复合组件，内部自动映射 titleObject 与 iconObject， 具备自动文本内容更新与齿轮绑定能力。"
-    },
-    "IComboBoxConfig": {
-      "type": "object",
-      "properties": {
         "type": {
           "type": "string",
           "const": "combobox",
@@ -2399,9 +3846,1259 @@
       ],
       "description": "原生下拉菜单/下拉选框配置 (fgui.GComboBox) 核心特性： 包含弹出列表 (dropdown)、文本标题 (title)、图标 (icon) 及选项数据绑定； 支持绑定 selectionController 属性控制器，选项切换时双向同步控制器状态。"
     },
+    "ILabelConfig": {
+      "type": "object",
+      "properties": {
+        "graphics": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/IGraphicsCmdConfig"
+          },
+          "description": "矢量绘图命令配置组，可针对任意节点或背景绘制任意复杂的 Laya 矢量图"
+        },
+        "name": {
+          "type": "string",
+          "description": "组件在 UI 层级中的唯一命名标识符 (用于底层代码逻辑通过 getChild 获取寻址)"
+        },
+        "src": {
+          "type": "string",
+          "description": "外部组件/独立页面模板的引用地址或注册标识 (对齐官方 FGUI 的 src 属性) 官方核心设计原则： 1. 独立页面组件化：页面之间可以任意相互引用，父页面仅持有对子页面的引用标识 (src)， 父页面完全无需（也绝不应）内联定义子页面的内部子节点结构； 2. 容器多态解耦：页面内的容器节点要么是空白容器，要么是通过 src 引用其他独立页面配置， 彻底消除单文件深层嵌套地狱，实现组件的高内聚与跨页面复用； 3. 实例重写能力：父页面可通过 width、height、x、y、relations、gears 等属性对引用组件的实例表现进行微调重写。"
+        },
+        "width": {
+          "type": "number",
+          "description": "物理包裹或固定的像素宽度 (不配或配 0 则高度自适应或自动撑开)"
+        },
+        "height": {
+          "type": "number",
+          "description": "物理包裹或固定的像素高度 (不配或配 0 则高度自适应或自动撑开)"
+        },
+        "scale": {
+          "type": "number",
+          "description": "整体物理缩放系数 (等同于同时对 scaleX/scaleY 设置相同的值)"
+        },
+        "scaleX": {
+          "type": "number",
+          "description": "水平缩放系数"
+        },
+        "scaleY": {
+          "type": "number",
+          "description": "垂直缩放系数"
+        },
+        "pivotX": {
+          "type": "number",
+          "description": "锚点 X 坐标百分比 (0 ~ 1，决定旋转与位移的基准点)"
+        },
+        "pivotY": {
+          "type": "number",
+          "description": "锚点 Y 坐标百分比 (0 ~ 1，决定旋转与位移的基准点)"
+        },
+        "asAnchor": {
+          "type": "boolean",
+          "description": "是否将轴心点(pivotX, pivotY)作为定位的锚点 (Anchor) - `false`（默认/缺省）：组件的定位坐标 `x, y` 仍然是代表其左上角 (Top-Left) 位置。 - `true`：组件的定位坐标 `x, y` 对应的将是其轴心点在父容器中的物理像素位置。"
+        },
+        "alpha": {
+          "type": "number",
+          "description": "整体不透明度 (0 ~ 1)"
+        },
+        "rotation": {
+          "type": "number",
+          "description": "旋转角度 (0 ~ 360 度)"
+        },
+        "visible": {
+          "type": "boolean",
+          "description": "是否可见"
+        },
+        "touchable": {
+          "type": "boolean",
+          "description": "是否可交互"
+        },
+        "draggable": {
+          "type": "boolean",
+          "description": "是否支持原生拖拽 (FGUI draggable)"
+        },
+        "grayed": {
+          "type": "boolean",
+          "description": "是否置灰"
+        },
+        "colorFilter": {
+          "anyOf": [
+            {
+              "type": "array",
+              "items": [
+                {
+                  "type": "number"
+                },
+                {
+                  "type": "number"
+                },
+                {
+                  "type": "number"
+                },
+                {
+                  "type": "number"
+                }
+              ],
+              "minItems": 4,
+              "maxItems": 4
+            },
+            {
+              "$ref": "#/$defs/IColorFilterObjectConfig"
+            }
+          ],
+          "description": "颜色滤镜：[亮度, 对比度, 饱和度, 色相]（范围 -1 ~ 1）或语义化对象"
+        },
+        "layout": {
+          "$ref": "#/$defs/ILayoutConfig",
+          "description": "弹性对齐与自适应百分比排版对齐定位 (优先于绝对定位属性 x/y)"
+        },
+        "x": {
+          "type": "number",
+          "description": "绝对定位像素 X 坐标 (一旦配置该项，将忽略 layout 排版对齐)"
+        },
+        "y": {
+          "type": "number",
+          "description": "绝对定位像素 Y 坐标 (一旦配置该项，将忽略 layout 排版对齐)"
+        },
+        "position": {
+          "type": "string",
+          "const": "absolute",
+          "description": "定位模式: \"absolute\" 表示脱离父容器流式布局，不受 alignItems/justifyContent 影响"
+        },
+        "gearDisplay": {
+          "type": "object",
+          "properties": {
+            "controller": {
+              "type": "string",
+              "description": "绑定的控制器名称，缺省时自动匹配父容器名为 \"button\" 的控制器或首个可用控制器"
+            },
+            "pages": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              },
+              "description": "在控制器的哪些页面下显示（页面名称列表，如 [\"up\", \"down\"]）"
+            }
+          },
+          "required": [
+            "pages"
+          ],
+          "description": "控制器页面显隐状态绑定（GearDisplay：指定在控制器的哪些页面下保持可见）"
+        },
+        "gearXY": {
+          "$ref": "#/$defs/IGearXYConfig",
+          "description": "位置随控制器联动 (GearXY)"
+        },
+        "gearSize": {
+          "$ref": "#/$defs/IGearSizeConfig",
+          "description": "尺寸与缩放随控制器联动 (GearSize)"
+        },
+        "gearLook": {
+          "$ref": "#/$defs/IGearLookConfig",
+          "description": "视觉外观（透明/旋转/置灰）随控制器联动 (GearLook)"
+        },
+        "gearColor": {
+          "$ref": "#/$defs/IGearColorConfig",
+          "description": "颜色随控制器联动 (GearColor)"
+        },
+        "gearText": {
+          "$ref": "#/$defs/IGearTextConfig",
+          "description": "文本随控制器联动 (GearText)"
+        },
+        "gearIcon": {
+          "$ref": "#/$defs/IGearIconConfig",
+          "description": "图标随控制器联动 (GearIcon)"
+        },
+        "gearAnimation": {
+          "$ref": "#/$defs/IGearAnimationConfig",
+          "description": "动画状态随控制器联动 (GearAnimation)"
+        },
+        "gearDisplay2": {
+          "$ref": "#/$defs/IGearDisplay2Config",
+          "description": "复合条件显隐随控制器联动 (GearDisplay2)"
+        },
+        "gearFontSize": {
+          "$ref": "#/$defs/IGearFontSizeConfig",
+          "description": "字体大小随控制器联动 (GearFontSize)"
+        },
+        "tooltips": {
+          "type": "string",
+          "description": "鼠标悬浮提示文本 (tooltips)"
+        },
+        "data": {
+          "description": "用户自定义业务数据对象 (data)"
+        },
+        "blendMode": {
+          "type": "string",
+          "description": "混合模式 (如 \"normal\", \"add\", \"multiply\", \"screen\" 等)"
+        },
+        "group": {
+          "type": "string",
+          "description": "所属的 GGroup 组名称，在同一直接父容器内自动归属于对应 GGroup 元件"
+        },
+        "relations": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "target": {
+                "type": "string",
+                "description": "目标组件名称；若不填或为 \"parent\" 则关联到当前直接父容器"
+              },
+              "type": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "number"
+                  }
+                ],
+                "description": "关联规则类型 (如 \"Right_Right\", \"Left_Right\", \"Size\", \"Width\", \"Height\", \"Center_Center\", \"Bottom_Bottom\") 或数字枚举"
+              },
+              "usePercent": {
+                "type": "boolean",
+                "description": "是否使用百分比距离 (默认 false)"
+              }
+            },
+            "required": [
+              "type"
+            ]
+          },
+          "description": "FGUI 原生关联系统配置 (Relations) 支持将自身与容器、父级或同级兄弟组件建立自动联动 (如左左、左右、右右、顶顶、高宽拉伸等)"
+        },
+        "controllers": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/IControllerConfig"
+          },
+          "description": "容器挂载的控制器列表（支持多页面状态机与单选组控制）"
+        },
+        "transitions": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/ITransitionConfig"
+          },
+          "description": "容器挂载的动效列表（支持补间动画与自动播放）"
+        },
+        "background": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "$ref": "#/$defs/IIconConfig"
+            },
+            {
+              "$ref": "#/$defs/IGraphConfig"
+            },
+            {
+              "type": "object",
+              "properties": {
+                "color": {
+                  "type": "string"
+                },
+                "fillColor": {
+                  "type": "string"
+                },
+                "cornerRadius": {
+                  "anyOf": [
+                    {
+                      "type": "number"
+                    },
+                    {
+                      "type": "array",
+                      "items": {
+                        "type": "number"
+                      }
+                    }
+                  ]
+                },
+                "lineSize": {
+                  "type": "number"
+                },
+                "lineColor": {
+                  "type": "string"
+                }
+              }
+            }
+          ],
+          "description": "面板背景：可以是纯图片 URL、颜色值、也可以是嵌套的 icon/graph 元素配置或背景样式简写"
+        },
+        "elements": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/IElementConfig"
+          },
+          "description": "面板内部嵌套的一维层级 Elements 子级元件列表"
+        },
+        "padding": {
+          "$ref": "#/$defs/IPaddingConfig",
+          "description": "面板的安全内边距，主要在滚动时使用"
+        },
+        "scrollType": {
+          "type": "number",
+          "description": "面板内容的滚动方式 (0 - 横向, 1 - 纵向, 2 - 双向)"
+        },
+        "pageController": {
+          "type": "string",
+          "description": "滚动容器双向绑定的分页控制器 (名称或 Controller 实例，挂载至 scrollPane.pageController)"
+        },
+        "vtScrollBar": {
+          "type": "string",
+          "description": "垂直滚动条资源路径或配置名称 (1:1 对齐官方 ScrollPane vtScrollBarRes)"
+        },
+        "hzScrollBar": {
+          "type": "string",
+          "description": "水平滚动条资源路径或配置名称 (1:1 对齐官方 ScrollPane hzScrollBarRes)"
+        },
+        "scrollBarDisplay": {
+          "type": "string",
+          "enum": [
+            "default",
+            "visible",
+            "auto",
+            "hidden"
+          ],
+          "description": "滚动条显示模式 (\"default\" | \"visible\" | \"auto\" | \"hidden\")"
+        },
+        "scrollBarFloating": {
+          "type": "boolean",
+          "description": "滚动条是否浮动于视口之上 (不扣减视口宽高)"
+        },
+        "scrollBarDisplayOnLeft": {
+          "type": "boolean",
+          "description": "垂直滚动条是否显示在左侧"
+        },
+        "scrollBarMargin": {
+          "type": "object",
+          "properties": {
+            "top": {
+              "type": "number"
+            },
+            "bottom": {
+              "type": "number"
+            },
+            "left": {
+              "type": "number"
+            },
+            "right": {
+              "type": "number"
+            }
+          },
+          "description": "滚动条内边距"
+        },
+        "touchEffect": {
+          "type": "boolean",
+          "description": "是否启用触控拖拽滚动（未设置时继承 fgui.UIConfig.defaultScrollTouchEffect）"
+        },
+        "bouncebackEffect": {
+          "type": "boolean",
+          "description": "是否启用边缘回弹效果（未设置时继承 fgui.UIConfig.defaultScrollBounceEffect）"
+        },
+        "inertiaDisabled": {
+          "type": "boolean",
+          "description": "是否禁用惯性滚动"
+        },
+        "snapToItem": {
+          "type": "boolean",
+          "description": "滚动结束时是否自动对齐到最近子项"
+        },
+        "pageMode": {
+          "type": "boolean",
+          "description": "是否启用分页滚动模式"
+        },
+        "displayInDemand": {
+          "type": "boolean",
+          "description": "是否按需显示滚动条（内容未超出视口时隐藏）"
+        },
+        "dontClipMargin": {
+          "type": "boolean",
+          "description": "是否禁用滚动容器内边距裁剪"
+        },
+        "clipDisabled": {
+          "type": "boolean",
+          "description": "是否禁用 scrollRect 裁剪（默认 false 开启裁剪）"
+        },
+        "overflow": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "string"
+            }
+          ],
+          "description": "容器溢出裁剪状态 (0 - Visible, 1 - Hidden, 2 - Scroll)"
+        },
+        "mask": {
+          "type": "string",
+          "description": "容器自定义遮罩目标（子元件名称或路径）"
+        },
+        "maskInverted": {
+          "type": "boolean",
+          "description": "遮罩是否反向（反向遮罩/镂空效果）"
+        },
+        "opaque": {
+          "type": "boolean",
+          "description": "容器是否拦截空白区域点击事件（true 时建立覆盖容器宽高的矩形命中区且 mouseThrough=false；纯代码无 skin 的 button 默认 true，其余容器默认对齐 FGUI 原生）"
+        },
+        "type": {
+          "type": "string",
+          "const": "label",
+          "description": "元素类型：固定为 \"label\""
+        },
+        "title": {
+          "type": "string",
+          "description": "标签标题文本 (映射至内部 \"title\" 组件)"
+        },
+        "icon": {
+          "type": "string",
+          "description": "标签图标路径 (映射至内部 \"icon\" 组件)"
+        },
+        "titleColor": {
+          "type": "string",
+          "description": "标题文本颜色"
+        },
+        "titleFontSize": {
+          "type": "number",
+          "description": "标题文本字号"
+        },
+        "color": {
+          "type": "string",
+          "description": "整体颜色"
+        },
+        "editable": {
+          "type": "boolean",
+          "description": "文本是否可编辑"
+        }
+      },
+      "required": [
+        "type"
+      ],
+      "description": "原生标签组件配置 (fgui.GLabel) 核心特性： 官方标准复合组件，内部自动映射 titleObject 与 iconObject， 具备自动文本内容更新与齿轮绑定能力。"
+    },
+    "IProgressBarConfig": {
+      "type": "object",
+      "properties": {
+        "graphics": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/IGraphicsCmdConfig"
+          },
+          "description": "矢量绘图命令配置组，可针对任意节点或背景绘制任意复杂的 Laya 矢量图"
+        },
+        "name": {
+          "type": "string",
+          "description": "组件在 UI 层级中的唯一命名标识符 (用于底层代码逻辑通过 getChild 获取寻址)"
+        },
+        "src": {
+          "type": "string",
+          "description": "外部组件/独立页面模板的引用地址或注册标识 (对齐官方 FGUI 的 src 属性) 官方核心设计原则： 1. 独立页面组件化：页面之间可以任意相互引用，父页面仅持有对子页面的引用标识 (src)， 父页面完全无需（也绝不应）内联定义子页面的内部子节点结构； 2. 容器多态解耦：页面内的容器节点要么是空白容器，要么是通过 src 引用其他独立页面配置， 彻底消除单文件深层嵌套地狱，实现组件的高内聚与跨页面复用； 3. 实例重写能力：父页面可通过 width、height、x、y、relations、gears 等属性对引用组件的实例表现进行微调重写。"
+        },
+        "width": {
+          "type": "number",
+          "description": "物理包裹或固定的像素宽度 (不配或配 0 则高度自适应或自动撑开)"
+        },
+        "height": {
+          "type": "number",
+          "description": "物理包裹或固定的像素高度 (不配或配 0 则高度自适应或自动撑开)"
+        },
+        "scale": {
+          "type": "number",
+          "description": "整体物理缩放系数 (等同于同时对 scaleX/scaleY 设置相同的值)"
+        },
+        "scaleX": {
+          "type": "number",
+          "description": "水平缩放系数"
+        },
+        "scaleY": {
+          "type": "number",
+          "description": "垂直缩放系数"
+        },
+        "pivotX": {
+          "type": "number",
+          "description": "锚点 X 坐标百分比 (0 ~ 1，决定旋转与位移的基准点)"
+        },
+        "pivotY": {
+          "type": "number",
+          "description": "锚点 Y 坐标百分比 (0 ~ 1，决定旋转与位移的基准点)"
+        },
+        "asAnchor": {
+          "type": "boolean",
+          "description": "是否将轴心点(pivotX, pivotY)作为定位的锚点 (Anchor) - `false`（默认/缺省）：组件的定位坐标 `x, y` 仍然是代表其左上角 (Top-Left) 位置。 - `true`：组件的定位坐标 `x, y` 对应的将是其轴心点在父容器中的物理像素位置。"
+        },
+        "alpha": {
+          "type": "number",
+          "description": "整体不透明度 (0 ~ 1)"
+        },
+        "rotation": {
+          "type": "number",
+          "description": "旋转角度 (0 ~ 360 度)"
+        },
+        "visible": {
+          "type": "boolean",
+          "description": "是否可见"
+        },
+        "touchable": {
+          "type": "boolean",
+          "description": "是否可交互"
+        },
+        "draggable": {
+          "type": "boolean",
+          "description": "是否支持原生拖拽 (FGUI draggable)"
+        },
+        "grayed": {
+          "type": "boolean",
+          "description": "是否置灰"
+        },
+        "colorFilter": {
+          "anyOf": [
+            {
+              "type": "array",
+              "items": [
+                {
+                  "type": "number"
+                },
+                {
+                  "type": "number"
+                },
+                {
+                  "type": "number"
+                },
+                {
+                  "type": "number"
+                }
+              ],
+              "minItems": 4,
+              "maxItems": 4
+            },
+            {
+              "$ref": "#/$defs/IColorFilterObjectConfig"
+            }
+          ],
+          "description": "颜色滤镜：[亮度, 对比度, 饱和度, 色相]（范围 -1 ~ 1）或语义化对象"
+        },
+        "layout": {
+          "$ref": "#/$defs/ILayoutConfig",
+          "description": "弹性对齐与自适应百分比排版对齐定位 (优先于绝对定位属性 x/y)"
+        },
+        "x": {
+          "type": "number",
+          "description": "绝对定位像素 X 坐标 (一旦配置该项，将忽略 layout 排版对齐)"
+        },
+        "y": {
+          "type": "number",
+          "description": "绝对定位像素 Y 坐标 (一旦配置该项，将忽略 layout 排版对齐)"
+        },
+        "position": {
+          "type": "string",
+          "const": "absolute",
+          "description": "定位模式: \"absolute\" 表示脱离父容器流式布局，不受 alignItems/justifyContent 影响"
+        },
+        "gearDisplay": {
+          "type": "object",
+          "properties": {
+            "controller": {
+              "type": "string",
+              "description": "绑定的控制器名称，缺省时自动匹配父容器名为 \"button\" 的控制器或首个可用控制器"
+            },
+            "pages": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              },
+              "description": "在控制器的哪些页面下显示（页面名称列表，如 [\"up\", \"down\"]）"
+            }
+          },
+          "required": [
+            "pages"
+          ],
+          "description": "控制器页面显隐状态绑定（GearDisplay：指定在控制器的哪些页面下保持可见）"
+        },
+        "gearXY": {
+          "$ref": "#/$defs/IGearXYConfig",
+          "description": "位置随控制器联动 (GearXY)"
+        },
+        "gearSize": {
+          "$ref": "#/$defs/IGearSizeConfig",
+          "description": "尺寸与缩放随控制器联动 (GearSize)"
+        },
+        "gearLook": {
+          "$ref": "#/$defs/IGearLookConfig",
+          "description": "视觉外观（透明/旋转/置灰）随控制器联动 (GearLook)"
+        },
+        "gearColor": {
+          "$ref": "#/$defs/IGearColorConfig",
+          "description": "颜色随控制器联动 (GearColor)"
+        },
+        "gearText": {
+          "$ref": "#/$defs/IGearTextConfig",
+          "description": "文本随控制器联动 (GearText)"
+        },
+        "gearIcon": {
+          "$ref": "#/$defs/IGearIconConfig",
+          "description": "图标随控制器联动 (GearIcon)"
+        },
+        "gearAnimation": {
+          "$ref": "#/$defs/IGearAnimationConfig",
+          "description": "动画状态随控制器联动 (GearAnimation)"
+        },
+        "gearDisplay2": {
+          "$ref": "#/$defs/IGearDisplay2Config",
+          "description": "复合条件显隐随控制器联动 (GearDisplay2)"
+        },
+        "gearFontSize": {
+          "$ref": "#/$defs/IGearFontSizeConfig",
+          "description": "字体大小随控制器联动 (GearFontSize)"
+        },
+        "tooltips": {
+          "type": "string",
+          "description": "鼠标悬浮提示文本 (tooltips)"
+        },
+        "data": {
+          "description": "用户自定义业务数据对象 (data)"
+        },
+        "blendMode": {
+          "type": "string",
+          "description": "混合模式 (如 \"normal\", \"add\", \"multiply\", \"screen\" 等)"
+        },
+        "group": {
+          "type": "string",
+          "description": "所属的 GGroup 组名称，在同一直接父容器内自动归属于对应 GGroup 元件"
+        },
+        "relations": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "target": {
+                "type": "string",
+                "description": "目标组件名称；若不填或为 \"parent\" 则关联到当前直接父容器"
+              },
+              "type": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "number"
+                  }
+                ],
+                "description": "关联规则类型 (如 \"Right_Right\", \"Left_Right\", \"Size\", \"Width\", \"Height\", \"Center_Center\", \"Bottom_Bottom\") 或数字枚举"
+              },
+              "usePercent": {
+                "type": "boolean",
+                "description": "是否使用百分比距离 (默认 false)"
+              }
+            },
+            "required": [
+              "type"
+            ]
+          },
+          "description": "FGUI 原生关联系统配置 (Relations) 支持将自身与容器、父级或同级兄弟组件建立自动联动 (如左左、左右、右右、顶顶、高宽拉伸等)"
+        },
+        "controllers": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/IControllerConfig"
+          },
+          "description": "容器挂载的控制器列表（支持多页面状态机与单选组控制）"
+        },
+        "transitions": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/ITransitionConfig"
+          },
+          "description": "容器挂载的动效列表（支持补间动画与自动播放）"
+        },
+        "background": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "$ref": "#/$defs/IIconConfig"
+            },
+            {
+              "$ref": "#/$defs/IGraphConfig"
+            },
+            {
+              "type": "object",
+              "properties": {
+                "color": {
+                  "type": "string"
+                },
+                "fillColor": {
+                  "type": "string"
+                },
+                "cornerRadius": {
+                  "anyOf": [
+                    {
+                      "type": "number"
+                    },
+                    {
+                      "type": "array",
+                      "items": {
+                        "type": "number"
+                      }
+                    }
+                  ]
+                },
+                "lineSize": {
+                  "type": "number"
+                },
+                "lineColor": {
+                  "type": "string"
+                }
+              }
+            }
+          ],
+          "description": "面板背景：可以是纯图片 URL、颜色值、也可以是嵌套的 icon/graph 元素配置或背景样式简写"
+        },
+        "elements": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/IElementConfig"
+          },
+          "description": "面板内部嵌套的一维层级 Elements 子级元件列表"
+        },
+        "padding": {
+          "$ref": "#/$defs/IPaddingConfig",
+          "description": "面板的安全内边距，主要在滚动时使用"
+        },
+        "scrollType": {
+          "type": "number",
+          "description": "面板内容的滚动方式 (0 - 横向, 1 - 纵向, 2 - 双向)"
+        },
+        "pageController": {
+          "type": "string",
+          "description": "滚动容器双向绑定的分页控制器 (名称或 Controller 实例，挂载至 scrollPane.pageController)"
+        },
+        "vtScrollBar": {
+          "type": "string",
+          "description": "垂直滚动条资源路径或配置名称 (1:1 对齐官方 ScrollPane vtScrollBarRes)"
+        },
+        "hzScrollBar": {
+          "type": "string",
+          "description": "水平滚动条资源路径或配置名称 (1:1 对齐官方 ScrollPane hzScrollBarRes)"
+        },
+        "scrollBarDisplay": {
+          "type": "string",
+          "enum": [
+            "default",
+            "visible",
+            "auto",
+            "hidden"
+          ],
+          "description": "滚动条显示模式 (\"default\" | \"visible\" | \"auto\" | \"hidden\")"
+        },
+        "scrollBarFloating": {
+          "type": "boolean",
+          "description": "滚动条是否浮动于视口之上 (不扣减视口宽高)"
+        },
+        "scrollBarDisplayOnLeft": {
+          "type": "boolean",
+          "description": "垂直滚动条是否显示在左侧"
+        },
+        "scrollBarMargin": {
+          "type": "object",
+          "properties": {
+            "top": {
+              "type": "number"
+            },
+            "bottom": {
+              "type": "number"
+            },
+            "left": {
+              "type": "number"
+            },
+            "right": {
+              "type": "number"
+            }
+          },
+          "description": "滚动条内边距"
+        },
+        "touchEffect": {
+          "type": "boolean",
+          "description": "是否启用触控拖拽滚动（未设置时继承 fgui.UIConfig.defaultScrollTouchEffect）"
+        },
+        "bouncebackEffect": {
+          "type": "boolean",
+          "description": "是否启用边缘回弹效果（未设置时继承 fgui.UIConfig.defaultScrollBounceEffect）"
+        },
+        "inertiaDisabled": {
+          "type": "boolean",
+          "description": "是否禁用惯性滚动"
+        },
+        "snapToItem": {
+          "type": "boolean",
+          "description": "滚动结束时是否自动对齐到最近子项"
+        },
+        "pageMode": {
+          "type": "boolean",
+          "description": "是否启用分页滚动模式"
+        },
+        "displayInDemand": {
+          "type": "boolean",
+          "description": "是否按需显示滚动条（内容未超出视口时隐藏）"
+        },
+        "dontClipMargin": {
+          "type": "boolean",
+          "description": "是否禁用滚动容器内边距裁剪"
+        },
+        "clipDisabled": {
+          "type": "boolean",
+          "description": "是否禁用 scrollRect 裁剪（默认 false 开启裁剪）"
+        },
+        "overflow": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "string"
+            }
+          ],
+          "description": "容器溢出裁剪状态 (0 - Visible, 1 - Hidden, 2 - Scroll)"
+        },
+        "mask": {
+          "type": "string",
+          "description": "容器自定义遮罩目标（子元件名称或路径）"
+        },
+        "maskInverted": {
+          "type": "boolean",
+          "description": "遮罩是否反向（反向遮罩/镂空效果）"
+        },
+        "opaque": {
+          "type": "boolean",
+          "description": "容器是否拦截空白区域点击事件（true 时建立覆盖容器宽高的矩形命中区且 mouseThrough=false；纯代码无 skin 的 button 默认 true，其余容器默认对齐 FGUI 原生）"
+        },
+        "type": {
+          "type": "string",
+          "const": "progressbar"
+        },
+        "value": {
+          "type": "number",
+          "description": "当前值 (默认为 50)"
+        },
+        "min": {
+          "type": "number",
+          "description": "最小值 (默认为 0)"
+        },
+        "max": {
+          "type": "number",
+          "description": "最大值 (默认为 100)"
+        },
+        "titleType": {
+          "type": "number",
+          "description": "标签显示模式 (0 - Percent, 1 - ValueAndMax, 2 - Value, 3 - Max)"
+        },
+        "reverse": {
+          "type": "boolean",
+          "description": "是否反向填充"
+        }
+      },
+      "required": [
+        "type"
+      ],
+      "description": "原生 GProgressBar 进度条组件配置定义 完全遵循 FGUI 官方 GProgressBar 规范： 内部部件： - bar: 进度指示条 (必须命名为 bar) - title: (可选) 数值或百分比文本标签 (命名为 title) - ani: (可选) 动画帧指示元件"
+    },
     "IScrollBarConfig": {
       "type": "object",
       "properties": {
+        "graphics": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/IGraphicsCmdConfig"
+          },
+          "description": "矢量绘图命令配置组，可针对任意节点或背景绘制任意复杂的 Laya 矢量图"
+        },
+        "name": {
+          "type": "string",
+          "description": "组件在 UI 层级中的唯一命名标识符 (用于底层代码逻辑通过 getChild 获取寻址)"
+        },
+        "src": {
+          "type": "string",
+          "description": "外部组件/独立页面模板的引用地址或注册标识 (对齐官方 FGUI 的 src 属性) 官方核心设计原则： 1. 独立页面组件化：页面之间可以任意相互引用，父页面仅持有对子页面的引用标识 (src)， 父页面完全无需（也绝不应）内联定义子页面的内部子节点结构； 2. 容器多态解耦：页面内的容器节点要么是空白容器，要么是通过 src 引用其他独立页面配置， 彻底消除单文件深层嵌套地狱，实现组件的高内聚与跨页面复用； 3. 实例重写能力：父页面可通过 width、height、x、y、relations、gears 等属性对引用组件的实例表现进行微调重写。"
+        },
+        "width": {
+          "type": "number",
+          "description": "物理包裹或固定的像素宽度 (不配或配 0 则高度自适应或自动撑开)"
+        },
+        "height": {
+          "type": "number",
+          "description": "物理包裹或固定的像素高度 (不配或配 0 则高度自适应或自动撑开)"
+        },
+        "scale": {
+          "type": "number",
+          "description": "整体物理缩放系数 (等同于同时对 scaleX/scaleY 设置相同的值)"
+        },
+        "scaleX": {
+          "type": "number",
+          "description": "水平缩放系数"
+        },
+        "scaleY": {
+          "type": "number",
+          "description": "垂直缩放系数"
+        },
+        "pivotX": {
+          "type": "number",
+          "description": "锚点 X 坐标百分比 (0 ~ 1，决定旋转与位移的基准点)"
+        },
+        "pivotY": {
+          "type": "number",
+          "description": "锚点 Y 坐标百分比 (0 ~ 1，决定旋转与位移的基准点)"
+        },
+        "asAnchor": {
+          "type": "boolean",
+          "description": "是否将轴心点(pivotX, pivotY)作为定位的锚点 (Anchor) - `false`（默认/缺省）：组件的定位坐标 `x, y` 仍然是代表其左上角 (Top-Left) 位置。 - `true`：组件的定位坐标 `x, y` 对应的将是其轴心点在父容器中的物理像素位置。"
+        },
+        "alpha": {
+          "type": "number",
+          "description": "整体不透明度 (0 ~ 1)"
+        },
+        "rotation": {
+          "type": "number",
+          "description": "旋转角度 (0 ~ 360 度)"
+        },
+        "visible": {
+          "type": "boolean",
+          "description": "是否可见"
+        },
+        "touchable": {
+          "type": "boolean",
+          "description": "是否可交互"
+        },
+        "draggable": {
+          "type": "boolean",
+          "description": "是否支持原生拖拽 (FGUI draggable)"
+        },
+        "grayed": {
+          "type": "boolean",
+          "description": "是否置灰"
+        },
+        "colorFilter": {
+          "anyOf": [
+            {
+              "type": "array",
+              "items": [
+                {
+                  "type": "number"
+                },
+                {
+                  "type": "number"
+                },
+                {
+                  "type": "number"
+                },
+                {
+                  "type": "number"
+                }
+              ],
+              "minItems": 4,
+              "maxItems": 4
+            },
+            {
+              "$ref": "#/$defs/IColorFilterObjectConfig"
+            }
+          ],
+          "description": "颜色滤镜：[亮度, 对比度, 饱和度, 色相]（范围 -1 ~ 1）或语义化对象"
+        },
+        "layout": {
+          "$ref": "#/$defs/ILayoutConfig",
+          "description": "弹性对齐与自适应百分比排版对齐定位 (优先于绝对定位属性 x/y)"
+        },
+        "x": {
+          "type": "number",
+          "description": "绝对定位像素 X 坐标 (一旦配置该项，将忽略 layout 排版对齐)"
+        },
+        "y": {
+          "type": "number",
+          "description": "绝对定位像素 Y 坐标 (一旦配置该项，将忽略 layout 排版对齐)"
+        },
+        "position": {
+          "type": "string",
+          "const": "absolute",
+          "description": "定位模式: \"absolute\" 表示脱离父容器流式布局，不受 alignItems/justifyContent 影响"
+        },
+        "gearDisplay": {
+          "type": "object",
+          "properties": {
+            "controller": {
+              "type": "string",
+              "description": "绑定的控制器名称，缺省时自动匹配父容器名为 \"button\" 的控制器或首个可用控制器"
+            },
+            "pages": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              },
+              "description": "在控制器的哪些页面下显示（页面名称列表，如 [\"up\", \"down\"]）"
+            }
+          },
+          "required": [
+            "pages"
+          ],
+          "description": "控制器页面显隐状态绑定（GearDisplay：指定在控制器的哪些页面下保持可见）"
+        },
+        "gearXY": {
+          "$ref": "#/$defs/IGearXYConfig",
+          "description": "位置随控制器联动 (GearXY)"
+        },
+        "gearSize": {
+          "$ref": "#/$defs/IGearSizeConfig",
+          "description": "尺寸与缩放随控制器联动 (GearSize)"
+        },
+        "gearLook": {
+          "$ref": "#/$defs/IGearLookConfig",
+          "description": "视觉外观（透明/旋转/置灰）随控制器联动 (GearLook)"
+        },
+        "gearColor": {
+          "$ref": "#/$defs/IGearColorConfig",
+          "description": "颜色随控制器联动 (GearColor)"
+        },
+        "gearText": {
+          "$ref": "#/$defs/IGearTextConfig",
+          "description": "文本随控制器联动 (GearText)"
+        },
+        "gearIcon": {
+          "$ref": "#/$defs/IGearIconConfig",
+          "description": "图标随控制器联动 (GearIcon)"
+        },
+        "gearAnimation": {
+          "$ref": "#/$defs/IGearAnimationConfig",
+          "description": "动画状态随控制器联动 (GearAnimation)"
+        },
+        "gearDisplay2": {
+          "$ref": "#/$defs/IGearDisplay2Config",
+          "description": "复合条件显隐随控制器联动 (GearDisplay2)"
+        },
+        "gearFontSize": {
+          "$ref": "#/$defs/IGearFontSizeConfig",
+          "description": "字体大小随控制器联动 (GearFontSize)"
+        },
+        "tooltips": {
+          "type": "string",
+          "description": "鼠标悬浮提示文本 (tooltips)"
+        },
+        "data": {
+          "description": "用户自定义业务数据对象 (data)"
+        },
+        "blendMode": {
+          "type": "string",
+          "description": "混合模式 (如 \"normal\", \"add\", \"multiply\", \"screen\" 等)"
+        },
+        "group": {
+          "type": "string",
+          "description": "所属的 GGroup 组名称，在同一直接父容器内自动归属于对应 GGroup 元件"
+        },
+        "relations": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "target": {
+                "type": "string",
+                "description": "目标组件名称；若不填或为 \"parent\" 则关联到当前直接父容器"
+              },
+              "type": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "number"
+                  }
+                ],
+                "description": "关联规则类型 (如 \"Right_Right\", \"Left_Right\", \"Size\", \"Width\", \"Height\", \"Center_Center\", \"Bottom_Bottom\") 或数字枚举"
+              },
+              "usePercent": {
+                "type": "boolean",
+                "description": "是否使用百分比距离 (默认 false)"
+              }
+            },
+            "required": [
+              "type"
+            ]
+          },
+          "description": "FGUI 原生关联系统配置 (Relations) 支持将自身与容器、父级或同级兄弟组件建立自动联动 (如左左、左右、右右、顶顶、高宽拉伸等)"
+        },
+        "controllers": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/IControllerConfig"
+          },
+          "description": "容器挂载的控制器列表（支持多页面状态机与单选组控制）"
+        },
+        "transitions": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/ITransitionConfig"
+          },
+          "description": "容器挂载的动效列表（支持补间动画与自动播放）"
+        },
+        "background": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "$ref": "#/$defs/IIconConfig"
+            },
+            {
+              "$ref": "#/$defs/IGraphConfig"
+            },
+            {
+              "type": "object",
+              "properties": {
+                "color": {
+                  "type": "string"
+                },
+                "fillColor": {
+                  "type": "string"
+                },
+                "cornerRadius": {
+                  "anyOf": [
+                    {
+                      "type": "number"
+                    },
+                    {
+                      "type": "array",
+                      "items": {
+                        "type": "number"
+                      }
+                    }
+                  ]
+                },
+                "lineSize": {
+                  "type": "number"
+                },
+                "lineColor": {
+                  "type": "string"
+                }
+              }
+            }
+          ],
+          "description": "面板背景：可以是纯图片 URL、颜色值、也可以是嵌套的 icon/graph 元素配置或背景样式简写"
+        },
+        "elements": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/IElementConfig"
+          },
+          "description": "面板内部嵌套的一维层级 Elements 子级元件列表"
+        },
+        "padding": {
+          "$ref": "#/$defs/IPaddingConfig",
+          "description": "面板的安全内边距，主要在滚动时使用"
+        },
+        "scrollType": {
+          "type": "number",
+          "description": "面板内容的滚动方式 (0 - 横向, 1 - 纵向, 2 - 双向)"
+        },
+        "pageController": {
+          "type": "string",
+          "description": "滚动容器双向绑定的分页控制器 (名称或 Controller 实例，挂载至 scrollPane.pageController)"
+        },
+        "vtScrollBar": {
+          "type": "string",
+          "description": "垂直滚动条资源路径或配置名称 (1:1 对齐官方 ScrollPane vtScrollBarRes)"
+        },
+        "hzScrollBar": {
+          "type": "string",
+          "description": "水平滚动条资源路径或配置名称 (1:1 对齐官方 ScrollPane hzScrollBarRes)"
+        },
+        "scrollBarDisplay": {
+          "type": "string",
+          "enum": [
+            "default",
+            "visible",
+            "auto",
+            "hidden"
+          ],
+          "description": "滚动条显示模式 (\"default\" | \"visible\" | \"auto\" | \"hidden\")"
+        },
+        "scrollBarFloating": {
+          "type": "boolean",
+          "description": "滚动条是否浮动于视口之上 (不扣减视口宽高)"
+        },
+        "scrollBarDisplayOnLeft": {
+          "type": "boolean",
+          "description": "垂直滚动条是否显示在左侧"
+        },
+        "scrollBarMargin": {
+          "type": "object",
+          "properties": {
+            "top": {
+              "type": "number"
+            },
+            "bottom": {
+              "type": "number"
+            },
+            "left": {
+              "type": "number"
+            },
+            "right": {
+              "type": "number"
+            }
+          },
+          "description": "滚动条内边距"
+        },
+        "touchEffect": {
+          "type": "boolean",
+          "description": "是否启用触控拖拽滚动（未设置时继承 fgui.UIConfig.defaultScrollTouchEffect）"
+        },
+        "bouncebackEffect": {
+          "type": "boolean",
+          "description": "是否启用边缘回弹效果（未设置时继承 fgui.UIConfig.defaultScrollBounceEffect）"
+        },
+        "inertiaDisabled": {
+          "type": "boolean",
+          "description": "是否禁用惯性滚动"
+        },
+        "snapToItem": {
+          "type": "boolean",
+          "description": "滚动结束时是否自动对齐到最近子项"
+        },
+        "pageMode": {
+          "type": "boolean",
+          "description": "是否启用分页滚动模式"
+        },
+        "displayInDemand": {
+          "type": "boolean",
+          "description": "是否按需显示滚动条（内容未超出视口时隐藏）"
+        },
+        "dontClipMargin": {
+          "type": "boolean",
+          "description": "是否禁用滚动容器内边距裁剪"
+        },
+        "clipDisabled": {
+          "type": "boolean",
+          "description": "是否禁用 scrollRect 裁剪（默认 false 开启裁剪）"
+        },
+        "overflow": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "string"
+            }
+          ],
+          "description": "容器溢出裁剪状态 (0 - Visible, 1 - Hidden, 2 - Scroll)"
+        },
+        "mask": {
+          "type": "string",
+          "description": "容器自定义遮罩目标（子元件名称或路径）"
+        },
+        "maskInverted": {
+          "type": "boolean",
+          "description": "遮罩是否反向（反向遮罩/镂空效果）"
+        },
+        "opaque": {
+          "type": "boolean",
+          "description": "容器是否拦截空白区域点击事件（true 时建立覆盖容器宽高的矩形命中区且 mouseThrough=false；纯代码无 skin 的 button 默认 true，其余容器默认对齐 FGUI 原生）"
+        },
         "type": {
           "type": "string",
           "const": "scrollbar",
@@ -2425,145 +5122,836 @@
       ],
       "description": "原生独立滚动条组件配置 (fgui.GScrollBar) 核心部件： - grip: 滚动拖拽手柄 - bar: 滚动条滑动轨道 - arrow1: (可选) 上/左方向翻页按钮 - arrow2: (可选) 下/右方向翻页按钮"
     },
-    "ITreeNodeConfig": {
+    "ISliderConfig": {
       "type": "object",
       "properties": {
-        "text": {
-          "type": "string",
-          "description": "节点显示文本"
+        "graphics": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/IGraphicsCmdConfig"
+          },
+          "description": "矢量绘图命令配置组，可针对任意节点或背景绘制任意复杂的 Laya 矢量图"
         },
-        "icon": {
+        "name": {
           "type": "string",
-          "description": "节点图标资源路径"
+          "description": "组件在 UI 层级中的唯一命名标识符 (用于底层代码逻辑通过 getChild 获取寻址)"
+        },
+        "src": {
+          "type": "string",
+          "description": "外部组件/独立页面模板的引用地址或注册标识 (对齐官方 FGUI 的 src 属性) 官方核心设计原则： 1. 独立页面组件化：页面之间可以任意相互引用，父页面仅持有对子页面的引用标识 (src)， 父页面完全无需（也绝不应）内联定义子页面的内部子节点结构； 2. 容器多态解耦：页面内的容器节点要么是空白容器，要么是通过 src 引用其他独立页面配置， 彻底消除单文件深层嵌套地狱，实现组件的高内聚与跨页面复用； 3. 实例重写能力：父页面可通过 width、height、x、y、relations、gears 等属性对引用组件的实例表现进行微调重写。"
+        },
+        "width": {
+          "type": "number",
+          "description": "物理包裹或固定的像素宽度 (不配或配 0 则高度自适应或自动撑开)"
+        },
+        "height": {
+          "type": "number",
+          "description": "物理包裹或固定的像素高度 (不配或配 0 则高度自适应或自动撑开)"
+        },
+        "scale": {
+          "type": "number",
+          "description": "整体物理缩放系数 (等同于同时对 scaleX/scaleY 设置相同的值)"
+        },
+        "scaleX": {
+          "type": "number",
+          "description": "水平缩放系数"
+        },
+        "scaleY": {
+          "type": "number",
+          "description": "垂直缩放系数"
+        },
+        "pivotX": {
+          "type": "number",
+          "description": "锚点 X 坐标百分比 (0 ~ 1，决定旋转与位移的基准点)"
+        },
+        "pivotY": {
+          "type": "number",
+          "description": "锚点 Y 坐标百分比 (0 ~ 1，决定旋转与位移的基准点)"
+        },
+        "asAnchor": {
+          "type": "boolean",
+          "description": "是否将轴心点(pivotX, pivotY)作为定位的锚点 (Anchor) - `false`（默认/缺省）：组件的定位坐标 `x, y` 仍然是代表其左上角 (Top-Left) 位置。 - `true`：组件的定位坐标 `x, y` 对应的将是其轴心点在父容器中的物理像素位置。"
+        },
+        "alpha": {
+          "type": "number",
+          "description": "整体不透明度 (0 ~ 1)"
+        },
+        "rotation": {
+          "type": "number",
+          "description": "旋转角度 (0 ~ 360 度)"
+        },
+        "visible": {
+          "type": "boolean",
+          "description": "是否可见"
+        },
+        "touchable": {
+          "type": "boolean",
+          "description": "是否可交互"
+        },
+        "draggable": {
+          "type": "boolean",
+          "description": "是否支持原生拖拽 (FGUI draggable)"
+        },
+        "grayed": {
+          "type": "boolean",
+          "description": "是否置灰"
+        },
+        "colorFilter": {
+          "anyOf": [
+            {
+              "type": "array",
+              "items": [
+                {
+                  "type": "number"
+                },
+                {
+                  "type": "number"
+                },
+                {
+                  "type": "number"
+                },
+                {
+                  "type": "number"
+                }
+              ],
+              "minItems": 4,
+              "maxItems": 4
+            },
+            {
+              "$ref": "#/$defs/IColorFilterObjectConfig"
+            }
+          ],
+          "description": "颜色滤镜：[亮度, 对比度, 饱和度, 色相]（范围 -1 ~ 1）或语义化对象"
+        },
+        "layout": {
+          "$ref": "#/$defs/ILayoutConfig",
+          "description": "弹性对齐与自适应百分比排版对齐定位 (优先于绝对定位属性 x/y)"
+        },
+        "x": {
+          "type": "number",
+          "description": "绝对定位像素 X 坐标 (一旦配置该项，将忽略 layout 排版对齐)"
+        },
+        "y": {
+          "type": "number",
+          "description": "绝对定位像素 Y 坐标 (一旦配置该项，将忽略 layout 排版对齐)"
+        },
+        "position": {
+          "type": "string",
+          "const": "absolute",
+          "description": "定位模式: \"absolute\" 表示脱离父容器流式布局，不受 alignItems/justifyContent 影响"
+        },
+        "gearDisplay": {
+          "type": "object",
+          "properties": {
+            "controller": {
+              "type": "string",
+              "description": "绑定的控制器名称，缺省时自动匹配父容器名为 \"button\" 的控制器或首个可用控制器"
+            },
+            "pages": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              },
+              "description": "在控制器的哪些页面下显示（页面名称列表，如 [\"up\", \"down\"]）"
+            }
+          },
+          "required": [
+            "pages"
+          ],
+          "description": "控制器页面显隐状态绑定（GearDisplay：指定在控制器的哪些页面下保持可见）"
+        },
+        "gearXY": {
+          "$ref": "#/$defs/IGearXYConfig",
+          "description": "位置随控制器联动 (GearXY)"
+        },
+        "gearSize": {
+          "$ref": "#/$defs/IGearSizeConfig",
+          "description": "尺寸与缩放随控制器联动 (GearSize)"
+        },
+        "gearLook": {
+          "$ref": "#/$defs/IGearLookConfig",
+          "description": "视觉外观（透明/旋转/置灰）随控制器联动 (GearLook)"
+        },
+        "gearColor": {
+          "$ref": "#/$defs/IGearColorConfig",
+          "description": "颜色随控制器联动 (GearColor)"
+        },
+        "gearText": {
+          "$ref": "#/$defs/IGearTextConfig",
+          "description": "文本随控制器联动 (GearText)"
+        },
+        "gearIcon": {
+          "$ref": "#/$defs/IGearIconConfig",
+          "description": "图标随控制器联动 (GearIcon)"
+        },
+        "gearAnimation": {
+          "$ref": "#/$defs/IGearAnimationConfig",
+          "description": "动画状态随控制器联动 (GearAnimation)"
+        },
+        "gearDisplay2": {
+          "$ref": "#/$defs/IGearDisplay2Config",
+          "description": "复合条件显隐随控制器联动 (GearDisplay2)"
+        },
+        "gearFontSize": {
+          "$ref": "#/$defs/IGearFontSizeConfig",
+          "description": "字体大小随控制器联动 (GearFontSize)"
+        },
+        "tooltips": {
+          "type": "string",
+          "description": "鼠标悬浮提示文本 (tooltips)"
         },
         "data": {
-          "description": "节点自定义业务数据"
+          "description": "用户自定义业务数据对象 (data)"
         },
-        "isFolder": {
-          "type": "boolean",
-          "description": "是否为文件夹节点 (不传时若存在 children 则自动视为 true)"
-        },
-        "expanded": {
-          "type": "boolean",
-          "description": "初始是否展开 (默认 false)"
-        },
-        "resURL": {
+        "blendMode": {
           "type": "string",
-          "description": "自定义节点模板路径"
+          "description": "混合模式 (如 \"normal\", \"add\", \"multiply\", \"screen\" 等)"
         },
-        "children": {
+        "group": {
+          "type": "string",
+          "description": "所属的 GGroup 组名称，在同一直接父容器内自动归属于对应 GGroup 元件"
+        },
+        "relations": {
           "type": "array",
           "items": {
-            "$ref": "#/$defs/ITreeNodeConfig"
+            "type": "object",
+            "properties": {
+              "target": {
+                "type": "string",
+                "description": "目标组件名称；若不填或为 \"parent\" 则关联到当前直接父容器"
+              },
+              "type": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "number"
+                  }
+                ],
+                "description": "关联规则类型 (如 \"Right_Right\", \"Left_Right\", \"Size\", \"Width\", \"Height\", \"Center_Center\", \"Bottom_Bottom\") 或数字枚举"
+              },
+              "usePercent": {
+                "type": "boolean",
+                "description": "是否使用百分比距离 (默认 false)"
+              }
+            },
+            "required": [
+              "type"
+            ]
           },
-          "description": "子节点列表"
-        }
-      },
-      "description": "声明式树节点数据配置 (用于 GTree 初始化构建)"
-    },
-    "ITreeConfig": {
-      "type": "object",
-      "properties": {
-        "type": {
-          "type": "string",
-          "const": "tree",
-          "description": "元素类型：固定为 \"tree\""
+          "description": "FGUI 原生关联系统配置 (Relations) 支持将自身与容器、父级或同级兄弟组件建立自动联动 (如左左、左右、右右、顶顶、高宽拉伸等)"
         },
-        "defaultItem": {
-          "type": "string",
-          "description": "树节点默认模板路径 (如 \"res/layout/treeItem.json\")"
+        "controllers": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/IControllerConfig"
+          },
+          "description": "容器挂载的控制器列表（支持多页面状态机与单选组控制）"
         },
-        "lineGap": {
+        "transitions": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/ITransitionConfig"
+          },
+          "description": "容器挂载的动效列表（支持补间动画与自动播放）"
+        },
+        "background": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "$ref": "#/$defs/IIconConfig"
+            },
+            {
+              "$ref": "#/$defs/IGraphConfig"
+            },
+            {
+              "type": "object",
+              "properties": {
+                "color": {
+                  "type": "string"
+                },
+                "fillColor": {
+                  "type": "string"
+                },
+                "cornerRadius": {
+                  "anyOf": [
+                    {
+                      "type": "number"
+                    },
+                    {
+                      "type": "array",
+                      "items": {
+                        "type": "number"
+                      }
+                    }
+                  ]
+                },
+                "lineSize": {
+                  "type": "number"
+                },
+                "lineColor": {
+                  "type": "string"
+                }
+              }
+            }
+          ],
+          "description": "面板背景：可以是纯图片 URL、颜色值、也可以是嵌套的 icon/graph 元素配置或背景样式简写"
+        },
+        "elements": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/IElementConfig"
+          },
+          "description": "面板内部嵌套的一维层级 Elements 子级元件列表"
+        },
+        "padding": {
+          "$ref": "#/$defs/IPaddingConfig",
+          "description": "面板的安全内边距，主要在滚动时使用"
+        },
+        "scrollType": {
           "type": "number",
-          "description": "行间距像素"
+          "description": "面板内容的滚动方式 (0 - 横向, 1 - 纵向, 2 - 双向)"
         },
-        "selectionMode": {
+        "pageController": {
+          "type": "string",
+          "description": "滚动容器双向绑定的分页控制器 (名称或 Controller 实例，挂载至 scrollPane.pageController)"
+        },
+        "vtScrollBar": {
+          "type": "string",
+          "description": "垂直滚动条资源路径或配置名称 (1:1 对齐官方 ScrollPane vtScrollBarRes)"
+        },
+        "hzScrollBar": {
+          "type": "string",
+          "description": "水平滚动条资源路径或配置名称 (1:1 对齐官方 ScrollPane hzScrollBarRes)"
+        },
+        "scrollBarDisplay": {
           "type": "string",
           "enum": [
-            "Single",
-            "Multiple",
-            "Multiple_SingleClick",
-            "None"
+            "default",
+            "visible",
+            "auto",
+            "hidden"
           ],
-          "description": "列表选择模式"
+          "description": "滚动条显示模式 (\"default\" | \"visible\" | \"auto\" | \"hidden\")"
         },
-        "indent": {
-          "type": "number",
-          "description": "每级缩进像素 (默认为 15)"
+        "scrollBarFloating": {
+          "type": "boolean",
+          "description": "滚动条是否浮动于视口之上 (不扣减视口宽高)"
         },
-        "clickToExpand": {
-          "type": "number",
-          "description": "点击展开折叠模式 (0 - 无, 1 - 单击, 2 - 双击)"
+        "scrollBarDisplayOnLeft": {
+          "type": "boolean",
+          "description": "垂直滚动条是否显示在左侧"
         },
-        "nodes": {
-          "type": "array",
-          "items": {
-            "$ref": "#/$defs/ITreeNodeConfig"
+        "scrollBarMargin": {
+          "type": "object",
+          "properties": {
+            "top": {
+              "type": "number"
+            },
+            "bottom": {
+              "type": "number"
+            },
+            "left": {
+              "type": "number"
+            },
+            "right": {
+              "type": "number"
+            }
           },
-          "description": "声明式树节点数据"
-        }
-      },
-      "required": [
-        "type"
-      ],
-      "description": "原生树形组件配置 (fgui.GTree) 继承自 fgui.GList，支持多层级 GTreeNode 树结构递归展开与折叠。"
-    },
-    "IMovieClipConfig": {
-      "type": "object",
-      "properties": {
+          "description": "滚动条内边距"
+        },
+        "touchEffect": {
+          "type": "boolean",
+          "description": "是否启用触控拖拽滚动（未设置时继承 fgui.UIConfig.defaultScrollTouchEffect）"
+        },
+        "bouncebackEffect": {
+          "type": "boolean",
+          "description": "是否启用边缘回弹效果（未设置时继承 fgui.UIConfig.defaultScrollBounceEffect）"
+        },
+        "inertiaDisabled": {
+          "type": "boolean",
+          "description": "是否禁用惯性滚动"
+        },
+        "snapToItem": {
+          "type": "boolean",
+          "description": "滚动结束时是否自动对齐到最近子项"
+        },
+        "pageMode": {
+          "type": "boolean",
+          "description": "是否启用分页滚动模式"
+        },
+        "displayInDemand": {
+          "type": "boolean",
+          "description": "是否按需显示滚动条（内容未超出视口时隐藏）"
+        },
+        "dontClipMargin": {
+          "type": "boolean",
+          "description": "是否禁用滚动容器内边距裁剪"
+        },
+        "clipDisabled": {
+          "type": "boolean",
+          "description": "是否禁用 scrollRect 裁剪（默认 false 开启裁剪）"
+        },
+        "overflow": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "string"
+            }
+          ],
+          "description": "容器溢出裁剪状态 (0 - Visible, 1 - Hidden, 2 - Scroll)"
+        },
+        "mask": {
+          "type": "string",
+          "description": "容器自定义遮罩目标（子元件名称或路径）"
+        },
+        "maskInverted": {
+          "type": "boolean",
+          "description": "遮罩是否反向（反向遮罩/镂空效果）"
+        },
+        "opaque": {
+          "type": "boolean",
+          "description": "容器是否拦截空白区域点击事件（true 时建立覆盖容器宽高的矩形命中区且 mouseThrough=false；纯代码无 skin 的 button 默认 true，其余容器默认对齐 FGUI 原生）"
+        },
         "type": {
           "type": "string",
-          "const": "movieclip",
-          "description": "元素类型：固定为 \"movieclip\""
+          "const": "slider"
         },
-        "url": {
-          "type": "string",
-          "description": "动画资源 URL 或包内路径"
-        },
-        "frames": {
-          "type": "array",
-          "items": {
-            "type": "string"
-          },
-          "description": "外部序列帧图片路径列表 (纯 JSON 模式加载外部帧纹理)"
-        },
-        "interval": {
+        "value": {
           "type": "number",
-          "description": "每帧播放间隔毫秒数 (默认约 100ms)"
+          "description": "当前值 (默认为 50)"
         },
-        "swing": {
+        "min": {
+          "type": "number",
+          "description": "最小值 (默认为 0)"
+        },
+        "max": {
+          "type": "number",
+          "description": "最大值 (默认为 100)"
+        },
+        "wholeNumbers": {
           "type": "boolean",
-          "description": "是否开启往返摇摆播放 (默认为 false)"
+          "description": "是否只允许整数步进"
         },
-        "repeatDelay": {
-          "type": "number",
-          "description": "循环重复播放之间的延迟毫秒数 (默认为 0)"
-        },
-        "playing": {
+        "changeOnClick": {
           "type": "boolean",
-          "description": "初始是否处于播放状态 (默认为 true)"
+          "description": "点击轨道时是否自动跳转定位 (默认为 true)"
         },
-        "frame": {
+        "titleType": {
           "type": "number",
-          "description": "初始定格帧序号 (默认为 0)"
+          "description": "标签显示模式 (0 - Percent, 1 - ValueAndMax, 2 - Value, 3 - Max)"
         },
-        "timeScale": {
-          "type": "number",
-          "description": "播放时间缩放倍率 (默认为 1.0)"
-        },
-        "color": {
-          "type": "string",
-          "description": "颜色滤镜值"
+        "reverse": {
+          "type": "boolean",
+          "description": "是否反向滑动"
         }
       },
       "required": [
         "type"
       ],
-      "description": "原生序列帧动画组件配置 (fgui.GMovieClip)"
+      "description": "原生 GSlider 滑动条组件配置定义 完全遵循 FGUI 官方 GSlider 规范： 内部部件： - bar: 滑动条轨道底图或进度指示条 (必须命名为 bar) - grip: 拖拽滑动小手柄 (必须命名为 grip) - title: (可选) 数值或百分比文本标签 (命名为 title)"
     },
     "ISpineConfig": {
       "type": "object",
       "properties": {
+        "graphics": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/IGraphicsCmdConfig"
+          },
+          "description": "矢量绘图命令配置组，可针对任意节点或背景绘制任意复杂的 Laya 矢量图"
+        },
+        "name": {
+          "type": "string",
+          "description": "组件在 UI 层级中的唯一命名标识符 (用于底层代码逻辑通过 getChild 获取寻址)"
+        },
+        "src": {
+          "type": "string",
+          "description": "外部组件/独立页面模板的引用地址或注册标识 (对齐官方 FGUI 的 src 属性) 官方核心设计原则： 1. 独立页面组件化：页面之间可以任意相互引用，父页面仅持有对子页面的引用标识 (src)， 父页面完全无需（也绝不应）内联定义子页面的内部子节点结构； 2. 容器多态解耦：页面内的容器节点要么是空白容器，要么是通过 src 引用其他独立页面配置， 彻底消除单文件深层嵌套地狱，实现组件的高内聚与跨页面复用； 3. 实例重写能力：父页面可通过 width、height、x、y、relations、gears 等属性对引用组件的实例表现进行微调重写。"
+        },
+        "width": {
+          "type": "number",
+          "description": "物理包裹或固定的像素宽度 (不配或配 0 则高度自适应或自动撑开)"
+        },
+        "height": {
+          "type": "number",
+          "description": "物理包裹或固定的像素高度 (不配或配 0 则高度自适应或自动撑开)"
+        },
+        "scale": {
+          "type": "number",
+          "description": "整体物理缩放系数 (等同于同时对 scaleX/scaleY 设置相同的值)"
+        },
+        "scaleX": {
+          "type": "number",
+          "description": "水平缩放系数"
+        },
+        "scaleY": {
+          "type": "number",
+          "description": "垂直缩放系数"
+        },
+        "pivotX": {
+          "type": "number",
+          "description": "锚点 X 坐标百分比 (0 ~ 1，决定旋转与位移的基准点)"
+        },
+        "pivotY": {
+          "type": "number",
+          "description": "锚点 Y 坐标百分比 (0 ~ 1，决定旋转与位移的基准点)"
+        },
+        "asAnchor": {
+          "type": "boolean",
+          "description": "是否将轴心点(pivotX, pivotY)作为定位的锚点 (Anchor) - `false`（默认/缺省）：组件的定位坐标 `x, y` 仍然是代表其左上角 (Top-Left) 位置。 - `true`：组件的定位坐标 `x, y` 对应的将是其轴心点在父容器中的物理像素位置。"
+        },
+        "alpha": {
+          "type": "number",
+          "description": "整体不透明度 (0 ~ 1)"
+        },
+        "rotation": {
+          "type": "number",
+          "description": "旋转角度 (0 ~ 360 度)"
+        },
+        "visible": {
+          "type": "boolean",
+          "description": "是否可见"
+        },
+        "touchable": {
+          "type": "boolean",
+          "description": "是否可交互"
+        },
+        "draggable": {
+          "type": "boolean",
+          "description": "是否支持原生拖拽 (FGUI draggable)"
+        },
+        "grayed": {
+          "type": "boolean",
+          "description": "是否置灰"
+        },
+        "colorFilter": {
+          "anyOf": [
+            {
+              "type": "array",
+              "items": [
+                {
+                  "type": "number"
+                },
+                {
+                  "type": "number"
+                },
+                {
+                  "type": "number"
+                },
+                {
+                  "type": "number"
+                }
+              ],
+              "minItems": 4,
+              "maxItems": 4
+            },
+            {
+              "$ref": "#/$defs/IColorFilterObjectConfig"
+            }
+          ],
+          "description": "颜色滤镜：[亮度, 对比度, 饱和度, 色相]（范围 -1 ~ 1）或语义化对象"
+        },
+        "layout": {
+          "$ref": "#/$defs/ILayoutConfig",
+          "description": "弹性对齐与自适应百分比排版对齐定位 (优先于绝对定位属性 x/y)"
+        },
+        "x": {
+          "type": "number",
+          "description": "绝对定位像素 X 坐标 (一旦配置该项，将忽略 layout 排版对齐)"
+        },
+        "y": {
+          "type": "number",
+          "description": "绝对定位像素 Y 坐标 (一旦配置该项，将忽略 layout 排版对齐)"
+        },
+        "position": {
+          "type": "string",
+          "const": "absolute",
+          "description": "定位模式: \"absolute\" 表示脱离父容器流式布局，不受 alignItems/justifyContent 影响"
+        },
+        "gearDisplay": {
+          "type": "object",
+          "properties": {
+            "controller": {
+              "type": "string",
+              "description": "绑定的控制器名称，缺省时自动匹配父容器名为 \"button\" 的控制器或首个可用控制器"
+            },
+            "pages": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              },
+              "description": "在控制器的哪些页面下显示（页面名称列表，如 [\"up\", \"down\"]）"
+            }
+          },
+          "required": [
+            "pages"
+          ],
+          "description": "控制器页面显隐状态绑定（GearDisplay：指定在控制器的哪些页面下保持可见）"
+        },
+        "gearXY": {
+          "$ref": "#/$defs/IGearXYConfig",
+          "description": "位置随控制器联动 (GearXY)"
+        },
+        "gearSize": {
+          "$ref": "#/$defs/IGearSizeConfig",
+          "description": "尺寸与缩放随控制器联动 (GearSize)"
+        },
+        "gearLook": {
+          "$ref": "#/$defs/IGearLookConfig",
+          "description": "视觉外观（透明/旋转/置灰）随控制器联动 (GearLook)"
+        },
+        "gearColor": {
+          "$ref": "#/$defs/IGearColorConfig",
+          "description": "颜色随控制器联动 (GearColor)"
+        },
+        "gearText": {
+          "$ref": "#/$defs/IGearTextConfig",
+          "description": "文本随控制器联动 (GearText)"
+        },
+        "gearIcon": {
+          "$ref": "#/$defs/IGearIconConfig",
+          "description": "图标随控制器联动 (GearIcon)"
+        },
+        "gearAnimation": {
+          "$ref": "#/$defs/IGearAnimationConfig",
+          "description": "动画状态随控制器联动 (GearAnimation)"
+        },
+        "gearDisplay2": {
+          "$ref": "#/$defs/IGearDisplay2Config",
+          "description": "复合条件显隐随控制器联动 (GearDisplay2)"
+        },
+        "gearFontSize": {
+          "$ref": "#/$defs/IGearFontSizeConfig",
+          "description": "字体大小随控制器联动 (GearFontSize)"
+        },
+        "tooltips": {
+          "type": "string",
+          "description": "鼠标悬浮提示文本 (tooltips)"
+        },
+        "data": {
+          "description": "用户自定义业务数据对象 (data)"
+        },
+        "blendMode": {
+          "type": "string",
+          "description": "混合模式 (如 \"normal\", \"add\", \"multiply\", \"screen\" 等)"
+        },
+        "group": {
+          "type": "string",
+          "description": "所属的 GGroup 组名称，在同一直接父容器内自动归属于对应 GGroup 元件"
+        },
+        "relations": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "target": {
+                "type": "string",
+                "description": "目标组件名称；若不填或为 \"parent\" 则关联到当前直接父容器"
+              },
+              "type": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "number"
+                  }
+                ],
+                "description": "关联规则类型 (如 \"Right_Right\", \"Left_Right\", \"Size\", \"Width\", \"Height\", \"Center_Center\", \"Bottom_Bottom\") 或数字枚举"
+              },
+              "usePercent": {
+                "type": "boolean",
+                "description": "是否使用百分比距离 (默认 false)"
+              }
+            },
+            "required": [
+              "type"
+            ]
+          },
+          "description": "FGUI 原生关联系统配置 (Relations) 支持将自身与容器、父级或同级兄弟组件建立自动联动 (如左左、左右、右右、顶顶、高宽拉伸等)"
+        },
+        "controllers": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/IControllerConfig"
+          },
+          "description": "容器挂载的控制器列表（支持多页面状态机与单选组控制）"
+        },
+        "transitions": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/ITransitionConfig"
+          },
+          "description": "容器挂载的动效列表（支持补间动画与自动播放）"
+        },
+        "background": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "$ref": "#/$defs/IIconConfig"
+            },
+            {
+              "$ref": "#/$defs/IGraphConfig"
+            },
+            {
+              "type": "object",
+              "properties": {
+                "color": {
+                  "type": "string"
+                },
+                "fillColor": {
+                  "type": "string"
+                },
+                "cornerRadius": {
+                  "anyOf": [
+                    {
+                      "type": "number"
+                    },
+                    {
+                      "type": "array",
+                      "items": {
+                        "type": "number"
+                      }
+                    }
+                  ]
+                },
+                "lineSize": {
+                  "type": "number"
+                },
+                "lineColor": {
+                  "type": "string"
+                }
+              }
+            }
+          ],
+          "description": "面板背景：可以是纯图片 URL、颜色值、也可以是嵌套的 icon/graph 元素配置或背景样式简写"
+        },
+        "elements": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/IElementConfig"
+          },
+          "description": "面板内部嵌套的一维层级 Elements 子级元件列表"
+        },
+        "padding": {
+          "$ref": "#/$defs/IPaddingConfig",
+          "description": "面板的安全内边距，主要在滚动时使用"
+        },
+        "scrollType": {
+          "type": "number",
+          "description": "面板内容的滚动方式 (0 - 横向, 1 - 纵向, 2 - 双向)"
+        },
+        "pageController": {
+          "type": "string",
+          "description": "滚动容器双向绑定的分页控制器 (名称或 Controller 实例，挂载至 scrollPane.pageController)"
+        },
+        "vtScrollBar": {
+          "type": "string",
+          "description": "垂直滚动条资源路径或配置名称 (1:1 对齐官方 ScrollPane vtScrollBarRes)"
+        },
+        "hzScrollBar": {
+          "type": "string",
+          "description": "水平滚动条资源路径或配置名称 (1:1 对齐官方 ScrollPane hzScrollBarRes)"
+        },
+        "scrollBarDisplay": {
+          "type": "string",
+          "enum": [
+            "default",
+            "visible",
+            "auto",
+            "hidden"
+          ],
+          "description": "滚动条显示模式 (\"default\" | \"visible\" | \"auto\" | \"hidden\")"
+        },
+        "scrollBarFloating": {
+          "type": "boolean",
+          "description": "滚动条是否浮动于视口之上 (不扣减视口宽高)"
+        },
+        "scrollBarDisplayOnLeft": {
+          "type": "boolean",
+          "description": "垂直滚动条是否显示在左侧"
+        },
+        "scrollBarMargin": {
+          "type": "object",
+          "properties": {
+            "top": {
+              "type": "number"
+            },
+            "bottom": {
+              "type": "number"
+            },
+            "left": {
+              "type": "number"
+            },
+            "right": {
+              "type": "number"
+            }
+          },
+          "description": "滚动条内边距"
+        },
+        "touchEffect": {
+          "type": "boolean",
+          "description": "是否启用触控拖拽滚动（未设置时继承 fgui.UIConfig.defaultScrollTouchEffect）"
+        },
+        "bouncebackEffect": {
+          "type": "boolean",
+          "description": "是否启用边缘回弹效果（未设置时继承 fgui.UIConfig.defaultScrollBounceEffect）"
+        },
+        "inertiaDisabled": {
+          "type": "boolean",
+          "description": "是否禁用惯性滚动"
+        },
+        "snapToItem": {
+          "type": "boolean",
+          "description": "滚动结束时是否自动对齐到最近子项"
+        },
+        "pageMode": {
+          "type": "boolean",
+          "description": "是否启用分页滚动模式"
+        },
+        "displayInDemand": {
+          "type": "boolean",
+          "description": "是否按需显示滚动条（内容未超出视口时隐藏）"
+        },
+        "dontClipMargin": {
+          "type": "boolean",
+          "description": "是否禁用滚动容器内边距裁剪"
+        },
+        "clipDisabled": {
+          "type": "boolean",
+          "description": "是否禁用 scrollRect 裁剪（默认 false 开启裁剪）"
+        },
+        "overflow": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "string"
+            }
+          ],
+          "description": "容器溢出裁剪状态 (0 - Visible, 1 - Hidden, 2 - Scroll)"
+        },
+        "mask": {
+          "type": "string",
+          "description": "容器自定义遮罩目标（子元件名称或路径）"
+        },
+        "maskInverted": {
+          "type": "boolean",
+          "description": "遮罩是否反向（反向遮罩/镂空效果）"
+        },
+        "opaque": {
+          "type": "boolean",
+          "description": "容器是否拦截空白区域点击事件（true 时建立覆盖容器宽高的矩形命中区且 mouseThrough=false；纯代码无 skin 的 button 默认 true，其余容器默认对齐 FGUI 原生）"
+        },
         "type": {
           "type": "string",
           "const": "spine",
@@ -2671,6 +6059,646 @@
         "type"
       ],
       "description": "Spine 骨骼动画组件配置 (GSpineSkeleton) 支持单动画名/索引、多段帧序列数组及完整 ISkeletonPlay 调度对象"
+    },
+    "ITreeNodeConfig": {
+      "type": "object",
+      "properties": {
+        "text": {
+          "type": "string",
+          "description": "节点显示文本"
+        },
+        "icon": {
+          "type": "string",
+          "description": "节点图标资源路径"
+        },
+        "data": {
+          "description": "节点自定义业务数据"
+        },
+        "isFolder": {
+          "type": "boolean",
+          "description": "是否为文件夹节点 (不传时若存在 children 则自动视为 true)"
+        },
+        "expanded": {
+          "type": "boolean",
+          "description": "初始是否展开 (默认 false)"
+        },
+        "resURL": {
+          "type": "string",
+          "description": "自定义节点模板路径"
+        },
+        "children": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/ITreeNodeConfig"
+          },
+          "description": "子节点列表"
+        }
+      },
+      "description": "声明式树节点数据配置 (用于 GTree 初始化构建)"
+    },
+    "ITreeConfig": {
+      "type": "object",
+      "properties": {
+        "graphics": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/IGraphicsCmdConfig"
+          },
+          "description": "矢量绘图命令配置组，可针对任意节点或背景绘制任意复杂的 Laya 矢量图"
+        },
+        "name": {
+          "type": "string",
+          "description": "组件在 UI 层级中的唯一命名标识符 (用于底层代码逻辑通过 getChild 获取寻址)"
+        },
+        "src": {
+          "type": "string",
+          "description": "外部组件/独立页面模板的引用地址或注册标识 (对齐官方 FGUI 的 src 属性) 官方核心设计原则： 1. 独立页面组件化：页面之间可以任意相互引用，父页面仅持有对子页面的引用标识 (src)， 父页面完全无需（也绝不应）内联定义子页面的内部子节点结构； 2. 容器多态解耦：页面内的容器节点要么是空白容器，要么是通过 src 引用其他独立页面配置， 彻底消除单文件深层嵌套地狱，实现组件的高内聚与跨页面复用； 3. 实例重写能力：父页面可通过 width、height、x、y、relations、gears 等属性对引用组件的实例表现进行微调重写。"
+        },
+        "width": {
+          "type": "number",
+          "description": "物理包裹或固定的像素宽度 (不配或配 0 则高度自适应或自动撑开)"
+        },
+        "height": {
+          "type": "number",
+          "description": "物理包裹或固定的像素高度 (不配或配 0 则高度自适应或自动撑开)"
+        },
+        "scale": {
+          "type": "number",
+          "description": "整体物理缩放系数 (等同于同时对 scaleX/scaleY 设置相同的值)"
+        },
+        "scaleX": {
+          "type": "number",
+          "description": "水平缩放系数"
+        },
+        "scaleY": {
+          "type": "number",
+          "description": "垂直缩放系数"
+        },
+        "pivotX": {
+          "type": "number",
+          "description": "锚点 X 坐标百分比 (0 ~ 1，决定旋转与位移的基准点)"
+        },
+        "pivotY": {
+          "type": "number",
+          "description": "锚点 Y 坐标百分比 (0 ~ 1，决定旋转与位移的基准点)"
+        },
+        "asAnchor": {
+          "type": "boolean",
+          "description": "是否将轴心点(pivotX, pivotY)作为定位的锚点 (Anchor) - `false`（默认/缺省）：组件的定位坐标 `x, y` 仍然是代表其左上角 (Top-Left) 位置。 - `true`：组件的定位坐标 `x, y` 对应的将是其轴心点在父容器中的物理像素位置。"
+        },
+        "alpha": {
+          "type": "number",
+          "description": "整体不透明度 (0 ~ 1)"
+        },
+        "rotation": {
+          "type": "number",
+          "description": "旋转角度 (0 ~ 360 度)"
+        },
+        "visible": {
+          "type": "boolean",
+          "description": "是否可见"
+        },
+        "touchable": {
+          "type": "boolean",
+          "description": "是否可交互"
+        },
+        "draggable": {
+          "type": "boolean",
+          "description": "是否支持原生拖拽 (FGUI draggable)"
+        },
+        "grayed": {
+          "type": "boolean",
+          "description": "是否置灰"
+        },
+        "colorFilter": {
+          "anyOf": [
+            {
+              "type": "array",
+              "items": [
+                {
+                  "type": "number"
+                },
+                {
+                  "type": "number"
+                },
+                {
+                  "type": "number"
+                },
+                {
+                  "type": "number"
+                }
+              ],
+              "minItems": 4,
+              "maxItems": 4
+            },
+            {
+              "$ref": "#/$defs/IColorFilterObjectConfig"
+            }
+          ],
+          "description": "颜色滤镜：[亮度, 对比度, 饱和度, 色相]（范围 -1 ~ 1）或语义化对象"
+        },
+        "layout": {
+          "$ref": "#/$defs/ILayoutConfig",
+          "description": "弹性对齐与自适应百分比排版对齐定位 (优先于绝对定位属性 x/y)"
+        },
+        "x": {
+          "type": "number",
+          "description": "绝对定位像素 X 坐标 (一旦配置该项，将忽略 layout 排版对齐)"
+        },
+        "y": {
+          "type": "number",
+          "description": "绝对定位像素 Y 坐标 (一旦配置该项，将忽略 layout 排版对齐)"
+        },
+        "position": {
+          "type": "string",
+          "const": "absolute",
+          "description": "定位模式: \"absolute\" 表示脱离父容器流式布局，不受 alignItems/justifyContent 影响"
+        },
+        "gearDisplay": {
+          "type": "object",
+          "properties": {
+            "controller": {
+              "type": "string",
+              "description": "绑定的控制器名称，缺省时自动匹配父容器名为 \"button\" 的控制器或首个可用控制器"
+            },
+            "pages": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              },
+              "description": "在控制器的哪些页面下显示（页面名称列表，如 [\"up\", \"down\"]）"
+            }
+          },
+          "required": [
+            "pages"
+          ],
+          "description": "控制器页面显隐状态绑定（GearDisplay：指定在控制器的哪些页面下保持可见）"
+        },
+        "gearXY": {
+          "$ref": "#/$defs/IGearXYConfig",
+          "description": "位置随控制器联动 (GearXY)"
+        },
+        "gearSize": {
+          "$ref": "#/$defs/IGearSizeConfig",
+          "description": "尺寸与缩放随控制器联动 (GearSize)"
+        },
+        "gearLook": {
+          "$ref": "#/$defs/IGearLookConfig",
+          "description": "视觉外观（透明/旋转/置灰）随控制器联动 (GearLook)"
+        },
+        "gearColor": {
+          "$ref": "#/$defs/IGearColorConfig",
+          "description": "颜色随控制器联动 (GearColor)"
+        },
+        "gearText": {
+          "$ref": "#/$defs/IGearTextConfig",
+          "description": "文本随控制器联动 (GearText)"
+        },
+        "gearIcon": {
+          "$ref": "#/$defs/IGearIconConfig",
+          "description": "图标随控制器联动 (GearIcon)"
+        },
+        "gearAnimation": {
+          "$ref": "#/$defs/IGearAnimationConfig",
+          "description": "动画状态随控制器联动 (GearAnimation)"
+        },
+        "gearDisplay2": {
+          "$ref": "#/$defs/IGearDisplay2Config",
+          "description": "复合条件显隐随控制器联动 (GearDisplay2)"
+        },
+        "gearFontSize": {
+          "$ref": "#/$defs/IGearFontSizeConfig",
+          "description": "字体大小随控制器联动 (GearFontSize)"
+        },
+        "tooltips": {
+          "type": "string",
+          "description": "鼠标悬浮提示文本 (tooltips)"
+        },
+        "data": {
+          "description": "用户自定义业务数据对象 (data)"
+        },
+        "blendMode": {
+          "type": "string",
+          "description": "混合模式 (如 \"normal\", \"add\", \"multiply\", \"screen\" 等)"
+        },
+        "group": {
+          "type": "string",
+          "description": "所属的 GGroup 组名称，在同一直接父容器内自动归属于对应 GGroup 元件"
+        },
+        "relations": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "target": {
+                "type": "string",
+                "description": "目标组件名称；若不填或为 \"parent\" 则关联到当前直接父容器"
+              },
+              "type": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "number"
+                  }
+                ],
+                "description": "关联规则类型 (如 \"Right_Right\", \"Left_Right\", \"Size\", \"Width\", \"Height\", \"Center_Center\", \"Bottom_Bottom\") 或数字枚举"
+              },
+              "usePercent": {
+                "type": "boolean",
+                "description": "是否使用百分比距离 (默认 false)"
+              }
+            },
+            "required": [
+              "type"
+            ]
+          },
+          "description": "FGUI 原生关联系统配置 (Relations) 支持将自身与容器、父级或同级兄弟组件建立自动联动 (如左左、左右、右右、顶顶、高宽拉伸等)"
+        },
+        "controllers": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/IControllerConfig"
+          },
+          "description": "容器挂载的控制器列表（支持多页面状态机与单选组控制）"
+        },
+        "transitions": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/ITransitionConfig"
+          },
+          "description": "容器挂载的动效列表（支持补间动画与自动播放）"
+        },
+        "background": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "$ref": "#/$defs/IIconConfig"
+            },
+            {
+              "$ref": "#/$defs/IGraphConfig"
+            },
+            {
+              "type": "object",
+              "properties": {
+                "color": {
+                  "type": "string"
+                },
+                "fillColor": {
+                  "type": "string"
+                },
+                "cornerRadius": {
+                  "anyOf": [
+                    {
+                      "type": "number"
+                    },
+                    {
+                      "type": "array",
+                      "items": {
+                        "type": "number"
+                      }
+                    }
+                  ]
+                },
+                "lineSize": {
+                  "type": "number"
+                },
+                "lineColor": {
+                  "type": "string"
+                }
+              }
+            }
+          ],
+          "description": "面板背景：可以是纯图片 URL、颜色值、也可以是嵌套的 icon/graph 元素配置或背景样式简写"
+        },
+        "elements": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/IContainerConfig"
+          },
+          "description": "面板内部嵌套的一维层级容器/面板子级元件列表"
+        },
+        "padding": {
+          "$ref": "#/$defs/IPaddingConfig",
+          "description": "面板的安全内边距，主要在滚动时使用"
+        },
+        "scrollType": {
+          "type": "number",
+          "description": "面板内容的滚动方式 (0 - 横向, 1 - 纵向, 2 - 双向)"
+        },
+        "pageController": {
+          "type": "string",
+          "description": "双向绑定的滚动分页控制器 (名称或 Controller 实例，挂载至 scrollPane.pageController)"
+        },
+        "vtScrollBar": {
+          "type": "string",
+          "description": "垂直滚动条资源路径或配置名称 (1:1 对齐官方 ScrollPane vtScrollBarRes)"
+        },
+        "hzScrollBar": {
+          "type": "string",
+          "description": "水平滚动条资源路径或配置名称 (1:1 对齐官方 ScrollPane hzScrollBarRes)"
+        },
+        "scrollBarDisplay": {
+          "type": "string",
+          "enum": [
+            "default",
+            "visible",
+            "auto",
+            "hidden"
+          ],
+          "description": "滚动条显示模式 (\"default\" | \"visible\" | \"auto\" | \"hidden\")"
+        },
+        "scrollBarFloating": {
+          "type": "boolean",
+          "description": "滚动条是否浮动于视口之上 (不扣减视口宽高)"
+        },
+        "scrollBarDisplayOnLeft": {
+          "type": "boolean",
+          "description": "垂直滚动条是否显示在左侧"
+        },
+        "scrollBarMargin": {
+          "type": "object",
+          "properties": {
+            "top": {
+              "type": "number"
+            },
+            "bottom": {
+              "type": "number"
+            },
+            "left": {
+              "type": "number"
+            },
+            "right": {
+              "type": "number"
+            }
+          },
+          "description": "滚动条内边距"
+        },
+        "touchEffect": {
+          "type": "boolean",
+          "description": "是否启用触控拖拽滚动（未设置时继承 fgui.UIConfig.defaultScrollTouchEffect）"
+        },
+        "bouncebackEffect": {
+          "type": "boolean",
+          "description": "是否启用边缘回弹效果（未设置时继承 fgui.UIConfig.defaultScrollBounceEffect）"
+        },
+        "inertiaDisabled": {
+          "type": "boolean",
+          "description": "是否禁用惯性滚动"
+        },
+        "snapToItem": {
+          "type": "boolean",
+          "description": "滚动结束时是否自动对齐到最近子项"
+        },
+        "pageMode": {
+          "type": "boolean",
+          "description": "是否启用分页滚动模式"
+        },
+        "displayInDemand": {
+          "type": "boolean",
+          "description": "是否按需显示滚动条（内容未超出视口时隐藏）"
+        },
+        "dontClipMargin": {
+          "type": "boolean",
+          "description": "是否禁用滚动容器内边距裁剪"
+        },
+        "clipDisabled": {
+          "type": "boolean",
+          "description": "是否禁用 scrollRect 裁剪（默认 false 开启裁剪）"
+        },
+        "overflow": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "string"
+            }
+          ],
+          "description": "容器溢出裁剪状态 (0 - Visible, 1 - Hidden, 2 - Scroll)"
+        },
+        "mask": {
+          "type": "string",
+          "description": "容器自定义遮罩目标（子元件名称或路径）"
+        },
+        "maskInverted": {
+          "type": "boolean",
+          "description": "遮罩是否反向（反向遮罩/镂空效果）"
+        },
+        "opaque": {
+          "type": "boolean",
+          "description": "容器是否拦截空白区域点击事件（true 时建立覆盖容器宽高的矩形命中区且 mouseThrough=false；纯代码无 skin 的 button 默认 true，其余容器默认对齐 FGUI 原生）"
+        },
+        "defaultItem": {
+          "type": "string",
+          "description": "树节点默认模板路径 (如 \"res/layout/treeItem.json\")"
+        },
+        "listLayout": {
+          "type": "string",
+          "enum": [
+            "SingleColumn",
+            "SingleRow",
+            "FlowHorizontal",
+            "FlowVertical",
+            "Pagination"
+          ],
+          "description": "列表项排列布局"
+        },
+        "selectionMode": {
+          "type": "string",
+          "enum": [
+            "Single",
+            "Multiple",
+            "Multiple_SingleClick",
+            "None"
+          ],
+          "description": "列表选择模式"
+        },
+        "selectedIndex": {
+          "type": "number",
+          "description": "初始默认选中的子项索引 (默认为 -1 或 0)"
+        },
+        "selectionController": {
+          "type": "string",
+          "description": "双向绑定的选择状态控制器 (名称或 Controller 实例)"
+        },
+        "lineGap": {
+          "type": "number",
+          "description": "行间距像素"
+        },
+        "columnGap": {
+          "type": "number",
+          "description": "列间距"
+        },
+        "align": {
+          "type": "string",
+          "enum": [
+            "left",
+            "center",
+            "right"
+          ],
+          "description": "列表整体在水平方向的对齐方式"
+        },
+        "verticalAlign": {
+          "type": "string",
+          "enum": [
+            "top",
+            "middle",
+            "bottom"
+          ],
+          "description": "列表整体在垂直方向的对齐方式"
+        },
+        "lineCount": {
+          "type": "number",
+          "description": "列表项行数，仅在 listLayout 为 Pagination 或 FlowVertical 时有效"
+        },
+        "columnCount": {
+          "type": "number",
+          "description": "列表项列数，仅在 listLayout 为 FlowHorizontal 或 Pagination 时有效"
+        },
+        "autoResizeItem": {
+          "type": "boolean",
+          "description": "是否随列表视口尺寸变化自动调整子项大小（对应 fgui.GList.autoResizeItem）"
+        },
+        "type": {
+          "type": "string",
+          "const": "tree",
+          "description": "元素类型：固定为 \"tree\""
+        },
+        "indent": {
+          "type": "number",
+          "description": "每级缩进像素 (默认为 15)"
+        },
+        "clickToExpand": {
+          "type": "number",
+          "description": "点击展开折叠模式 (0 - 无, 1 - 单击, 2 - 双击)"
+        },
+        "nodes": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/ITreeNodeConfig"
+          },
+          "description": "声明式树节点数据"
+        }
+      },
+      "required": [
+        "type"
+      ],
+      "description": "原生树形组件配置 (fgui.GTree) 继承自 fgui.GList，支持多层级 GTreeNode 树结构递归展开与折叠。"
+    },
+    "IGroupConfig": {
+      "type": "object",
+      "properties": {
+        "type": {
+          "type": "string",
+          "const": "group",
+          "description": "元素类型：固定为 \"group\""
+        },
+        "groupLayout": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "string",
+              "const": "None"
+            },
+            {
+              "type": "string",
+              "const": "Horizontal"
+            },
+            {
+              "type": "string",
+              "const": "Vertical"
+            }
+          ],
+          "description": "组内子项流动布局方式 (0 - None, 1 - Horizontal, 2 - Vertical)"
+        },
+        "lineGap": {
+          "type": "number",
+          "description": "行间距"
+        },
+        "columnGap": {
+          "type": "number",
+          "description": "列间距"
+        },
+        "excludeInvisibles": {
+          "type": "boolean",
+          "description": "计算组包围盒时是否自动排除不可见元件 (默认为 false)"
+        },
+        "autoSizeDisabled": {
+          "type": "boolean",
+          "description": "是否禁用自动调整组尺寸 (默认为 false)"
+        },
+        "mainGridIndex": {
+          "type": "number",
+          "description": "主格索引 (布局使用)"
+        },
+        "mainGridMinSize": {
+          "type": "number",
+          "description": "主格最小尺寸 (布局使用)"
+        }
+      },
+      "required": [
+        "type"
+      ],
+      "description": "组容器组件配置 (fgui.GGroup) 核心特性： 1. 逻辑与排版分组：将多个子元件归属到同一个逻辑组中，通过组进行整体显隐、移动或透明度控制； 2. 自动包围盒与排除隐藏：支持 excludeInvisibles（自动剔除隐藏元件计算组包围盒）与 autoSizeDisabled。"
+    },
+    "IMovieClipConfig": {
+      "type": "object",
+      "properties": {
+        "type": {
+          "type": "string",
+          "const": "movieclip",
+          "description": "元素类型：固定为 \"movieclip\""
+        },
+        "url": {
+          "type": "string",
+          "description": "动画资源 URL 或包内路径"
+        },
+        "frames": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "外部序列帧图片路径列表 (纯 JSON 模式加载外部帧纹理)"
+        },
+        "interval": {
+          "type": "number",
+          "description": "每帧播放间隔毫秒数 (默认约 100ms)"
+        },
+        "swing": {
+          "type": "boolean",
+          "description": "是否开启往返摇摆播放 (默认为 false)"
+        },
+        "repeatDelay": {
+          "type": "number",
+          "description": "循环重复播放之间的延迟毫秒数 (默认为 0)"
+        },
+        "playing": {
+          "type": "boolean",
+          "description": "初始是否处于播放状态 (默认为 true)"
+        },
+        "frame": {
+          "type": "number",
+          "description": "初始定格帧序号 (默认为 0)"
+        },
+        "timeScale": {
+          "type": "number",
+          "description": "播放时间缩放倍率 (默认为 1.0)"
+        },
+        "color": {
+          "type": "string",
+          "description": "颜色滤镜值"
+        }
+      },
+      "required": [
+        "type"
+      ],
+      "description": "原生序列帧动画组件配置 (fgui.GMovieClip)"
     },
     "IImageConfig": {
       "type": "object",

@@ -1,10 +1,9 @@
-import {IBaseElementConfig} from "./IBaseElementConfig";
-import {IViewConfig} from "./IViewConfig";
+import {IPanelConfig} from "./IPanelConfig";
 
 /**
  * 独立弹性流式布局容器配置协议 (`type: "flexbox"`)
  */
-export type IFlexBoxConfig = IBaseElementConfig & IViewConfig & {
+export type IFlexBoxConfig = Omit<IPanelConfig, "type"> & {
     /** 组件类型标识 */
     type: "flexbox";
     /**
