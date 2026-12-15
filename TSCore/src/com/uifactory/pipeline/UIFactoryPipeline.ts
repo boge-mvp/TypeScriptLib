@@ -111,14 +111,15 @@ export class UIFactoryPipeline {
         const type = String(elData.type || "").toLowerCase();
         switch (type) {
             case "text":
-                if (elData.isInput) {
+                const config = elData as ITextConfig
+                if (config.isInput) {
                     const inputNode = new fgui.GTextInput();
                     inputNode.editable = true;
-                    if (elData.promptText !== undefined) {
-                        inputNode.promptText = elData.promptText;
+                    if (config.promptText !== undefined) {
+                        inputNode.promptText = config.promptText;
                     }
                     return inputNode;
-                } else if (elData.isUbb) {
+                } else if (config.isUbb) {
                     return new fgui.GRichTextField();
                 } else {
                     return new fgui.GBasicTextField();
@@ -130,8 +131,9 @@ export class UIFactoryPipeline {
             case "shadergraph":
                 return new ShaderGraph();
             case "button":
-                if (elData.skin) {
-                    return fgui.UIPackage.createObjectFromURL(elData.skin) as fgui.GButton;
+                const config2 = elData as IButtonConfig
+                if (config2.skin) {
+                    return fgui.UIPackage.createObjectFromURL(config2.skin) as fgui.GButton;
                 } else {
                     return new fgui.GButton();
                 }

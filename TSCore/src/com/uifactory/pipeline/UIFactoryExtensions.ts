@@ -9,6 +9,7 @@ import { IScrollBarConfig } from "../config/IScrollBarConfig";
 import { ITreeNodeConfig } from "../config/ITreeConfig";
 import { IElementConfig } from "../config/IElementConfig";
 import { UIFactory } from "../UIFactory";
+import {UIFactoryPipeline} from "./UIFactoryPipeline";
 
 /**
  * UIFactory 高级扩展组件装配器

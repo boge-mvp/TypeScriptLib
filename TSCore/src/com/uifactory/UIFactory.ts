@@ -65,7 +65,7 @@ export class UIFactory {
     public static resBasePath: string = "";
 
     /** 已注册的自定义元件创建器字典表，键为元素类型 type */
-    public static customCreators: Record<string, ElementCreator<IElementConfig, fgui.GObject>> = {};
+    public static customCreators: Record<string, ElementCreator> = {};
 
     /** 已注册的外部独立页面/组件布局配置字典表，支持通过标准路径寻址 */
     public static registeredConfigs: Record<string, IElementConfig> = {};

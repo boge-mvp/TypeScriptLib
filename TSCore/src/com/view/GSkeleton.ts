@@ -12,7 +12,6 @@ import BoneSlot = Laya.BoneSlot;
 import TextureFormat = Laya.TextureFormat;
 import {ESkeleton} from "../extends/ESkeleton";
 import {Log} from "../Log";
-import {ELoader} from "../extends/ELoader";
 
 export class GSkeleton extends ESkeleton {
 

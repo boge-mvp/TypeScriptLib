@@ -9,7 +9,7 @@ import {StringUtil} from "./StringUtil"
 export class TextAniUtils {
 
     /** 默认文本 */
-    private _defaultText: string
+    private readonly _defaultText: string
     /** 当前要播放的文本 */
     private _playText?: string
     /** 显示文本框 */

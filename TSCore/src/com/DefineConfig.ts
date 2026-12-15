@@ -466,8 +466,11 @@ export class DefineConfig {
                 } else if (typeof config === "object") {
                     if ("type" in config && config.type === "icon") {
                         let tex = UIFactory.getFguiTexture(config.url)
-                        if (tex == null) this.displayObject.graphics.loadImage(Laya.URL.formatURL(UIFactory.formatResUrl(config.url)), 0, 0, initW, initH)
-                        else this.displayObject.graphics.drawTexture(tex, 0, 0, initW, initH)
+                        if (tex == null) {
+                            if (config.url)
+                                this.displayObject.graphics.loadImage(Laya.URL.formatURL(UIFactory.formatResUrl(config.url)), 0, 0, initW, initH)
+                            else Log.warn(`[DefineConfig] drawBackground: icon URL is missing or empty on "${this.name || this.id || "GComponent"}"`)
+                        } else this.displayObject.graphics.drawTexture(tex, 0, 0, initW, initH)
                     } else {
                         const graphBg = config as IGraphConfig & { color?: string };
                         const w = initW || graphBg.width || this.width
