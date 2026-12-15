@@ -242,7 +242,7 @@ class RandomTimerSingle extends RandomTimer {
  *
  * ### 生效前提：
  * - 被装饰的类必须继承自 `fgui.GObject`（常用 `fgui.GComponent` / `fgui.GButton` 等）
- * - 未显式传入路径/标识时，将依次从 `"class:name"` 类元数据、类名回退取值
+ * - 未显式传入路径/标识时，将依次从 `Symbol.for("tsCore:className")`、`"class:name"` 元数据及类名回退取值
  * - 与 `@FguiBindView` 正交共存：`@FguiBindView` 对应传统 FGUI 包，`@UIBindView` 对应纯代码 `UIFactory`
  *
  * ### 支持以下写法：
@@ -262,7 +262,7 @@ class RandomTimerSingle extends RandomTimer {
  *    class SharedPanel extends fgui.GComponent {
  *    }
  *    ```
- * 3. 无参直接装饰（自动使用类元数据 `"class:name"` 或类名作为绑定键）：
+ * 3. 无参直接装饰（自动依次从 `Symbol.for("tsCore:className")`、`"class:name"` 元数据及类名回退取值作为绑定键）：
  *    ```ts
  *    @UIBindView
  *    class MainView extends fgui.GComponent {
@@ -305,8 +305,7 @@ function UIBindView<T extends { new(...args: any[]): fgui.GObject }>(target?: st
  * @internal
  */
 function _UIBindView<T extends { new(...args: any[]): fgui.GObject }>(classTarget: T, url?: string): void {
-    const classNameMeta = Reflect.getMetadata("class:name", classTarget) as Nullable<string>;
-    const key: string = url || classNameMeta || classTarget.name;
+    const key: string = url || getMetaClassName(classTarget);
     // @ts-ignore
     if (typeof tsCore !== "undefined" && tsCore.UIFactory) {
         // @ts-ignore

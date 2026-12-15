@@ -304,7 +304,8 @@ function createNamespaceTransformer() {
 /**
  * 生成一个用于添加元数据的 TypeScript AST 转换器工厂函数。
  * 该函数会遍历 AST 中的类声明节点，如果类使用了指定装饰器（如 Component、FguiBindView、UIBindView、AppMain），
- * 则为其添加 Reflect.metadata 装饰器，并调整装饰器顺序，将 Component 装饰器移到最后。
+ * 则向其 members 头部注入静态计算属性 `static readonly [Symbol.for("tsCore:className")] = "<className>";`
+ * （若已存在该计算属性则跳过注入），并调整装饰器顺序，将 Component 装饰器移到最后。
  *
  * @returns {ts.TransformerFactory<ts.SourceFile>} 返回一个接收转换上下文 context 的函数，该函数返回实际的 AST 转换函数。
  */
@@ -318,17 +319,15 @@ function addMetadata() {
 
         /**
          * 遍历 AST 节点的访问器函数。
-         * 主要处理类声明节点，为其添加元数据装饰器并重新排序装饰器。
+         * 主要处理类声明节点，为其注入静态类名计算属性并重新排序装饰器。
          *
          * @param {ts.Node} node 当前遍历到的 AST 节点
          * @returns {ts.Node | ts.ClassDeclaration} 处理后的节点或原始节点
          */
         const visitor = (node) => {
-            // 只处理类声明
-            if (ts.isClassDeclaration(node)) {
-                const name = node.name.text
+            // 只处理具名类声明
+            if (ts.isClassDeclaration(node) && node.name) {
                 const decorators = ts.getDecorators(node)
-
 
                 // 查看装饰器中是否有目标装饰器之一
                 const hasTargetDecorator = decorators?.some(modifier => {
@@ -336,26 +335,49 @@ function addMetadata() {
                     const decorator = getExpression(modifier.expression)
                     return decoratorName.includes(decorator.text)
                 });
-                if (hasTargetDecorator && node.name) {
+                if (hasTargetDecorator) {
                     const className = node.name.text;
-                    // 创建 Reflect.metadata 装饰器表达式
-                    const metadataDecorator = ts.factory.createDecorator(
-                        ts.factory.createCallExpression(
-                            ts.factory.createPropertyAccessExpression(
-                                ts.factory.createIdentifier('Reflect'),
-                                'metadata'
+                    const hasClassNameProp = node.members.some(member => {
+                        if (!ts.isPropertyDeclaration(member) || !member.name || !ts.isComputedPropertyName(member.name)) {
+                            return false;
+                        }
+                        const expr = member.name.expression;
+                        return ts.isCallExpression(expr)
+                            && ts.isPropertyAccessExpression(expr.expression)
+                            && ts.isIdentifier(expr.expression.expression)
+                            && expr.expression.expression.text === "Symbol"
+                            && expr.expression.name.text === "for"
+                            && expr.arguments.length === 1
+                            && ts.isStringLiteral(expr.arguments[0])
+                            && expr.arguments[0].text === "tsCore:className";
+                    });
+
+                    let newMembers = node.members;
+                    if (!hasClassNameProp) {
+                        const staticProp = ts.factory.createPropertyDeclaration(
+                            [
+                                ts.factory.createModifier(ts.SyntaxKind.StaticKeyword),
+                                ts.factory.createModifier(ts.SyntaxKind.ReadonlyKeyword)
+                            ],
+                            ts.factory.createComputedPropertyName(
+                                ts.factory.createCallExpression(
+                                    ts.factory.createPropertyAccessExpression(
+                                        ts.factory.createIdentifier("Symbol"),
+                                        "for"
+                                    ),
+                                    undefined,
+                                    [ts.factory.createStringLiteral("tsCore:className")]
+                                )
                             ),
                             undefined,
-                            [
-                                ts.factory.createStringLiteral('class:name'),
-                                ts.factory.createStringLiteral(className)
-                            ]
-                        )
-                    );
-                    setParent(metadataDecorator, node)
-                    const modifiers = (node.modifiers || [])
-                    modifiers.unshift(metadataDecorator)
-                    // 添加 metadata 装饰器到 modifiers 列表中
+                            undefined,
+                            ts.factory.createStringLiteral(className)
+                        );
+                        setParent(staticProp, node);
+                        newMembers = [staticProp, ...node.members];
+                    }
+
+                    const modifiers = node.modifiers || [];
                     const newModifiers = ts.canHaveDecorators(node) ? modifiers.toSorted((a, b) => {
                         if (a.kind === b.kind && a.kind === ts.SyntaxKind.Decorator) {
                             const aName = isNewNode(a) ?
@@ -364,17 +386,13 @@ function addMetadata() {
                             const bName = isNewNode(b) ?
                                 printer.printNode(ts.EmitHint.Unspecified, b, b.getSourceFile()) :
                                 b.getText()
-                            if (aName.startsWith("@Reflect.metadata") && !bName.startsWith("@Reflect.metadata"))
-                                return 1
-                            if (!aName.startsWith("@Reflect.metadata") && bName.startsWith("@Reflect.metadata"))
-                                return -1
                             if (aName.startsWith("@Component") && !bName.startsWith("@Component"))
                                 return 1
                             if (!aName.startsWith("@Component") && bName.startsWith("@Component"))
                                 return -1
                         }
                         return 0
-                    }) : [metadataDecorator];
+                    }) : node.modifiers;
                     // 返回修改后的类节点
                     return ts.factory.updateClassDeclaration(
                         node,
@@ -382,7 +400,7 @@ function addMetadata() {
                         node.name,
                         node.typeParameters,
                         node.heritageClauses || [],
-                        node.members
+                        newMembers
                     )
                 }
 

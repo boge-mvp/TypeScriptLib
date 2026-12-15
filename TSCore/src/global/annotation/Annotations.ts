@@ -1,3 +1,29 @@
+/** @internal */
+const CLASS_NAME_SYMBOL = Symbol.for("tsCore:className")
+
+/**
+ * 获取类的规范名称
+ *
+ * 解析优先级：
+ * 1. 优先读取类自身通过 `Object.prototype.hasOwnProperty` 挂载的 `Symbol.for("tsCore:className")`
+ * 2. 其次兼容旧版 `Reflect.getMetadata("class:name", cls)`（仅在 `Reflect.getMetadata` 可用时读取）
+ * 3. 最终回退至 `cls.name`
+ *
+ * @param cls - 目标类的构造函数（非函数类型将返回空字符串）
+ * @returns 类的规范名称字符串；若无法解析则为空字符串 `""`
+ */
+function getMetaClassName(cls: unknown): string {
+    if (typeof cls !== "function") return ""
+    if (Object.prototype.hasOwnProperty.call(cls, CLASS_NAME_SYMBOL)) {
+        const symName = (cls as unknown as Record<symbol, unknown>)[CLASS_NAME_SYMBOL]
+        if (typeof symName === "string" && symName.length > 0) return symName
+    }
+    const reflectObj = typeof Reflect !== "undefined" ? (Reflect as { getMetadata?: (key: string, target: unknown) => unknown }) : undefined
+    const meta = typeof reflectObj?.getMetadata === "function" ? reflectObj.getMetadata("class:name", cls) : undefined
+    if (typeof meta === "string" && meta.length > 0) return meta
+    return cls.name || ""
+}
+
 /**
  * 获取一个指定名称或类型的Bean实例。
  * @param name - Bean的名称或构造函数。
@@ -167,7 +193,7 @@ function Component<T extends { new(...args: any[]): {} }>(value: string | false 
         if (typeof value === "string" && value.trim().length > 0) {
             data.key = value
         } else if (!data.key) {
-            data.key = Reflect.getMetadata("class:name", classTarget) || classTarget.name
+            data.key = getMetaClassName(classTarget)
             data.keyIgnoreCase = true
         }
         if (!data.autoInit) {
@@ -352,9 +378,12 @@ let beanEventIndexedCount = 0
 const boundEventProtos = new WeakMap<fgui.GObject, Set<object>>()
 /**
  * 绑定监听resize事件处理方法
+ * - `className`: 规范类名（用于和 `@Component` 解析出的类名匹配）
+ * - `targetClass`: 原始类构造函数（用于在 `initBean` 阶段精确解析类名与匹配）
+ * - `fun`: 被 `@OnResize` 装饰的屏幕尺寸变化回调函数
  * @internal
  */
-let beanResizeFunction: { className: string, fun: Function }[] = []
+let beanResizeFunction: { className: string, targetClass?: Function, fun: Function }[] = []
 /**
  * 监听依赖注入整个生命周期
  * @internal
@@ -474,10 +503,11 @@ function Actions(action: number | string, groupOrOptions?: string | ActionsOptio
         if (!descriptor || (typeof descriptor.value !== 'function')) {
             throw new TypeError(`Only methods can be decorated with @Actions. <${propertyKey}> is not a method!`);
         }
-        const className = targetPrototype.constructor.name
+        const targetClass = targetPrototype.constructor
+        const className = getMetaClassName(targetClass)
         const paramtypes: any[] = Reflect.getMetadata("design:paramtypes", targetPrototype, propertyKey)
         const fun = descriptor.value
-        beanActionsFunction.push({className, fun, action, group, order: finalOrder, defer: finalDefer})
+        beanActionsFunction.push({className, targetClass, fun, action, group, order: finalOrder, defer: finalDefer})
     }
 }
 
@@ -493,8 +523,9 @@ function OnResize(targetPrototype: any, propertyKey: string, descriptor: Propert
     if (!descriptor || (typeof descriptor.value !== 'function')) {
         throw new TypeError(`Only methods can be decorated with @OnResize. <${propertyKey}> is not a method!`);
     }
-    const className = targetPrototype.constructor.name
-    beanResizeFunction.push({className, fun: descriptor.value})
+    const targetClass = targetPrototype.constructor
+    const className = getMetaClassName(targetClass)
+    beanResizeFunction.push({className, targetClass, fun: descriptor.value})
 }
 
 /**
@@ -595,7 +626,7 @@ function initBean(target: any, name: string) {
     const isGObject = typeof fgui !== "undefined" && target instanceof fgui.GObject
     const alreadyFlushed = flushedUIActionInstances.has(target)
     beanActionsFunction
-        .filter((actionData: ActionsData) => name == actionData.className)
+        .filter((actionData: ActionsData) => (actionData.targetClass ? getMetaClassName(actionData.targetClass) : actionData.className) == name)
         .forEach((actionData: ActionsData) => {
             if (actionData.defer === true && isGObject && !alreadyFlushed) {
                 let list = pendingUIActions.get(target)
@@ -611,7 +642,7 @@ function initBean(target: any, name: string) {
         })
 
     beanResizeFunction
-        .filter(data => name == data.className)
+        .filter(data => (data.targetClass ? getMetaClassName(data.targetClass) : data.className) == name)
         .forEach(data => {
             // @ts-ignore
             tsCore.App.inst.regOnResize(target, data.fun)
@@ -623,7 +654,7 @@ function initBean(target: any, name: string) {
         ?.values()
         ?.forEach((value: any[]) => {
                 const task = value.filter(value =>
-                    value.targetClassProperty.constructor.name == name && value.target == null
+                    getMetaClassName(value.targetClassProperty.constructor) == name && value.target == null
                 )
                 if (task.length > 0) {
                     task.forEach(t => {
@@ -749,7 +780,7 @@ function proxyClass(classTarget: { new(...args: any[]): any }, beanName?: string
     const classTemp = class extends classTarget {
         constructor(...args: any[]) {
             super(...args)
-            const name = classTarget.name
+            const name = getMetaClassName(classTarget)
             if (typeof fgui !== "undefined" && this instanceof fgui.GObject) {
                 // 兼容未显式调用 runApplication() 的 UIFactory 独立使用场景
                 // @ts-ignore
@@ -888,7 +919,7 @@ function runApplication<T>(classTarget?: { new(...args: any[]): T }): T {
 
 
     const app = new mainClass()
-    const mainName: string = Reflect.getMetadata("class:name", mainClass) || mainClass.name
+    const mainName: string = getMetaClassName(mainClass)
     // @ts-ignore
     if (!tsCore.App.inst.hasBean(mainName)) {
         addBeanIgnoreCase(mainName, app)
@@ -914,7 +945,7 @@ function runApplication<T>(classTarget?: { new(...args: any[]): T }): T {
         .forEach((value: ComponentData) => {
             // @ts-ignore
             if (!tsCore.App.inst.hasBean(value.key)) {
-                const classTargetName = value.classTarget.name
+                const classTargetName = getMetaClassName(value.classTarget)
                 let target: any
                 if (value.createUi) {
                     if (value.createUi.startsWith("ui://") || value.createUi.startsWith("//")) {

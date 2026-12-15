@@ -1,10 +1,12 @@
+import getMetadataKeys = Reflect.getMetadataKeys;
+
 /**
  * FguiBindView 类装饰器（装饰器工厂，支持直接 @FguiBindView 调用）
  * 将一个类绑定到特定的FGUI视图资源，自动处理视图资源的加载和初始化
  *
  * ### 生效前提：
  * - 被装饰的类必须继承自 fgui.GComponent
- * - 未显式传入 url 时，将依次从 "class:name" 类元数据、类名 回退取值
+ * - 未显式传入 url 时，将依次从 Symbol.for("tsCore:className")、旧版 "class:name" 类元数据、类名 回退取值
  *
  * ### 支持以下写法：
  * 1. 直接通过字符串传入FGUI视图资源路径
@@ -52,14 +54,13 @@ function FguiBindView<T extends { new(...args: any[]): fgui.GComponent }>(target
 /**
  * _FguiBindView是FguiBindView装饰器的辅助函数
  * 它负责实际的视图绑定逻辑
- * 如果外部没有提供url，它尝试从类的元数据中获取，如果还获取不到，则使用类的名称
+ * 如果外部没有提供url，统一通过 getMetaClassName 解析类名（优先 Symbol.for("tsCore:className")，兼容旧版 "class:name" 元数据，最终回退到 classTarget.name）
  * @param classTarget - 被装饰的类构造函数
  * @param url - 视图资源的url，可选参数
  * @internal
  */
 function _FguiBindView<T extends { new(...args: any[]): fgui.GComponent }>(classTarget: T, url?: string) {
-    // 如果外部没有提供url，尝试从类的元数据中获取，如果还获取不到，则使用类的名称
-    url = url || Reflect.getMetadata("class:name", classTarget) || classTarget.name;
+    url = url || getMetaClassName(classTarget);
     lazyInitBindView.push([url!, classTarget])
 }
 

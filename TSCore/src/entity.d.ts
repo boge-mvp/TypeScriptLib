@@ -176,10 +176,17 @@ declare type ComponentOptions = Partial<ComponentData>
  * 事件处理的绑定数据
  */
 declare type ActionsData = {
+    /** 规范类名（用于和 `@Component` 解析出的类名匹配） */
     className: string
+    /** 原始类构造函数，用于在 initBean 阶段精确解析类名与匹配 */
+    targetClass?: Function
+    /** 被 `@Actions` 装饰的事件处理回调函数 */
     fun: Function
+    /** 监听的事件名称或事件码 */
     action: number | string
+    /** 事件分组名称 */
     group?: string
+    /** 执行优先级，数值越大越晚执行，默认 100 */
     order?: number
     /** 是否延后至 UI 构建完成后再注册（仅对 fgui.GObject 子类生效，默认 false） */
     defer?: boolean
@@ -205,7 +212,9 @@ declare type EventData = {
      * 绑定注册事件 类的prototype
      */
     target?: any,
+    /** 所属组件类的名称 */
     className: string
+    /** 被 `@ClickOn` / `@EventOn` 装饰的事件回调方法 */
     fun: Function
     /**
      * Laya.Event
