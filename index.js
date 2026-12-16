@@ -19,7 +19,10 @@ const { concatSource } = require("./lib/concat-source")
 const { namespaceAssign, namespaceConverge } = require("./lib/namespace-wrap")
 const astDependencies = require("./lib/ast-dependencies")
 
-// 4. 通用工具库
+// 4. UIFactory 布局语义校验器
+const { createValidator, LayoutValidator } = require("./lib/layout-validator")
+
+// 5. 通用工具库
 const { clean, log, writeFile, createDirectory, findFilesSync, expandGlobSync, globMatch } = require("./lib/util")
 const webp = require("./webp/ToWebp")
 
@@ -47,6 +50,10 @@ module.exports = {
     namespaceAssign,
     namespaceConverge,
     astDependencies,
+
+    // ======== UIFactory 布局校验 ========
+    createValidator,
+    LayoutValidator,
 
     // ======== 辅助工具 ========
     webp: _webp,

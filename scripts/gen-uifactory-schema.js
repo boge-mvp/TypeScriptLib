@@ -352,6 +352,12 @@ function collectAllMembers(iface, visited = new Set()) {
           const baseIface = interfaceMap.get(baseName) || externalInterfaceMap.get(baseName);
           if (baseIface) {
             members = members.concat(collectAllMembers(baseIface, visited));
+          } else {
+            const baseAlias = typeAliasMap.get(baseName) || externalTypeAliasMap.get(baseName);
+            if (baseAlias && !visited.has(baseName)) {
+              visited.add(baseName);
+              members = members.concat(collectMembersFromTypeNode(baseAlias.type, visited));
+            }
           }
         }
       }
@@ -431,157 +437,31 @@ fs.writeFileSync(SCHEMA_OUT, JSON.stringify(rootSchema, null, 2) + "\n", "utf8")
 console.log(`[PASS] Generated ${path.relative(ROOT_DIR, SCHEMA_OUT)} with ${Object.keys(defs).length} definitions.`);
 
 // ============================================================================
-// Built-in lightweight validator against demo/uifactory/res/layout/*.json
+// Validate demo/uifactory/res/layout/*.json via lib/layout-validator
 // ============================================================================
-function resolveRef(schema, root) {
-  if (!schema || !schema.$ref) return schema;
-  const defName = schema.$ref.replace(/^#\/\$defs\//, "");
-  return root.$defs[defName] || {};
-}
+const { createValidator } = require("../lib/layout-validator");
+const validator = createValidator({
+  schemaPath: SCHEMA_OUT,
+  checkTypo: true,
+  color: true
+});
 
-function validateValue(val, schema, root, pathStr, errors) {
-  if (!schema || Object.keys(schema).length === 0) return;
-  if (schema.$ref) {
-    validateValue(val, resolveRef(schema, root), root, pathStr, errors);
-    return;
-  }
+const report = validator.validateDirectory(DEMO_LAYOUT_DIR, { recursive: true });
 
-  if (schema.allOf) {
-    for (const part of schema.allOf) {
-      validateValue(val, part, root, pathStr, errors);
-    }
-    return;
+let hasError = false;
+for (const item of report.results) {
+  if (item.warnings.length > 0) {
+    for (const w of item.warnings) console.warn(w);
   }
-
-  if (schema.anyOf) {
-    const branchErrors = [];
-    for (const branch of schema.anyOf) {
-      const subErrs = [];
-      validateValue(val, branch, root, pathStr, subErrs);
-      if (subErrs.length === 0) return;
-      branchErrors.push(subErrs);
-    }
-    // Report concise error from closest matching branch (e.g. matching `type` literal)
-    const valType = val && typeof val === "object" && !Array.isArray(val) ? val.type : undefined;
-    let bestErrs = branchErrors[0];
-    if (valType !== undefined) {
-      for (let i = 0; i < branchErrors.length; i++) {
-        if (!branchErrors[i].some((e) => e.startsWith(`${pathStr}.type:`))) {
-          bestErrs = branchErrors[i];
-          break;
-        }
-      }
-    }
-    errors.push(...bestErrs);
-    return;
-  }
-
-  if (schema.const !== undefined && val !== schema.const) {
-    errors.push(`${pathStr}: expected const ${JSON.stringify(schema.const)}, got ${JSON.stringify(val)}`);
-    return;
-  }
-  if (schema.enum !== undefined && !schema.enum.includes(val)) {
-    errors.push(`${pathStr}: value ${JSON.stringify(val)} not in enum [${schema.enum.join(", ")}]`);
-    return;
-  }
-
-  if (schema.type === "string" && typeof val !== "string") {
-    errors.push(`${pathStr}: expected string, got ${typeof val}`);
-  } else if (schema.type === "number" && typeof val !== "number") {
-    errors.push(`${pathStr}: expected number, got ${typeof val}`);
-  } else if (schema.type === "boolean" && typeof val !== "boolean") {
-    errors.push(`${pathStr}: expected boolean, got ${typeof val}`);
-  } else if (schema.type === "null" && val !== null) {
-    errors.push(`${pathStr}: expected null, got ${typeof val}`);
-  } else if (schema.type === "array") {
-    if (!Array.isArray(val)) {
-      errors.push(`${pathStr}: expected array, got ${typeof val}`);
-      return;
-    }
-    if (Array.isArray(schema.items)) {
-      for (let i = 0; i < Math.min(val.length, schema.items.length); i++) {
-        validateValue(val[i], schema.items[i], root, `${pathStr}[${i}]`, errors);
-      }
-    } else if (schema.items) {
-      for (let i = 0; i < val.length; i++) {
-        validateValue(val[i], schema.items, root, `${pathStr}[${i}]`, errors);
-      }
-    }
-  } else if (schema.type === "object") {
-    if (!val || typeof val !== "object" || Array.isArray(val)) {
-      errors.push(`${pathStr}: expected object, got ${Array.isArray(val) ? "array" : typeof val}`);
-      return;
-    }
-    if (schema.required) {
-      for (const req of schema.required) {
-        if (val[req] === undefined) {
-          errors.push(`${pathStr}: missing required property "${req}"`);
-        }
-      }
-    }
-    for (const k of Object.keys(val)) {
-      if (schema.properties && schema.properties[k]) {
-        validateValue(val[k], schema.properties[k], root, `${pathStr}.${k}`, errors);
-      } else if (schema.additionalProperties && typeof schema.additionalProperties === "object") {
-        validateValue(val[k], schema.additionalProperties, root, `${pathStr}.${k}`, errors);
-      }
-    }
+  if (!item.valid) {
+    hasError = true;
+    for (const e of item.errors) console.error(e);
   }
 }
 
-function validatePanelLayoutSemantics(node, pathStr, errors) {
-  if (!node || typeof node !== "object") return;
-  if (node.type !== "flexbox" && Array.isArray(node.elements)) {
-    for (let i = 0; i < node.elements.length; i++) {
-      const child = node.elements[i];
-      if (!child || typeof child !== "object") continue;
-      const childPath = `${pathStr}.elements[${i}](${child.name || child.type || "unknown"})`;
-      if (child.layout && typeof child.layout === "object") {
-        const l = child.layout;
-        const hasLeftPct = l.leftPercent !== undefined;
-        const hasRightPct = l.rightPercent !== undefined;
-        const hasAlignX = l.alignX !== undefined;
-        if ((hasLeftPct || hasRightPct) && hasAlignX) {
-          errors.push(`${childPath}.layout: horizontal percentage positioning and alignX cannot be used together`);
-        }
-        const hasTopPct = l.topPercent !== undefined;
-        const hasBottomPct = l.bottomPercent !== undefined;
-        const hasAlignY = l.alignY !== undefined;
-        if ((hasTopPct || hasBottomPct) && hasAlignY) {
-          errors.push(`${childPath}.layout: vertical percentage positioning and alignY cannot be used together`);
-        }
-        const needsParentW = hasLeftPct || hasRightPct || l.alignX === "center" || l.alignX === "right";
-        if (needsParentW && node.width === undefined) {
-          errors.push(`${childPath}.layout: requires parent width, but parent container at ${pathStr} has undefined width`);
-        }
-        const needsParentH = hasTopPct || hasBottomPct || l.alignY === "middle" || l.alignY === "bottom";
-        if (needsParentH && node.height === undefined) {
-          errors.push(`${childPath}.layout: requires parent height, but parent container at ${pathStr} has undefined height`);
-        }
-      }
-      if (Array.isArray(child.elements)) {
-        validatePanelLayoutSemantics(child, childPath, errors);
-      }
-    }
-  }
-}
-
-const layoutFiles = fs.readdirSync(DEMO_LAYOUT_DIR).filter((f) => f.endsWith(".json"));
-let failedCount = 0;
-for (const file of layoutFiles) {
-  const fullPath = path.join(DEMO_LAYOUT_DIR, file);
-  const data = JSON.parse(fs.readFileSync(fullPath, "utf8"));
-  const errs = [];
-  validateValue(data, rootSchema, rootSchema, file, errs);
-  validatePanelLayoutSemantics(data, file, errs);
-  if (errs.length > 0) {
-    failedCount++;
-    console.error(`[FAIL] ${file}:\n  - ${errs.slice(0, 10).join("\n  - ")}`);
-  }
-}
-
-if (failedCount > 0) {
+if (hasError) {
   process.exitCode = 1;
+  console.error(`\n[FAIL] Layout validation failed: ${report.failed}/${report.total} files had errors.`);
 } else {
-  console.log(`[PASS] Validated all ${layoutFiles.length} layout JSON files in demo/uifactory/res/layout/ against schema (0 errors).`);
+  console.log(`[PASS] Validated all ${report.total} layout JSON files in demo/uifactory/res/layout/ (0 errors).`);
 }

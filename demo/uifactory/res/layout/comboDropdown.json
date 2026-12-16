@@ -22,7 +22,7 @@
       "width": 144,
       "height": 148,
       "overflow": "scroll",
-      "scroll": "vertical",
+      "scrollType": 1,
       "scrollBarDisplay": "visible",
       "scrollBarFloating": true,
       "vtScrollBar": "res/layout/scrollBarVt.json",

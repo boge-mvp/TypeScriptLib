@@ -514,7 +514,6 @@
       "y": 146,
       "width": 278,
       "height": 92,
-      "shape": "none",
       "vectors": [
         {
           "name": "bg",
@@ -950,7 +949,6 @@
       "y": 128,
       "width": 146,
       "height": 80,
-      "shape": "none",
       "shaders": [
         {
           "name": "gradient",
@@ -1009,7 +1007,6 @@
       "y": 128,
       "width": 146,
       "height": 80,
-      "shape": "none",
       "shaders": [
         {
           "name": "gradient",
@@ -1068,7 +1065,6 @@
       "y": 236,
       "width": 146,
       "height": 80,
-      "shape": "none",
       "shaders": [
         {
           "name": "gradient",
@@ -1127,7 +1123,6 @@
       "y": 236,
       "width": 146,
       "height": 80,
-      "shape": "none",
       "shaders": [
         {
           "name": "gradient",
@@ -1186,7 +1181,6 @@
       "y": 344,
       "width": 146,
       "height": 80,
-      "shape": "none",
       "shaders": [
         {
           "name": "gradient",
@@ -1245,7 +1239,6 @@
       "y": 344,
       "width": 146,
       "height": 80,
-      "shape": "none",
       "shaders": [
         {
           "name": "gradient",

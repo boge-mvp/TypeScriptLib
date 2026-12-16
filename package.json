@@ -17,6 +17,7 @@
     "build": "npm run clean && npm run build:tscore && npm run build:gamelib && node scripts/packNpmLib.js packResources",
     "pack": "npm run build && npm pack",
     "schema:uifactory": "node scripts/gen-uifactory-schema.js",
+    "validate:layouts": "node demo/uifactory/validate-layouts.js",
     "test-install": "for /f %i in ('dir /b *.tgz') do npm install -g %i"
   },
   "repository": {

@@ -65,6 +65,7 @@ LayaAir 游戏开发框架（`@boge-mvp/game-lib`），采用 pnpm workspace 三
 - `npm run build` — 完整发布链：`clean` → `tscore` → `gamelib` → `packResources`（刷新根 `bin/`、`dist/`、`docs/`）。
 - `npm run pack` — 执行完整 `build` 并运行 `npm pack`。
 - `npm run schema:uifactory` — 从 `TSCore/src/com/uifactory/config/I*Config.ts` 生成 `AIGuideKit/uifactory-layout.schema.json` 并校验 demo 布局。
+- `npm run validate:layouts` — 校验 UIFactory Demo 布局 JSON（`demo/uifactory/validate-layouts.js`，支持 `--file` / `--dir` / `--no-typo` 等参数）。
 - `npm run build:demo` — 构建 `demo/` 示例工程。
 
 ### 3.2 渐进式代码检索工作流

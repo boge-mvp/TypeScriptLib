@@ -36,7 +36,7 @@ status: active
 
 1. **Phase 1 — 选型与组件拆分**：按 1.3 节与 2.3 节确定组件类型（`graph` / `group` / `panel` / `flexbox`），将拥有独立状态机或动效的子模块拆分为独立 JSON 文件。
 2. **Phase 2 — 静态 JSON 声明**：编写 `res/layout/*.json`，同步补齐 `relations`（含 4.4 节文本关联）、`controllers`、`transitions` 与几何轴心点。
-3. **Phase 3 — Schema 静态校验**：对照同级目录的 [`uifactory-layout.schema.json`](./uifactory-layout.schema.json) 验证字段名、必填项与枚举合法性（框架源码仓库内可直接执行 `npm run schema:uifactory`）。
+3. **Phase 3 — Schema 与语义静态校验**：对照同级目录的 [`uifactory-layout.schema.json`](./uifactory-layout.schema.json) 验证字段名、必填项与枚举合法性；业务工程引入 `@boge-mvp/game-lib` 后，可直接在本地调用 `const { createValidator } = require("@boge-mvp/game-lib"); createValidator().validateDirectory("./res/layout")` 进行离线行列定位与语义防呆校验（框架源码仓库内可直接执行 `npm run validate:layouts` 或 `npm run schema:uifactory`）。
 4. **Phase 4 — TS 极简绑定**：挂载布局后绑定交互事件与 `itemRenderer`，遵守第七章运行期类型契约。
 
 ### 1.3 三级技术选型与渲染树准入契约

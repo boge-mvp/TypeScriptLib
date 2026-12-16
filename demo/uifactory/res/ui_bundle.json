@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "timestamp": 1797321070202,
+  "timestamp": 1797386439915,
   "layouts": {
     "res/layout/clipFreeScrollBox.json": {
       "id": "n0",
@@ -562,7 +562,7 @@
           "width": 144,
           "height": 148,
           "overflow": "scroll",
-          "scroll": "vertical",
+          "scrollType": 1,
           "scrollBarDisplay": "visible",
           "scrollBarFloating": true,
           "vtScrollBar": "res/layout/scrollBarVt.json",
@@ -5780,7 +5780,6 @@
           "y": 146,
           "width": 278,
           "height": 92,
-          "shape": "none",
           "vectors": [
             {
               "name": "bg",
@@ -6216,7 +6215,6 @@
           "y": 128,
           "width": 146,
           "height": 80,
-          "shape": "none",
           "shaders": [
             {
               "name": "gradient",
@@ -6275,7 +6273,6 @@
           "y": 128,
           "width": 146,
           "height": 80,
-          "shape": "none",
           "shaders": [
             {
               "name": "gradient",
@@ -6334,7 +6331,6 @@
           "y": 236,
           "width": 146,
           "height": 80,
-          "shape": "none",
           "shaders": [
             {
               "name": "gradient",
@@ -6393,7 +6389,6 @@
           "y": 236,
           "width": 146,
           "height": 80,
-          "shape": "none",
           "shaders": [
             {
               "name": "gradient",
@@ -6452,7 +6447,6 @@
           "y": 344,
           "width": 146,
           "height": 80,
-          "shape": "none",
           "shaders": [
             {
               "name": "gradient",
@@ -6511,7 +6505,6 @@
           "y": 344,
           "width": 146,
           "height": 80,
-          "shape": "none",
           "shaders": [
             {
               "name": "gradient",
@@ -19538,14 +19531,9 @@
           "y": 238,
           "width": 460,
           "height": 24,
-          "text": "阴影效果：Shadow 偏移投影 (x: 2, y: 2, #000000)",
+          "text": "高亮展示：文本字重加粗加亮 (#a7f3d0)",
           "fontSize": 15,
           "bold": true,
-          "shadowColor": "#000000",
-          "shadowOffset": [
-            2,
-            2
-          ],
           "color": "#a7f3d0"
         },
         {

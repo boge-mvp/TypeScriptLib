@@ -114,14 +114,9 @@
       "y": 238,
       "width": 460,
       "height": 24,
-      "text": "阴影效果：Shadow 偏移投影 (x: 2, y: 2, #000000)",
+      "text": "高亮展示：文本字重加粗加亮 (#a7f3d0)",
       "fontSize": 15,
       "bold": true,
-      "shadowColor": "#000000",
-      "shadowOffset": [
-        2,
-        2
-      ],
       "color": "#a7f3d0"
     },
     {

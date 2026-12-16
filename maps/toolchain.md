@@ -10,10 +10,11 @@ status: active
 
 ## 1. `index.js` 导出入口与 Rollup 插件
 
-- `index.js` — 工具链主入口，汇总导出 24 个 API（打包、插件、管线原子能力与辅助工具）
+- `index.js` — 工具链主入口，汇总导出 26 个 API（打包、插件、管线原子能力、布局校验与辅助工具）
   - 打包入口：`buildLibrary`、`rollupPack`、`compile`、`bundleLayouts`
   - 插件与 AST：`rollupRename`、`generics`、`decorators`、`addMetadata`、`createNamespaceTransformer`、`scanNode`
   - 管线原子：`buildPolyfillBundle`、`buildTslibHelpers`、`concatSource`、`namespaceAssign`、`namespaceConverge`、`astDependencies`
+  - 布局校验：`createValidator`、`LayoutValidator`
   - 辅助工具：`webp`、`clean`、`log`、`writeFile`、`createDirectory`、`findFilesSync`、`expandGlobSync`、`globMatch`
 - `rollup-plugin-rename.js :: rollupRename` — Rollup 产物重命名插件
 - `rollup-plugin-generics.js :: parseGenerics` — 泛型元信息提取插件（`index.js` 导出名 `generics`）
@@ -26,6 +27,7 @@ status: active
 - `lib/rollup-pack.js :: rollupPack, defaults, outSource` — 基于 Rollup 的应用/模块打包入口
 - `lib/ts-compile.js :: compile` — TypeScript 编译封装（输出内存 JS / `.d.ts`）
 - `lib/bundle-layouts.js :: bundleLayouts, validateLayout` — UIFactory JSON 布局扫描、结构校验与二进制资源打包
+- `lib/layout-validator.js :: LayoutValidator, createValidator, parseJsonWithLoc` — UIFactory 布局多维静态语义校验器（行列号定位、Typo/编辑距离提示、ID唯一性、层级拓扑与生命周期校验）
 - `lib/polyfill-plugin.js :: buildPolyfillBundle, babelPolyfillInject, corejsResolve` — Babel 语法降级与 core-js Polyfill 注入
 - `lib/tslib-plugin.js :: buildTslibHelpers` — tslib 运行时辅助函数提取与内联
 - `lib/concat-source.js :: concatSource, isGlobalSource` — 模块源码/声明合并与 Shader 内联
@@ -47,6 +49,7 @@ status: active
   - `demo/slot/build.js :: buildSlot` — Slot 示例打包
   - `demo/loader/build.js :: buildLoader` — Loader 示例打包
   - `demo/uifactory/build.js :: buildUIFactory` — UIFactory 示例布局打包（`ui_bundle.bin` / `ui_bundle.json`）与代码编译
+  - `demo/uifactory/validate-layouts.js` — UIFactory Demo 布局 CLI 校验脚本（支持 `--file`、`--dir`、`--schema`、`--no-typo` 等参数）
 - `demo/loader/src/LoaderTestApp.ts :: LoaderTestApp` — 资源加载器测试台入口
 - `demo/slot/src/SlotTestApp.ts :: SlotTestApp` — 老虎机滚动策略与连线测试台入口
 - `demo/uifactory/src/UIFactoryTestApp.ts :: UIFactoryTestApp` — UIFactory 全功能交互检视测试台入口（开发与实机测试规范见 `demo/uifactory/README.md`）
