@@ -303,20 +303,19 @@ function createNamespaceTransformer() {
 
 /**
  * 生成一个用于添加元数据的 TypeScript AST 转换器工厂函数。
- * 该函数会遍历 AST 中的类声明节点，如果类使用了指定装饰器（如 Component、FguiBindView、UIBindView、AppMain），
- * 则向其 members 头部注入静态计算属性 `static readonly [Symbol.for("tsCore:className")] = "<className>";`
- * （若已存在该计算属性则跳过注入），并调整装饰器顺序，将 Component 装饰器移到最后。
+ * 该函数会遍历 AST 中的具名类声明节点，只要类存在任意装饰器，
+ * 即向其 members 头部注入静态计算属性 `static readonly [Symbol.for("tsCore:className")] = "<className>";`
+ * （若已存在该计算属性则跳过注入），并调整装饰器顺序，将代理类装饰器移到装饰器列表末尾（即最先执行）。
  *
+ * @param {object} [options={}] 可选配置项
+ * @param {string[]} [options.proxyDecorators=["Component"]] 需置于装饰器列表末尾（最先执行）的代理类装饰器名称数组
  * @returns {ts.TransformerFactory<ts.SourceFile>} 返回一个接收转换上下文 context 的函数，该函数返回实际的 AST 转换函数。
  */
-function addMetadata() {
-    return (context) => {
-        const decoratorName = ["Component", "FguiBindView", "UIBindView", "AppMain"]
-        const printer = ts.createPrinter({
-            removeComments: false,
-            newLine: ts.NewLineKind.LineFeed
-        });
+function addMetadata(options = {}) {
+    const { proxyDecorators = ["Component"] } = options || {};
+    const proxyDecoratorSet = new Set(Array.isArray(proxyDecorators) ? proxyDecorators : ["Component"]);
 
+    return (context) => {
         /**
          * 遍历 AST 节点的访问器函数。
          * 主要处理类声明节点，为其注入静态类名计算属性并重新排序装饰器。
@@ -327,15 +326,8 @@ function addMetadata() {
         const visitor = (node) => {
             // 只处理具名类声明
             if (ts.isClassDeclaration(node) && node.name) {
-                const decorators = ts.getDecorators(node)
-
-                // 查看装饰器中是否有目标装饰器之一
-                const hasTargetDecorator = decorators?.some(modifier => {
-                    // 获取装饰器表达式
-                    const decorator = getExpression(modifier.expression)
-                    return decoratorName.includes(decorator.text)
-                });
-                if (hasTargetDecorator) {
+                const decorators = ts.getDecorators(node);
+                if (decorators && decorators.length > 0) {
                     const className = node.name.text;
                     const hasClassNameProp = node.members.some(member => {
                         if (!ts.isPropertyDeclaration(member) || !member.name || !ts.isComputedPropertyName(member.name)) {
@@ -379,16 +371,12 @@ function addMetadata() {
 
                     const modifiers = node.modifiers || [];
                     const newModifiers = ts.canHaveDecorators(node) ? modifiers.toSorted((a, b) => {
-                        if (a.kind === b.kind && a.kind === ts.SyntaxKind.Decorator) {
-                            const aName = isNewNode(a) ?
-                                printer.printNode(ts.EmitHint.Unspecified, a, a.getSourceFile()) :
-                                a.getText()
-                            const bName = isNewNode(b) ?
-                                printer.printNode(ts.EmitHint.Unspecified, b, b.getSourceFile()) :
-                                b.getText()
-                            if (aName.startsWith("@Component") && !bName.startsWith("@Component"))
+                        if (ts.isDecorator(a) && ts.isDecorator(b)) {
+                            const aIsProxy = isProxyDecorator(a);
+                            const bIsProxy = isProxyDecorator(b);
+                            if (aIsProxy && !bIsProxy)
                                 return 1
-                            if (!aName.startsWith("@Component") && bName.startsWith("@Component"))
+                            if (!aIsProxy && bIsProxy)
                                 return -1
                         }
                         return 0
@@ -408,10 +396,6 @@ function addMetadata() {
             return ts.visitEachChild(node, visitor, context)
         }
 
-        function isNewNode(node) {
-            return !node.getSourceFile() || node.pos === -1 || node.end === -1 || (node.getFullStart() === 0 && node.getEnd() === 0)
-        }
-
         function setParent(node, parent) {
             node.parent = parent
             ts.forEachChild(node, (child) => {
@@ -420,12 +404,31 @@ function addMetadata() {
         }
 
         /**
+         * 判断装饰器节点是否属于配置的代理装饰器列表。
          *
-         * @param {LeftHandSideExpression} exp
-         * @return IdentifierObject
+         * @param {ts.Decorator} decorator
+         * @returns {boolean}
+         */
+        function isProxyDecorator(decorator) {
+            const target = getExpression(decorator.expression);
+            return ts.isIdentifier(target) && proxyDecoratorSet.has(target.text);
+        }
+
+        /**
+         * 递归解包装饰器表达式，提取最终的标识符节点。
+         * 支持 `@Component`、`@Component(...)` 以及 `@ns.Component` / `@ns.Component(...)` 形式。
+         *
+         * @param {ts.Expression} exp
+         * @returns {ts.Expression}
          */
         function getExpression(exp) {
-            if (ts.isCallExpression(exp) && ts.isIdentifier(exp.expression)) {
+            if (ts.isCallExpression(exp)) {
+                return getExpression(exp.expression)
+            }
+            if (ts.isPropertyAccessExpression(exp)) {
+                return exp.name
+            }
+            if (ts.isParenthesizedExpression(exp)) {
                 return getExpression(exp.expression)
             }
             return exp

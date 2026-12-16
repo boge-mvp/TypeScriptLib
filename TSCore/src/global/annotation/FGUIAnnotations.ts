@@ -89,7 +89,7 @@ function Fgui(name: string): any {
                     })
                 } else {
                     // @ts-ignore
-                    tsCore.Log.warn(`[Fgui] Component not found for property "${propertyKey}" in class "${this.constructor.name}"`);
+                    tsCore.Log.warn(`[Fgui] Component not found for property "${propertyKey}" in class "${getMetaClassName(this.constructor)}"`);
                 }
                 return obj
             }

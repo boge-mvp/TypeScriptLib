@@ -1,5 +1,3 @@
-import getMetadataKeys = Reflect.getMetadataKeys;
-
 /**
  * FguiBindView 类装饰器（装饰器工厂，支持直接 @FguiBindView 调用）
  * 将一个类绑定到特定的FGUI视图资源，自动处理视图资源的加载和初始化

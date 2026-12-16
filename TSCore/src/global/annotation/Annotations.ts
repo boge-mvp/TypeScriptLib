@@ -296,7 +296,7 @@ function _Resource(name: Nullable<string>, targetPrototype: any, propertyKey: st
                 return bean
             }
         }
-    } else throw Error(`[@Resource] Property "${propertyKey}" on class "${targetPrototype.constructor.name}" is missing type metadata (design:type). Declare an explicit type for the property and make sure emitDecoratorMetadata is enabled in tsconfig.json`)
+    } else throw Error(`[@Resource] Property "${propertyKey}" on class "${getMetaClassName(targetPrototype?.constructor)}" is missing type metadata (design:type). Declare an explicit type for the property and make sure emitDecoratorMetadata is enabled in tsconfig.json`)
 }
 
 /**
@@ -436,7 +436,7 @@ function Bean(target: any, propertyKey: string, descriptor: PropertyDescriptor) 
     const returnTarget = Reflect.getMetadata("design:returntype", target, propertyKey)
     if (returnTarget) {
             beanClassFunction.set(propertyKey, descriptor.value)
-        } else throw Error(`[@Bean] Method "${propertyKey}" on class "${target.constructor.name}" is missing return type metadata (design:returntype). Declare an explicit return type for the method and make sure emitDecoratorMetadata is enabled in tsconfig.json`)
+        } else throw Error(`[@Bean] Method "${propertyKey}" on class "${getMetaClassName(target?.constructor)}" is missing return type metadata (design:returntype). Declare an explicit return type for the method and make sure emitDecoratorMetadata is enabled in tsconfig.json`)
 }
 
 /**
@@ -584,7 +584,7 @@ function _eventOn(targetPrototype: any, propertyKey: string, descriptor: Propert
     }
     // 确保目标是一个FGUI的GObject实例
     if (targetPrototype instanceof fgui.GObject) {
-        const className = targetPrototype.constructor.name
+        const className = getMetaClassName(targetPrototype.constructor)
         const paramtypes: any[] = Reflect.getMetadata("design:paramtypes", targetPrototype, propertyKey)
         const fun = descriptor.value
         // 将事件处理信息推送到全局列表中
@@ -770,93 +770,141 @@ function proxyComponentEvent(events: EventData[], target: fgui.GObject) {
     })
 }
 
+/** @internal */
+interface ClassProxyEnhancer {
+    enhanceProto?: (classTarget: Constructor, proto: object, enhancedSet: WeakSet<object>) => void
+    onConstruct?: (instance: object, classTarget: Constructor) => void
+}
+
+/** @internal */
+const classProxyEnhancers: ClassProxyEnhancer[] = []
+
+/** @internal */
+const enhancedProtosByEnhancer = new WeakMap<ClassProxyEnhancer, WeakSet<object>>()
+
+/** @internal */
+function registerProxyEnhancer(enhancer: ClassProxyEnhancer): void {
+    classProxyEnhancers.push(enhancer)
+}
+
 /**
- * 包装成代理类
- * @param {{new(...args: any[]): any}} classTarget
- * @param beanName 如果传入 将会被缓存到bean集合中 否则不存
+ * 沿原型链检查祖先原型是否已被同一增强器处理
  * @internal
  */
-function proxyClass(classTarget: { new(...args: any[]): any }, beanName?: string): any {
-    const classTemp = class extends classTarget {
-        constructor(...args: any[]) {
-            super(...args)
-            const name = getMetaClassName(classTarget)
-            if (typeof fgui !== "undefined" && this instanceof fgui.GObject) {
-                // 兼容未显式调用 runApplication() 的 UIFactory 独立使用场景
-                // @ts-ignore
-                if (typeof tsCore !== "undefined" && tsCore.UIFactory && !tsCore.UIFactory.onNodeConstructed) {
-                    // @ts-ignore
-                    tsCore.UIFactory.onNodeConstructed = bindUIFactoryNodeEvents
-                }
+function isAncestorProtoEnhanced(proto: object, enhancedSet: WeakSet<object>): boolean {
+    let parent: Nullable<object> = Object.getPrototypeOf(proto)
+    while (parent) {
+        if (enhancedSet.has(parent)) return true
+        parent = Object.getPrototypeOf(parent)
+    }
+    return false
+}
+
+// 销毁清理增强器：在 destroy / dispose 时自动注销框架事件与 Resize 回调
+registerProxyEnhancer({
+    enhanceProto(_classTarget: Constructor, proto: object, enhancedSet: WeakSet<object>): void {
+        for (const methodName of ["destroy", "dispose"] as const) {
+            if (!Object.prototype.hasOwnProperty.call(proto, methodName) && isAncestorProtoEnhanced(proto, enhancedSet)) {
+                continue
             }
-            initBean(this, name)
-            if (this.isBean) {
-                addBeanIgnoreCase(beanName || name, this)
+            const originalMethod = (proto as Record<string, unknown>)[methodName]
+            Object.defineProperty(proto, methodName, {
+                configurable: true,
+                writable: true,
+                value: function (this: object, ...args: unknown[]): unknown {
+                    pendingUIActions.delete(this)
+                    // @ts-ignore
+                    if (typeof tsCore !== "undefined" && tsCore.App && tsCore.App.inst) {
+                        // @ts-ignore
+                        tsCore.App.inst.removeTargetAll(this)
+                        // @ts-ignore
+                        tsCore.App.inst.removeOnResize(this)
+                    }
+                    if (typeof originalMethod === "function") {
+                        return (originalMethod as (...a: unknown[]) => unknown).apply(this, args)
+                    }
+                    return undefined
+                }
+            })
+        }
+    }
+})
+
+// FGUI/UIFactory 生命周期增强器：触发延迟 @Actions 并兜底挂载 UIFactory 节点构造钩子
+registerProxyEnhancer({
+    enhanceProto(classTarget: Constructor, proto: object, enhancedSet: WeakSet<object>): void {
+        if (typeof fgui === "undefined" || !(classTarget.prototype instanceof fgui.GObject)) {
+            return
+        }
+        const hookName = fgui.Window.prototype.isPrototypeOf(proto) ? "onInit" : "constructFromResource"
+        if (!Object.prototype.hasOwnProperty.call(proto, hookName) && isAncestorProtoEnhanced(proto, enhancedSet)) {
+            return
+        }
+        const originalHook = (proto as Record<string, unknown>)[hookName]
+        Object.defineProperty(proto, hookName, {
+            configurable: true,
+            writable: true,
+            value: function (this: object, ...args: unknown[]): unknown {
+                const res = typeof originalHook === "function"
+                    ? (originalHook as (...a: unknown[]) => unknown).apply(this, args)
+                    : undefined
+                flushDeferredUIActions(this)
+                return res
+            }
+        })
+    },
+    onConstruct(instance: object): void {
+        if (typeof fgui !== "undefined" && instance instanceof fgui.GObject) {
+            // 兼容未显式调用 runApplication() 的 UIFactory 独立使用场景
+            // @ts-ignore
+            if (typeof tsCore !== "undefined" && tsCore.UIFactory && !tsCore.UIFactory.onNodeConstructed) {
+                // @ts-ignore
+                tsCore.UIFactory.onNodeConstructed = bindUIFactoryNodeEvents
             }
         }
     }
-    Object.defineProperty(classTemp.prototype, "isBean", {
+})
+
+/**
+ * 包装成代理类
+ * @param classTarget 目标类构造函数
+ * @param beanName 如果传入 将会被缓存到bean集合中 否则不存
+ * @internal
+ */
+function proxyClass<T extends Constructor>(classTarget: T, beanName?: string): T {
+    const proto = classTarget.prototype as object
+    Object.defineProperty(proto, "isBean", {
+        configurable: true,
         get(): boolean {
             return beanName != null
         }
     })
-    Object.defineProperty(classTemp, "name", {
-        get(): any {
-            return classTarget.name
-        }
-    })
 
-    // 对继承自 fgui.GObject 的 UI 代理类，在构造/初始化完成后触发显式配置了 defer: true 的 @Actions 绑定
-    if (typeof fgui !== "undefined" && classTarget.prototype instanceof fgui.GObject) {
-        if (fgui.Window.prototype.isPrototypeOf(classTemp.prototype)) {
-            const originalOnInit = classTemp.prototype.onInit
-            classTemp.prototype.onInit = function (...args: any[]) {
-                const res = originalOnInit?.apply(this, args)
-                flushDeferredUIActions(this)
-                return res
-            }
-        } else {
-            const originalConstructFromResource = classTemp.prototype.constructFromResource
-            classTemp.prototype.constructFromResource = function (...args: any[]) {
-                const res = originalConstructFromResource?.apply(this, args)
-                flushDeferredUIActions(this)
-                return res
-            }
+    for (const enhancer of classProxyEnhancers) {
+        let enhancedSet = enhancedProtosByEnhancer.get(enhancer)
+        if (!enhancedSet) {
+            enhancedSet = new WeakSet<object>()
+            enhancedProtosByEnhancer.set(enhancer, enhancedSet)
         }
+        if (enhancedSet.has(proto)) continue
+        enhancer.enhanceProto?.(classTarget, proto, enhancedSet)
+        enhancedSet.add(proto)
     }
 
-    // 对类的 destroy 和 dispose 方法进行 AOP 劫持，在组件销毁时自动注销在框架中绑定的事件和 Resize 回调
-    const originalDestroy = classTemp.prototype.destroy;
-    classTemp.prototype.destroy = function (...args: any[]) {
-        pendingUIActions.delete(this)
-        // @ts-ignore
-        if (typeof tsCore !== "undefined" && tsCore.App && tsCore.App.inst) {
-            // @ts-ignore
-            tsCore.App.inst.removeTargetAll(this)
-            // @ts-ignore
-            tsCore.App.inst.removeOnResize(this)
+    return new Proxy(classTarget, {
+        construct(target, args, newTarget): object {
+            const instance = Reflect.construct(target, args, newTarget) as object
+            for (const enhancer of classProxyEnhancers) {
+                enhancer.onConstruct?.(instance, target)
+            }
+            const name = getMetaClassName(target)
+            initBean(instance, name)
+            if (beanName != null) {
+                addBeanIgnoreCase(beanName || name, instance)
+            }
+            return instance
         }
-        if (originalDestroy) {
-            originalDestroy.apply(this, args);
-        }
-    };
-
-    const originalDispose = classTemp.prototype.dispose;
-    classTemp.prototype.dispose = function (...args: any[]) {
-        pendingUIActions.delete(this)
-        // @ts-ignore
-        if (typeof tsCore !== "undefined" && tsCore.App && tsCore.App.inst) {
-            // @ts-ignore
-            tsCore.App.inst.removeTargetAll(this)
-            // @ts-ignore
-            tsCore.App.inst.removeOnResize(this)
-        }
-        if (originalDispose) {
-            originalDispose.apply(this, args);
-        }
-    };
-
-    return classTemp
+    })
 }
 
 function addAppRunListeners(
@@ -880,18 +928,24 @@ function runApplication<T>(classTarget?: { new(...args: any[]): T }): T {
         if (fgui.Window.prototype.isPrototypeOf(proto)) { // 特殊处理window 因为他不走 constructFromResource
             const onInit = proto.onInit
             Object.defineProperty(proto, "onInit", {
-                value: function (this: fgui.GObject) {
-                    onInit?.call(this)
+                configurable: true,
+                writable: true,
+                value: function (this: fgui.GObject, ...args: any[]) {
+                    const res = onInit?.apply(this, args)
                     bindPrototypeEvents(proto, this, value)
+                    return res
                 }
             })
         } else {
             // 劫持constructFromResource方法以确保在构造GObject时注册事件
             const constructFromResource = proto.constructFromResource
             Object.defineProperty(proto, "constructFromResource", {
-                value: function (this: fgui.GObject) {
-                    constructFromResource?.call(this)
+                configurable: true,
+                writable: true,
+                value: function (this: fgui.GObject, ...args: any[]) {
+                    const res = constructFromResource?.apply(this, args)
                     bindPrototypeEvents(proto, this, value)
+                    return res
                 }
             })
         }
@@ -988,14 +1042,13 @@ function runApplication<T>(classTarget?: { new(...args: any[]): T }): T {
             const thisArg = tsCore.App.inst.getBean(key.constructor)
             if (!thisArg) {
                 // @ts-ignore
-                tsCore.Log.warn(`[Ready] No bean instance found for class "${key.constructor.name}", @Ready methods will be invoked with this=undefined`)
+                tsCore.Log.warn(`[Ready] No bean instance found for class "${getMetaClassName(key?.constructor)}", @Ready methods will be invoked with this=undefined`)
             }
             value.forEach(value1 => value1.call(thisArg))
         })
 
     }
     readyFunction = undefined
-    // delete window["readyFunction"]
 
     // 通知完成
     appRunListeners.forEach(listener => listener.onComplete?.());
