@@ -1,5 +1,7 @@
+import View = tsCore.View;
+
 @UIBindView("res/layout/clipScrollPanel.json")
-export class ClipScrollView extends fgui.GComponent {
+export class ClipScrollView extends View {
 
     protected override onConstruct(): void {
         super.onConstruct();

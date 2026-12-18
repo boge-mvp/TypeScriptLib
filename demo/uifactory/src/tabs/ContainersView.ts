@@ -4,12 +4,13 @@ import GList = fgui.GList;
 import GTreeNode = fgui.GTreeNode;
 import GTextField = fgui.GTextField;
 import UIFactory = tsCore.UIFactory;
+import View = tsCore.View;
 
 /**
  * Tab 7 · 复合导航与容器控制器 (PureList / PureTree / ScrollPane + GScrollBar)
  */
 @UIBindView("res/layout/containersPanel.json")
-export class ContainersView extends GComponent {
+export class ContainersView extends View {
 
     private static readonly SB_MODES: Array<"visible" | "auto" | "hidden"> = ["visible", "auto", "hidden"];
 

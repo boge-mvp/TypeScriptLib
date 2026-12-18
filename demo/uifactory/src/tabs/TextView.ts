@@ -1,4 +1,4 @@
-import GComponent = fgui.GComponent;
+import View = tsCore.View;
 import GTextField = fgui.GTextField;
 
 /**
@@ -8,7 +8,7 @@ import GTextField = fgui.GTextField;
  * 展示 GBasicTextField / GRichTextField / GTextInput 全套排版与交互能力。
  */
 @UIBindView("res/layout/textPanel.json")
-export class TextView extends GComponent {
+export class TextView extends View {
 
     @Fgui("richLinkStatus")
     private richLinkStatus!: GTextField;

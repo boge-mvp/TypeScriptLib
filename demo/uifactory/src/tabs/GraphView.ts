@@ -1,3 +1,4 @@
+import View = tsCore.View;
 import GComponent = fgui.GComponent;
 import GGraph = fgui.GGraph;
 import GTextField = fgui.GTextField;
@@ -28,7 +29,7 @@ interface ILayerItem {
  * 2.3 ShaderGraph 2D 渐变展厅（全声明式 type="shadergraph" 零纹理着色器实现 6 大高保真渐变）。
  */
 @UIBindView("res/layout/graphPanel.json")
-export class GraphView extends GComponent {
+export class GraphView extends View {
 
     // ---------- 2.2 ShaderGraph 核心多 Pass 着色器控件 ----------
     @Fgui("shaderGraphDemo")

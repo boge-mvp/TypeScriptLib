@@ -1,4 +1,4 @@
-import GComponent = fgui.GComponent;
+import View = tsCore.View;
 import GTextField = fgui.GTextField;
 import GImage = fgui.GImage;
 import GButton = fgui.GButton;
@@ -9,7 +9,7 @@ import GButton = fgui.GButton;
  */
 @UIBindView("res/layout/imagePanel.json")
 @Component(false)
-export class ImagePropsView extends GComponent {
+export class ImagePropsView extends View {
 
     private static readonly ORIGIN_LABELS: ReadonlyArray<string> = [
         "0(Top/Left)", "1(Bottom/Right)", "2(Left/Top)", "3(Right/Bottom)"

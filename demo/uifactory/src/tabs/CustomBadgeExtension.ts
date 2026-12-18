@@ -1,11 +1,11 @@
-import GComponent = fgui.GComponent;
+import View = tsCore.View;
 import GTextField = fgui.GTextField;
 
 /**
  * 9.3 示例自定义扩展类：通过 `@UIBindView` 自动绑定到动态注册的布局配置
  */
 @UIBindView("res/layout/runtimeExtBadge.json")
-export class CustomBadgeExtension extends GComponent {
+export class CustomBadgeExtension extends View {
 
     @Fgui("badgeLabel")
     private badgeLabel!: GTextField;

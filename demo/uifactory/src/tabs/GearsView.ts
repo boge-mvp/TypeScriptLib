@@ -1,14 +1,14 @@
-import GComponent = fgui.GComponent;
+import View = tsCore.View;
 import GGraph = fgui.GGraph;
 import GTextField = fgui.GTextField;
 
 /**
  * Tab 1: 10 大 Gears 状态机与齿轮矩阵检视面板
  *
- * 遵循官方规范：继承 fgui.GComponent，通过 `@UIBindView` + `@Fgui` + `@EventOn` / `@ClickOn` 自闭环完成所有逻辑绑定。
+ * 遵循官方规范：继承 tsCore.View，通过 `@UIBindView` + `@Fgui` + `@EventOn` / `@ClickOn` 自闭环完成所有逻辑绑定。
  */
 @UIBindView("res/layout/gearsPanel.json")
-export class GearsView extends GComponent {
+export class GearsView extends View {
 
     @Fgui("gearCtrl")
     private gearCtrl!: fgui.Controller;

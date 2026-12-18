@@ -1,4 +1,4 @@
-import GComponent = fgui.GComponent;
+import EView = tsCore.EView;
 import GTextField = fgui.GTextField;
 
 /**
@@ -9,7 +9,7 @@ import GTextField = fgui.GTextField;
  * MainView 通过 `@Fgui` 与 `@EventOn` 自动绑定并同步顶栏状态提示文本。
  */
 @Component({ createUi: "res/layout/mainView.json" })
-export class MainView extends GComponent {
+export class MainView extends EView {
 
     @Fgui("tabCtrl")
     private tabCtrl!: fgui.Controller;

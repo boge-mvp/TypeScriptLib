@@ -3,14 +3,15 @@ import GButton = fgui.GButton;
 import IPanelConfig = tsCore.IPanelConfig;
 import IFlexBoxConfig = tsCore.IFlexBoxConfig;
 import UIFactory = tsCore.UIFactory;
+import View = tsCore.View;
 
 /**
  * Tab 5: Flexbox 弹性排版与自适应流式折行检视面板
  *
- * 遵循官方规范：继承 fgui.GComponent，通过 `@UIBindView` + `@Fgui` + `@ClickOn` 自闭环完成所有逻辑绑定。
+ * 遵循官方规范：继承 tsCore.View，通过 `@UIBindView` + `@Fgui` + `@ClickOn` 自闭环完成所有逻辑绑定。
  */
 @UIBindView("res/layout/flexboxWorkbench.json")
-export class FlexboxWorkbench extends GComponent {
+export class FlexboxWorkbench extends View {
 
     private static readonly JUSTIFY_LIST: ("flex-start" | "center" | "flex-end" | "space-between" | "space-around")[] = [
         "flex-start", "center", "flex-end", "space-between", "space-around"

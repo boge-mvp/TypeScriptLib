@@ -1,13 +1,13 @@
-import GComponent = fgui.GComponent;
+import View = tsCore.View;
 import GTextField = fgui.GTextField;
 
 /**
  * Tab 2: 声明式 Transition 动效与缓动定制检视面板
  *
- * 遵循官方规范：继承 fgui.GComponent，通过 `@UIBindView` + `@Fgui` + `@EventOn` / `@ClickOn` 自闭环完成所有逻辑绑定。
+ * 遵循官方规范：继承 tsCore.View，通过 `@UIBindView` + `@Fgui` + `@EventOn` / `@ClickOn` 自闭环完成所有逻辑绑定。
  */
 @UIBindView("res/layout/transitionsPanel.json")
-export class TransitionsView extends GComponent {
+export class TransitionsView extends View {
 
     @Fgui("transLog")
     private transLog!: GTextField;

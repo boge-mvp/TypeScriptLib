@@ -1,3 +1,4 @@
+import View = tsCore.View;
 import UIFactory = tsCore.UIFactory;
 import IImageConfig = tsCore.IImageConfig;
 import IViewConfig = tsCore.IViewConfig;
@@ -9,7 +10,7 @@ import IViewConfig = tsCore.IViewConfig;
  * - 支持通过 scale9ModeCtrl 控制器切换「开启九宫格 / 隐藏九宫格(直接拉伸)」及「边心平铺 tileGridIndice」与一键重置
  */
 @UIBindView("res/layout/imageScale9Sandbox.json")
-export class Scale9SandboxView extends fgui.GComponent {
+export class Scale9SandboxView extends View {
     private static readonly TEX_SIZE: number = 96;
     private static readonly SRC_ORIGIN_X: number = 56;
     private static readonly SRC_ORIGIN_Y: number = 92;

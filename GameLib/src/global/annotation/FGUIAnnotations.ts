@@ -3,7 +3,7 @@
  * 将一个类绑定到特定的FGUI视图资源，自动处理视图资源的加载和初始化
  *
  * ### 生效前提：
- * - 被装饰的类必须继承自 fgui.GComponent
+ * - 被装饰的类底层需基于 fgui.GComponent 能力：普通页面与容器组件按需继承 BaseView / tsCore.EView / tsCore.View（不使用裸 fgui.GComponent）
  * - 未显式传入 url 时，将依次从 Symbol.for("tsCore:className")、旧版 "class:name" 类元数据、类名 回退取值
  *
  * ### 支持以下写法：
@@ -11,11 +11,11 @@
  *    示例:
  *    ```
  *    @FguiBindView("res/ui/ExampleView")
- *    class ExampleView extends fgui.GComponent {
+ *    class ExampleView extends BaseView {
  *        // 类实现
  *    }
  *    @FguiBindView(["ExampleView","ExampleView2"])
- *    class ExampleView extends fgui.GComponent {
+ *    class ExampleView extends BaseView {
  *        // 类实现
  *    }
  *    ```
@@ -23,7 +23,7 @@
  *    示例:
  *    ```
  *    @FguiBindView
- *    class ExampleView extends fgui.GComponent {
+ *    class ExampleView extends BaseView {
  *        // 类实现
  *    }
  *    ```

@@ -1,3 +1,4 @@
+import View = tsCore.View;
 import GComponent = fgui.GComponent;
 import GList = fgui.GList;
 import GGraph = fgui.GGraph;
@@ -9,7 +10,7 @@ import { CustomBadgeExtension } from "./CustomBadgeExtension";
  * Tab 9 · 实战老虎机转轴与 UIFactory 18 个静态创建 API + 扩展机制测试面板
  */
 @UIBindView("res/layout/showcaseExtensionPanel.json")
-export class ShowcaseExtensionView extends GComponent {
+export class ShowcaseExtensionView extends View {
 
     private static readonly EXT_CONFIG_URL = "res/layout/runtimeExtBadge.json";
 
@@ -85,7 +86,7 @@ export class ShowcaseExtensionView extends GComponent {
         });
 
         UIFactory.registerCreator("neon-pill", (elData) => {
-            const comp = new GComponent();
+            const comp = new View();
             const w = elData.width || 204;
             const h = elData.height || 52;
             comp.setSize(w, h);

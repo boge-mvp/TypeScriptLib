@@ -1,4 +1,4 @@
-import GComponent = fgui.GComponent;
+import View = tsCore.View;
 import GButton = fgui.GButton;
 import GTextField = fgui.GTextField;
 import GTextInput = fgui.GTextInput;
@@ -11,7 +11,7 @@ import UIFactory = tsCore.UIFactory;
  * Tab 3 · 表单与基础交互控制器 (Button / Input / Label / Slider / ProgressBar / ComboBox)
  */
 @UIBindView("res/layout/formPanel.json")
-export class FormView extends GComponent {
+export class FormView extends View {
 
     private static readonly TITLE_TYPE_NAMES = ["Percent(0)", "ValueAndMax(1)", "Value(2)", "Max(3)"];
     private static readonly TITLE_SHORT_NAMES = ["Percent", "Val/Max", "Value", "Max"];

@@ -1,4 +1,4 @@
-import GComponent = fgui.GComponent;
+import View = tsCore.View;
 import GMovieClip = fgui.GMovieClip;
 import GTextField = fgui.GTextField;
 import GSpineSkeleton = tsCore.GSpineSkeleton;
@@ -7,7 +7,7 @@ import GSpineSkeleton = tsCore.GSpineSkeleton;
  * Tab 2 · 序列帧动画 (GMovieClip) & Spine 骨骼动画 (GSpineSkeleton) 控制器
  */
 @UIBindView("res/layout/mediaPanel.json")
-export class MediaView extends GComponent {
+export class MediaView extends View {
 
     private static readonly ANIM_PRESETS: Array<{ label: string; play: string | (string | PlaySkeletonFrame)[] }> = [
         { label: "attack->idle", play: [{ nameOrIndex: "attack", loopCount: 1 }, "idle"] },

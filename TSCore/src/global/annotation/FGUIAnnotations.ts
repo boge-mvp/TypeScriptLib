@@ -4,15 +4,15 @@
  * 首次访问命中后将值固化为只读属性；未命中时返回 null 并打印警告
  *
  * ### 生效前提：
- * - 装饰的类必须继承自 fgui.GComponent（内部通过 this.getChild/getController/getTransition 查找）
+ * - 装饰的类底层需具备 fgui.GComponent 能力（内部通过 this.getChild/getController/getTransition 查找）；普通页面与复合容器扩展类按需继承 tsCore.View 或 tsCore.EView，不使用裸 fgui.GComponent
  * - 属性类型必须是 fgui.GObject / fgui.Controller / fgui.Transition 或其子类
  *   （按编译期 design:type 元数据分派查找方式，需启用 emitDecoratorMetadata），
  *   否则永远返回 null 并在每次访问时打印警告
  *
  * ### 示例代码：
  * ```
- * // 假设你有一个组件类 MyComponent，它继承自 fgui.GComponent
- * class MyComponent extends fgui.GComponent {
+ * // 假设你有一个组件类 MyComponent，它继承自 tsCore.View（独立通用页面可继承 tsCore.EView）
+ * class MyComponent extends tsCore.View {
  *     // 使用 @Fgui 注解来注入一个子组件
  *     @Fgui("panel.button")
  *     private myButton: fgui.GButton;
@@ -52,33 +52,48 @@
  * @param name 组件的名称路径，使用点号分隔
  */
 function Fgui(name: string): any {
+    const pathSegments = name.split(".")
+    const parentSegments = pathSegments.length > 1 ? pathSegments.slice(0, -1) : null
+    const leafName = pathSegments[pathSegments.length - 1]
     return function (targetPrototype: any, propertyKey: string) {
+        const classTarget = Reflect.getMetadata("design:type", targetPrototype, propertyKey)
+        if (!classTarget) {
+            throw new Error(`[@Fgui] Property "${propertyKey}" on class "${getMetaClassName(targetPrototype?.constructor)}" is missing type metadata (design:type). Declare an explicit type and ensure emitDecoratorMetadata is enabled in tsconfig.json`)
+        }
+        const kind: "object" | "controller" | "transition" | "unknown" =
+            (classTarget == fgui.GObject || classTarget.prototype instanceof fgui.GObject) ? "object"
+            : (classTarget == fgui.Controller || classTarget.prototype instanceof fgui.Controller) ? "controller"
+            : (classTarget == fgui.Transition || classTarget.prototype instanceof fgui.Transition) ? "transition"
+            : "unknown"
+        if (kind === "unknown") {
+            // @ts-ignore
+            tsCore.Log.warn(`[@Fgui] Property "${propertyKey}" on class "${getMetaClassName(targetPrototype?.constructor)}" has unsupported or erased design:type (${classTarget.name || "unknown"}). Avoid union types like "| null" and use an explicit FGUI type (e.g. fgui.GButton)!`)
+        }
+        const warnedTargets = new WeakSet<object>()
         return {
             configurable: true,
             get(this: fgui.GComponent) {
-                const pathSegments = name.split(".")
                 let current: Nullable<fgui.GObject> = this
-                let obj = null
-                const classTarget = Reflect.getMetadata("design:type", targetPrototype, propertyKey)
-                switch (true) {
-                    case classTarget == fgui.GObject || classTarget.prototype instanceof fgui.GObject:
+                let obj: Nullable<fgui.GObject | fgui.Controller | fgui.Transition> = null
+                switch (kind) {
+                    case "object":
                         obj = fguiFindChild(this, pathSegments)
                         break
-                    case classTarget == fgui.Controller || classTarget.prototype instanceof fgui.Controller:
-                        if (pathSegments.length > 1) {
-                            current = fguiFindChild(this, pathSegments.slice(0, -1))
+                    case "controller":
+                        if (parentSegments) {
+                            current = fguiFindChild(this, parentSegments)
                             if (current && current instanceof fgui.GComponent) {
-                                obj = current.getController(pathSegments[pathSegments.length - 1])
+                                obj = current.getController(leafName)
                             }
-                        } else obj = this.getController(pathSegments[0])
+                        } else obj = this.getController(leafName)
                         break
-                    case classTarget == fgui.Transition || classTarget.prototype instanceof fgui.Transition:
-                        if (pathSegments.length > 1) {
-                            current = fguiFindChild(this, pathSegments.slice(0, -1))
+                    case "transition":
+                        if (parentSegments) {
+                            current = fguiFindChild(this, parentSegments)
                             if (current && current instanceof fgui.GComponent) {
-                                obj = current.getTransition(pathSegments[pathSegments.length - 1])
+                                obj = current.getTransition(leafName)
                             }
-                        } else obj = this.getTransition(pathSegments[0])
+                        } else obj = this.getTransition(leafName)
                         break
                 }
                 if (obj) {
@@ -87,7 +102,8 @@ function Fgui(name: string): any {
                         configurable: true,
                         writable: false
                     })
-                } else {
+                } else if (!warnedTargets.has(this)) {
+                    warnedTargets.add(this)
                     // @ts-ignore
                     tsCore.Log.warn(`[Fgui] Component not found for property "${propertyKey}" in class "${getMetaClassName(this.constructor)}"`);
                 }
@@ -146,16 +162,14 @@ function fguiFindChild(target: fgui.GComponent, childs: string[]) {
  *
  * ```
  * class GameLoop {
- *     private isRunning = true;
- *
  *     // 每1000毫秒执行一次update方法
  *     @TimerLoop(1000)
  *     update() {
  *         console.log("Game update");
  *     }
  *
- *     // 每500毫秒执行一次，当isRunning为true时才执行
- *     @TimerLoop(500, () => this.isRunning)
+ *     // 传入全局状态条件函数，返回 true 时忽略间隔立即尝试执行
+ *     @TimerLoop(500, () => GameState.isAccelerated)
  *     render() {
  *         console.log("Game render");
  *     }
@@ -241,7 +255,7 @@ class RandomTimerSingle extends RandomTimer {
  * 将自定义 UI 类绑定到 UIFactory 的布局路径或配置标识上（底层注册至 `tsCore.UIFactory.setExtension`）
  *
  * ### 生效前提：
- * - 被装饰的类必须继承自 `fgui.GObject`（常用 `fgui.GComponent` / `fgui.GButton` 等）
+ * - 被装饰的类必须继承自 `fgui.GObject`：普通页面与复合容器扩展类按需继承 `tsCore.View` 或 `tsCore.EView`（不使用裸 `fgui.GComponent`），专用控件继承 `fgui.GButton` / `fgui.GList` 等对应基类
  * - 未显式传入路径/标识时，将依次从 `Symbol.for("tsCore:className")`、`"class:name"` 元数据及类名回退取值
  * - 与 `@FguiBindView` 正交共存：`@FguiBindView` 对应传统 FGUI 包，`@UIBindView` 对应纯代码 `UIFactory`
  *
@@ -249,23 +263,23 @@ class RandomTimerSingle extends RandomTimer {
  * 1. 绑定单个 UIFactory 布局路径或注册标识：
  *    ```ts
  *    @UIBindView("res/layout/mainView.json")
- *    class MainView extends fgui.GComponent {
+ *    class MainView extends tsCore.EView {
  *    }
  *
  *    @UIBindView("MainView")
- *    class MainView extends fgui.GComponent {
+ *    class MainView extends tsCore.EView {
  *    }
  *    ```
  * 2. 绑定多个 UIFactory 布局路径或注册标识：
  *    ```ts
  *    @UIBindView(["res/layout/panelA.json", "res/layout/panelB.json"])
- *    class SharedPanel extends fgui.GComponent {
+ *    class SharedPanel extends tsCore.View {
  *    }
  *    ```
  * 3. 无参直接装饰（自动依次从 `Symbol.for("tsCore:className")`、`"class:name"` 元数据及类名回退取值作为绑定键）：
  *    ```ts
  *    @UIBindView
- *    class MainView extends fgui.GComponent {
+ *    class MainView extends tsCore.EView {
  *    }
  *    ```
  *

@@ -1,3 +1,4 @@
+import View = tsCore.View;
 import GComponent = fgui.GComponent;
 import GButton = fgui.GButton;
 import GTextField = fgui.GTextField;
@@ -5,10 +6,10 @@ import GTextField = fgui.GTextField;
 /**
  * Tab 5: 官方 25 项全系 Relations 关联系统检视面板
  *
- * 遵循官方规范：继承 fgui.GComponent，通过 `@UIBindView` + `@Fgui` + `@ClickOn` / `@EventOn` 自闭环完成所有逻辑绑定。
+ * 遵循官方规范：继承 tsCore.View，通过 `@UIBindView` + `@Fgui` + `@ClickOn` / `@EventOn` 自闭环完成所有逻辑绑定。
  */
 @UIBindView("res/layout/relationsWorkbench.json")
-export class RelationsWorkbench extends GComponent {
+export class RelationsWorkbench extends View {
 
     @Fgui("sandboxStage")
     private _sandboxStage!: GComponent;

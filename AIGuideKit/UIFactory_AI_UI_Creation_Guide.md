@@ -604,12 +604,29 @@ UIFactory 全系创建入口（`createFromConfig`、`createPanel`、`createFlexB
        }
    }
 
+   class MainView extends tsCore.EView {
+       protected onInit(): void {
+           // 独立通用页面（引入 GameLib 时可继承 gameLib.BaseView）
+       }
+   }
+
+   class TabPanel extends tsCore.View {
+       // 局部子视图、Tab 面板或复合扩展组件
+   }
+
    const btn = UIFactory.createButton(btnConfig, HeroButton);
    const view = UIFactory.createFromConfig("res/layout/mainView.json", undefined, 0, 0, MainView);
+   const panel = UIFactory.createFromConfig("res/layout/tabPanel.json", undefined, 0, 0, TabPanel);
    const list = UIFactory.createList(listConfig, 0, 0, CustomList);
    ```
 2. **全局映射注册 `UIFactory.setExtension(pathKeyOrName, ExtensionClass)`**（或类装饰器 `@UIBindView(pathKeyOrName)`）：按 `src` 相对路径（如 `"res/layout/header.json"`）或元素 `name` 自动匹配；优先级为 `显式 userClass` > `UIFactory.setExtension` > `UIFactory.registerCreator` > `内置默认实例化`。
-3. **继承与生命周期约束**：自定义类须继承对应组件类型的基类（如 `EPanel`/`EView`/`fgui.GComponent`、`fgui.GButton`、`PureList`/`fgui.GList`、`GSpineSkeleton`；其中 `EPanel` 与 `EFlexBox` 直接继承自 `EView`，底层混入 `fgui.GComponent`，因此除触发 `onConstruct()` 与 `UIFactory.onNodeConstructed` 外，还具备 `EView` 生命周期——`onConstruct()` 内自动触发 `onInit()`，`dispose()` 自动清理 `Laya.CallLater` 与 `HistoryManager`），容器与复合组件在子元件、控制器、关联与齿轮装配完成后触发 `onConstruct()` 并随后触发 `UIFactory.onNodeConstructed`（自动激活 `@ClickOn` / `@EventOn` 事件绑定，支持直接子节点名与 `"."` 分隔嵌套路径；非复合叶子节点在 `createElement` 收尾时触发）；继承 `GSpineSkeleton` 时配置中的 `ver` 会在 `setup_afterAdd` 调用 `node.load(..., ver)` 前自动生效。
+3. **继承与生命周期约束（三级视图基类选型契约）**：
+   - **普通页面与复合容器扩展类**：统一根据职责与包依赖选用框架二次封装的三级视图基类（不使用裸 `fgui.GComponent`）：
+     - **`tsCore.View`**：局部子视图、Tab 面板、列表项组件及复合扩展组件（混入 `ActionEvent`、`ViewBlock`、`StringBlock`、`IKey`，`dispose()` 自动移除视图引用并解绑全部事件）；
+     - **`tsCore.EView`**：仅依赖 `TSCore` 时的独立完整页面、主视图或需 `onInit()` / `autoSetupRelation` / `HistoryManager` 历史记录与 `dispose()` 自动清理 `Laya.CallLater` 及历史栈的通用页面（`EPanel` 与 `EFlexBox` 亦继承自 `EView`）；
+     - **`gameLib.BaseView`**：引入 `GameLib` 业务层的普通游戏页面与功能模块页面（继承 `tsCore.EView` 并补充 `backHandler()` 返回栈导航；游戏主场景继承 `BaseScene`）。
+   - **正交专职基类**：弹窗（`EWindow` / `BaseWindow`）、按钮（`fgui.GButton` / `EButton`）、列表（`PureList` / `fgui.GList`）、树（`PureTree` / `fgui.GTree`）、骨骼（`GSpineSkeleton`）按对应控件语义继承。
+   - **构建与释放时序**：容器与复合组件在子元件、控制器、关联与齿轮装配完成后触发 `onConstruct()`（`EView` 及其子类在 `onConstruct()` 内自动触发 `onInit()`）并随后触发 `UIFactory.onNodeConstructed`（自动激活 `@ClickOn` / `@EventOn` 事件绑定，支持直接子节点名与 `"."` 分隔嵌套路径；非复合叶子节点在 `createElement` 收尾时触发）；继承 `GSpineSkeleton` 时配置中的 `ver` 会在 `setup_afterAdd` 调用 `node.load(..., ver)` 前自动生效。
 
 ### 7.3 TypeScript 运行期严格类型契约
 
@@ -629,12 +646,13 @@ UIFactory 全系创建入口（`createFromConfig`、`createPanel`、`createFlexB
 
 ### 8.2 视图类与入口生命周期选型矩阵
 
-| 角色定位 | 必需类装饰器组合 | 实例化与生命周期归属 |
-|---|---|---|
-| **应用主入口** | `@AppMain`（实现 `IRunApplication`） | `runApplication()` 自动实例化并执行 `start()` 与 `@Ready` 方法，注入 `@Resource` 根界面后挂载至 `GRoot.inst` |
-| **全局根界面 Bean** | `@UIBindView(pathKey)` + `@Component({ createUi: pathKey })` | 启动期由框架按 `createUi` 创建单例并注册 Bean 池（目标布局须已完成预加载，否则抛出异常） |
-| **子面板 / 扩展组件** | `@UIBindView(pathKey)` | 由父布局或列表按需实例化（`UIFactory` 自动匹配扩展类） |
-| **含实例调度的子组件** | `@UIBindView(pathKey)` + `@Component(false)` | 在保持延迟按需实例化的同时，接入实例构造与 `dispose()` 清理钩子（用于 `@TimerLoop` / `@TimerFrameLoop` / `@Actions` / `@OnResize`） |
+| 角色定位 | 推荐视图基类 | 必需类装饰器组合 | 实例化与生命周期归属 |
+|---|---|---|---|
+| **应用主入口** | 实现 `IRunApplication`（非视图类） | `@AppMain`（实现 `IRunApplication`） | `runApplication()` 自动实例化并执行 `start()` 与 `@Ready` 方法，注入 `@Resource` 根界面后挂载至 `GRoot.inst` |
+| **全局根界面 Bean / 独立通用页面** | `tsCore.EView`（引入 `GameLib` 业务工程选用 `gameLib.BaseView`） | `@UIBindView(pathKey)` + `@Component({ createUi: pathKey })` | 启动期由框架按 `createUi` 创建单例并注册 Bean 池（目标布局须已完成预加载，否则抛出异常） |
+| **局部子面板 / Tab 页 / 复合扩展组件** | `tsCore.View`（需要 `onInit()` / 历史栈时升格用 `EView` / `BaseView`） | `@UIBindView(pathKey)` | 由父布局或列表按需实例化（`UIFactory` 自动匹配扩展类） |
+| **含实例调度的子组件** | `tsCore.View`（需要 `onInit()` / 历史栈时升格用 `EView` / `BaseView`） | `@UIBindView(pathKey)` + `@Component(false)` | 在保持延迟按需实例化的同时，接入实例构造与 `dispose()` 清理钩子（用于 `@TimerLoop` / `@TimerFrameLoop` / `@Actions` / `@OnResize`） |
+| **弹窗 / 专用控件** | `EWindow` / `BaseWindow` 或对应专用控件基类（`fgui.GButton` / `EButton` / `PureList` / `PureTree` / `GSpineSkeleton` 等） | `@UIBindView(pathKey)`（按需搭配 `@Component(false)`） | 按窗口或专用控件语义由弹窗管理器 / 父布局按需实例化并管理生命周期 |
 
 ### 8.3 节点注入、事件代理与调度边界
 

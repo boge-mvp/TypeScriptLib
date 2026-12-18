@@ -199,8 +199,10 @@ function Component<T extends { new(...args: any[]): {} }>(value: string | false 
         if (!data.autoInit) {
             return proxyClass(classTarget, typeof value === "string" ? value : data.key)
         }
+        const proxiedClass = proxyClass(classTarget, data.key, Boolean(data.keyIgnoreCase))
+        data.classTarget = proxiedClass
         beanClassComponent.push(data)
-        return classTarget
+        return proxiedClass
     }
     if (value && typeof value == "function") {
         decorator = decorator(value)
@@ -541,19 +543,28 @@ function OnResize(targetPrototype: any, propertyKey: string, descriptor: Propert
  * @param childName 子节点名称或点号分隔的嵌套路径（如 `"header.closeBtn"`），可选
  * @param args 附加参数，可选
  */
-function ClickOn(childName?: string | any, args?: string | any[]) {
+function ClickOn(): MethodDecorator;
+function ClickOn(childName: string, args?: unknown[]): MethodDecorator;
+function ClickOn(targetPrototype: Object, propertyKey: string | symbol, descriptor: PropertyDescriptor): void;
+function ClickOn(childName?: string | Object, args?: unknown[] | string | symbol, _descriptor?: PropertyDescriptor): any {
+    // 作为无参装饰器工厂调用 @ClickOn()（绑定到当前组件实例自身）
+    if (arguments.length === 0 || (arguments.length === 1 && arguments[0] === undefined)) {
+        return EventOn(Laya.Event.CLICK)
+    }
     // 作为装饰器工厂调用 @ClickOn("name") 或者  @ClickOn("name", [1,2])
     if (
         (arguments.length == 1 && typeof arguments[0] === 'string') ||
         (arguments.length == 2 && typeof arguments[0] === 'string' && Array.isArray(arguments[1]))
     ) {
-        return EventOn(Laya.Event.CLICK, childName, args as any[])
+        return EventOn(Laya.Event.CLICK, childName as string, args as unknown[])
     }
     // 作为直接装饰器调用 @ClickOn
     if (arguments.length > 2 && typeof arguments[0] === 'object' && typeof arguments[1] === 'string') {
         const [targetPrototype, propertyKey, descriptor] = arguments;
         _eventOn(targetPrototype, propertyKey, descriptor, Laya.Event.CLICK)
+        return
     }
+    throw new TypeError(`[@ClickOn] Invalid decorator arguments: expected @ClickOn, @ClickOn(), or @ClickOn(childName, args?)`)
 }
 
 /**
@@ -869,9 +880,10 @@ registerProxyEnhancer({
  * 包装成代理类
  * @param classTarget 目标类构造函数
  * @param beanName 如果传入 将会被缓存到bean集合中 否则不存
+ * @param keyIgnoreCase 注册 Bean 时是否同时注册首字母大小写双形式，默认 true
  * @internal
  */
-function proxyClass<T extends Constructor>(classTarget: T, beanName?: string): T {
+function proxyClass<T extends Constructor>(classTarget: T, beanName?: string, keyIgnoreCase: boolean = true): T {
     const proto = classTarget.prototype as object
     Object.defineProperty(proto, "isBean", {
         configurable: true,
@@ -900,7 +912,16 @@ function proxyClass<T extends Constructor>(classTarget: T, beanName?: string): T
             const name = getMetaClassName(target)
             initBean(instance, name)
             if (beanName != null) {
-                addBeanIgnoreCase(beanName || name, instance)
+                const regKey = beanName || name
+                // @ts-ignore
+                if (!tsCore.App.inst.hasBean(regKey)) {
+                    if (keyIgnoreCase) {
+                        addBeanIgnoreCase(regKey, instance)
+                    } else {
+                        // @ts-ignore
+                        tsCore.App.inst.addBean(regKey, instance)
+                    }
+                }
             }
             return instance
         }
@@ -1015,13 +1036,6 @@ function runApplication<T>(classTarget?: { new(...args: any[]): T }): T {
                         }
                     }
                 } else target = new value.classTarget()
-                if (value.keyIgnoreCase) {
-                    addBeanIgnoreCase(value.key, target)
-                } else {
-                    // @ts-ignore
-                    tsCore.App.inst.addBean(value.key, target)
-                }
-                initBean(target, classTargetName)
                 appRunListeners.forEach(listener => listener.onComponentProgress?.(target));
             }
         })
