@@ -255,7 +255,7 @@ class RandomTimerSingle extends RandomTimer {
  * 将自定义 UI 类绑定到 UIFactory 的布局路径或配置标识上（底层注册至 `tsCore.UIFactory.setExtension`）
  *
  * ### 生效前提：
- * - 被装饰的类必须继承自 `fgui.GObject`：普通页面与复合容器扩展类按需继承 `tsCore.View` 或 `tsCore.EView`（不使用裸 `fgui.GComponent`），专用控件继承 `fgui.GButton` / `fgui.GList` 等对应基类
+ * - 被装饰的类必须继承自 `fgui.GComponent`（不支持非 `GComponent` 原子组件，如 `GImage` / `GTextField` / `GGraph` / `GLoader` 等）：普通页面与复合容器扩展类按需继承 `tsCore.View` 或 `tsCore.EView`（不使用裸 `fgui.GComponent`），专用复合控件继承 `fgui.GButton` / `fgui.GList` 等 `GComponent` 子类
  * - 未显式传入路径/标识时，将依次从 `Symbol.for("tsCore:className")`、`"class:name"` 元数据及类名回退取值
  * - 与 `@FguiBindView` 正交共存：`@FguiBindView` 对应传统 FGUI 包，`@UIBindView` 对应纯代码 `UIFactory`
  *
@@ -286,22 +286,22 @@ class RandomTimerSingle extends RandomTimer {
  * @param target 可选参数，UIFactory 布局路径/标识（`string | string[]`）或被装饰的类本身
  * @see {@link tsCore.UIFactory.setExtension}
  */
-function UIBindView<T extends { new(...args: any[]): fgui.GObject }>(target: T): void;
-function UIBindView(target?: string | string[]): <T extends { new(...args: any[]): fgui.GObject }>(classTarget: T) => void;
-function UIBindView<T extends { new(...args: any[]): fgui.GObject }>(target?: string | string[] | T): void | (<U extends { new(...args: any[]): fgui.GObject }>(classTarget: U) => void) {
-    if (target === undefined) {
-        return function <U extends { new(...args: any[]): fgui.GObject }>(classTarget: U) {
+function UIBindView<T extends { new(...args: any[]): fgui.GComponent }>(target: T): void;
+function UIBindView(target?: string | string[]): <T extends { new(...args: any[]): fgui.GComponent }>(classTarget: T) => void;
+function UIBindView<T extends { new(...args: any[]): fgui.GComponent }>(target?: string | string[] | T): void | (<U extends { new(...args: any[]): fgui.GComponent }>(classTarget: U) => void) {
+    if (target == null) {
+        return function <U extends { new(...args: any[]): fgui.GComponent }>(classTarget: U) {
             _UIBindView(classTarget);
         };
     }
     if (typeof target === "string") {
         const url = target;
-        return function <U extends { new(...args: any[]): fgui.GObject }>(classTarget: U) {
+        return function <U extends { new(...args: any[]): fgui.GComponent }>(classTarget: U) {
             _UIBindView(classTarget, url);
         };
     } else if (Array.isArray(target)) {
         const urls = target;
-        return function <U extends { new(...args: any[]): fgui.GObject }>(classTarget: U) {
+        return function <U extends { new(...args: any[]): fgui.GComponent }>(classTarget: U) {
             for (const url of urls) {
                 _UIBindView(classTarget, url);
             }
@@ -314,11 +314,16 @@ function UIBindView<T extends { new(...args: any[]): fgui.GObject }>(target?: st
 /**
  * _UIBindView 是 UIBindView 装饰器的辅助函数
  * 若 `tsCore.UIFactory` 已就绪则立即注册扩展映射，否则暂存至队列待 `runApplication()` 阶段统一冲刷
- * @param classTarget 被装饰的类构造函数
+ * @param classTarget 被装饰的类构造函数（必须继承自 fgui.GComponent）
  * @param url 可选，布局路径或配置标识
  * @internal
  */
-function _UIBindView<T extends { new(...args: any[]): fgui.GObject }>(classTarget: T, url?: string): void {
+function _UIBindView<T extends { new(...args: any[]): fgui.GComponent }>(classTarget: T, url?: string): void {
+    if (typeof fgui !== "undefined" && fgui.GComponent) {
+        if (typeof classTarget !== "function" || !classTarget.prototype || (classTarget !== fgui.GComponent && !(classTarget.prototype instanceof fgui.GComponent))) {
+            throw new Error(`[@UIBindView] 类 "${getMetaClassName(classTarget)}" 必须继承自 fgui.GComponent 或其子类`);
+        }
+    }
     const key: string = url || getMetaClassName(classTarget);
     // @ts-ignore
     if (typeof tsCore !== "undefined" && tsCore.UIFactory) {
@@ -332,4 +337,150 @@ function _UIBindView<T extends { new(...args: any[]): fgui.GObject }>(classTarge
 /**
  * @internal
  */
-const lazyInitUIBindView: [string, { new(...args: any[]): fgui.GObject }][] = [];
+const lazyInitUIBindView: [string, { new(...args: any[]): fgui.GComponent }][] = [];
+
+/**
+ * 判断参数是否为合法的 @OnState 状态过滤条件
+ * @internal
+ */
+function isStateFilterValue(val: unknown): val is StateFilter {
+    return typeof val === "number" || typeof val === "boolean" || typeof val === "function";
+}
+
+/**
+ * OnState 方法装饰器（实验性 · 支持无参直接装饰或工厂调用）
+ * 声明式监听 `fgui.Events.STATE_CHANGED`（支持 `fgui.Controller` 切页、`fgui.GButton` 勾选、`GComboBox` 等）
+ *
+ * ### 支持写法：
+ * - `@OnState` / `@OnState()` — 监听宿主组件自身状态变化
+ * - `@OnState("tabCtrl")` — 监听指定子节点/控制器/`"."` 嵌套路径的状态变化
+ * - `@OnState("tabCtrl", 1)` — 仅当 `selectedIndex === 1` 时触发
+ * - `@OnState("chkAuto", true)` — 仅当 `selected === true` 时触发
+ * - `@OnState("tabCtrl", (target) => ...)` — 按自定义谓词过滤触发
+ * - `@OnState(1)` / `@OnState(true)` — 省略路径，对当前组件自身进行状态过滤
+ */
+function OnState(): MethodDecorator;
+function OnState(targetPath: string, filter?: StateFilter, args?: unknown[]): MethodDecorator;
+function OnState(filter: StateFilter, args?: unknown[]): MethodDecorator;
+function OnState(targetPrototype: Object, propertyKey: string | symbol, descriptor: PropertyDescriptor): void;
+function OnState(
+    arg0?: string | StateFilter | Object,
+    arg1?: StateFilter | unknown[] | string | symbol,
+    arg2?: unknown[] | PropertyDescriptor
+): any {
+    if (arguments.length === 0 || (arguments.length === 1 && arg0 === undefined)) {
+        return function (targetPrototype: Object, propertyKey: string, descriptor: PropertyDescriptor) {
+            _eventOn(targetPrototype, propertyKey, descriptor, fgui.Events.STATE_CHANGED);
+        };
+    }
+    if (typeof arg0 === "string") {
+        const targetPath = arg0;
+        const filter = isStateFilterValue(arg1) ? arg1 : undefined;
+        const args = Array.isArray(arg2) ? arg2 : (Array.isArray(arg1) ? arg1 : undefined);
+        return function (targetPrototype: Object, propertyKey: string, descriptor: PropertyDescriptor) {
+            _eventOn(targetPrototype, propertyKey, descriptor, fgui.Events.STATE_CHANGED, targetPath, args, filter);
+        };
+    }
+    if (isStateFilterValue(arg0)) {
+        const filter = arg0;
+        const args = Array.isArray(arg1) ? arg1 : undefined;
+        return function (targetPrototype: Object, propertyKey: string, descriptor: PropertyDescriptor) {
+            _eventOn(targetPrototype, propertyKey, descriptor, fgui.Events.STATE_CHANGED, undefined, args, filter);
+        };
+    }
+    if (arguments.length >= 3 && typeof arg0 === "object" && arg0 !== null && typeof arg1 === "string") {
+        _eventOn(arg0, arg1, arg2 as PropertyDescriptor, fgui.Events.STATE_CHANGED);
+        return;
+    }
+    throw new TypeError("[@OnState] Invalid decorator arguments: expected @OnState, @OnState(), @OnState(targetPath, filter?, args?), or @OnState(filter, args?)");
+}
+
+/**
+ * ListRenderer 方法装饰器（实验性 · 支持直接装饰或传入列表路径）
+ * 为指定 `fgui.GList` / `tsCore.PureList` 自动绑定可复用 `Laya.Handler` 渲染器，
+ * 并在宿主组件 `dispose()` 时自动置空 `itemRenderer` 与调用 `handler.recover()` 回收
+ *
+ * @param listPath 目标列表节点名称或点号嵌套路径；省略时要求宿主类自身继承自 `fgui.GList`
+ */
+function ListRenderer(): MethodDecorator;
+function ListRenderer(listPath: string): MethodDecorator;
+function ListRenderer(targetPrototype: Object, propertyKey: string | symbol, descriptor: PropertyDescriptor): void;
+function ListRenderer(
+    arg0?: string | Object,
+    arg1?: string | symbol,
+    arg2?: PropertyDescriptor
+): any {
+    const register = (targetPrototype: Object, propertyKey: string, descriptor: PropertyDescriptor, listPath?: string): void => {
+        if (!descriptor || typeof descriptor.value !== "function") {
+            throw new TypeError(`Only methods can be decorated with @ListRenderer. <${propertyKey}> is not a method!`);
+        }
+        if (typeof fgui !== "undefined" && targetPrototype instanceof fgui.GObject) {
+            const className = getMetaClassName((targetPrototype as { constructor: Function }).constructor);
+            beanListRendererFunction.push({
+                target: targetPrototype,
+                className,
+                fun: descriptor.value,
+                listPath
+            });
+            // @ts-ignore
+            if (typeof tsCore !== "undefined" && tsCore.UIFactory && !tsCore.UIFactory.onNodeConstructed) {
+                // @ts-ignore
+                tsCore.UIFactory.onNodeConstructed = bindUIFactoryNodeEvents;
+            }
+        } else {
+            // @ts-ignore
+            tsCore.Log.debug("[@ListRenderer] Can only be used in fgui.GObject = " + String(targetPrototype));
+        }
+    };
+
+    if (arguments.length === 0 || (arguments.length === 1 && arg0 === undefined)) {
+        return function (targetPrototype: Object, propertyKey: string, descriptor: PropertyDescriptor) {
+            register(targetPrototype, propertyKey, descriptor);
+        };
+    }
+    if (typeof arg0 === "string") {
+        const listPath = arg0;
+        return function (targetPrototype: Object, propertyKey: string, descriptor: PropertyDescriptor) {
+            register(targetPrototype, propertyKey, descriptor, listPath);
+        };
+    }
+    if (arguments.length >= 3 && typeof arg0 === "object" && arg0 !== null && typeof arg1 === "string") {
+        register(arg0, arg1, arg2 as PropertyDescriptor);
+        return;
+    }
+    throw new TypeError("[@ListRenderer] Invalid decorator arguments: expected @ListRenderer, @ListRenderer(), or @ListRenderer(listPath)");
+}
+
+/**
+ * OnListItem 方法装饰器（实验性 · 语义化封装 `fgui.Events.CLICK_ITEM`）
+ * 响应列表子项点击事件，被装饰方法默认接收 `(item: fgui.GObject, evt?: Laya.Event)`
+ *
+ * @param listPath 目标列表名称或点号嵌套路径；省略时监听宿主自身
+ * @param args 附加回调参数
+ */
+function OnListItem(): MethodDecorator;
+function OnListItem(listPath: string, args?: unknown[]): MethodDecorator;
+function OnListItem(targetPrototype: Object, propertyKey: string | symbol, descriptor: PropertyDescriptor): void;
+function OnListItem(
+    arg0?: string | Object,
+    arg1?: unknown[] | string | symbol,
+    arg2?: PropertyDescriptor
+): any {
+    if (arguments.length === 0 || (arguments.length === 1 && arg0 === undefined)) {
+        return function (targetPrototype: Object, propertyKey: string, descriptor: PropertyDescriptor) {
+            _eventOn(targetPrototype, propertyKey, descriptor, fgui.Events.CLICK_ITEM);
+        };
+    }
+    if (typeof arg0 === "string") {
+        const listPath = arg0;
+        const args = Array.isArray(arg1) ? arg1 : undefined;
+        return function (targetPrototype: Object, propertyKey: string, descriptor: PropertyDescriptor) {
+            _eventOn(targetPrototype, propertyKey, descriptor, fgui.Events.CLICK_ITEM, listPath, args);
+        };
+    }
+    if (arguments.length >= 3 && typeof arg0 === "object" && arg0 !== null && typeof arg1 === "string") {
+        _eventOn(arg0, arg1, arg2 as PropertyDescriptor, fgui.Events.CLICK_ITEM);
+        return;
+    }
+    throw new TypeError("[@OnListItem] Invalid decorator arguments: expected @OnListItem, @OnListItem(), or @OnListItem(listPath, args?)");
+}

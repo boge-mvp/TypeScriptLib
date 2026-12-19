@@ -96,7 +96,7 @@ export interface IShaderGraphTextItem {
     y?: number;
     /** 字体族名称（默认 "Microsoft YaHei"） */
     font?: string;
-    /** 字体大小（默认 14） */
+    /** 字体大小（默认 14）（必须为整数） */
     fontSize?: number;
     /** 行高（像素，默认 Math.round(fontSize * 1.4)） */
     lineHeight?: number;

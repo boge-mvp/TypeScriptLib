@@ -1,0 +1,54 @@
+{
+  "id": "n0",
+  "type": "panel",
+  "name": "dynamicSubPanel",
+  "width": 402,
+  "height": 140,
+  "elements": [
+    {
+      "id": "n1",
+      "type": "graph",
+      "name": "panelBg",
+      "x": 0,
+      "y": 0,
+      "width": 402,
+      "height": 140,
+      "shape": "rect",
+      "fillColor": "#0b1220",
+      "lineSize": 1,
+      "lineColor": "#0284c7",
+      "cornerRadius": 8
+    },
+    {
+      "id": "n2",
+      "type": "text",
+      "name": "subTitle",
+      "x": 10,
+      "y": 6,
+      "width": 382,
+      "height": 22,
+      "fontSize": 11,
+      "bold": true,
+      "color": "#38bdf8",
+      "valign": "middle",
+      "text": "DynamicSubPanel (@UIBindView + @ListRenderer)"
+    },
+    {
+      "id": "n3",
+      "type": "list",
+      "name": "subList",
+      "x": 7,
+      "y": 30,
+      "width": 388,
+      "height": 102,
+      "overflow": "scroll",
+      "scrollType": 1,
+      "scrollBarDisplay": "auto",
+      "scrollBarFloating": true,
+      "vtScrollBar": "res/layout/scrollBarVt.json",
+      "listLayout": "SingleColumn",
+      "lineGap": 4,
+      "defaultItem": "res/layout/listCardItem.json"
+    }
+  ]
+}

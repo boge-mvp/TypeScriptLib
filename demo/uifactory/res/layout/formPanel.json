@@ -461,14 +461,14 @@
     },
     {
       "id": "n27",
-      "type": "text",
+      "type": "input",
       "name": "txtUserInput",
       "x": 552,
       "y": 140,
       "width": 217,
       "height": 28,
-      "isInput": true,
       "promptText": "请输入用户名或测试文本...",
+      "promptColor": "#64748b",
       "fontSize": 14,
       "color": "#f8fafc",
       "valign": "middle"

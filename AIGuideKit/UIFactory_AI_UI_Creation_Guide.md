@@ -36,7 +36,7 @@ status: active
 
 1. **Phase 1 — 选型与组件拆分**：按 1.3 节与 2.3 节确定组件类型（`graph` / `group` / `panel` / `flexbox`），将拥有独立状态机或动效的子模块拆分为独立 JSON 文件。
 2. **Phase 2 — 静态 JSON 声明**：编写 `res/layout/*.json`，同步补齐 `relations`（含 4.4 节文本关联）、`controllers`、`transitions` 与几何轴心点。
-3. **Phase 3 — Schema 与语义静态校验**：对照同级目录的 [`uifactory-layout.schema.json`](./uifactory-layout.schema.json) 验证字段名、必填项与枚举合法性；业务工程引入 `@boge-mvp/game-lib` 后，可直接在本地调用 `const { createValidator } = require("@boge-mvp/game-lib"); createValidator().validateDirectory("./res/layout")` 进行离线行列定位与语义防呆校验（框架源码仓库内可直接执行 `npm run validate:layouts` 或 `npm run schema:uifactory`）。
+3. **Phase 3 — Schema 与语义静态校验**：对照同级目录的 [`uifactory-layout.schema.json`](./uifactory-layout.schema.json) 验证字段名、必填项与枚举合法性；业务工程引入 `@boge-mvp/game-lib` 后，可直接在本地调用 `const { createValidator } = require("@boge-mvp/game-lib"); createValidator().validateDirectory("./res/layout")` 进行离线行列定位与语义防呆校验（框架源码仓库内可直接执行 `npm run validate:layouts` 或 `npm run schema:uifactory`）。注意：校验工具（`LayoutValidator` / `createValidator`）与合包转换工具（`bundleLayouts`）默认开启 `forceInteger: true`（在校验/转换时对坐标、宽高、字体大小的小数部分强制抹去并转为整型，同时产生警告；若显式传入 `forceInteger: false` 或 CLI `--strict-int`，发现非整数配置将直接报错/抛错阻断）。
 4. **Phase 4 — TS 极简绑定**：挂载布局后绑定交互事件与 `itemRenderer`，遵守第七章运行期类型契约。
 
 ### 1.3 三级技术选型与渲染树准入契约
@@ -47,7 +47,7 @@ status: active
                             需要创建 UI 元素 / 组件
                                        │
           ┌───────────────────────────┴───────────────────────────┐
-  ① 优先命中：UIFactory 支持的 18 类组件与声明式控制器/动效？       ② 兜底：自定义原生显示对象（粒子/自定义 Sprite）？
+  ① 优先命中：UIFactory 支持的 19 类组件与声明式控制器/动效？       ② 兜底：自定义原生显示对象（粒子/自定义 Sprite）？
           │                                                       │
           ▼                                                       ▼
    【使用 UIFactory 工厂配置化创建】                          【GGraph.setNativeObject 桥接挂载】
@@ -67,13 +67,16 @@ status: active
 
 ### 2.1 响应式自适应与容器尺寸前置条件
 
-1. **相对定位与百分比优先**：
-   - 优先通过 `layout: { alignX: "center", alignY: "middle" }` 或 `leftPercent / topPercent`（`0~1` 比例值）进行弹性定位；普通 `panel` 使用依赖父宽高的 `layout` 时，父容器须显式定义 `width` / `height`（`validateLayoutConfig` 阶段执行预处理转换并校验）；
-   - 绝对坐标 `x / y` 作为辅助微调手段使用。
-2. **百分比宽高与流式折行尺寸前置条件**：
-   - 容器与面板推荐使用百分比尺寸（如 `width: 0.85` 代表占屏幕/父级宽度的 85%）；网格或横向流式子项宽度按列权重定义百分比（如 `0.3`）；
-   - **流式换行前置条件**：配置 `type: "flexbox"` 且 `layoutType: "horizontal"`、`flexWrap: true` 时，**父容器必须显式声明 `width`**（百分比或物理像素），以便引擎推算单行折行阈值并自动撑开总高度。
-3. **1:1 视口布局与独立工厂定位契约**：
+1. **整型像素值硬约束（坐标、宽高、字号）**：
+   - **默认 UI 配置文件（`res/layout/*.json`）中，组件的坐标（`x` / `y`、`layout.offsetX` / `layout.offsetY`、`gearXY` 像素坐标）、宽高（`width` / `height`、`gearSize` 宽高）以及文字字体大小（`fontSize`、`titleFontSize`、`gearFontSize`）必须为整数（整型像素值）**，不写带小数的像素值；
+   - 百分比自适应定位与比例适配统一使用 `layout`（`leftPercent` / `rightPercent` / `topPercent` / `bottomPercent`，取值 `0~1`）或 `relations`（`usePercent: true`），不在 `width` / `height` 中填小数。
+2. **相对定位与百分比优先**：
+   - 优先通过 `layout: { alignX: "center", alignY: "middle" }` 或 `leftPercent / rightPercent / topPercent / bottomPercent`（`0~1` 比例值）进行弹性定位；普通 `panel` 使用依赖父宽高的 `layout` 时，父容器须显式定义整型 `width` / `height`（`validateLayoutConfig` 阶段执行预处理转换并校验）；
+   - 绝对坐标 `x / y` 作为辅助微调手段使用，且须为整数。
+3. **自适应尺寸与流式折行尺寸前置条件**：
+   - 容器与面板如需随父容器按比例自适应拉伸或定位，统一通过 `layout`（`leftPercent` / `rightPercent` / `topPercent` / `bottomPercent`，取值 `0~1`）或 `relations`（`usePercent: true`）实现，而组件自身的 `width` / `height` 保持整型像素值；
+   - **流式换行前置条件**：配置 `type: "flexbox"` 且 `layoutType: "horizontal"`、`flexWrap: true` 时，**父容器必须显式声明整型 `width`**（物理像素），以便引擎推算单行折行阈值并自动撑开总高度。
+4. **1:1 视口布局与独立工厂定位契约**：
    - 面板容器直接按目标视口 `1:1` 布局（包含 `GComboBox` 等弹窗组件的面板若使用 `scaleX/scaleY` 缩放，会导致挂载于 `GRoot` 的下拉弹窗宽度失配，仅缩放测试靶子本身按需配置 `scale`）；
    - `UIFactoryPipeline.setup_beforeAdd` 与 `createPanel` / `createFlexBox` 已自动应用 `elData.x` / `elData.y`；若调用方未传 `x/y` 或需相对容器重排，挂载前可按需调用 `inst.setXY(...)`。
 
@@ -137,13 +140,13 @@ status: active
 
 ## 三、 声明式组件模型与运行时契约 (Declarative Component Model)
 
-### 3.1 元素多态路由表 (18 类组件 / 20 种实例化路由)
+### 3.1 元素多态路由表 (19 类组件 / 20 种实例化路由)
 
 | `type` 配置值 | 产出 FGUI 对象 | 创建函数 | 典型适用场景 |
 |---|---|---|---|
 | `"text"` | `fgui.GBasicTextField` | `createText` | 普通文本展示 |
 | `"text"` + `isUbb: true` | `fgui.GRichTextField` | `createRichTextField` | 带颜色/加粗/超链接标签的 UBB 富文本 |
-| `"text"` + `isInput: true` | `fgui.GTextInput` | `createTextInput` | 交互式单行/多行文本输入框 |
+| `"input"` | `fgui.GTextInput` | `createTextInput` | 交互式单行/多行文本输入框（`IInputConfig`，继承自 `ITextConfig`，默认单行；`singleLine: false` 且声明有效 `width` 时自动开启多行折行，支持 `promptText` / `promptColor` 等） |
 | `"icon"` | `fgui.GLoader` | `createIcon` | 远程/本地图片与图标装载 |
 | `"graph"` | `fgui.GGraph` | `createGraph` | 传统线框/纯色底板/几何图形（保持原生轻量渲染） |
 | `"shadergraph"` | `ShaderGraph` (`fgui.GGraph`) | `createShaderGraph` | 多 Pass 着色器复合渲染与自定义 Draw 顺序/显隐编排（支持大小写容错） |
@@ -197,6 +200,8 @@ status: active
    - **反向镂空命中边界**：开启 `"maskInverted": true` 时，FGUI 原生会为容器注册 `ChildHitArea(reversed = true)`，使镂空区域以外的全舞台平面均返回命中 `true`。除全屏模态新手引导聚光灯外，局部反向镂空组件须显式声明 `"touchable": false`（并建议配合 `"overflow": "hidden"`），确保不拦截下层交互。
 6. **构造期参数变更：克隆 JSON 重建范式**：
    - `GProgressBar._reverse`、`GSlider._reverse`、`ScrollPane._scrollBarDisplay` 及 `GImage` 网格参数等属性仅在构造期读取，运行期无动态 setter。需要动态切换时，在视图控制器中克隆原始配置 JSON、修改目标字段（如 `reverse`、反向 `grip.x`、`scrollBarDisplay`），`dispose()` 旧实例后通过 `UIFactory.create*` 重新构建并 `addChildAt` 放回原索引。
+7. **`GTextInput` (`"input"` / `IInputConfig`)**：
+   - 支持通过 `promptText`（支持 UBB 格式）与 `promptColor` 配置占位提示文本及颜色：`promptColor` 会直写 `node.nativeInput.promptColor`；未配置 `promptColor` 时，若存在 UBB 解析产生的 `lastColor` 则自动兜底。
 
 ### 3.3 交互热区、`opaque` 与组件默认 `touchable` 契约
 
@@ -205,7 +210,7 @@ status: active
    | `type` / FGUI 类 | 默认 `_touchable` | 底层 `mouseEnabled` / `opaque` | 交互声明约束 |
    |---|---|---|---|
    | `"text"`（`GBasicTextField`） / `"image"`（`GImage`） / `"movieclip"`（`GMovieClip`） | `true`（仅字段值） | **`mouseEnabled = false`**（`set touchable` 对其跳过，不响应指针事件） | **严禁声明 `"touchable": true`**；需整块可点时使用 `"button"` 或外层容器 `"opaque": true` |
-   | `"text"` + `isUbb` / `isInput`、`icon`（`GLoader`） | `true` | `mouseEnabled = true`（原生可点） | **严禁冗余声明 `"touchable": true`**；仅在需禁用点击时声明 `"touchable": false` |
+   | `"text"` + `isUbb`、`"input"`（`GTextInput`）、`icon`（`GLoader`） | `true` | `mouseEnabled = true`（原生可点） | **严禁冗余声明 `"touchable": true`**；仅在需禁用点击时声明 `"touchable": false` |
    | `"graph"` / `"shadergraph"` | `true` | 非 `"none"` 形状绘制后 `mouseEnabled = true`；`"none"` 为 `false` | 不得将透明 `"#00000001"` 图元当作容器点击垫片 |
    | `"button"`（`GButton`） | `true` | 引擎对无 `skin` 纯代码按钮默认 `opaque = true`（`mouseThrough = false`） | **强制在 JSON/配置中显式设置 `"opaque": true`**；禁止冗余写 `"touchable": true` |
    | `"list"`（`GList`） / `"tree"`（`GTree`） | `true` | 默认 `opaque = true`（`mouseThrough = false`） | 仅按需通过 `"opaque": false` 或 `"touchable": false` 关闭 |
@@ -270,7 +275,7 @@ status: active
 
 ### 4.4 文本自适应与参照物关联契约
 
-不同运行环境（OS、浏览器、字体回退、DPI）下相同 `fontSize` 渲染出的文本实际像素宽高存在差异；同时无显式 `width` 时文本为 `AutoSizeType.Both`（单行向右延展），多行提示或段落文本**须显式声明 `width`** 切换为 `AutoSizeType.Height`。文本关联绑定遵循以下两项契约：
+不同运行环境（OS、浏览器、字体回退、DPI）下相同 `fontSize` 渲染出的文本实际像素宽高存在差异；同时无显式 `width` 时文本为 `AutoSizeType.Both`（单行向右延展），多行提示、段落文本或多行输入框（`type: "input"` 且 `singleLine: false`）**须显式声明 `width`** 切换为 `AutoSizeType.Height`/`None` 以启用 `wordWrap` 自动折行。文本关联绑定遵循以下两项契约：
 
 1. **自适应宽高（未设 `width` 与 `height`，`AutoSizeType.Both`）或自适应高度（仅设 `width`，`AutoSizeType.Height`）文本**：
    - **配置 `relations` 锚定设计基准位置**（关联父容器 `""` 或参照物）；仅当文本默认左上角对齐父容器且无需跟随拉伸宽度（例如由下方元件通过 `Top_Bottom` 跟随其底部的自然流式段落）时可省略。
@@ -593,9 +598,11 @@ spineAnim.y = holder.height;
 
 ### 7.2 自定义扩展类绑定 (`userClass` 与 `setExtension`)
 
-UIFactory 全系创建入口（`createFromConfig`、`createPanel`、`createFlexBox`、`createElement` 及全部 `create*` 快捷方法）均支持绑定自定义扩展类（等价于官方 `UIObjectFactory.setExtension`）：
+`userClass`、`UIFactory.setExtension` 与 `@UIBindView` **仅支持继承自 `fgui.GComponent` 及其子类的复合/容器组件**（包括 `tsCore.View`、`tsCore.EView`、`gameLib.BaseView`、`EWindow` / `BaseWindow`、`fgui.GButton`、`fgui.GLabel`、`fgui.GComboBox`、`fgui.GProgressBar`、`fgui.GSlider`、`fgui.GScrollBar`、`PureList` / `fgui.GList`、`PureTree` / `fgui.GTree`、`GSpineSkeleton` 等），支持 `createFromConfig`、`createPanel`、`createFlexBox`、`createElement` 以及复合容器 `create*` 快捷方法（等价于官方 `UIObjectFactory.setExtension`）。
 
-1. **单次显式传入 `userClass`（最高优先级）**：
+> **非容器原子节点不接受 `userClass`**：9 个非 `fgui.GComponent` 原子节点快捷方法（`createText`、`createRichTextField`、`createTextInput`、`createIcon`、`createGraph`、`createShaderGraph`、`createGroup`、`createMovieClip`、`createImage`）**不接受 `userClass` 参数**，仅通过配置对象实例化内置组件。
+
+1. **单次显式传入 `userClass`（最高优先级，仅限 `fgui.GComponent` 及其子类）**：
    ```typescript
    class HeroButton extends fgui.GButton {
        protected onConstruct(): void {
@@ -619,7 +626,7 @@ UIFactory 全系创建入口（`createFromConfig`、`createPanel`、`createFlexB
    const panel = UIFactory.createFromConfig("res/layout/tabPanel.json", undefined, 0, 0, TabPanel);
    const list = UIFactory.createList(listConfig, 0, 0, CustomList);
    ```
-2. **全局映射注册 `UIFactory.setExtension(pathKeyOrName, ExtensionClass)`**（或类装饰器 `@UIBindView(pathKeyOrName)`）：按 `src` 相对路径（如 `"res/layout/header.json"`）或元素 `name` 自动匹配；优先级为 `显式 userClass` > `UIFactory.setExtension` > `UIFactory.registerCreator` > `内置默认实例化`。
+2. **全局映射注册 `UIFactory.setExtension(pathKeyOrName, ExtensionClass)`**（或类装饰器 `@UIBindView(pathKeyOrName)`）：同样仅作用于 `fgui.GComponent` 及其子类，按 `src` 相对路径（如 `"res/layout/header.json"`）或元素 `name` 自动匹配；优先级为 `显式 userClass` > `UIFactory.setExtension` > `UIFactory.registerCreator` > `内置默认实例化`。
 3. **继承与生命周期约束（三级视图基类选型契约）**：
    - **普通页面与复合容器扩展类**：统一根据职责与包依赖选用框架二次封装的三级视图基类（不使用裸 `fgui.GComponent`）：
      - **`tsCore.View`**：局部子视图、Tab 面板、列表项组件及复合扩展组件（混入 `ActionEvent`、`ViewBlock`、`StringBlock`、`IKey`，`dispose()` 自动移除视图引用并解绑全部事件）；

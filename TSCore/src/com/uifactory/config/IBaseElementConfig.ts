@@ -21,7 +21,7 @@ export interface IGearTweenConfig {
 export interface IGearXYConfig extends IGearTweenConfig {
     /** 绑定的控制器名称，缺省时自动匹配父容器中的首个可用控制器 */
     controller?: string;
-    /** 各页面对应的坐标配置，键为页面名称，值为坐标对象 */
+    /** 各页面对应的坐标配置，键为页面名称，值为坐标对象（必须为整数） */
     pages: Record<string, { x: number; y: number; px?: number; py?: number }>;
 }
 
@@ -31,7 +31,7 @@ export interface IGearXYConfig extends IGearTweenConfig {
 export interface IGearSizeConfig extends IGearTweenConfig {
     /** 绑定的控制器名称，缺省时自动匹配父容器中的首个可用控制器 */
     controller?: string;
-    /** 各页面对应的宽高与缩放配置，键为页面名称 */
+    /** 各页面对应的宽高与缩放配置，键为页面名称（必须为整数） */
     pages: Record<string, { width?: number; height?: number; scaleX?: number; scaleY?: number; scale?: number }>;
 }
 
@@ -107,7 +107,7 @@ export interface IGearDisplay2Config {
 export interface IGearFontSizeConfig {
     /** 绑定的控制器名称，缺省时自动匹配父容器中的首个可用控制器 */
     controller?: string;
-    /** 各页面对应的字号大小（像素），键为页面名称 */
+    /** 各页面对应的字号大小（像素），键为页面名称（必须为整数） */
     pages: Record<string, number>;
 }
 
@@ -146,9 +146,9 @@ export type IBaseElementConfig = {
      * 3. 实例重写能力：父页面可通过 width、height、x、y、relations、gears 等属性对引用组件的实例表现进行微调重写。
      */
     src?: string;
-    /** 物理包裹或固定的像素宽度 (不配或配 0 则高度自适应或自动撑开) */
+    /** 物理包裹或固定的像素宽度 (不配或配 0 则高度自适应或自动撑开)（必须为整数） */
     width?: number;
-    /** 物理包裹或固定的像素高度 (不配或配 0 则高度自适应或自动撑开) */
+    /** 物理包裹或固定的像素高度 (不配或配 0 则高度自适应或自动撑开)（必须为整数） */
     height?: number;
     /** 整体物理缩放系数 (等同于同时对 scaleX/scaleY 设置相同的值) */
     scale?: number;
@@ -182,9 +182,9 @@ export type IBaseElementConfig = {
     colorFilter?: [number, number, number, number] | IColorFilterObjectConfig;
     /** 弹性对齐与自适应百分比排版对齐定位 (优先于绝对定位属性 x/y) */
     layout?: ILayoutConfig;
-    /** 绝对定位像素 X 坐标 (一旦配置该项，将忽略 layout 排版对齐) */
+    /** 绝对定位像素 X 坐标 (一旦配置该项，将忽略 layout 排版对齐)（必须为整数） */
     x?: number;
-    /** 绝对定位像素 Y 坐标 (一旦配置该项，将忽略 layout 排版对齐) */
+    /** 绝对定位像素 Y 坐标 (一旦配置该项，将忽略 layout 排版对齐)（必须为整数） */
     y?: number;
     /** 定位模式: "absolute" 表示脱离父容器流式布局，不受 alignItems/justifyContent 影响 */
     position?: "absolute";

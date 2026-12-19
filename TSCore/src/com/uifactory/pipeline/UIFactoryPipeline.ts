@@ -1,5 +1,6 @@
 import { IElementConfig } from "../config/IElementConfig";
 import { ITextConfig } from "../config/ITextConfig";
+import { IInputConfig } from "../config/IInputConfig";
 import { IGraphConfig } from "../config/IGraphConfig";
 import { IIconConfig } from "../config/IIconConfig";
 import { IButtonConfig } from "../config/IButtonConfig";
@@ -111,19 +112,12 @@ export class UIFactoryPipeline {
         const type = String(elData.type || "").toLowerCase();
         switch (type) {
             case "text":
-                const config = elData as ITextConfig
-                if (config.isInput) {
-                    const inputNode = new fgui.GTextInput();
-                    inputNode.editable = true;
-                    if (config.promptText !== undefined) {
-                        inputNode.promptText = config.promptText;
-                    }
-                    return inputNode;
-                } else if (config.isUbb) {
-                    return new fgui.GRichTextField();
-                } else {
-                    return new fgui.GBasicTextField();
-                }
+                return (elData as ITextConfig).isUbb ? new fgui.GRichTextField() : new fgui.GBasicTextField();
+            case "input": {
+                const inputNode = new fgui.GTextInput();
+                inputNode.editable = true;
+                return inputNode;
+            }
             case "icon":
                 return new fgui.GLoader();
             case "graph":
@@ -192,42 +186,42 @@ export class UIFactoryPipeline {
             node["__uiFactoryHasExplicitId"] = true;
         }
         if (elData.name) node.name = elData.name;
-        if (elData.x !== undefined || elData.y !== undefined) {
+        if (elData.x != null || elData.y != null) {
             node.setXY(elData.x ?? 0, elData.y ?? 0);
         }
 
-        if (elData.width !== undefined && elData.height !== undefined) {
+        if (elData.width != null && elData.height != null) {
             node.setSize(elData.width, elData.height, true);
-        } else if (elData.width !== undefined) {
+        } else if (elData.width != null) {
             node.setSize(elData.width, node.height, true);
-        } else if (elData.height !== undefined) {
+        } else if (elData.height != null) {
             node.setSize(node.width, elData.height, true);
         }
 
-        if (elData.scaleX !== undefined || elData.scaleY !== undefined || elData.scale !== undefined) {
-            const sx = elData.scaleX !== undefined ? elData.scaleX : (elData.scale !== undefined ? elData.scale : 1);
-            const sy = elData.scaleY !== undefined ? elData.scaleY : (elData.scale !== undefined ? elData.scale : 1);
+        if (elData.scaleX != null || elData.scaleY != null || elData.scale != null) {
+            const sx = elData.scaleX != null ? elData.scaleX : (elData.scale != null ? elData.scale : 1);
+            const sy = elData.scaleY != null ? elData.scaleY : (elData.scale != null ? elData.scale : 1);
             node.setScale(sx, sy);
         }
 
-        if (elData.pivotX !== undefined || elData.pivotY !== undefined) {
+        if (elData.pivotX != null || elData.pivotY != null) {
             node.setPivot(elData.pivotX || 0, elData.pivotY || 0, elData.asAnchor || false);
         }
 
-        if (elData.alpha !== undefined) node.alpha = elData.alpha;
-        if (elData.rotation !== undefined) node.rotation = elData.rotation;
-        if (elData.visible !== undefined) node.visible = elData.visible;
-        if (elData.touchable !== undefined) node.touchable = elData.touchable;
-        if (elData.grayed !== undefined) node.grayed = elData.grayed;
-        if (elData.draggable !== undefined) node.draggable = elData.draggable;
-        if (elData.data !== undefined) node.data = elData.data;
+        if (elData.alpha != null) node.alpha = elData.alpha;
+        if (elData.rotation != null) node.rotation = elData.rotation;
+        if (elData.visible != null) node.visible = elData.visible;
+        if (elData.touchable != null) node.touchable = elData.touchable;
+        if (elData.grayed != null) node.grayed = elData.grayed;
+        if (elData.draggable != null) node.draggable = elData.draggable;
+        if (elData.data != null) node.data = elData.data;
         if (elData.blendMode) node.blendMode = elData.blendMode;
 
         // 2. 根据组件类型执行各自的 setup_beforeAdd (完全对齐官方子类 setup_beforeAdd 源码)
         if (node instanceof fgui.GTextField) {
-            const tConf = elData as ITextConfig;
-            const hasW = tConf.width !== undefined && tConf.width > 0;
-            const hasH = tConf.height !== undefined && tConf.height > 0;
+            const tConf = elData as ITextConfig | IInputConfig;
+            const hasW = tConf.width != null && tConf.width > 0;
+            const hasH = tConf.height != null && tConf.height > 0;
             if (hasW && hasH) {
                 node.autoSize = fgui.AutoSizeType.None;
             } else if (hasW && !hasH) {
@@ -236,8 +230,8 @@ export class UIFactoryPipeline {
                 node.autoSize = fgui.AutoSizeType.Both;
             }
 
-            if (tConf.singleLine) node.singleLine = true;
-            if (tConf.isUbb) node.ubbEnabled = true;
+            if (tConf.singleLine != null) node.singleLine = tConf.singleLine;
+            if (!(node instanceof fgui.GTextInput) && (elData as ITextConfig).isUbb) node.ubbEnabled = true;
             if (tConf.font) node.font = tConf.font;
             if (tConf.fontSize) node.fontSize = tConf.fontSize;
             if (tConf.color) node.color = tConf.color;
@@ -245,11 +239,44 @@ export class UIFactoryPipeline {
             if (tConf.valign) node.valign = tConf.valign;
             if (tConf.leading) node.leading = tConf.leading;
             if (tConf.letterSpacing) node.letterSpacing = tConf.letterSpacing;
-            if (tConf.underline !== undefined) node.underline = tConf.underline;
-            if (tConf.italic !== undefined) node.italic = tConf.italic;
-            if (tConf.bold !== undefined) node.bold = tConf.bold;
-            if (tConf.stroke !== undefined) node.stroke = tConf.stroke;
+            if (tConf.underline != null) node.underline = tConf.underline;
+            if (tConf.italic != null) node.italic = tConf.italic;
+            if (tConf.bold != null) node.bold = tConf.bold;
+            if (tConf.stroke != null) node.stroke = tConf.stroke;
             if (tConf.strokeColor) node.strokeColor = tConf.strokeColor;
+            if (node instanceof fgui.GTextInput) {
+                const iConf = elData as IInputConfig;
+                // 对齐 GBasicTextField.singleLine：this._textField.wordWrap = !this._widthAutoSize && !this._singleLine
+                const widthAutoSize = node.autoSize === fgui.AutoSizeType.Both;
+                node.nativeInput.wordWrap = !widthAutoSize && !node.singleLine;
+                let parsedLastColor: Nullable<string> = null;
+                if (iConf.promptText != null) {
+                    const rawPrompt = String(iConf.promptText);
+                    if (iConf.promptColor == null || iConf.promptColor === "") {
+                        fgui.UBBParser.inst.parse(rawPrompt, false);
+                        if (fgui.UBBParser.inst.lastColor) {
+                            parsedLastColor = fgui.UBBParser.inst.lastColor;
+                        }
+                    }
+                    const parsedPrompt = fgui.UBBParser.inst.parse(rawPrompt, true);
+                    node.nativeInput.prompt = parsedPrompt != null ? parsedPrompt : rawPrompt;
+                }
+                const resolvedPromptColor =
+                    (iConf.promptColor != null && iConf.promptColor !== "")
+                        ? iConf.promptColor
+                        : parsedLastColor;
+                if (resolvedPromptColor) {
+                    node.nativeInput.promptColor = resolvedPromptColor;
+                }
+                if (iConf.restrict != null) node.restrict = iConf.restrict;
+                if (iConf.maxLength != null) node.maxLength = iConf.maxLength;
+                if (iConf.keyboardType != null) node.keyboardType = iConf.keyboardType;
+                if (iConf.password) {
+                    node.password = true;
+                } else if (iConf.password === false && iConf.keyboardType == null) {
+                    node.password = false;
+                }
+            }
         } else if (node instanceof ShaderGraph) {
             const sConf = elData as IShaderGraphConfig;
             if (sConf.vectors && sConf.vectors.length > 0) {
@@ -380,7 +407,7 @@ export class UIFactoryPipeline {
                     node.drawPolygon(lineSize, lineColor, fillColor, gConf.points || []);
                 } else if (gConf.shape === "regularPolygon") {
                     node.drawRegularPolygon(lineSize, lineColor, fillColor, gConf.sides ?? 3, gConf.startAngle ?? 0, gConf.distances);
-                } else if (cornerRadius !== undefined) {
+                } else if (cornerRadius != null) {
                     const arr = Array.isArray(cornerRadius) ? cornerRadius : [cornerRadius, cornerRadius, cornerRadius, cornerRadius];
                     node.drawRect(lineSize, lineColor, fillColor, arr);
                 } else {
@@ -389,7 +416,7 @@ export class UIFactoryPipeline {
             }
         } else if (node instanceof fgui.GLoader) {
             const iConf = elData as IIconConfig;
-            if (iConf.fill !== undefined) {
+            if (iConf.fill != null) {
                 if (typeof iConf.fill === "string") {
                     const fillMap: Record<string, number> = {
                         none: fgui.LoaderFillType.None,
@@ -404,8 +431,8 @@ export class UIFactoryPipeline {
                     node.fill = iConf.fill;
                 }
             }
-            if (iConf.shrinkOnly !== undefined) node.shrinkOnly = iConf.shrinkOnly;
-            if (iConf.autoSize !== undefined) node.autoSize = iConf.autoSize;
+            if (iConf.shrinkOnly != null) node.shrinkOnly = iConf.shrinkOnly;
+            if (iConf.autoSize != null) node.autoSize = iConf.autoSize;
             if (iConf.align) node.align = iConf.align;
             if (iConf.valign) node.verticalAlign = iConf.valign;
             if (iConf.color) node.color = iConf.color;
@@ -415,7 +442,7 @@ export class UIFactoryPipeline {
             }
         } else if (node instanceof fgui.GGroup) {
             const grpConf = elData as IGroupConfig;
-            if (grpConf.groupLayout !== undefined) {
+            if (grpConf.groupLayout != null) {
                 if (typeof grpConf.groupLayout === "string") {
                     const lMap: Record<string, number> = { none: 0, horizontal: 1, vertical: 2 };
                     node.layout = lMap[grpConf.groupLayout.toLowerCase()] ?? 0;
@@ -423,33 +450,33 @@ export class UIFactoryPipeline {
                     node.layout = grpConf.groupLayout;
                 }
             }
-            if (grpConf.lineGap !== undefined) node.lineGap = grpConf.lineGap;
-            if (grpConf.columnGap !== undefined) node.columnGap = grpConf.columnGap;
-            if (grpConf.excludeInvisibles !== undefined) node.excludeInvisibles = grpConf.excludeInvisibles;
-            if (grpConf.autoSizeDisabled !== undefined) node.autoSizeDisabled = grpConf.autoSizeDisabled;
-            if (grpConf.mainGridIndex !== undefined) node.mainGridIndex = grpConf.mainGridIndex;
-            if (grpConf.mainGridMinSize !== undefined) node.mainGridMinSize = grpConf.mainGridMinSize;
+            if (grpConf.lineGap != null) node.lineGap = grpConf.lineGap;
+            if (grpConf.columnGap != null) node.columnGap = grpConf.columnGap;
+            if (grpConf.excludeInvisibles != null) node.excludeInvisibles = grpConf.excludeInvisibles;
+            if (grpConf.autoSizeDisabled != null) node.autoSizeDisabled = grpConf.autoSizeDisabled;
+            if (grpConf.mainGridIndex != null) node.mainGridIndex = grpConf.mainGridIndex;
+            if (grpConf.mainGridMinSize != null) node.mainGridMinSize = grpConf.mainGridMinSize;
         } else if (node instanceof fgui.GImage) {
             const imgConf = elData as IImageConfig;
             if (imgConf.color) node.color = imgConf.color;
-            if (imgConf.flip !== undefined) {
+            if (imgConf.flip != null) {
                 node.flip = UIFactoryPipeline.parseImageFlip(imgConf.flip);
             }
-            if (imgConf.fillMethod !== undefined) {
+            if (imgConf.fillMethod != null) {
                 node.fillMethod = UIFactoryPipeline.parseImageFillMethod(imgConf.fillMethod);
             }
-            if (imgConf.fillOrigin !== undefined) node.fillOrigin = imgConf.fillOrigin;
-            if (imgConf.fillClockwise !== undefined) node.fillClockwise = imgConf.fillClockwise;
-            if (imgConf.fillAmount !== undefined) node.fillAmount = imgConf.fillAmount;
+            if (imgConf.fillOrigin != null) node.fillOrigin = imgConf.fillOrigin;
+            if (imgConf.fillClockwise != null) node.fillClockwise = imgConf.fillClockwise;
+            if (imgConf.fillAmount != null) node.fillAmount = imgConf.fillAmount;
             if (node.image) {
-                if (imgConf.tileGridIndice !== undefined) {
+                if (imgConf.tileGridIndice != null) {
                     node.image.tileGridIndice = imgConf.tileGridIndice;
                 }
-                if (imgConf.scale9Grid !== undefined) {
+                if (imgConf.scale9Grid != null) {
                     const rect = UIFactoryPipeline.parseScale9Grid(imgConf.scale9Grid);
                     if (rect) node.image.scale9Grid = rect;
                 }
-                if (imgConf.scaleByTile !== undefined) {
+                if (imgConf.scaleByTile != null) {
                     node.image.scaleByTile = imgConf.scaleByTile;
                 }
             }
@@ -475,26 +502,26 @@ export class UIFactoryPipeline {
         } else if (node instanceof fgui.GMovieClip) {
             const mcConf = elData as IMovieClipConfig;
             if (mcConf.color) node.color = mcConf.color;
-            if (mcConf.timeScale !== undefined) node.timeScale = mcConf.timeScale;
-            if (mcConf.playing !== undefined) node.playing = mcConf.playing;
-            if (mcConf.frame !== undefined) node.frame = mcConf.frame;
+            if (mcConf.timeScale != null) node.timeScale = mcConf.timeScale;
+            if (mcConf.playing != null) node.playing = mcConf.playing;
+            if (mcConf.frame != null) node.frame = mcConf.frame;
             const innerMc = node["_movieClip"];
             if (innerMc) {
-                if (mcConf.interval !== undefined) innerMc.interval = mcConf.interval;
-                if (mcConf.swing !== undefined) innerMc.swing = mcConf.swing;
-                if (mcConf.repeatDelay !== undefined) innerMc.repeatDelay = mcConf.repeatDelay;
+                if (mcConf.interval != null) innerMc.interval = mcConf.interval;
+                if (mcConf.swing != null) innerMc.swing = mcConf.swing;
+                if (mcConf.repeatDelay != null) innerMc.repeatDelay = mcConf.repeatDelay;
             }
         } else if (node instanceof GSpineSkeleton) {
             const spineConf = elData as ISpineConfig;
-            if (spineConf.ver !== undefined) {
+            if (spineConf.ver != null) {
                 node.ver = spineConf.ver === "4.0" ? Laya.SpineVersion.v4_0 : Laya.SpineVersion.v3_8;
             }
-            if (spineConf.autoSize !== undefined) node.autoSize = spineConf.autoSize;
-            if (spineConf.playbackRate !== undefined) node.playbackRate = spineConf.playbackRate;
+            if (spineConf.autoSize != null) node.autoSize = spineConf.autoSize;
+            if (spineConf.playbackRate != null) node.playbackRate = spineConf.playbackRate;
         } else if (node instanceof fgui.GTree) {
             const treeConf = elData as ITreeConfig;
-            if (treeConf.lineGap !== undefined) node.lineGap = treeConf.lineGap;
-            if (treeConf.selectionMode !== undefined) {
+            if (treeConf.lineGap != null) node.lineGap = treeConf.lineGap;
+            if (treeConf.selectionMode != null) {
                 if (typeof treeConf.selectionMode === "string") {
                     const smMap: Record<string, number> = {
                         single: fgui.ListSelectionMode.Single,
@@ -507,8 +534,8 @@ export class UIFactoryPipeline {
                     node.selectionMode = treeConf.selectionMode;
                 }
             }
-            if (treeConf.indent !== undefined) node.indent = treeConf.indent;
-            if (treeConf.clickToExpand !== undefined) node.clickToExpand = treeConf.clickToExpand;
+            if (treeConf.indent != null) node.indent = treeConf.indent;
+            if (treeConf.clickToExpand != null) node.clickToExpand = treeConf.clickToExpand;
             if (treeConf.treeNodeRender) node.treeNodeRender = treeConf.treeNodeRender;
             if (treeConf.treeNodeWillExpand) node.treeNodeWillExpand = treeConf.treeNodeWillExpand;
         } else if (node instanceof fgui.GList) {
@@ -518,7 +545,7 @@ export class UIFactoryPipeline {
                     ? (fgui.ListLayoutType[lConf.listLayout] ?? fgui.ListLayoutType.SingleColumn)
                     : lConf.listLayout;
             }
-            if (lConf.selectionMode !== undefined) {
+            if (lConf.selectionMode != null) {
                 if (typeof lConf.selectionMode === "string") {
                     const smMap: Record<string, number> = {
                         single: fgui.ListSelectionMode.Single,
@@ -531,15 +558,15 @@ export class UIFactoryPipeline {
                     node.selectionMode = lConf.selectionMode;
                 }
             }
-            if (lConf.lineGap !== undefined) node.lineGap = lConf.lineGap;
-            if (lConf.columnGap !== undefined) node.columnGap = lConf.columnGap;
-            if (lConf.autoResizeItem !== undefined) node.autoResizeItem = lConf.autoResizeItem;
+            if (lConf.lineGap != null) node.lineGap = lConf.lineGap;
+            if (lConf.columnGap != null) node.columnGap = lConf.columnGap;
+            if (lConf.autoResizeItem != null) node.autoResizeItem = lConf.autoResizeItem;
         } else if (node instanceof fgui.GComboBox) {
             const cbConf = elData as IComboBoxConfig;
-            if (cbConf.visibleItemCount !== undefined) node.visibleItemCount = cbConf.visibleItemCount;
+            if (cbConf.visibleItemCount != null) node.visibleItemCount = cbConf.visibleItemCount;
             if (cbConf.titleColor) node.titleColor = cbConf.titleColor;
             if (cbConf.titleFontSize) node.titleFontSize = cbConf.titleFontSize;
-            if (cbConf.popupDirection !== undefined) {
+            if (cbConf.popupDirection != null) {
                 if (typeof cbConf.popupDirection === "string") {
                     const pMap: Record<string, number> = { auto: 0, up: 1, down: 2 };
                     node.popupDirection = pMap[cbConf.popupDirection.toLowerCase()] ?? 0;
@@ -584,9 +611,9 @@ export class UIFactoryPipeline {
     ): void {
         // 1. 文本内容此时才注入 (对齐 GTextField.setup_afterAdd)
         if (node instanceof fgui.GTextField) {
-            const tConf = elData as ITextConfig;
-            if (tConf.text) {
-                const rawText = tConf.text.replace(/\\n/g, "\n");
+            const tConf = elData as ITextConfig | IInputConfig;
+            if (tConf.text != null) {
+                const rawText = String(tConf.text).replace(/\\n/g, "\n");
                 if (node instanceof fgui.GRichTextField) {
                     node.text = rawText.replace(/\n/g, "<br/>");
                 } else {
@@ -598,10 +625,10 @@ export class UIFactoryPipeline {
         // 2. 按钮 Title 与 Icon 注入 (对齐 GButton.setup_afterAdd 第 3832 行)
         else if (node instanceof fgui.GButton) {
             const bConf = elData as IButtonConfig;
-            if (bConf.title !== undefined) node.title = bConf.title;
-            if (bConf.icon !== undefined) node.icon = UIFactory.formatResUrl(bConf.icon);
-            if (bConf.selectedTitle !== undefined) node.selectedTitle = bConf.selectedTitle;
-            if (bConf.selectedIcon !== undefined) node.selectedIcon = UIFactory.formatResUrl(bConf.selectedIcon);
+            if (bConf.title != null) node.title = bConf.title;
+            if (bConf.icon != null) node.icon = UIFactory.formatResUrl(bConf.icon);
+            if (bConf.selectedTitle != null) node.selectedTitle = bConf.selectedTitle;
+            if (bConf.selectedIcon != null) node.selectedIcon = UIFactory.formatResUrl(bConf.selectedIcon);
             if (bConf.titleColor) node.titleColor = bConf.titleColor;
             if (bConf.titleFontSize) node.titleFontSize = bConf.titleFontSize;
 
@@ -615,36 +642,36 @@ export class UIFactoryPipeline {
                     if (bConf.pageId) {
                         node.relatedPageId = UIFactoryPipeline.resolvePageId(targetCtrl, bConf.pageId);
                     }
-                    if (bConf.selected !== undefined) {
+                    if (bConf.selected != null) {
                         node.selected = bConf.selected;
                     } else if (node.relatedPageId && targetCtrl.selectedPageId) {
                         node.selected = (node.relatedPageId === targetCtrl.selectedPageId);
                     }
-                } else if (bConf.selected !== undefined) {
+                } else if (bConf.selected != null) {
                     node.selected = bConf.selected;
                 }
-            } else if (bConf.selected !== undefined) {
+            } else if (bConf.selected != null) {
                 node.selected = bConf.selected;
             }
         }
         // 3. GLabel 内容注入 (对齐 GLabel.setup_afterAdd)
         else if (node instanceof fgui.GLabel) {
             const lConf = elData as ILabelConfig;
-            if (lConf.title) node.title = lConf.title;
-            if (lConf.icon) node.icon = UIFactory.formatResUrl(lConf.icon);
+            if (lConf.title != null) node.title = lConf.title;
+            if (lConf.icon != null) node.icon = UIFactory.formatResUrl(lConf.icon);
             if (lConf.titleColor) node.titleColor = lConf.titleColor;
             if (lConf.titleFontSize) node.titleFontSize = lConf.titleFontSize;
             if (lConf.color) node.color = lConf.color;
-            if (lConf.editable !== undefined) node.editable = lConf.editable;
+            if (lConf.editable != null) node.editable = lConf.editable;
         }
         // 4. GComboBox 选项数据与选择控制器注入 (对齐 GComboBox.setup_afterAdd)
         else if (node instanceof fgui.GComboBox) {
             const cbConf = elData as IComboBoxConfig;
             if (cbConf.items) node.items = cbConf.items;
             if (cbConf.values) node.values = cbConf.values;
-            if (cbConf.icons) node.icons = cbConf.icons.map(u => UIFactory.formatResUrl(u));
-            if (cbConf.selectedIndex !== undefined) node.selectedIndex = cbConf.selectedIndex;
-            if (cbConf.value !== undefined) node.value = cbConf.value;
+            if (cbConf.icons) node.icons = cbConf.icons.map(u => u != null ? UIFactory.formatResUrl(u) : "");
+            if (cbConf.selectedIndex != null) node.selectedIndex = cbConf.selectedIndex;
+            if (cbConf.value != null) node.value = cbConf.value;
 
             if (cbConf.selectionController) {
                 const targetCtrl = typeof cbConf.selectionController === "string"
@@ -708,9 +735,9 @@ export class UIFactoryPipeline {
                     }
                     if (fguiFrames.length > 0) {
                         innerMc.frames = fguiFrames;
-                        if (mcConf.interval !== undefined) innerMc.interval = mcConf.interval;
-                        if (mcConf.swing !== undefined) innerMc.swing = mcConf.swing;
-                        if (mcConf.repeatDelay !== undefined) innerMc.repeatDelay = mcConf.repeatDelay;
+                        if (mcConf.interval != null) innerMc.interval = mcConf.interval;
+                        if (mcConf.swing != null) innerMc.swing = mcConf.swing;
+                        if (mcConf.repeatDelay != null) innerMc.repeatDelay = mcConf.repeatDelay;
                         if (targetW && targetH) {
                             node.setSize(targetW, targetH);
                             innerMc.size(targetW, targetH);
@@ -718,7 +745,7 @@ export class UIFactoryPipeline {
                             node.setSize(maxW, maxH);
                             innerMc.size(maxW, maxH);
                         }
-                        if (mcConf.frame !== undefined) node.frame = mcConf.frame;
+                        if (mcConf.frame != null) node.frame = mcConf.frame;
                         node.playing = mcConf.playing !== false;
                     }
                 }));
@@ -732,20 +759,20 @@ export class UIFactoryPipeline {
                 const ver = spineConf.ver === "4.0" ? Laya.SpineVersion.v4_0 : Laya.SpineVersion.v3_8;
                 node.load(formattedUrl, () => {
                     if (node.isDisposed) return;
-                    if (spineConf.skinName !== undefined) {
+                    if (spineConf.skinName != null) {
                         node.showSkinByName(spineConf.skinName);
-                    } else if (spineConf.skinIndex !== undefined) {
+                    } else if (spineConf.skinIndex != null) {
                         node.showSkinByIndex(spineConf.skinIndex);
                     }
-                    if (spineConf.playbackRate !== undefined) {
+                    if (spineConf.playbackRate != null) {
                         node.playbackRate = spineConf.playbackRate;
                     }
                     if (spineConf.playing === false) {
                         node.paused();
                         return;
                     }
-                    const playTarget = spineConf.play !== undefined ? spineConf.play : spineConf.animationName;
-                    if (playTarget !== undefined) {
+                    const playTarget = spineConf.play != null ? spineConf.play : spineConf.animationName;
+                    if (playTarget != null) {
                         node.play(
                             playTarget,
                             spineConf.loop ?? true,
@@ -803,11 +830,11 @@ export class UIFactoryPipeline {
         node.sourceWidth = tex.width;
         node.sourceHeight = tex.height;
         node.image.texture = tex;
-        if (imgConf.width === undefined || imgConf.height === undefined) {
+        if (imgConf.width == null || imgConf.height == null) {
             const targetW = imgConf.width ?? tex.width;
             const targetH = imgConf.height ?? tex.height;
-            if (imgConf.width === undefined) node.initWidth = targetW;
-            if (imgConf.height === undefined) node.initHeight = targetH;
+            if (imgConf.width == null) node.initWidth = targetW;
+            if (imgConf.height == null) node.initHeight = targetH;
             node.setSize(targetW, targetH, true);
             if (node.flip !== fgui.FlipType.None) {
                 const curFlip = node.flip;

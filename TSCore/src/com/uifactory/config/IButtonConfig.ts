@@ -29,7 +29,7 @@ export type IButtonConfig = Omit<IPanelConfig, "type"> & {
     selectedIcon?: string;
     /** 标题颜色 */
     titleColor?: string;
-    /** 标题字号 */
+    /** 标题字号（必须为整数） */
     titleFontSize?: number;
     /** 初始是否选中 (Check/Radio 模式) */
     selected?: boolean;

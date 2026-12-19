@@ -43,7 +43,7 @@ export class UIFactoryFlexBoxBuilder {
                     flexNode.margin.right = elData.padding.right ?? 0;
                 }
                 UIFactoryPanelBuilder.setupNativeScroll(flexNode, elData);
-            } else if (overflowVal !== undefined) {
+            } else if (overflowVal != null) {
                 flexNode["setupOverflow"](overflowVal);
             }
 
@@ -62,7 +62,7 @@ export class UIFactoryFlexBoxBuilder {
                 }
             }
 
-            const childElements = (elData.elements || []).map(el => UIFactory.resolveElementConfig(el));
+            const childElements = (Array.isArray(elData.elements) ? elData.elements.filter(el => el != null) : []).map(el => UIFactory.resolveElementConfig(el));
             let panelMaxHeight = elData.height || 0;
             let panelMaxWidth = elData.width || 0;
 
@@ -100,23 +100,23 @@ export class UIFactoryFlexBoxBuilder {
                     if (!childIsAbsolute) {
                         flowChildCount++;
                         const layout = childData.layout || {};
-                        const scaleY = childNode.scaleY !== undefined ? Math.abs(childNode.scaleY) : 1;
-                        const scaleX = childNode.scaleX !== undefined ? Math.abs(childNode.scaleX) : 1;
+                        const scaleY = childNode.scaleY != null ? Math.abs(childNode.scaleY) : 1;
+                        const scaleX = childNode.scaleX != null ? Math.abs(childNode.scaleX) : 1;
                         const elH = childNode.height * scaleY;
                         const elW = childNode.width * scaleX;
 
                         if (isVerticalFlow) {
                             const offsetY = layout.offsetY || 0;
-                            const gapValue = (i > 0 && elData.gap !== undefined) ? elData.gap : 0;
+                            const gapValue = (i > 0 && elData.gap != null) ? elData.gap : 0;
                             totalH += offsetY + gapValue + elH;
                         } else if (isHorizontalFlow && !elData.flexWrap) {
                             const offsetX = layout.offsetX || 0;
-                            const gapValue = (i > 0 && elData.gap !== undefined) ? elData.gap : 0;
+                            const gapValue = (i > 0 && elData.gap != null) ? elData.gap : 0;
                             totalW += offsetX + gapValue + elW;
                         } else if (isHorizontalFlow && elData.flexWrap) {
                             const offsetX = layout.offsetX || 0;
                             const offsetY = layout.offsetY || 0;
-                            const gapValue = (wrapHasItemInRow && elData.gap !== undefined) ? elData.gap : 0;
+                            const gapValue = (wrapHasItemInRow && elData.gap != null) ? elData.gap : 0;
                             const projectedX = wrapCurrentX + offsetX + gapValue + elW;
                             const currentItemH = offsetY + elH;
 
@@ -258,7 +258,7 @@ export class UIFactoryFlexBoxBuilder {
                             let relType = r.type;
                             if (typeof relType === "string") {
                                 const relKey = relType as keyof typeof fgui.RelationType;
-                                relType = fgui.RelationType[relKey] !== undefined ? fgui.RelationType[relKey] : relType;
+                                relType = fgui.RelationType[relKey] != null ? fgui.RelationType[relKey] : relType;
                             }
                             childNode.addRelation(targetNode, relType as number, r.usePercent || false);
                         }
@@ -302,7 +302,7 @@ export class UIFactoryFlexBoxBuilder {
             }
 
             // Block 4: 1:1 对齐 constructFromResource2 的 opaque -> setMask 时序
-            if (elData.opaque !== undefined) {
+            if (elData.opaque != null) {
                 flexNode.opaque = elData.opaque;
             }
 

@@ -142,7 +142,7 @@ export class ShowcaseExtensionView extends View {
         const checks: Array<[string, Nullable<fgui.GObject>]> = [
             ["createText", UIFactory.createText({ id: "t_text", type: "text", text: "ok" })],
             ["createRichTextField", UIFactory.createRichTextField({ id: "t_rich", type: "text", isUbb: true, text: "[b]ok[/b]" })],
-            ["createTextInput", UIFactory.createTextInput({ id: "t_input", type: "text", isInput: true })],
+            ["createTextInput", UIFactory.createTextInput({ id: "t_input", type: "input" })],
             ["createIcon", UIFactory.createIcon({ id: "t_icon", type: "icon", url: "res/symbols/item_1.png" })],
             ["createGraph", UIFactory.createGraph({ id: "t_graph", type: "graph", width: 10, height: 10 })],
             ["createButton", UIFactory.createButton({ id: "t_btn", type: "button", title: "btn", opaque: true })],

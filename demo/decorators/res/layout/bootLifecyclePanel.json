@@ -1,0 +1,136 @@
+{
+  "id": "n0",
+  "type": "panel",
+  "name": "bootLifecyclePanel",
+  "width": 460,
+  "height": 492,
+  "background": {
+    "type": "graph",
+    "shape": "rect",
+    "fillColor": "#0f172a",
+    "lineSize": 1,
+    "lineColor": "#334155",
+    "cornerRadius": 12
+  },
+  "elements": [
+    {
+      "id": "n1",
+      "type": "text",
+      "name": "panelTitle",
+      "x": 16,
+      "y": 12,
+      "width": 428,
+      "height": 24,
+      "fontSize": 15,
+      "bold": true,
+      "color": "#38bdf8",
+      "valign": "middle",
+      "text": "4. @AppMain / @Bean / @Ready 应用启动生命周期"
+    },
+    {
+      "id": "n2",
+      "type": "graph",
+      "name": "demoCardBg",
+      "x": 14,
+      "y": 44,
+      "width": 430,
+      "height": 436,
+      "shape": "rect",
+      "fillColor": "#131b2e",
+      "lineSize": 1,
+      "lineColor": "#334155",
+      "cornerRadius": 10
+    },
+    {
+      "id": "n3",
+      "type": "button",
+      "name": "btnRefreshBoot",
+      "x": 28,
+      "y": 60,
+      "width": 200,
+      "height": 36,
+      "title": "复核启动链路与 Bean",
+      "downEffect": 2,
+      "downEffectValue": 0.95,
+      "opaque": true,
+      "elements": [
+        {
+          "id": "n4",
+          "type": "graph",
+          "name": "bg",
+          "width": 200,
+          "height": 36,
+          "shape": "rect",
+          "fillColor": "#0284c7",
+          "lineSize": 1,
+          "lineColor": "#38bdf8",
+          "cornerRadius": 8
+        },
+        {
+          "id": "n5",
+          "type": "text",
+          "name": "title",
+          "width": 200,
+          "height": 36,
+          "align": "center",
+          "valign": "middle",
+          "fontSize": 12,
+          "bold": true,
+          "color": "#ffffff"
+        }
+      ]
+    },
+    {
+      "id": "n6",
+      "type": "button",
+      "name": "btnAppendBootStep",
+      "x": 238,
+      "y": 60,
+      "width": 192,
+      "height": 36,
+      "title": "向 Bean 写入探针记录",
+      "downEffect": 2,
+      "downEffectValue": 0.95,
+      "opaque": true,
+      "elements": [
+        {
+          "id": "n7",
+          "type": "graph",
+          "name": "bg",
+          "width": 192,
+          "height": 36,
+          "shape": "rect",
+          "fillColor": "#059669",
+          "lineSize": 1,
+          "lineColor": "#10b981",
+          "cornerRadius": 8
+        },
+        {
+          "id": "n8",
+          "type": "text",
+          "name": "title",
+          "width": 192,
+          "height": 36,
+          "align": "center",
+          "valign": "middle",
+          "fontSize": 12,
+          "bold": true,
+          "color": "#ffffff"
+        }
+      ]
+    },
+    {
+      "id": "n9",
+      "type": "text",
+      "name": "bootStatusText",
+      "x": 28,
+      "y": 110,
+      "width": 402,
+      "height": 350,
+      "fontSize": 12,
+      "color": "#cbd5e1",
+      "leading": 6,
+      "text": "正在采集 @AppMain / @Bean / @Ready 启动时序..."
+    }
+  ]
+}

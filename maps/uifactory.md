@@ -53,7 +53,7 @@ status: active
   - `IListConfig.ts :: IListConfig`、`ITreeConfig.ts :: ITreeConfig, ITreeNodeConfig`
   - `ILayoutConfig.ts :: ILayoutConfig`、`IFlowLayoutState.ts :: IFlowLayoutState`
 - **基础图形与显示控件**：
-  - `ITextConfig.ts :: ITextConfig`、`ILabelConfig.ts :: ILabelConfig`
+  - `ITextConfig.ts :: ITextConfig`、`IInputConfig.ts :: IInputConfig`（继承自 `ITextConfig` 的输入框配置）、`ILabelConfig.ts :: ILabelConfig`
   - `IImageConfig.ts :: IImageConfig`、`IIconConfig.ts :: IIconConfig`
   - `IGraphConfig.ts :: IGraphConfig`、`IGraphicsCmdConfig.ts :: IGraphicsCmdConfig`
   - `IShaderGraphConfig.ts :: IShaderGraphConfig`

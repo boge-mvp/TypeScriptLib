@@ -49,22 +49,22 @@ export class UIFactoryLayout {
         const isHorizontalFlow = parentLayoutType === "horizontal";
         const isPositionAbsolute = elData.position === "absolute";
 
-        const hasLeftPct = layout.leftPercent !== undefined;
-        const hasRightPct = layout.rightPercent !== undefined;
-        const hasAlignX = layout.alignX !== undefined;
+        const hasLeftPct = layout.leftPercent != null;
+        const hasRightPct = layout.rightPercent != null;
+        const hasAlignX = layout.alignX != null;
         if ((hasLeftPct || hasRightPct) && hasAlignX) {
             throw new Error(`[LayoutError] Element '${node.name || "unnamed"}' has conflicting layout properties! Horizontal percentage positioning and absolute horizontal alignment cannot be configured at the same time!`);
         }
 
-        const hasTopPct = layout.topPercent !== undefined;
-        const hasBottomPct = layout.bottomPercent !== undefined;
-        const hasAlignY = layout.alignY !== undefined;
+        const hasTopPct = layout.topPercent != null;
+        const hasBottomPct = layout.bottomPercent != null;
+        const hasAlignY = layout.alignY != null;
         if ((hasTopPct || hasBottomPct) && hasAlignY) {
             throw new Error(`[LayoutError] Element '${node.name || "unnamed"}' has conflicting layout properties! Vertical percentage positioning and absolute vertical alignment cannot be configured at the same time!`);
         }
 
-        const scaleX = node.scaleX !== undefined ? Math.abs(node.scaleX) : 1;
-        const scaleY = node.scaleY !== undefined ? Math.abs(node.scaleY) : 1;
+        const scaleX = node.scaleX != null ? Math.abs(node.scaleX) : 1;
+        const scaleY = node.scaleY != null ? Math.abs(node.scaleY) : 1;
         const elW = node.width * scaleX;
         const elH = node.height * scaleY;
 
@@ -93,7 +93,7 @@ export class UIFactoryLayout {
         // ==========================================
         if (isMainAxisX && flowState) {
             const offsetX = layout.offsetX || 0;
-            let gapValue = (flowState.index > 0 && parentData?.gap !== undefined) ? parentData.gap : 0;
+            let gapValue = (flowState.index > 0 && parentData?.gap != null) ? parentData.gap : 0;
             gapValue += (flowState.index > 0) ? (flowState.perGapSpaceX || 0) : 0;
 
             if (parentData?.flexWrap && flowState.lastNode) {
@@ -112,11 +112,11 @@ export class UIFactoryLayout {
             targetX = flowState.accumulatedX + offsetX + gapValue;
             if (!isPositionAbsolute) flowState.accumulatedX = targetX + elW;
         } else {
-            if (elData.x !== undefined) {
+            if (elData.x != null) {
                 targetX = elData.x;
             } else {
                 let alignX = layout.alignX;
-                if (layout.leftPercent === undefined && layout.rightPercent === undefined && alignX === undefined) {
+                if (layout.leftPercent == null && layout.rightPercent == null && alignX == null) {
                     if (parentLayoutType === "vertical" && parentAlignItems) {
                         if (parentAlignItems === "center") {
                             alignX = "center";
@@ -127,13 +127,13 @@ export class UIFactoryLayout {
                         }
                     }
                 }
-                if (alignX === undefined) {
+                if (alignX == null) {
                     alignX = "left";
                 }
 
-                if (layout.leftPercent !== undefined) {
+                if (layout.leftPercent != null) {
                     targetX = applyPadLeft + (contentW - elW) * layout.leftPercent;
-                } else if (layout.rightPercent !== undefined) {
+                } else if (layout.rightPercent != null) {
                     targetX = applyPadLeft + (contentW - elW) * (1 - layout.rightPercent);
                 } else {
                     const offsetX = layout.offsetX || 0;
@@ -153,7 +153,7 @@ export class UIFactoryLayout {
         // ==========================================
         if (isMainAxisY && flowState) {
             const offsetY = layout.offsetY || 0;
-            let gapValue = (flowState.index > 0 && parentData?.gap !== undefined) ? parentData.gap : 0;
+            let gapValue = (flowState.index > 0 && parentData?.gap != null) ? parentData.gap : 0;
             gapValue += (flowState.index > 0) ? (flowState.perGapSpaceY || 0) : 0;
             targetY = flowState.accumulatedY + offsetY + gapValue;
             if (!isPositionAbsolute) flowState.accumulatedY = targetY + elH;
@@ -164,11 +164,11 @@ export class UIFactoryLayout {
                 flowState.currentRowMaxHeight = currentElHeight;
             }
         } else {
-            if (elData.y !== undefined) {
+            if (elData.y != null) {
                 targetY = elData.y;
             } else {
                 let alignY = layout.alignY;
-                if (layout.topPercent === undefined && layout.bottomPercent === undefined && alignY === undefined) {
+                if (layout.topPercent == null && layout.bottomPercent == null && alignY == null) {
                     if (parentLayoutType === "horizontal" && parentAlignItems) {
                         if (parentAlignItems === "center") {
                             alignY = "middle";
@@ -179,13 +179,13 @@ export class UIFactoryLayout {
                         }
                     }
                 }
-                if (alignY === undefined) {
+                if (alignY == null) {
                     alignY = "top";
                 }
 
-                if (layout.topPercent !== undefined) {
+                if (layout.topPercent != null) {
                     targetY = applyPadTop + (contentH - elH) * layout.topPercent;
-                } else if (layout.bottomPercent !== undefined) {
+                } else if (layout.bottomPercent != null) {
                     targetY = applyPadTop + (contentH - elH) * (1 - layout.bottomPercent);
                 } else {
                     const offsetY = layout.offsetY || 0;
@@ -258,22 +258,22 @@ export class UIFactoryLayout {
 
                 const layout = effective.layout!;
                 const elName = effective.name || `elements[${i}]`;
-                const hasLeftPct = layout.leftPercent !== undefined;
-                const hasRightPct = layout.rightPercent !== undefined;
-                const hasAlignX = layout.alignX !== undefined;
+                const hasLeftPct = layout.leftPercent != null;
+                const hasRightPct = layout.rightPercent != null;
+                const hasAlignX = layout.alignX != null;
                 if ((hasLeftPct || hasRightPct) && hasAlignX) {
                     throw new Error(`[LayoutError] Element '${elName}' in '${pagePath}' has conflicting layout properties! Horizontal percentage positioning and alignX cannot be configured at the same time!`);
                 }
 
-                const hasTopPct = layout.topPercent !== undefined;
-                const hasBottomPct = layout.bottomPercent !== undefined;
-                const hasAlignY = layout.alignY !== undefined;
+                const hasTopPct = layout.topPercent != null;
+                const hasBottomPct = layout.bottomPercent != null;
+                const hasAlignY = layout.alignY != null;
                 if ((hasTopPct || hasBottomPct) && hasAlignY) {
                     throw new Error(`[LayoutError] Element '${elName}' in '${pagePath}' has conflicting layout properties! Vertical percentage positioning and alignY cannot be configured at the same time!`);
                 }
 
                 const needsParentW = hasLeftPct || hasRightPct || layout.alignX === "center" || layout.alignX === "right";
-                if (needsParentW && panelData.width === undefined) {
+                if (needsParentW && panelData.width == null) {
                     throw new Error(
                         `[UIFactory] Layout error in "${pagePath}": element "${elName}" uses parent-width-dependent layout, ` +
                         `but parent container has undefined width.`
@@ -281,7 +281,7 @@ export class UIFactoryLayout {
                 }
 
                 const needsParentH = hasTopPct || hasBottomPct || layout.alignY === "middle" || layout.alignY === "bottom";
-                if (needsParentH && panelData.height === undefined) {
+                if (needsParentH && panelData.height == null) {
                     throw new Error(
                         `[UIFactory] Layout error in "${pagePath}": element "${elName}" uses parent-height-dependent layout, ` +
                         `but parent container has undefined height.`
@@ -291,8 +291,8 @@ export class UIFactoryLayout {
                 const viewW = Math.max(0, (panelData.width ?? 0) - padLeft - padRight);
                 const viewH = Math.max(0, (panelData.height ?? 0) - padTop - padBottom);
 
-                const sx = effective.scaleX !== undefined ? Math.abs(effective.scaleX) : (effective.scale !== undefined ? Math.abs(effective.scale) : 1);
-                const sy = effective.scaleY !== undefined ? Math.abs(effective.scaleY) : (effective.scale !== undefined ? Math.abs(effective.scale) : 1);
+                const sx = effective.scaleX != null ? Math.abs(effective.scaleX) : (effective.scale != null ? Math.abs(effective.scale) : 1);
+                const sy = effective.scaleY != null ? Math.abs(effective.scaleY) : (effective.scale != null ? Math.abs(effective.scale) : 1);
                 const elW = (effective.width ?? 0) * sx;
                 const elH = (effective.height ?? 0) * sy;
 
@@ -308,8 +308,8 @@ export class UIFactoryLayout {
                     }
                 };
 
-                const hasHorizontal = hasLeftPct || hasRightPct || hasAlignX || layout.offsetX !== undefined;
-                if (rawChild.x !== undefined) {
+                const hasHorizontal = hasLeftPct || hasRightPct || hasAlignX || layout.offsetX != null;
+                if (rawChild.x != null) {
                     if (hasHorizontal) {
                         console.warn(`[UIFactory] Element "${elName}" in "${pagePath}" defines both explicit "x" and horizontal "layout"; explicit "x" takes precedence.`);
                     }
@@ -339,14 +339,14 @@ export class UIFactoryLayout {
                     }
                     if (effective.asAnchor) {
                         const px = effective.pivotX ?? 0;
-                        const finalW = converted.width !== undefined ? converted.width * sx : elW;
+                        const finalW = converted.width != null ? converted.width * sx : elW;
                         left += px * finalW;
                     }
                     converted.x = left;
                 }
 
-                const hasVertical = hasTopPct || hasBottomPct || hasAlignY || layout.offsetY !== undefined;
-                if (rawChild.y !== undefined) {
+                const hasVertical = hasTopPct || hasBottomPct || hasAlignY || layout.offsetY != null;
+                if (rawChild.y != null) {
                     if (hasVertical) {
                         console.warn(`[UIFactory] Element "${elName}" in "${pagePath}" defines both explicit "y" and vertical "layout"; explicit "y" takes precedence.`);
                     }
@@ -376,7 +376,7 @@ export class UIFactoryLayout {
                     }
                     if (effective.asAnchor) {
                         const py = effective.pivotY ?? 0;
-                        const finalH = converted.height !== undefined ? converted.height * sy : elH;
+                        const finalH = converted.height != null ? converted.height * sy : elH;
                         top += py * finalH;
                     }
                     converted.y = top;

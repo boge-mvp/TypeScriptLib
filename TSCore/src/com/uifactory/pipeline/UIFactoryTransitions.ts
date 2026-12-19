@@ -23,9 +23,9 @@ export class UIFactoryTransitions {
     public static createTransition(config: ITransitionConfig, owner: fgui.GComponent): fgui.Transition {
         const trans = new fgui.Transition(owner);
         trans.name = config.name || "transition";
-        trans["_options"] = config.options !== undefined ? config.options : 0;
+        trans["_options"] = config.options != null ? config.options : 0;
         trans["_autoPlay"] = !!config.autoPlay;
-        trans["_autoPlayTimes"] = config.autoPlayTimes !== undefined ? config.autoPlayTimes : 1;
+        trans["_autoPlayTimes"] = config.autoPlayTimes != null ? config.autoPlayTimes : 1;
         trans["_autoPlayDelay"] = config.autoPlayDelay || 0;
 
         if (!owner["_transitions"]) {
@@ -39,6 +39,7 @@ export class UIFactoryTransitions {
         if (config.items && Array.isArray(config.items)) {
             for (let i = 0; i < config.items.length; i++) {
                 const itemConf = config.items[i];
+                if (!itemConf) continue;
                 const actionType = this.mapActionType(itemConf.type);
 
                 const item: IFguiTransitionItem = {
@@ -85,15 +86,15 @@ export class UIFactoryTransitions {
                 const tw: Nullable<
                     NonNullable<ITransitionItemConfig["tweenConfig"]>
                     & Partial<ITransitionItemConfig>
-                > = itemConf.tweenConfig || (itemConf.tween || itemConf.duration !== undefined ? itemConf : null);
+                > = itemConf.tweenConfig || (itemConf.tween || itemConf.duration != null ? itemConf : null);
 
                 if (tw && typeof tw === "object") {
-                    const duration = tw.duration !== undefined ? tw.duration : 0;
-                    const ease = tw.easeType !== undefined ? tw.easeType : fgui.EaseType.QuadOut;
+                    const duration = tw.duration != null ? tw.duration : 0;
+                    const ease = tw.easeType != null ? tw.easeType : fgui.EaseType.QuadOut;
                     const tweenCfg: IFguiTransitionTweenConfig = {
                         duration: duration,
                         easeType: ease,
-                        repeat: tw.repeat !== undefined ? tw.repeat : 0,
+                        repeat: tw.repeat != null ? tw.repeat : 0,
                         yoyo: !!tw.yoyo,
                         endLabel: tw.endLabel || itemConf.endLabel || "",
                         startValue: { b1: true, b2: true },
@@ -159,7 +160,8 @@ export class UIFactoryTransitions {
         const pts: fgui.GPathPoint[] = [];
         for (let i = 0; i < pathPoints.length; i++) {
             const pt = pathPoints[i];
-            const curveType = pt.curveType !== undefined ? pt.curveType : fgui.CurveType.Straight;
+            if (!pt) continue;
+            const curveType = pt.curveType != null ? pt.curveType : fgui.CurveType.Straight;
             if (curveType === fgui.CurveType.Bezier) {
                 pts.push(fgui.GPathPoint.newBezierPoint(pt.x, pt.y, pt.control1X || 0, pt.control1Y || 0));
             } else if (curveType === fgui.CurveType.CubicBezier) {
@@ -220,7 +222,7 @@ export class UIFactoryTransitions {
      * @param target FGUI 内部 TransitionValue 存储目标对象
      */
     public static fillTransitionValue(actionType: number, source: unknown, target: ITransitionTargetValue): void {
-        if (source === undefined || source === null || !target) return;
+        if (source == null || !target) return;
         const src = (typeof source === "object" && !Array.isArray(source) ? source : {}) as Record<string, unknown>;
         switch (actionType) {
             case 0: // XY
@@ -228,50 +230,50 @@ export class UIFactoryTransitions {
                 target.b2 = typeof src.b2 === "boolean" ? src.b2 : true;
                 target.b3 = typeof src.b3 === "boolean" ? src.b3 : (typeof src.percent === "boolean" ? src.percent : false);
                 if (Array.isArray(source)) {
-                    target.f1 = Number(source[0]) || 0;
-                    target.f2 = Number(source[1]) || 0;
+                    target.f1 = source[0] != null ? (Number(source[0]) || 0) : 0;
+                    target.f2 = source[1] != null ? (Number(source[1]) || 0) : 0;
                 } else {
-                    target.f1 = src.x !== undefined ? Number(src.x) : (src.f1 !== undefined ? Number(src.f1) : 0);
-                    target.f2 = src.y !== undefined ? Number(src.y) : (src.f2 !== undefined ? Number(src.f2) : 0);
+                    target.f1 = src.x != null ? Number(src.x) : (src.f1 != null ? Number(src.f1) : 0);
+                    target.f2 = src.y != null ? Number(src.y) : (src.f2 != null ? Number(src.f2) : 0);
                 }
                 break;
             case 1: // Size
                 target.b1 = typeof src.b1 === "boolean" ? src.b1 : true;
                 target.b2 = typeof src.b2 === "boolean" ? src.b2 : true;
                 if (Array.isArray(source)) {
-                    target.f1 = Number(source[0]) || 0;
-                    target.f2 = Number(source[1]) || 0;
+                    target.f1 = source[0] != null ? (Number(source[0]) || 0) : 0;
+                    target.f2 = source[1] != null ? (Number(source[1]) || 0) : 0;
                 } else {
-                    target.f1 = src.width !== undefined ? Number(src.width) : (src.w !== undefined ? Number(src.w) : (src.f1 !== undefined ? Number(src.f1) : 0));
-                    target.f2 = src.height !== undefined ? Number(src.height) : (src.h !== undefined ? Number(src.h) : (src.f2 !== undefined ? Number(src.f2) : 0));
+                    target.f1 = src.width != null ? Number(src.width) : (src.w != null ? Number(src.w) : (src.f1 != null ? Number(src.f1) : 0));
+                    target.f2 = src.height != null ? Number(src.height) : (src.h != null ? Number(src.h) : (src.f2 != null ? Number(src.f2) : 0));
                 }
                 break;
             case 2: // Scale
                 if (Array.isArray(source)) {
-                    target.f1 = source[0] !== undefined ? Number(source[0]) : 1;
-                    target.f2 = source[1] !== undefined ? Number(source[1]) : target.f1;
+                    target.f1 = source[0] != null ? Number(source[0]) : 1;
+                    target.f2 = source[1] != null ? Number(source[1]) : target.f1;
                 } else if (typeof source === "number") {
                     target.f1 = source;
                     target.f2 = source;
                 } else {
-                    target.f1 = src.scaleX !== undefined ? Number(src.scaleX) : (src.scale !== undefined ? Number(src.scale) : (src.f1 !== undefined ? Number(src.f1) : 1));
-                    target.f2 = src.scaleY !== undefined ? Number(src.scaleY) : (src.scale !== undefined ? Number(src.scale) : (src.f2 !== undefined ? Number(src.f2) : 1));
+                    target.f1 = src.scaleX != null ? Number(src.scaleX) : (src.scale != null ? Number(src.scale) : (src.f1 != null ? Number(src.f1) : 1));
+                    target.f2 = src.scaleY != null ? Number(src.scaleY) : (src.scale != null ? Number(src.scale) : (src.f2 != null ? Number(src.f2) : 1));
                 }
                 break;
             case 3: // Pivot
                 if (Array.isArray(source)) {
-                    target.f1 = Number(source[0]) || 0;
-                    target.f2 = Number(source[1]) || 0;
+                    target.f1 = source[0] != null ? (Number(source[0]) || 0) : 0;
+                    target.f2 = source[1] != null ? (Number(source[1]) || 0) : 0;
                 } else {
-                    target.f1 = src.pivotX !== undefined ? Number(src.pivotX) : (src.f1 !== undefined ? Number(src.f1) : 0);
-                    target.f2 = src.pivotY !== undefined ? Number(src.pivotY) : (src.f2 !== undefined ? Number(src.f2) : 0);
+                    target.f1 = src.pivotX != null ? Number(src.pivotX) : (src.f1 != null ? Number(src.f1) : 0);
+                    target.f2 = src.pivotY != null ? Number(src.pivotY) : (src.f2 != null ? Number(src.f2) : 0);
                 }
                 break;
             case 4: // Alpha
-                target.f1 = typeof source === "number" ? source : (src.alpha !== undefined ? Number(src.alpha) : (src.f1 !== undefined ? Number(src.f1) : 1));
+                target.f1 = typeof source === "number" ? source : (src.alpha != null ? Number(src.alpha) : (src.f1 != null ? Number(src.f1) : 1));
                 break;
             case 5: // Rotation
-                target.f1 = typeof source === "number" ? source : (src.rotation !== undefined ? Number(src.rotation) : (src.f1 !== undefined ? Number(src.f1) : 0));
+                target.f1 = typeof source === "number" ? source : (src.rotation != null ? Number(src.rotation) : (src.f1 != null ? Number(src.f1) : 0));
                 break;
             case 6: // Color（FGUI 内部 f1 为 32 位颜色整数）
                 if (typeof source === "number") {
@@ -284,7 +286,7 @@ export class UIFactoryTransitions {
                 }
                 break;
             case 7: // Animation
-                target.frame = src.frame !== undefined ? Number(src.frame) : (src.i !== undefined ? Number(src.i) : 0);
+                target.frame = src.frame != null ? Number(src.frame) : (src.i != null ? Number(src.i) : 0);
                 target.playing = typeof src.playing === "boolean" ? src.playing : (typeof src.b === "boolean" ? src.b : true);
                 break;
             case 8: // Visible
@@ -292,39 +294,39 @@ export class UIFactoryTransitions {
                 break;
             case 9: // Sound
                 target.sound = typeof source === "string" ? source : String(src.sound || src.s || "");
-                target.volume = src.volume !== undefined ? Number(src.volume) : (src.f1 !== undefined ? Number(src.f1) : 1);
+                target.volume = src.volume != null ? Number(src.volume) : (src.f1 != null ? Number(src.f1) : 1);
                 break;
             case 10: // Transition
                 target.transName = typeof source === "string" ? source : String(src.transName || src.s || "");
-                target.playTimes = src.playTimes !== undefined ? Number(src.playTimes) : (src.i !== undefined ? Number(src.i) : 1);
-                target.stopTime = src.stopTime !== undefined ? Number(src.stopTime) : -1;
+                target.playTimes = src.playTimes != null ? Number(src.playTimes) : (src.i != null ? Number(src.i) : 1);
+                target.stopTime = src.stopTime != null ? Number(src.stopTime) : -1;
                 break;
             case 11: // Shake
-                target.amplitude = src.amplitude !== undefined ? Number(src.amplitude) : (src.f1 !== undefined ? Number(src.f1) : 0);
-                target.duration = src.duration !== undefined ? Number(src.duration) : (src.f2 !== undefined ? Number(src.f2) : 0);
+                target.amplitude = src.amplitude != null ? Number(src.amplitude) : (src.f1 != null ? Number(src.f1) : 0);
+                target.duration = src.duration != null ? Number(src.duration) : (src.f2 != null ? Number(src.f2) : 0);
                 break;
             case 12: // ColorFilter
                 if (Array.isArray(source)) {
-                    target.f1 = Number(source[0]) || 0;
-                    target.f2 = Number(source[1]) || 0;
-                    target.f3 = Number(source[2]) || 0;
-                    target.f4 = Number(source[3]) || 0;
+                    target.f1 = source[0] != null ? (Number(source[0]) || 0) : 0;
+                    target.f2 = source[1] != null ? (Number(source[1]) || 0) : 0;
+                    target.f3 = source[2] != null ? (Number(source[2]) || 0) : 0;
+                    target.f4 = source[3] != null ? (Number(source[3]) || 0) : 0;
                 } else {
-                    target.f1 = src.brightness !== undefined ? Number(src.brightness) : (src.f1 !== undefined ? Number(src.f1) : 0);
-                    target.f2 = src.contrast !== undefined ? Number(src.contrast) : (src.f2 !== undefined ? Number(src.f2) : 0);
-                    target.f3 = src.saturation !== undefined ? Number(src.saturation) : (src.f3 !== undefined ? Number(src.f3) : 0);
-                    target.f4 = src.hue !== undefined ? Number(src.hue) : (src.f4 !== undefined ? Number(src.f4) : 0);
+                    target.f1 = src.brightness != null ? Number(src.brightness) : (src.f1 != null ? Number(src.f1) : 0);
+                    target.f2 = src.contrast != null ? Number(src.contrast) : (src.f2 != null ? Number(src.f2) : 0);
+                    target.f3 = src.saturation != null ? Number(src.saturation) : (src.f3 != null ? Number(src.f3) : 0);
+                    target.f4 = src.hue != null ? Number(src.hue) : (src.f4 != null ? Number(src.f4) : 0);
                 }
                 break;
             case 13: // Skew
                 target.b1 = typeof src.b1 === "boolean" ? src.b1 : true;
                 target.b2 = typeof src.b2 === "boolean" ? src.b2 : true;
                 if (Array.isArray(source)) {
-                    target.f1 = Number(source[0]) || 0;
-                    target.f2 = Number(source[1]) || 0;
+                    target.f1 = source[0] != null ? (Number(source[0]) || 0) : 0;
+                    target.f2 = source[1] != null ? (Number(source[1]) || 0) : 0;
                 } else {
-                    target.f1 = src.skewX !== undefined ? Number(src.skewX) : (src.f1 !== undefined ? Number(src.f1) : 0);
-                    target.f2 = src.skewY !== undefined ? Number(src.skewY) : (src.f2 !== undefined ? Number(src.f2) : 0);
+                    target.f1 = src.skewX != null ? Number(src.skewX) : (src.f1 != null ? Number(src.f1) : 0);
+                    target.f2 = src.skewY != null ? Number(src.skewY) : (src.f2 != null ? Number(src.f2) : 0);
                 }
                 break;
             case 14: // Text

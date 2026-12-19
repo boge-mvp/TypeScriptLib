@@ -2,6 +2,7 @@ import {IElementConfig} from "./config/IElementConfig";
 import {IGraphConfig} from "./config/IGraphConfig";
 import {IIconConfig} from "./config/IIconConfig";
 import {ITextConfig} from "./config/ITextConfig";
+import {IInputConfig} from "./config/IInputConfig";
 import {IButtonConfig} from "./config/IButtonConfig";
 import {IListConfig} from "./config/IListConfig";
 import {IControllerConfig} from "./config/IControllerConfig";
@@ -61,6 +62,26 @@ export type ElementCreator<T extends IElementConfig = IElementConfig, R extends 
  */
 export class UIFactory {
 
+    /** 支持绑定自定义扩展类的 fgui.GComponent 系元素类型白名单 */
+    private static readonly EXTENSIBLE_COMPONENT_TYPES: Set<string> = new Set([
+        "panel",
+        "flexbox",
+        "button",
+        "label",
+        "combobox",
+        "list",
+        "tree",
+        "progressbar",
+        "slider",
+        "scrollbar",
+        "spine"
+    ]);
+
+    /** 校验构造函数是否为 fgui.GComponent 或其子类 */
+    private static isValidGComponentExtension(ctor: unknown): ctor is new () => fgui.GComponent {
+        return typeof ctor === "function" && !!ctor.prototype && (ctor === fgui.GComponent || ctor.prototype instanceof fgui.GComponent);
+    }
+
     /** 远程或本地静态资源的统一基础路径前缀 */
     public static resBasePath: string = "";
 
@@ -70,8 +91,8 @@ export class UIFactory {
     /** 已注册的外部独立页面/组件布局配置字典表，支持通过标准路径寻址 */
     public static registeredConfigs: Record<string, IElementConfig> = {};
 
-    /** 已注册的页面/组件布局或 URL 对应的自定义 UI 扩展类映射表 (对齐官方 fgui.UIObjectFactory.extensions) */
-    public static extensions: Record<string, new () => fgui.GObject> = {};
+    /** 已注册的页面/组件布局或 URL 对应的自定义 UI 扩展类映射表 (仅支持 fgui.GComponent 及子类) */
+    public static extensions: Record<string, new () => fgui.GComponent> = {};
 
     /**
      * @internal
@@ -83,16 +104,19 @@ export class UIFactory {
     public static bundleKey: string = "TypeScriptLib_UIFactory_2026_Key";
 
     /**
-     * 注册页面/组件布局的自定义 UI 扩展类 (100% 对齐官方 fgui.UIObjectFactory.setExtension)
-     * 支持映射顶级页面、通过 src 引用的子组件或普通配置，支持继承自 GComponent、GButton 等任意 GObject 子类
+     * 注册页面/组件布局的自定义 UI 扩展类 (对齐官方 fgui.UIObjectFactory.setExtension)
+     * 仅支持继承自 `fgui.GComponent` 及子类的自定义扩展类（如 `View`、`EView`、`GButton`、`GList` 等）
      *
      * @param pathKey 页面配置文件的相对路径或标识名 (如 "res/layout/mainView.json" 或 "res/layout/tab1Gears.json")
-     * @param extensionClass 继承自 fgui.GObject 的用户自定义 UI 类
+     * @param extensionClass 继承自 fgui.GComponent 的用户自定义 UI 类
      */
-    public static setExtension<T extends fgui.GObject>(
+    public static setExtension<T extends fgui.GComponent>(
         pathKey: string,
         extensionClass: new () => T
     ): void {
+        if (!UIFactory.isValidGComponentExtension(extensionClass)) {
+            throw new Error(`[UIFactory] setExtension("${pathKey}") 仅支持继承自 fgui.GComponent 的自定义扩展类`);
+        }
         const normalized = pathKey.replace(/\\/g, "/");
         UIFactory.extensions[normalized] = extensionClass;
     }
@@ -189,12 +213,12 @@ export class UIFactory {
      * 自动感知配置中的实际类型（支持 panel, button, label, progressbar, slider, combobox, list 等或自定义扩展类），
      * 摆脱单一 panel 限制，依据元素类型多态构建。
      *
-     * @template T 期望返回的显示对象类型 (默认为 fgui.GComponent，也可传入 fgui.GButton, fgui.GProgressBar 等任意 GObject 子类)
+     * @template T 期望返回的显示对象类型（未传 `userClass` 时默认为 `fgui.GComponent`，支持任意 `GObject` 子类；传入 `userClass` 时必须继承自 `fgui.GComponent`）
      * @param nameOrUrl 页面名称或注册标识 (如 "mainView" 或 "res/layout/mainView.json" 或 "res/layout/commonBtn.json")
      * @param overrides 可选的实例覆盖属性 (覆盖坐标 x/y、宽度、高度、文本、关联 relations 等)
      * @param containerW 可选容器基准宽度
      * @param containerH 可选容器基准高度
-     * @param userClass 可选的用户自定义扩展类（优先级高于全局 extensions 注册表）
+     * @param userClass 可选的用户自定义扩展类（仅支持继承自 `fgui.GComponent`，优先级高于全局 extensions 注册表）
      * @returns 实例化的 GObject 显示对象
      */
     public static createFromConfig<T extends fgui.GObject = fgui.GComponent>(
@@ -202,7 +226,21 @@ export class UIFactory {
         overrides?: Partial<IElementConfig>,
         containerW?: number,
         containerH?: number,
+        userClass?: undefined
+    ): Nullable<T>;
+    public static createFromConfig<T extends fgui.GComponent = fgui.GComponent>(
+        nameOrUrl: string,
+        overrides?: Partial<IElementConfig>,
+        containerW?: number,
+        containerH?: number,
         userClass?: new () => T
+    ): Nullable<T>;
+    public static createFromConfig<T extends fgui.GObject = fgui.GComponent>(
+        nameOrUrl: string,
+        overrides?: Partial<IElementConfig>,
+        containerW?: number,
+        containerH?: number,
+        userClass?: new () => fgui.GComponent
     ): Nullable<T> {
         const template = UIFactory.getConfig(nameOrUrl);
         if (!template) {
@@ -211,18 +249,20 @@ export class UIFactory {
         }
         const finalConfig: IElementConfig = (overrides ? {...template, ...overrides} : template) as IElementConfig;
         const normalized = nameOrUrl.replace(/\\/g, "/");
-        const customClass = userClass || (UIFactory.extensions[normalized] as new() => T);
+        const customClass = userClass || UIFactory.extensions[normalized];
 
         if (finalConfig.type === "panel" || finalConfig.type === "flexbox" || !finalConfig.type || ("elements" in finalConfig && Array.isArray(finalConfig.elements))) {
             UIFactory.validateLayoutConfig(finalConfig as IPanelConfig | IFlexBoxConfig, normalized);
         }
 
-        const node = UIFactory.createElement<T>(finalConfig, containerW || 0, containerH || 0, customClass);
+        const node: Nullable<fgui.GObject> = customClass
+            ? UIFactory.createElement(finalConfig, containerW || 0, containerH || 0, customClass)
+            : UIFactory.createElement(finalConfig, containerW || 0, containerH || 0);
         if (node) {
-            if (finalConfig.x !== undefined) node.x = finalConfig.x;
-            if (finalConfig.y !== undefined) node.y = finalConfig.y;
+            if (finalConfig.x != null) node.x = finalConfig.x;
+            if (finalConfig.y != null) node.y = finalConfig.y;
         }
-        return node;
+        return node as Nullable<T>;
     }
 
     /**
@@ -274,13 +314,13 @@ export class UIFactory {
             elements: elView.elements || tmplView.elements,
             controllers: elView.controllers || tmplView.controllers,
             transitions: elView.transitions || tmplView.transitions,
-            background: elView.background !== undefined ? elView.background : tmplView.background,
-            padding: elView.padding !== undefined ? elView.padding : tmplView.padding,
-            layoutType: elView.layoutType !== undefined ? elView.layoutType : tmplView.layoutType,
-            gap: elView.gap !== undefined ? elView.gap : tmplView.gap,
-            flexWrap: elView.flexWrap !== undefined ? elView.flexWrap : tmplView.flexWrap,
-            alignItems: elView.alignItems !== undefined ? elView.alignItems : tmplView.alignItems,
-            justifyContent: elView.justifyContent !== undefined ? elView.justifyContent : tmplView.justifyContent
+            background: elView.background != null ? elView.background : tmplView.background,
+            padding: elView.padding != null ? elView.padding : tmplView.padding,
+            layoutType: elView.layoutType != null ? elView.layoutType : tmplView.layoutType,
+            gap: elView.gap != null ? elView.gap : tmplView.gap,
+            flexWrap: elView.flexWrap != null ? elView.flexWrap : tmplView.flexWrap,
+            alignItems: elView.alignItems != null ? elView.alignItems : tmplView.alignItems,
+            justifyContent: elView.justifyContent != null ? elView.justifyContent : tmplView.justifyContent
         } as IElementConfig;
     }
 
@@ -330,27 +370,34 @@ export class UIFactory {
      *
      * 遵循官方 6 阶段构建管线，依次执行纯实例化、前置属性分流、级联复合子容器填充与矢量绘图应用。
      *
-     * @template T 期望返回的 FGUI 组件类型
+     * @template T 期望返回的 FGUI 组件类型（未传 `userClass` 时默认为 `fgui.GObject`；传入 `userClass` 时必须继承自 `fgui.GComponent`）
      * @param elData 声明式元素配置对象
      * @param containerW 父容器可用宽度基准
      * @param containerH 父容器可用高度基准
-     * @param userClass
+     * @param userClass 可选的用户自定义扩展类（仅支持继承自 `fgui.GComponent`）
      * @returns 实例化的 FGUI 对象，类型不匹配或未知时返回 null
      */
     public static createElement<T extends fgui.GObject = fgui.GObject>(
         elData: IElementConfig,
+        containerW?: number,
+        containerH?: number,
+        userClass?: undefined
+    ): Nullable<T>;
+    public static createElement<T extends fgui.GComponent = fgui.GComponent>(
+        elData: IElementConfig,
+        containerW?: number,
+        containerH?: number,
+        userClass?: new () => T
+    ): Nullable<T>;
+    public static createElement<T extends fgui.GObject = fgui.GObject>(
+        elData: IElementConfig,
         containerW: number = 0,
         containerH: number = 0,
-        userClass?: new () => T
+        userClass?: new () => fgui.GComponent
     ): Nullable<T> {
         let finalData: IElementConfig = elData;
-        let extClass: (new () => fgui.GObject) | undefined = userClass;
 
         if (elData.src) {
-            const normalizedSrc = elData.src.replace(/\\/g, "/");
-            if (!extClass && UIFactory.extensions[normalizedSrc]) {
-                extClass = UIFactory.extensions[normalizedSrc];
-            }
             const templateConf = UIFactory.getConfig(elData.src);
             if (templateConf) {
                 const elView = elData as Partial<IFlexBoxConfig>;
@@ -362,20 +409,47 @@ export class UIFactory {
                     elements: elView.elements || tmplView.elements,
                     controllers: elView.controllers || tmplView.controllers,
                     transitions: elView.transitions || tmplView.transitions,
-                    background: elView.background !== undefined ? elView.background : tmplView.background,
-                    padding: elView.padding !== undefined ? elView.padding : tmplView.padding,
-                    layoutType: elView.layoutType !== undefined ? elView.layoutType : tmplView.layoutType,
-                    gap: elView.gap !== undefined ? elView.gap : tmplView.gap,
-                    flexWrap: elView.flexWrap !== undefined ? elView.flexWrap : tmplView.flexWrap,
-                    alignItems: elView.alignItems !== undefined ? elView.alignItems : tmplView.alignItems,
-                    justifyContent: elView.justifyContent !== undefined ? elView.justifyContent : tmplView.justifyContent
+                    background: elView.background != null ? elView.background : tmplView.background,
+                    padding: elView.padding != null ? elView.padding : tmplView.padding,
+                    layoutType: elView.layoutType != null ? elView.layoutType : tmplView.layoutType,
+                    gap: elView.gap != null ? elView.gap : tmplView.gap,
+                    flexWrap: elView.flexWrap != null ? elView.flexWrap : tmplView.flexWrap,
+                    alignItems: elView.alignItems != null ? elView.alignItems : tmplView.alignItems,
+                    justifyContent: elView.justifyContent != null ? elView.justifyContent : tmplView.justifyContent
                 } as IElementConfig;
             }
         }
 
-        // 普通配置节点的自定义类匹配（支持依据 name 匹配）
-        if (!extClass && elData.name && UIFactory.extensions[elData.name]) {
-            extClass = UIFactory.extensions[elData.name];
+        const resolvedType = String(finalData.type || "panel").toLowerCase();
+        const canExtend = UIFactory.EXTENSIBLE_COMPONENT_TYPES.has(resolvedType);
+        let extClass: (new () => fgui.GComponent) | undefined;
+
+        if (userClass != null) {
+            if (!canExtend) {
+                throw new Error(`[UIFactory] 仅支持为 fgui.GComponent 系组件指定扩展类，当前元素 type="${resolvedType}" 不支持 userClass`);
+            }
+            if (!UIFactory.isValidGComponentExtension(userClass)) {
+                throw new Error(`[UIFactory] 自定义扩展类必须继承自 fgui.GComponent (当前元素 type="${resolvedType}")`);
+            }
+            extClass = userClass;
+        } else {
+            if (elData.src) {
+                const normalizedSrc = elData.src.replace(/\\/g, "/");
+                const srcExt = UIFactory.extensions[normalizedSrc];
+                if (srcExt) {
+                    if (!canExtend) {
+                        throw new Error(`[UIFactory] 仅支持为 fgui.GComponent 系组件绑定扩展类，src="${normalizedSrc}" 解析结果 type="${resolvedType}" 不支持扩展`);
+                    }
+                    extClass = srcExt;
+                }
+            }
+            // 普通配置节点的自定义类匹配（仅对支持扩展的 GComponent 系节点依据 name 匹配，避免同名 text/image 等原子节点误匹配）
+            if (!extClass && canExtend && elData.name && UIFactory.extensions[elData.name]) {
+                extClass = UIFactory.extensions[elData.name];
+            }
+            if (extClass && !UIFactory.isValidGComponentExtension(extClass)) {
+                throw new Error(`[UIFactory] 自定义扩展类必须继承自 fgui.GComponent (当前元素 type="${resolvedType}")`);
+            }
         }
 
         let node: Nullable<fgui.GObject> = null;
@@ -430,7 +504,7 @@ export class UIFactory {
                 if (finalData.type === "list" && (node instanceof fgui.GList)) {
                     const lConf = finalData as IListConfig;
                     node.ensureBoundsCorrect();
-                    if (lConf.selectedIndex !== undefined && lConf.selectedIndex >= 0) {
+                    if (lConf.selectedIndex != null && lConf.selectedIndex >= 0) {
                         node.selectedIndex = lConf.selectedIndex;
                     }
                 }
@@ -438,7 +512,7 @@ export class UIFactory {
                 UIFactoryPipeline.setup_beforeAdd(node, finalData);
                 if (node instanceof fgui.GComponent) {
                     const viewConf = finalData as IViewConfig;
-                    if (viewConf.opaque !== undefined) {
+                    if (viewConf.opaque != null) {
                         node.opaque = viewConf.opaque;
                     } else if ((finalData.type === "button" || node instanceof fgui.GButton) && !(finalData as IButtonConfig).skin) {
                         node.opaque = true;
@@ -449,36 +523,36 @@ export class UIFactory {
             // 若为顶层独立调用（无父容器后续执行 setup_afterAdd），补齐内容注入并解除 _underConstruct
             if (fgui.UIPackage._constructing === 0) {
                 if (node instanceof fgui.GTextField) {
-                    const tConf = finalData as ITextConfig;
-                    if (tConf.text) {
-                        const rawText = tConf.text.replace(/\\n/g, "\n");
+                    const tConf = finalData as ITextConfig | IInputConfig;
+                    if (tConf.text != null) {
+                        const rawText = String(tConf.text).replace(/\\n/g, "\n");
                         node.text = node instanceof fgui.GRichTextField ? rawText.replace(/\n/g, "<br/>") : rawText;
                     }
                     node.ensureSizeCorrect();
                 } else if (node instanceof fgui.GButton) {
                     const bConf = finalData as IButtonConfig;
-                    if (bConf.title !== undefined) node.title = bConf.title;
-                    if (bConf.icon !== undefined) node.icon = UIFactory.formatResUrl(bConf.icon);
-                    if (bConf.selectedTitle !== undefined) node.selectedTitle = bConf.selectedTitle;
-                    if (bConf.selectedIcon !== undefined) node.selectedIcon = UIFactory.formatResUrl(bConf.selectedIcon);
+                    if (bConf.title != null) node.title = bConf.title;
+                    if (bConf.icon != null) node.icon = UIFactory.formatResUrl(bConf.icon);
+                    if (bConf.selectedTitle != null) node.selectedTitle = bConf.selectedTitle;
+                    if (bConf.selectedIcon != null) node.selectedIcon = UIFactory.formatResUrl(bConf.selectedIcon);
                     if (bConf.titleColor) node.titleColor = bConf.titleColor;
                     if (bConf.titleFontSize) node.titleFontSize = bConf.titleFontSize;
-                    if (bConf.selected !== undefined) node.selected = bConf.selected;
+                    if (bConf.selected != null) node.selected = bConf.selected;
                 } else if (node instanceof fgui.GLabel) {
                     const lConf = finalData as ILabelConfig;
-                    if (lConf.title !== undefined) node.title = lConf.title;
-                    if (lConf.icon !== undefined) node.icon = UIFactory.formatResUrl(lConf.icon);
+                    if (lConf.title != null) node.title = lConf.title;
+                    if (lConf.icon != null) node.icon = UIFactory.formatResUrl(lConf.icon);
                     if (lConf.titleColor) node.titleColor = lConf.titleColor;
                     if (lConf.titleFontSize) node.titleFontSize = lConf.titleFontSize;
                     if (lConf.color) node.color = lConf.color;
-                    if (lConf.editable !== undefined) node.editable = lConf.editable;
+                    if (lConf.editable != null) node.editable = lConf.editable;
                 } else if (node instanceof fgui.GComboBox) {
                     const cbConf = finalData as IComboBoxConfig;
                     if (cbConf.items) node.items = cbConf.items;
                     if (cbConf.values) node.values = cbConf.values;
-                    if (cbConf.icons) node.icons = cbConf.icons.map(u => UIFactory.formatResUrl(u));
-                    if (cbConf.selectedIndex !== undefined) node.selectedIndex = cbConf.selectedIndex;
-                    if (cbConf.value !== undefined) node.value = cbConf.value;
+                    if (cbConf.icons) node.icons = cbConf.icons.map(u => u != null ? UIFactory.formatResUrl(u) : "");
+                    if (cbConf.selectedIndex != null) node.selectedIndex = cbConf.selectedIndex;
+                    if (cbConf.value != null) node.value = cbConf.value;
                 }
                 node["_underConstruct"] = false;
             }
@@ -499,66 +573,60 @@ export class UIFactory {
      * 创建纯文本组件 (fgui.GBasicTextField)
      *
      * @param elData 文本声明式配置
-     * @param userClass 可选的用户自定义扩展类
      * @returns 实例化的 GBasicTextField 对象
      */
-    public static createText<T extends fgui.GTextField = fgui.GTextField>(elData: ITextConfig, userClass?: new () => T): T {
-        return UIFactory.createElement<T>(elData, 0, 0, userClass)!;
+    public static createText<T extends fgui.GTextField = fgui.GTextField>(elData: ITextConfig): T {
+        return UIFactory.createElement<T>(elData, 0, 0)!;
     }
 
     /**
      * 创建 UBB 富文本组件 (fgui.GRichTextField)
      *
      * @param elData 富文本声明式配置
-     * @param userClass 可选的用户自定义扩展类
      * @returns 实例化的 GRichTextField 对象
      */
-    public static createRichTextField<T extends fgui.GRichTextField = fgui.GRichTextField>(elData: ITextConfig, userClass?: new () => T): T {
-        return UIFactory.createElement<T>({...elData, isUbb: true}, 0, 0, userClass)!;
+    public static createRichTextField<T extends fgui.GRichTextField = fgui.GRichTextField>(elData: ITextConfig): T {
+        return UIFactory.createElement<T>({...elData, isUbb: true}, 0, 0)!;
     }
 
     /**
      * 创建交互式文本输入框 (fgui.GTextInput)
      *
      * @param elData 输入框声明式配置
-     * @param userClass 可选的用户自定义扩展类
      * @returns 实例化的 GTextInput 对象
      */
-    public static createTextInput<T extends fgui.GTextInput = fgui.GTextInput>(elData: ITextConfig, userClass?: new () => T): T {
-        return UIFactory.createElement<T>({...elData, isInput: true}, 0, 0, userClass)!;
+    public static createTextInput<T extends fgui.GTextInput = fgui.GTextInput>(elData: IInputConfig): T {
+        return UIFactory.createElement<T>({...elData, type: "input"}, 0, 0)!;
     }
 
     /**
      * 创建图像与装载器组件 (fgui.GLoader)
      *
      * @param elData 图像配置对象
-     * @param userClass 可选的用户自定义扩展类
      * @returns 实例化的 GLoader 对象
      */
-    public static createIcon<T extends fgui.GLoader = fgui.GLoader>(elData: IIconConfig, userClass?: new () => T): T {
-        return UIFactory.createElement<T>(elData, 0, 0, userClass)!;
+    public static createIcon<T extends fgui.GLoader = fgui.GLoader>(elData: IIconConfig): T {
+        return UIFactory.createElement<T>(elData, 0, 0)!;
     }
 
     /**
      * 创建原生矢量图形组件 (fgui.GGraph)
      *
      * @param elData 图形配置对象（支持矩形、圆角矩形、圆、椭圆、多边形等）
-     * @param userClass 可选的用户自定义扩展类
      * @returns 实例化的 GGraph 对象
      */
-    public static createGraph<T extends fgui.GGraph = fgui.GGraph>(elData: IGraphConfig, userClass?: new () => T): T {
-        return UIFactory.createElement<T>(elData, 0, 0, userClass)!;
+    public static createGraph<T extends fgui.GGraph = fgui.GGraph>(elData: IGraphConfig): T {
+        return UIFactory.createElement<T>(elData, 0, 0)!;
     }
 
     /**
      * 创建 GPU 2D 着色器复合图元组件 (ShaderGraph)
      *
      * @param elData 着色器复合图元配置对象
-     * @param userClass 可选的用户自定义扩展类
      * @returns 实例化的 ShaderGraph 对象
      */
-    public static createShaderGraph<T extends ShaderGraph = ShaderGraph>(elData: IShaderGraphConfig, userClass?: new () => T): T {
-        return UIFactory.createElement<T>(elData, 0, 0, userClass)!;
+    public static createShaderGraph<T extends ShaderGraph = ShaderGraph>(elData: IShaderGraphConfig): T {
+        return UIFactory.createElement<T>(elData, 0, 0)!;
     }
 
     /**
@@ -591,11 +659,10 @@ export class UIFactory {
      * 创建逻辑与排版组容器组件 (fgui.GGroup)
      *
      * @param elData 组配置对象 (含 layout、excludeInvisibles 等)
-     * @param userClass 可选的用户自定义扩展类
      * @returns 实例化的 GGroup 对象
      */
-    public static createGroup<T extends fgui.GGroup = fgui.GGroup>(elData: IGroupConfig, userClass?: new () => T): T {
-        return UIFactory.createElement<T>(elData, 0, 0, userClass)!;
+    public static createGroup<T extends fgui.GGroup = fgui.GGroup>(elData: IGroupConfig): T {
+        return UIFactory.createElement<T>(elData, 0, 0)!;
     }
 
     /**
@@ -648,11 +715,10 @@ export class UIFactory {
      * 创建原生序列帧动画组件 (fgui.GMovieClip)
      *
      * @param elData 序列帧动画配置对象
-     * @param userClass 可选的用户自定义扩展类
      * @returns 实例化的 GMovieClip 对象
      */
-    public static createMovieClip<T extends fgui.GMovieClip = fgui.GMovieClip>(elData: IMovieClipConfig, userClass?: new () => T): T {
-        return UIFactory.createElement<T>(elData, 0, 0, userClass)!;
+    public static createMovieClip<T extends fgui.GMovieClip = fgui.GMovieClip>(elData: IMovieClipConfig): T {
+        return UIFactory.createElement<T>(elData, 0, 0)!;
     }
 
     /**
@@ -670,11 +736,10 @@ export class UIFactory {
      * 创建原生轻量图片组件 (fgui.GImage)
      *
      * @param elData 图片配置对象
-     * @param userClass 可选的用户自定义扩展类
      * @returns 实例化的 GImage 对象
      */
-    public static createImage<T extends fgui.GImage = fgui.GImage>(elData: IImageConfig, userClass?: new () => T): T {
-        return UIFactory.createElement<T>(elData, 0, 0, userClass)!;
+    public static createImage<T extends fgui.GImage = fgui.GImage>(elData: IImageConfig): T {
+        return UIFactory.createElement<T>(elData, 0, 0)!;
     }
 
     /**
@@ -713,8 +778,8 @@ export class UIFactory {
     public static createPanel<T extends fgui.GComponent = fgui.GComponent>(elData: IPanelConfig, containerW?: number, containerH?: number, userClass?: new () => T): T {
         UIFactory.validateLayoutConfig(elData, elData.name || "panel");
         const node = UIFactory.createElement<T>(elData, containerW || 0, containerH || 0, userClass)!;
-        if (elData.x !== undefined) node.x = elData.x;
-        if (elData.y !== undefined) node.y = elData.y;
+        if (elData.x != null) node.x = elData.x;
+        if (elData.y != null) node.y = elData.y;
         return node;
     }
 
@@ -728,8 +793,8 @@ export class UIFactory {
         userClass?: new () => T
     ): T {
         const node = UIFactory.createElement<T>(elData, containerW || 0, containerH || 0, userClass)!;
-        if (elData.x !== undefined) node.x = elData.x;
-        if (elData.y !== undefined) node.y = elData.y;
+        if (elData.x != null) node.x = elData.x;
+        if (elData.y != null) node.y = elData.y;
         return node;
     }
 
@@ -747,7 +812,7 @@ export class UIFactory {
         if (config.name) ctrl.name = config.name;
 
         // 1. 映射单选组层级自适应 (对齐 Controller.setup 第 366~367 行)
-        if (config.autoRadioGroupDepth !== undefined) {
+        if (config.autoRadioGroupDepth != null) {
             ctrl.autoRadioGroupDepth = config.autoRadioGroupDepth;
         }
 
@@ -782,7 +847,7 @@ export class UIFactory {
                 if (actConf.type === "playTransition" && fgui.PlayTransitionAction) {
                     const action = new fgui.PlayTransitionAction();
                     action.transitionName = actConf.transitionName || "";
-                    action.playTimes = actConf.playTimes !== undefined ? actConf.playTimes : 1;
+                    action.playTimes = actConf.playTimes != null ? actConf.playTimes : 1;
                     action.delay = actConf.delay || 0;
                     action.stopOnExit = !!actConf.stopOnExit;
                     if (actConf.fromPage && Array.isArray(actConf.fromPage)) {
@@ -823,7 +888,7 @@ export class UIFactory {
         // 严格遵循官方二进制时序：在此阶段仅静默记录 _selectedIndex，绝不提前派发广播！
         // 待容器的所有子元件、关联与齿轮全部装配完成后，由 panelNode.applyAllControllers() 统一广播！
         let homePageIndex = 0;
-        if (config.selectedIndex !== undefined) {
+        if (config.selectedIndex != null) {
             homePageIndex = config.selectedIndex;
         } else if (config.selectedPageId && ctrl["_pageIds"].indexOf(config.selectedPageId) !== -1) {
             homePageIndex = ctrl["_pageIds"].indexOf(config.selectedPageId);

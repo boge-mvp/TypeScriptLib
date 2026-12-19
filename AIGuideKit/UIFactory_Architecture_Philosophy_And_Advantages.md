@@ -89,9 +89,9 @@ FairyGUI 作为优秀的 2D UI 解决方案，其传统的“桌面编辑器客�
 - **`GList` 与 `GComboBox` 原生选择控制器 (`selectionController`)**：列表或下拉菜单选中项发生变化时，官方控制器自动同步切页；控制器页面变化时，选中项自动高亮切换，彻底消除手写监听互斥的胶水逻辑；
 - **滚动容器与分页控制器 (`pageController`)**：视口翻页自动联动控制器，控制器翻页自动驱动物理滚动。
 
-### 5. 优势五：全系 18 类原生与扩展组件覆盖（20 种多态路由）
+### 5. 优势五：全系 19 类原生与扩展组件覆盖（20 种多态路由）
 涵盖官方绝大多数高频实用组件及现代扩展：
-- 基础图元：`text` (普通/UBB/Input)、`icon` (GLoader)、`graph` (矢量矩形/圆/圆角/多边形)、`shadergraph` (`ShaderGraph` 多 Pass 着色器节点)、`image` (GImage 轻量图片)；
+- 基础图元：`text` (普通/UBB)、`input` (GTextInput 输入框)、`icon` (GLoader)、`graph` (矢量矩形/圆/圆角/多边形)、`shadergraph` (`ShaderGraph` 多 Pass 着色器节点)、`image` (GImage 轻量图片)；
 - 容器与组织：`panel` (EPanel 容器)、`flexbox` (`EFlexBox` 弹性流式容器)、`group` (GGroup 逻辑排版组)；
 - 复合组件：`button` (普通/Check/Radio 模式)、`label` (GLabel 标准标签)、`combobox` (下拉选框)；
 - 高级交互：`slider` (滑动条带手柄拖拽)、`progressbar` (进度条)、`scrollbar` (独立滚动条)、`list` (PureList 虚拟列表)、`tree` (GTree 目录树)；

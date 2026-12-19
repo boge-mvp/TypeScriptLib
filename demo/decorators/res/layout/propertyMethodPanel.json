@@ -1,0 +1,149 @@
+{
+  "id": "n0",
+  "type": "panel",
+  "name": "propertyMethodPanel",
+  "width": 460,
+  "height": 492,
+  "background": {
+    "type": "graph",
+    "shape": "rect",
+    "fillColor": "#0f172a",
+    "lineSize": 1,
+    "lineColor": "#334155",
+    "cornerRadius": 12
+  },
+  "elements": [
+    {
+      "id": "n1",
+      "type": "text",
+      "name": "panelTitle",
+      "x": 16,
+      "y": 12,
+      "width": 428,
+      "height": 24,
+      "fontSize": 15,
+      "bold": true,
+      "color": "#38bdf8",
+      "valign": "middle",
+      "text": "6. @Lazy 惰性求值 & @BindThis 上下文锁定"
+    },
+    {
+      "id": "n2",
+      "type": "graph",
+      "name": "demoCardBg",
+      "x": 14,
+      "y": 44,
+      "width": 430,
+      "height": 436,
+      "shape": "rect",
+      "fillColor": "#131b2e",
+      "lineSize": 1,
+      "lineColor": "#334155",
+      "cornerRadius": 10
+    },
+    {
+      "id": "n3",
+      "type": "button",
+      "name": "btnVerifyLazy",
+      "x": 28,
+      "y": 60,
+      "width": 196,
+      "height": 36,
+      "title": "连续读取 @Lazy 5 次",
+      "downEffect": 2,
+      "downEffectValue": 0.95,
+      "opaque": true,
+      "elements": [
+        {
+          "id": "n4",
+          "type": "graph",
+          "name": "bg",
+          "width": 196,
+          "height": 36,
+          "shape": "rect",
+          "fillColor": "#059669",
+          "lineSize": 1,
+          "lineColor": "#10b981",
+          "cornerRadius": 8
+        },
+        {
+          "id": "n5",
+          "type": "text",
+          "name": "title",
+          "width": 196,
+          "height": 36,
+          "align": "center",
+          "valign": "middle",
+          "fontSize": 12,
+          "bold": true,
+          "color": "#ffffff"
+        }
+      ]
+    },
+    {
+      "id": "n6",
+      "type": "button",
+      "name": "btnVerifyBindThis",
+      "x": 234,
+      "y": 60,
+      "width": 196,
+      "height": 36,
+      "title": "解构裸调 @BindThis",
+      "downEffect": 2,
+      "downEffectValue": 0.95,
+      "opaque": true,
+      "elements": [
+        {
+          "id": "n7",
+          "type": "graph",
+          "name": "bg",
+          "width": 196,
+          "height": 36,
+          "shape": "rect",
+          "fillColor": "#0284c7",
+          "lineSize": 1,
+          "lineColor": "#38bdf8",
+          "cornerRadius": 8
+        },
+        {
+          "id": "n8",
+          "type": "text",
+          "name": "title",
+          "width": 196,
+          "height": 36,
+          "align": "center",
+          "valign": "middle",
+          "fontSize": 12,
+          "bold": true,
+          "color": "#ffffff"
+        }
+      ]
+    },
+    {
+      "id": "n9",
+      "type": "text",
+      "name": "lazyStatusText",
+      "x": 28,
+      "y": 110,
+      "width": 402,
+      "height": 170,
+      "fontSize": 12,
+      "color": "#10b981",
+      "leading": 5,
+      "text": "[@Lazy 惰性求值]\n点击左侧按钮连续读取 5 次 lazyToken，验证首次访问求值并固化结果。"
+    },
+    {
+      "id": "n10",
+      "type": "text",
+      "name": "bindStatusText",
+      "x": 28,
+      "y": 290,
+      "width": 402,
+      "height": 170,
+      "fontSize": 12,
+      "color": "#38bdf8",
+      "leading": 5,
+      "text": "[@BindThis 上下文锁定]\n点击右侧按钮解构裸调 readBoundIdentity，验证 this 仍指向当前面板实例。"
+    }
+  ]
+}

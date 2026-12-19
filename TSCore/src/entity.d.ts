@@ -229,6 +229,29 @@ declare type EventData = {
      * 附带值
      */
     args?: any[]
+    /**
+     * 可选状态过滤条件（由 @OnState 写入）
+     */
+    filter?: StateFilter
+}
+
+/**
+ * `@OnState` 状态过滤条件
+ * - `number`: 匹配 Controller / GComboBox 的 `selectedIndex`
+ * - `boolean`: 匹配 GButton（Check/Radio）的 `selected`
+ * - 谓词函数: 接收命中目标与原始事件参数，返回 true 时执行回调
+ */
+declare type StateFilter = number | boolean | ((target: fgui.Controller | fgui.GObject, ...eventArgs: unknown[]) => boolean)
+
+/**
+ * `@ListRenderer` 列表渲染器绑定元数据
+ * @internal
+ */
+declare type ListRendererData = {
+    target?: object
+    className: string
+    fun: Function
+    listPath?: string
 }
 
 /**

@@ -46,7 +46,7 @@ export class UIFactoryPanelBuilder {
                     panelNode.margin.right = elData.padding.right ?? 0;
                 }
                 UIFactoryPanelBuilder.setupNativeScroll(panelNode, elData);
-            } else if (overflowVal !== undefined) {
+            } else if (overflowVal != null) {
                 panelNode["setupOverflow"](overflowVal);
             }
 
@@ -70,7 +70,7 @@ export class UIFactoryPanelBuilder {
 
             if (panelNode instanceof fgui.GList) {
                 const defaultItem = (elData as unknown as { defaultItem?: string }).defaultItem;
-                if (defaultItem !== undefined) {
+                if (defaultItem != null) {
                     if (defaultItem.startsWith("ui://")) {
                         panelNode.defaultItem = defaultItem;
                     } else {
@@ -79,7 +79,7 @@ export class UIFactoryPanelBuilder {
                 }
             }
 
-            const rawElements = elData.elements || [];
+            const rawElements = Array.isArray(elData.elements) ? elData.elements : [];
             for (let i = 0; i < rawElements.length; i++) {
                 const rawChild = rawElements[i];
                 if (rawChild && rawChild.layout) {
@@ -90,7 +90,7 @@ export class UIFactoryPanelBuilder {
                 }
             }
 
-            const childElements = rawElements.map(el => UIFactory.resolveElementConfig(el));
+            const childElements = rawElements.filter(el => el != null).map(el => UIFactory.resolveElementConfig(el));
             const childNodes: Nullable<fgui.GObject>[] = [];
             const isList = panelNode instanceof fgui.GList;
 
@@ -116,8 +116,8 @@ export class UIFactoryPanelBuilder {
                         panelNode["_children"].push(childNode);
                     }
 
-                    const scaleY = childNode.scaleY !== undefined ? Math.abs(childNode.scaleY) : 1;
-                    const scaleX = childNode.scaleX !== undefined ? Math.abs(childNode.scaleX) : 1;
+                    const scaleY = childNode.scaleY != null ? Math.abs(childNode.scaleY) : 1;
+                    const scaleX = childNode.scaleX != null ? Math.abs(childNode.scaleX) : 1;
                     const actualBottom = childNode.y + childNode.height * scaleY;
                     const actualRight = childNode.x + childNode.width * scaleX;
                     if (actualBottom > panelMaxHeight) panelMaxHeight = actualBottom;
@@ -136,6 +136,7 @@ export class UIFactoryPanelBuilder {
                 const childNode = childNodes[i];
                 if (childNode && childData.relations && Array.isArray(childData.relations)) {
                     for (const r of childData.relations) {
+                        if (!r) continue;
                         let targetNode: Nullable<fgui.GObject> = panelNode;
                         if (r.target && r.target !== "parent") {
                             targetNode = UIFactoryPipeline.resolveChild(panelNode, r.target);
@@ -144,7 +145,7 @@ export class UIFactoryPanelBuilder {
                             let relType = r.type;
                             if (typeof relType === "string") {
                                 const relKey = relType as keyof typeof fgui.RelationType;
-                                relType = fgui.RelationType[relKey] !== undefined ? fgui.RelationType[relKey] : relType;
+                                relType = fgui.RelationType[relKey] != null ? fgui.RelationType[relKey] : relType;
                             }
                             childNode.addRelation(targetNode, relType as number, r.usePercent || false);
                         } else {
@@ -191,7 +192,7 @@ export class UIFactoryPanelBuilder {
 
             // Phase 5: finalize 闭环终态激活
             // Block 4: 1:1 对齐 constructFromResource2 的 opaque -> setMask 时序
-            if (elData.opaque !== undefined) {
+            if (elData.opaque != null) {
                 panelNode.opaque = elData.opaque;
             } else if (((elData as IElementConfig).type === "button" || panelNode instanceof fgui.GButton) && !(elData as IButtonConfig).skin) {
                 panelNode.opaque = true;
@@ -231,7 +232,7 @@ export class UIFactoryPanelBuilder {
      * 对于非 ui:// 协议的 JSON 滚动条路径，在原生 setupScroll 完成后按官方字段补充实例化并挂载。
      */
     public static setupNativeScroll(panelNode: fgui.GComponent, elData: IBaseElementConfig & IViewConfig): void {
-        const scrollType = elData.scrollType !== undefined ? elData.scrollType : fgui.ScrollType.Vertical;
+        const scrollType = elData.scrollType != null ? elData.scrollType : fgui.ScrollType.Vertical;
 
         let displayType = fgui.ScrollBarDisplayType.Default;
         if (elData.scrollBarDisplay === "visible") displayType = fgui.ScrollBarDisplayType.Visible;

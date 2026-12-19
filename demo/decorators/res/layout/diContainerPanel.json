@@ -1,0 +1,136 @@
+{
+  "id": "n0",
+  "type": "panel",
+  "name": "diContainerPanel",
+  "width": 460,
+  "height": 492,
+  "background": {
+    "type": "graph",
+    "shape": "rect",
+    "fillColor": "#0f172a",
+    "lineSize": 1,
+    "lineColor": "#334155",
+    "cornerRadius": 12
+  },
+  "elements": [
+    {
+      "id": "n1",
+      "type": "text",
+      "name": "panelTitle",
+      "x": 16,
+      "y": 12,
+      "width": 428,
+      "height": 24,
+      "fontSize": 15,
+      "bold": true,
+      "color": "#38bdf8",
+      "valign": "middle",
+      "text": "5. @Component & @Resource 依赖注入与容器生命周期"
+    },
+    {
+      "id": "n2",
+      "type": "graph",
+      "name": "demoCardBg",
+      "x": 14,
+      "y": 44,
+      "width": 430,
+      "height": 436,
+      "shape": "rect",
+      "fillColor": "#131b2e",
+      "lineSize": 1,
+      "lineColor": "#334155",
+      "cornerRadius": 10
+    },
+    {
+      "id": "n3",
+      "type": "button",
+      "name": "btnVerifyDi",
+      "x": 28,
+      "y": 60,
+      "width": 196,
+      "height": 36,
+      "title": "校验 DI 与 key 匹配",
+      "downEffect": 2,
+      "downEffectValue": 0.95,
+      "opaque": true,
+      "elements": [
+        {
+          "id": "n4",
+          "type": "graph",
+          "name": "bg",
+          "width": 196,
+          "height": 36,
+          "shape": "rect",
+          "fillColor": "#0284c7",
+          "lineSize": 1,
+          "lineColor": "#38bdf8",
+          "cornerRadius": 8
+        },
+        {
+          "id": "n5",
+          "type": "text",
+          "name": "title",
+          "width": 196,
+          "height": 36,
+          "align": "center",
+          "valign": "middle",
+          "fontSize": 12,
+          "bold": true,
+          "color": "#ffffff"
+        }
+      ]
+    },
+    {
+      "id": "n6",
+      "type": "button",
+      "name": "btnSpawnManual",
+      "x": 234,
+      "y": 60,
+      "width": 196,
+      "height": 36,
+      "title": "新建 @Component(false)",
+      "downEffect": 2,
+      "downEffectValue": 0.95,
+      "opaque": true,
+      "elements": [
+        {
+          "id": "n7",
+          "type": "graph",
+          "name": "bg",
+          "width": 196,
+          "height": 36,
+          "shape": "rect",
+          "fillColor": "#059669",
+          "lineSize": 1,
+          "lineColor": "#10b981",
+          "cornerRadius": 8
+        },
+        {
+          "id": "n8",
+          "type": "text",
+          "name": "title",
+          "width": 196,
+          "height": 36,
+          "align": "center",
+          "valign": "middle",
+          "fontSize": 12,
+          "bold": true,
+          "color": "#ffffff"
+        }
+      ]
+    },
+    {
+      "id": "n9",
+      "type": "text",
+      "name": "diStatusText",
+      "x": 28,
+      "y": 110,
+      "width": 402,
+      "height": 350,
+      "fontSize": 12,
+      "color": "#cbd5e1",
+      "leading": 6,
+      "text": "点击上方按钮验证：\n1. @Component 单例与首字母大小写双 key 一致性\n2. @Resource(\"customKeyService\") 与大小写错位拦截\n3. @Component(false) 非入池代理与 dispose 注销闭环"
+    }
+  ]
+}

@@ -1,0 +1,136 @@
+{
+  "id": "n0",
+  "type": "panel",
+  "name": "nestedBoxPanel",
+  "width": 402,
+  "height": 92,
+  "controllers": [
+    {
+      "name": "subCtrl",
+      "pages": ["0", "1"],
+      "selectedIndex": 0
+    }
+  ],
+  "elements": [
+    {
+      "id": "n1",
+      "type": "graph",
+      "name": "nestedBg",
+      "x": 0,
+      "y": 0,
+      "width": 402,
+      "height": 92,
+      "shape": "rect",
+      "fillColor": "#1e293b",
+      "lineSize": 1,
+      "lineColor": "#475569",
+      "cornerRadius": 8
+    },
+    {
+      "id": "n2",
+      "type": "text",
+      "name": "subLabel",
+      "x": 12,
+      "y": 8,
+      "width": 378,
+      "height": 22,
+      "fontSize": 12,
+      "color": "#e2e8f0",
+      "valign": "middle",
+      "text": "嵌套容器 nestedBox (@OnState('nestedBox.subCtrl'))"
+    },
+    {
+      "id": "n3",
+      "type": "button",
+      "name": "subToggle",
+      "x": 12,
+      "y": 40,
+      "width": 168,
+      "height": 36,
+      "mode": "Check",
+      "selected": false,
+      "relatedController": "subCtrl",
+      "pageId": "1",
+      "title": "切换 subCtrl (OFF)",
+      "selectedTitle": "切换 subCtrl (ON)",
+      "downEffect": 2,
+      "downEffectValue": 0.95,
+      "opaque": true,
+      "elements": [
+        {
+          "id": "n4",
+          "type": "graph",
+          "name": "bg",
+          "width": 168,
+          "height": 36,
+          "shape": "rect",
+          "fillColor": "#0f172a",
+          "lineSize": 1,
+          "lineColor": "#475569",
+          "cornerRadius": 8,
+          "gearColor": {
+            "controller": "button",
+            "pages": {
+              "up": { "color": "#0f172a", "strokeColor": "#475569" },
+              "down": { "color": "#065f46", "strokeColor": "#10b981" },
+              "over": { "color": "#334155", "strokeColor": "#64748b" },
+              "selectedOver": { "color": "#047857", "strokeColor": "#34d399" }
+            }
+          }
+        },
+        {
+          "id": "n5",
+          "type": "text",
+          "name": "title",
+          "width": 168,
+          "height": 36,
+          "align": "center",
+          "valign": "middle",
+          "fontSize": 12,
+          "bold": true,
+          "color": "#e2e8f0"
+        }
+      ]
+    },
+    {
+      "id": "n6",
+      "type": "button",
+      "name": "nestedBtn",
+      "x": 188,
+      "y": 40,
+      "width": 202,
+      "height": 36,
+      "title": "@ClickOn('nestedBox.nestedBtn')",
+      "downEffect": 2,
+      "downEffectValue": 0.95,
+      "opaque": true,
+      "elements": [
+        {
+          "id": "n7",
+          "type": "graph",
+          "name": "bg",
+          "width": 202,
+          "height": 36,
+          "shape": "rect",
+          "fillColor": "#0284c7",
+          "lineSize": 1,
+          "lineColor": "#38bdf8",
+          "cornerRadius": 8
+        },
+        {
+          "id": "n8",
+          "type": "text",
+          "name": "title",
+          "width": 202,
+          "height": 36,
+          "align": "center",
+          "valign": "middle",
+          "singleLine": true,
+          "fontSize": 11,
+          "bold": true,
+          "color": "#ffffff"
+        }
+      ]
+    }
+  ]
+}

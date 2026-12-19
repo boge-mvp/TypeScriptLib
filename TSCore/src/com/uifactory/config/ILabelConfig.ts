@@ -16,7 +16,7 @@ export interface ILabelConfig extends Omit<IPanelConfig, "type"> {
     icon?: string;
     /** 标题文本颜色 */
     titleColor?: string;
-    /** 标题文本字号 */
+    /** 标题文本字号（必须为整数） */
     titleFontSize?: number;
     /** 整体颜色 */
     color?: string;

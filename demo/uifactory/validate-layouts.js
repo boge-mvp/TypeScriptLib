@@ -11,7 +11,8 @@ function parseArgs(argv) {
         schema: 'AIGuideKit/uifactory-layout.schema.json',
         checkTypo: true,
         color: process.stdout.isTTY !== false,
-        quiet: false
+        quiet: false,
+        forceInteger: true
     };
 
     for (let i = 2; i < argv.length; i++) {
@@ -28,6 +29,8 @@ function parseArgs(argv) {
             args.color = false;
         } else if (arg === '--quiet' || arg === '-q') {
             args.quiet = true;
+        } else if (arg === '--strict-int') {
+            args.forceInteger = false;
         } else if (arg === '--help' || arg === '-h') {
             console.log(`
 UIFactory Demo 布局校验工具 (UI Layout Validator)
@@ -42,6 +45,7 @@ UIFactory Demo 布局校验工具 (UI Layout Validator)
   --no-typo         禁用未知属性与 Levenshtein 拼写纠错诊断
   --no-color        禁用终端 ANSI 着色输出
   --quiet, -q       静默模式 (仅输出错误信息)
+  --strict-int      严格整型检查（禁止坐标/宽高/字体大小包含小数，发现即报错）
   --help, -h        显示本帮助信息
 `);
             process.exit(0);
@@ -54,7 +58,8 @@ const options = parseArgs(process.argv);
 const validator = createValidator({
     schemaPath: path.resolve(process.cwd(), options.schema),
     checkTypo: options.checkTypo,
-    color: options.color
+    color: options.color,
+    forceInteger: options.forceInteger
 });
 
 let total = 0;

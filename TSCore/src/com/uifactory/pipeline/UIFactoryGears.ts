@@ -51,7 +51,7 @@ export class UIFactoryGears {
             if (ctrl) {
                 gear.controller = ctrl;
                 if (childData.gearDisplay.pages && Array.isArray(childData.gearDisplay.pages)) {
-                    gear.pages = childData.gearDisplay.pages.map(p => mapPageNameToId(ctrl, p));
+                    gear.pages = childData.gearDisplay.pages.map(p => (p != null ? mapPageNameToId(ctrl, p) : ""));
                 }
                 // 确保在构建期不因 checkGearDisplay 误触发，在控制器统一 applyController 时刷新
             } else {
@@ -68,19 +68,20 @@ export class UIFactoryGears {
                 if (childData.gearXY.pages) {
                     for (const pName in childData.gearXY.pages) {
                         const val = childData.gearXY.pages[pName];
+                        if (!val) continue;
                         const pId = mapPageNameToId(ctrl, pName);
                         gear["_storage"][pId] = {
                             x: val.x || 0,
                             y: val.y || 0,
-                            px: val.px !== undefined ? val.px : 0,
-                            py: val.py !== undefined ? val.py : 0
+                            px: val.px != null ? val.px : 0,
+                            py: val.py != null ? val.py : 0
                         };
                     }
                 }
                 if (gear.tweenConfig) {
-                    gear.tweenConfig.tween = childData.gearXY.tween !== undefined ? childData.gearXY.tween : true;
-                    gear.tweenConfig.duration = childData.gearXY.duration !== undefined ? childData.gearXY.duration : 0.3;
-                    gear.tweenConfig.easeType = childData.gearXY.easeType !== undefined ? childData.gearXY.easeType : fgui.EaseType.QuadOut;
+                    gear.tweenConfig.tween = childData.gearXY.tween != null ? childData.gearXY.tween : true;
+                    gear.tweenConfig.duration = childData.gearXY.duration != null ? childData.gearXY.duration : 0.3;
+                    gear.tweenConfig.easeType = childData.gearXY.easeType != null ? childData.gearXY.easeType : fgui.EaseType.QuadOut;
                     gear.tweenConfig.delay = childData.gearXY.delay || 0;
                 }
             } else {
@@ -97,19 +98,20 @@ export class UIFactoryGears {
                 if (childData.gearSize.pages) {
                     for (const pName in childData.gearSize.pages) {
                         const val = childData.gearSize.pages[pName];
+                        if (!val) continue;
                         const pId = mapPageNameToId(ctrl, pName);
                         gear["_storage"][pId] = {
-                            width: val.width !== undefined ? val.width : childNode.width,
-                            height: val.height !== undefined ? val.height : childNode.height,
-                            scaleX: val.scaleX !== undefined ? val.scaleX : (val.scale !== undefined ? val.scale : childNode.scaleX),
-                            scaleY: val.scaleY !== undefined ? val.scaleY : (val.scale !== undefined ? val.scale : childNode.scaleY)
+                            width: val.width != null ? val.width : childNode.width,
+                            height: val.height != null ? val.height : childNode.height,
+                            scaleX: val.scaleX != null ? val.scaleX : (val.scale != null ? val.scale : childNode.scaleX),
+                            scaleY: val.scaleY != null ? val.scaleY : (val.scale != null ? val.scale : childNode.scaleY)
                         };
                     }
                 }
                 if (gear.tweenConfig) {
-                    gear.tweenConfig.tween = childData.gearSize.tween !== undefined ? childData.gearSize.tween : true;
-                    gear.tweenConfig.duration = childData.gearSize.duration !== undefined ? childData.gearSize.duration : 0.3;
-                    gear.tweenConfig.easeType = childData.gearSize.easeType !== undefined ? childData.gearSize.easeType : fgui.EaseType.QuadOut;
+                    gear.tweenConfig.tween = childData.gearSize.tween != null ? childData.gearSize.tween : true;
+                    gear.tweenConfig.duration = childData.gearSize.duration != null ? childData.gearSize.duration : 0.3;
+                    gear.tweenConfig.easeType = childData.gearSize.easeType != null ? childData.gearSize.easeType : fgui.EaseType.QuadOut;
                     gear.tweenConfig.delay = childData.gearSize.delay || 0;
                 }
             } else {
@@ -126,19 +128,20 @@ export class UIFactoryGears {
                 if (childData.gearLook.pages) {
                     for (const pName in childData.gearLook.pages) {
                         const val = childData.gearLook.pages[pName];
+                        if (!val) continue;
                         const pId = mapPageNameToId(ctrl, pName);
                         gear["_storage"][pId] = {
-                            alpha: val.alpha !== undefined ? val.alpha : childNode.alpha,
-                            rotation: val.rotation !== undefined ? val.rotation : childNode.rotation,
-                            grayed: val.grayed !== undefined ? val.grayed : childNode.grayed,
-                            touchable: val.touchable !== undefined ? val.touchable : childNode.touchable
+                            alpha: val.alpha != null ? val.alpha : childNode.alpha,
+                            rotation: val.rotation != null ? val.rotation : childNode.rotation,
+                            grayed: val.grayed != null ? val.grayed : childNode.grayed,
+                            touchable: val.touchable != null ? val.touchable : childNode.touchable
                         };
                     }
                 }
                 if (gear.tweenConfig) {
-                    gear.tweenConfig.tween = childData.gearLook.tween !== undefined ? childData.gearLook.tween : true;
-                    gear.tweenConfig.duration = childData.gearLook.duration !== undefined ? childData.gearLook.duration : 0.3;
-                    gear.tweenConfig.easeType = childData.gearLook.easeType !== undefined ? childData.gearLook.easeType : fgui.EaseType.QuadOut;
+                    gear.tweenConfig.tween = childData.gearLook.tween != null ? childData.gearLook.tween : true;
+                    gear.tweenConfig.duration = childData.gearLook.duration != null ? childData.gearLook.duration : 0.3;
+                    gear.tweenConfig.easeType = childData.gearLook.easeType != null ? childData.gearLook.easeType : fgui.EaseType.QuadOut;
                     gear.tweenConfig.delay = childData.gearLook.delay || 0;
                 }
             } else {
@@ -155,6 +158,7 @@ export class UIFactoryGears {
                 if (childData.gearColor.pages) {
                     for (const pName in childData.gearColor.pages) {
                         const val = childData.gearColor.pages[pName];
+                        if (!val) continue;
                         const pId = mapPageNameToId(ctrl, pName);
                         gear["_storage"][pId] = {
                             color: val.color || "#ffffff",
@@ -176,9 +180,10 @@ export class UIFactoryGears {
                 if (childData.gearAnimation.pages) {
                     for (const pName in childData.gearAnimation.pages) {
                         const val = childData.gearAnimation.pages[pName];
+                        if (!val) continue;
                         const pId = mapPageNameToId(ctrl, pName);
                         gear["_storage"][pId] = {
-                            playing: val.playing !== undefined ? val.playing : true,
+                            playing: val.playing != null ? val.playing : true,
                             frame: val.frame || 0
                         };
                     }
@@ -197,8 +202,9 @@ export class UIFactoryGears {
                 if (childData.gearText.pages) {
                     for (const pName in childData.gearText.pages) {
                         const val = childData.gearText.pages[pName];
+                        if (val == null) continue;
                         const pId = mapPageNameToId(ctrl, pName);
-                        gear["_storage"][pId] = typeof val === "string" ? val : (val.text || "");
+                        gear["_storage"][pId] = typeof val === "string" ? val : (val.text != null ? val.text : "");
                     }
                 }
             } else {
@@ -215,6 +221,7 @@ export class UIFactoryGears {
                 if (childData.gearIcon.pages) {
                     for (const pName in childData.gearIcon.pages) {
                         const val = childData.gearIcon.pages[pName];
+                        if (val == null) continue;
                         const pId = mapPageNameToId(ctrl, pName);
                         gear["_storage"][pId] = typeof val === "string" ? val : (val.icon || val.url || "");
                     }
@@ -231,9 +238,9 @@ export class UIFactoryGears {
             if (ctrl) {
                 gear.controller = ctrl;
                 if (childData.gearDisplay2.pages && Array.isArray(childData.gearDisplay2.pages)) {
-                    gear.pages = childData.gearDisplay2.pages.map(p => mapPageNameToId(ctrl, p));
+                    gear.pages = childData.gearDisplay2.pages.map(p => (p != null ? mapPageNameToId(ctrl, p) : ""));
                 }
-                if (childData.gearDisplay2.condition !== undefined) {
+                if (childData.gearDisplay2.condition != null) {
                     gear.condition = childData.gearDisplay2.condition;
                 }
             } else {
@@ -250,6 +257,7 @@ export class UIFactoryGears {
                 if (childData.gearFontSize.pages) {
                     for (const pName in childData.gearFontSize.pages) {
                         const val = childData.gearFontSize.pages[pName];
+                        if (val == null) continue;
                         const pId = mapPageNameToId(ctrl, pName);
                         gear["_storage"][pId] = val;
                     }

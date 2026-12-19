@@ -1,0 +1,2162 @@
+{
+  "version": "1.0.0",
+  "timestamp": 1797664283612,
+  "layouts": {
+    "res/layout/actionsResizePanel.json": {
+      "id": "n0",
+      "type": "panel",
+      "name": "actionsResizePanel",
+      "width": 460,
+      "height": 492,
+      "background": {
+        "type": "graph",
+        "shape": "rect",
+        "fillColor": "#0f172a",
+        "lineSize": 1,
+        "lineColor": "#334155",
+        "cornerRadius": 12
+      },
+      "elements": [
+        {
+          "id": "n1",
+          "type": "text",
+          "name": "panelTitle",
+          "x": 16,
+          "y": 12,
+          "width": 428,
+          "height": 24,
+          "text": "8. @Actions 消息总线优先级 & @OnResize 舞台适配",
+          "fontSize": 15,
+          "bold": true,
+          "color": "#38bdf8",
+          "valign": "middle"
+        },
+        {
+          "id": "n2",
+          "type": "graph",
+          "name": "demoCardBg",
+          "x": 14,
+          "y": 44,
+          "width": 430,
+          "height": 436,
+          "shape": "rect",
+          "fillColor": "#131b2e",
+          "lineSize": 1,
+          "lineColor": "#334155",
+          "cornerRadius": 10
+        },
+        {
+          "id": "n3",
+          "type": "button",
+          "name": "btnSendPriorityAction",
+          "x": 28,
+          "y": 60,
+          "width": 402,
+          "height": 38,
+          "title": "派发 DEMO_PRIORITY_EVENT (order + defer)",
+          "downEffect": 2,
+          "downEffectValue": 0.96,
+          "opaque": true,
+          "elements": [
+            {
+              "id": "n4",
+              "type": "graph",
+              "name": "bg",
+              "width": 402,
+              "height": 38,
+              "shape": "rect",
+              "fillColor": "#0284c7",
+              "lineSize": 1,
+              "lineColor": "#38bdf8",
+              "cornerRadius": 8,
+              "relations": [
+                {
+                  "target": "",
+                  "type": "Size"
+                }
+              ]
+            },
+            {
+              "id": "n5",
+              "type": "text",
+              "name": "title",
+              "width": 402,
+              "height": 38,
+              "align": "center",
+              "valign": "middle",
+              "fontSize": 12,
+              "bold": true,
+              "color": "#ffffff",
+              "relations": [
+                {
+                  "target": "bg",
+                  "type": "Size"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "n6",
+          "type": "button",
+          "name": "btnSimulateResize",
+          "x": 28,
+          "y": 108,
+          "width": 402,
+          "height": 38,
+          "title": "触发 App.inst.onResize() 通知 @OnResize",
+          "downEffect": 2,
+          "downEffectValue": 0.96,
+          "opaque": true,
+          "elements": [
+            {
+              "id": "n7",
+              "type": "graph",
+              "name": "bg",
+              "width": 402,
+              "height": 38,
+              "shape": "rect",
+              "fillColor": "#059669",
+              "lineSize": 1,
+              "lineColor": "#10b981",
+              "cornerRadius": 8,
+              "relations": [
+                {
+                  "target": "",
+                  "type": "Size"
+                }
+              ]
+            },
+            {
+              "id": "n8",
+              "type": "text",
+              "name": "title",
+              "width": 402,
+              "height": 38,
+              "align": "center",
+              "valign": "middle",
+              "fontSize": 12,
+              "bold": true,
+              "color": "#ffffff",
+              "relations": [
+                {
+                  "target": "bg",
+                  "type": "Size"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "n9",
+          "type": "text",
+          "name": "actionStatusText",
+          "x": 28,
+          "y": 158,
+          "width": 402,
+          "height": 304,
+          "fontSize": 12,
+          "color": "#cbd5e1",
+          "leading": 6,
+          "text": "点击上方按钮验证 @Actions 优先级/defer 与 @OnResize..."
+        }
+      ]
+    },
+    "res/layout/bootLifecyclePanel.json": {
+      "id": "n0",
+      "type": "panel",
+      "name": "bootLifecyclePanel",
+      "width": 460,
+      "height": 492,
+      "background": {
+        "type": "graph",
+        "shape": "rect",
+        "fillColor": "#0f172a",
+        "lineSize": 1,
+        "lineColor": "#334155",
+        "cornerRadius": 12
+      },
+      "elements": [
+        {
+          "id": "n1",
+          "type": "text",
+          "name": "panelTitle",
+          "x": 16,
+          "y": 12,
+          "width": 428,
+          "height": 24,
+          "fontSize": 15,
+          "bold": true,
+          "color": "#38bdf8",
+          "valign": "middle",
+          "text": "4. @AppMain / @Bean / @Ready 应用启动生命周期"
+        },
+        {
+          "id": "n2",
+          "type": "graph",
+          "name": "demoCardBg",
+          "x": 14,
+          "y": 44,
+          "width": 430,
+          "height": 436,
+          "shape": "rect",
+          "fillColor": "#131b2e",
+          "lineSize": 1,
+          "lineColor": "#334155",
+          "cornerRadius": 10
+        },
+        {
+          "id": "n3",
+          "type": "button",
+          "name": "btnRefreshBoot",
+          "x": 28,
+          "y": 60,
+          "width": 200,
+          "height": 36,
+          "title": "复核启动链路与 Bean",
+          "downEffect": 2,
+          "downEffectValue": 0.95,
+          "opaque": true,
+          "elements": [
+            {
+              "id": "n4",
+              "type": "graph",
+              "name": "bg",
+              "width": 200,
+              "height": 36,
+              "shape": "rect",
+              "fillColor": "#0284c7",
+              "lineSize": 1,
+              "lineColor": "#38bdf8",
+              "cornerRadius": 8
+            },
+            {
+              "id": "n5",
+              "type": "text",
+              "name": "title",
+              "width": 200,
+              "height": 36,
+              "align": "center",
+              "valign": "middle",
+              "fontSize": 12,
+              "bold": true,
+              "color": "#ffffff"
+            }
+          ]
+        },
+        {
+          "id": "n6",
+          "type": "button",
+          "name": "btnAppendBootStep",
+          "x": 238,
+          "y": 60,
+          "width": 192,
+          "height": 36,
+          "title": "向 Bean 写入探针记录",
+          "downEffect": 2,
+          "downEffectValue": 0.95,
+          "opaque": true,
+          "elements": [
+            {
+              "id": "n7",
+              "type": "graph",
+              "name": "bg",
+              "width": 192,
+              "height": 36,
+              "shape": "rect",
+              "fillColor": "#059669",
+              "lineSize": 1,
+              "lineColor": "#10b981",
+              "cornerRadius": 8
+            },
+            {
+              "id": "n8",
+              "type": "text",
+              "name": "title",
+              "width": 192,
+              "height": 36,
+              "align": "center",
+              "valign": "middle",
+              "fontSize": 12,
+              "bold": true,
+              "color": "#ffffff"
+            }
+          ]
+        },
+        {
+          "id": "n9",
+          "type": "text",
+          "name": "bootStatusText",
+          "x": 28,
+          "y": 110,
+          "width": 402,
+          "height": 350,
+          "fontSize": 12,
+          "color": "#cbd5e1",
+          "leading": 6,
+          "text": "正在采集 @AppMain / @Bean / @Ready 启动时序..."
+        }
+      ]
+    },
+    "res/layout/diContainerPanel.json": {
+      "id": "n0",
+      "type": "panel",
+      "name": "diContainerPanel",
+      "width": 460,
+      "height": 492,
+      "background": {
+        "type": "graph",
+        "shape": "rect",
+        "fillColor": "#0f172a",
+        "lineSize": 1,
+        "lineColor": "#334155",
+        "cornerRadius": 12
+      },
+      "elements": [
+        {
+          "id": "n1",
+          "type": "text",
+          "name": "panelTitle",
+          "x": 16,
+          "y": 12,
+          "width": 428,
+          "height": 24,
+          "fontSize": 15,
+          "bold": true,
+          "color": "#38bdf8",
+          "valign": "middle",
+          "text": "5. @Component & @Resource 依赖注入与容器生命周期"
+        },
+        {
+          "id": "n2",
+          "type": "graph",
+          "name": "demoCardBg",
+          "x": 14,
+          "y": 44,
+          "width": 430,
+          "height": 436,
+          "shape": "rect",
+          "fillColor": "#131b2e",
+          "lineSize": 1,
+          "lineColor": "#334155",
+          "cornerRadius": 10
+        },
+        {
+          "id": "n3",
+          "type": "button",
+          "name": "btnVerifyDi",
+          "x": 28,
+          "y": 60,
+          "width": 196,
+          "height": 36,
+          "title": "校验 DI 与 key 匹配",
+          "downEffect": 2,
+          "downEffectValue": 0.95,
+          "opaque": true,
+          "elements": [
+            {
+              "id": "n4",
+              "type": "graph",
+              "name": "bg",
+              "width": 196,
+              "height": 36,
+              "shape": "rect",
+              "fillColor": "#0284c7",
+              "lineSize": 1,
+              "lineColor": "#38bdf8",
+              "cornerRadius": 8
+            },
+            {
+              "id": "n5",
+              "type": "text",
+              "name": "title",
+              "width": 196,
+              "height": 36,
+              "align": "center",
+              "valign": "middle",
+              "fontSize": 12,
+              "bold": true,
+              "color": "#ffffff"
+            }
+          ]
+        },
+        {
+          "id": "n6",
+          "type": "button",
+          "name": "btnSpawnManual",
+          "x": 234,
+          "y": 60,
+          "width": 196,
+          "height": 36,
+          "title": "新建 @Component(false)",
+          "downEffect": 2,
+          "downEffectValue": 0.95,
+          "opaque": true,
+          "elements": [
+            {
+              "id": "n7",
+              "type": "graph",
+              "name": "bg",
+              "width": 196,
+              "height": 36,
+              "shape": "rect",
+              "fillColor": "#059669",
+              "lineSize": 1,
+              "lineColor": "#10b981",
+              "cornerRadius": 8
+            },
+            {
+              "id": "n8",
+              "type": "text",
+              "name": "title",
+              "width": 196,
+              "height": 36,
+              "align": "center",
+              "valign": "middle",
+              "fontSize": 12,
+              "bold": true,
+              "color": "#ffffff"
+            }
+          ]
+        },
+        {
+          "id": "n9",
+          "type": "text",
+          "name": "diStatusText",
+          "x": 28,
+          "y": 110,
+          "width": 402,
+          "height": 350,
+          "fontSize": 12,
+          "color": "#cbd5e1",
+          "leading": 6,
+          "text": "点击上方按钮验证：\n1. @Component 单例与首字母大小写双 key 一致性\n2. @Resource(\"customKeyService\") 与大小写错位拦截\n3. @Component(false) 非入池代理与 dispose 注销闭环"
+        }
+      ]
+    },
+    "res/layout/dynamicMountSlotPanel.json": {
+      "id": "n0",
+      "type": "panel",
+      "name": "dynamicMountSlotPanel",
+      "width": 402,
+      "height": 140,
+      "elements": [
+        {
+          "id": "n1",
+          "type": "graph",
+          "name": "slotBg",
+          "x": 0,
+          "y": 0,
+          "width": 402,
+          "height": 140,
+          "shape": "rect",
+          "fillColor": "#131b2e",
+          "lineSize": 1,
+          "lineColor": "#334155",
+          "cornerRadius": 8
+        },
+        {
+          "id": "n2",
+          "type": "text",
+          "name": "slotHint",
+          "x": 12,
+          "y": 54,
+          "width": 378,
+          "height": 32,
+          "align": "center",
+          "valign": "middle",
+          "fontSize": 12,
+          "color": "#64748b",
+          "text": "点击「创建/销毁子面板」验证动态挂载与回收"
+        }
+      ]
+    },
+    "res/layout/dynamicSubPanel.json": {
+      "id": "n0",
+      "type": "panel",
+      "name": "dynamicSubPanel",
+      "width": 402,
+      "height": 140,
+      "elements": [
+        {
+          "id": "n1",
+          "type": "graph",
+          "name": "panelBg",
+          "x": 0,
+          "y": 0,
+          "width": 402,
+          "height": 140,
+          "shape": "rect",
+          "fillColor": "#0b1220",
+          "lineSize": 1,
+          "lineColor": "#0284c7",
+          "cornerRadius": 8
+        },
+        {
+          "id": "n2",
+          "type": "text",
+          "name": "subTitle",
+          "x": 10,
+          "y": 6,
+          "width": 382,
+          "height": 22,
+          "fontSize": 11,
+          "bold": true,
+          "color": "#38bdf8",
+          "valign": "middle",
+          "text": "DynamicSubPanel (@UIBindView + @ListRenderer)"
+        },
+        {
+          "id": "n3",
+          "type": "list",
+          "name": "subList",
+          "x": 7,
+          "y": 30,
+          "width": 388,
+          "height": 102,
+          "overflow": "scroll",
+          "scrollType": 1,
+          "scrollBarDisplay": "auto",
+          "scrollBarFloating": true,
+          "vtScrollBar": "res/layout/scrollBarVt.json",
+          "listLayout": "SingleColumn",
+          "lineGap": 4,
+          "defaultItem": "res/layout/listCardItem.json"
+        }
+      ]
+    },
+    "res/layout/eventDemoPanel.json": {
+      "id": "n0",
+      "type": "panel",
+      "name": "eventDemoPanel",
+      "width": 460,
+      "height": 492,
+      "opaque": true,
+      "background": {
+        "type": "graph",
+        "shape": "rect",
+        "fillColor": "#0f172a",
+        "lineSize": 1,
+        "lineColor": "#334155",
+        "cornerRadius": 12
+      },
+      "elements": [
+        {
+          "id": "n1",
+          "type": "text",
+          "name": "panelTitle",
+          "x": 16,
+          "y": 12,
+          "width": 428,
+          "height": 24,
+          "fontSize": 15,
+          "bold": true,
+          "color": "#38bdf8",
+          "valign": "middle",
+          "text": "3. @ClickOn & @EventOn 交互事件绑定"
+        },
+        {
+          "id": "n2",
+          "type": "graph",
+          "name": "demoCardBg",
+          "x": 14,
+          "y": 44,
+          "width": 430,
+          "height": 436,
+          "shape": "rect",
+          "fillColor": "#131b2e",
+          "lineSize": 1,
+          "lineColor": "#334155",
+          "cornerRadius": 10
+        },
+        {
+          "id": "n3",
+          "type": "text",
+          "name": "eventDescText",
+          "x": 28,
+          "y": 58,
+          "width": 402,
+          "height": 48,
+          "fontSize": 12,
+          "color": "#94a3b8",
+          "leading": 4,
+          "text": "演示三种绑定：1) @ClickOn() 宿主自身点击；\n2) @ClickOn(name, args) 传参点击；3) @EventOn 鼠标悬停"
+        },
+        {
+          "id": "n4",
+          "type": "button",
+          "name": "btnNestedArgs",
+          "x": 28,
+          "y": 114,
+          "width": 402,
+          "height": 38,
+          "title": "@ClickOn('btnNestedArgs', ['VIP', 99]) 传参点击",
+          "downEffect": 2,
+          "downEffectValue": 0.95,
+          "opaque": true,
+          "elements": [
+            {
+              "id": "n5",
+              "type": "graph",
+              "name": "bg",
+              "width": 402,
+              "height": 38,
+              "shape": "rect",
+              "fillColor": "#0284c7",
+              "lineSize": 1,
+              "lineColor": "#38bdf8",
+              "cornerRadius": 8
+            },
+            {
+              "id": "n6",
+              "type": "text",
+              "name": "title",
+              "width": 402,
+              "height": 38,
+              "align": "center",
+              "valign": "middle",
+              "fontSize": 12,
+              "bold": true,
+              "color": "#ffffff"
+            }
+          ]
+        },
+        {
+          "id": "n7",
+          "type": "panel",
+          "name": "hoverCard",
+          "src": "res/layout/hoverCardPanel.json",
+          "x": 28,
+          "y": 164
+        },
+        {
+          "id": "n8",
+          "type": "button",
+          "name": "btnSelfProbe",
+          "x": 28,
+          "y": 234,
+          "width": 402,
+          "height": 34,
+          "title": "点我或面板任意处 -> 冒泡触发宿主 @ClickOn()",
+          "downEffect": 2,
+          "downEffectValue": 0.95,
+          "opaque": true,
+          "elements": [
+            {
+              "id": "n9",
+              "type": "graph",
+              "name": "bg",
+              "width": 402,
+              "height": 34,
+              "shape": "rect",
+              "fillColor": "#1e293b",
+              "lineSize": 1,
+              "lineColor": "#10b981",
+              "cornerRadius": 8
+            },
+            {
+              "id": "n10",
+              "type": "text",
+              "name": "title",
+              "width": 402,
+              "height": 34,
+              "align": "center",
+              "valign": "middle",
+              "fontSize": 12,
+              "bold": true,
+              "color": "#34d399"
+            }
+          ]
+        },
+        {
+          "id": "n11",
+          "type": "text",
+          "name": "eventStatusText",
+          "x": 28,
+          "y": 282,
+          "width": 402,
+          "height": 180,
+          "fontSize": 12,
+          "color": "#cbd5e1",
+          "leading": 6,
+          "text": "等待点击或悬停交互..."
+        }
+      ]
+    },
+    "res/layout/hoverCardPanel.json": {
+      "id": "n0",
+      "type": "panel",
+      "name": "hoverCardPanel",
+      "width": 402,
+      "height": 58,
+      "opaque": true,
+      "elements": [
+        {
+          "id": "n1",
+          "type": "graph",
+          "name": "hoverBg",
+          "x": 0,
+          "y": 0,
+          "width": 402,
+          "height": 58,
+          "shape": "rect",
+          "fillColor": "#1e293b",
+          "lineSize": 1,
+          "lineColor": "#38bdf8",
+          "cornerRadius": 8
+        },
+        {
+          "id": "n2",
+          "type": "text",
+          "name": "hoverText",
+          "x": 12,
+          "y": 14,
+          "width": 378,
+          "height": 30,
+          "fontSize": 12,
+          "color": "#38bdf8",
+          "valign": "middle",
+          "text": "鼠标移入/移出此区测试 @EventOn(MOUSE_OVER / OUT)"
+        }
+      ]
+    },
+    "res/layout/listCardItem.json": {
+      "id": "n0",
+      "type": "panel",
+      "name": "listCardItem",
+      "width": 388,
+      "height": 50,
+      "opaque": true,
+      "elements": [
+        {
+          "id": "n1",
+          "type": "graph",
+          "name": "bg",
+          "x": 0,
+          "y": 0,
+          "width": 388,
+          "height": 50,
+          "shape": "rect",
+          "fillColor": "#162033",
+          "lineSize": 1,
+          "lineColor": "#2b3952",
+          "cornerRadius": 8
+        },
+        {
+          "id": "n2",
+          "type": "text",
+          "name": "badge",
+          "x": 8,
+          "y": 13,
+          "width": 44,
+          "height": 24,
+          "fontSize": 12,
+          "bold": true,
+          "color": "#38bdf8",
+          "align": "center",
+          "valign": "middle"
+        },
+        {
+          "id": "n3",
+          "type": "text",
+          "name": "title",
+          "x": 56,
+          "y": 6,
+          "width": 242,
+          "height": 20,
+          "fontSize": 12,
+          "bold": true,
+          "color": "#f8fafc",
+          "valign": "middle"
+        },
+        {
+          "id": "n4",
+          "type": "text",
+          "name": "subTitle",
+          "x": 56,
+          "y": 26,
+          "width": 242,
+          "height": 18,
+          "fontSize": 10,
+          "color": "#94a3b8",
+          "valign": "middle"
+        },
+        {
+          "id": "n5",
+          "type": "button",
+          "name": "btnLike",
+          "x": 308,
+          "y": 10,
+          "width": 70,
+          "height": 30,
+          "title": "赞 0",
+          "titleFontSize": 12,
+          "downEffect": 2,
+          "downEffectValue": 0.92,
+          "opaque": true,
+          "elements": [
+            {
+              "id": "n6",
+              "type": "graph",
+              "name": "bg",
+              "x": 0,
+              "y": 0,
+              "width": 70,
+              "height": 30,
+              "shape": "rect",
+              "fillColor": "#1d4ed8",
+              "cornerRadius": 6
+            },
+            {
+              "id": "n7",
+              "type": "text",
+              "name": "title",
+              "x": 0,
+              "y": 0,
+              "width": 70,
+              "height": 30,
+              "fontSize": 12,
+              "color": "#ffffff",
+              "align": "center",
+              "valign": "middle",
+              "text": "赞 0"
+            }
+          ]
+        }
+      ]
+    },
+    "res/layout/listDemoPanel.json": {
+      "id": "n0",
+      "type": "panel",
+      "name": "listDemoPanel",
+      "width": 460,
+      "height": 492,
+      "background": {
+        "type": "graph",
+        "shape": "rect",
+        "fillColor": "#0f172a",
+        "lineSize": 1,
+        "lineColor": "#334155",
+        "cornerRadius": 12
+      },
+      "elements": [
+        {
+          "id": "n1",
+          "type": "text",
+          "name": "panelTitle",
+          "x": 16,
+          "y": 12,
+          "width": 428,
+          "height": 24,
+          "text": "2. @ListRenderer & @OnListItem 列表渲染与销毁回收",
+          "fontSize": 15,
+          "bold": true,
+          "color": "#38bdf8",
+          "valign": "middle"
+        },
+        {
+          "id": "n2",
+          "type": "graph",
+          "name": "demoCardBg",
+          "x": 14,
+          "y": 44,
+          "width": 430,
+          "height": 436,
+          "shape": "rect",
+          "fillColor": "#131b2e",
+          "lineSize": 1,
+          "lineColor": "#334155",
+          "cornerRadius": 10
+        },
+        {
+          "id": "n3",
+          "type": "button",
+          "name": "btnSwitchListMode",
+          "x": 28,
+          "y": 58,
+          "width": 130,
+          "height": 34,
+          "title": "切换虚拟(200)",
+          "downEffect": 2,
+          "downEffectValue": 0.95,
+          "opaque": true,
+          "elements": [
+            {
+              "id": "n4",
+              "type": "graph",
+              "name": "bg",
+              "width": 130,
+              "height": 34,
+              "shape": "rect",
+              "fillColor": "#0284c7",
+              "lineSize": 1,
+              "lineColor": "#38bdf8",
+              "cornerRadius": 8
+            },
+            {
+              "id": "n5",
+              "type": "text",
+              "name": "title",
+              "width": 130,
+              "height": 34,
+              "align": "center",
+              "valign": "middle",
+              "fontSize": 12,
+              "bold": true,
+              "color": "#ffffff"
+            }
+          ]
+        },
+        {
+          "id": "n6",
+          "type": "button",
+          "name": "btnRefreshList",
+          "x": 165,
+          "y": 58,
+          "width": 128,
+          "height": 34,
+          "title": "刷新数据",
+          "downEffect": 2,
+          "downEffectValue": 0.95,
+          "opaque": true,
+          "elements": [
+            {
+              "id": "n7",
+              "type": "graph",
+              "name": "bg",
+              "width": 128,
+              "height": 34,
+              "shape": "rect",
+              "fillColor": "#1e293b",
+              "lineSize": 1,
+              "lineColor": "#38bdf8",
+              "cornerRadius": 8
+            },
+            {
+              "id": "n8",
+              "type": "text",
+              "name": "title",
+              "width": 128,
+              "height": 34,
+              "align": "center",
+              "valign": "middle",
+              "fontSize": 12,
+              "bold": true,
+              "color": "#38bdf8"
+            }
+          ]
+        },
+        {
+          "id": "n9",
+          "type": "button",
+          "name": "btnToggleDynamicSub",
+          "x": 300,
+          "y": 58,
+          "width": 130,
+          "height": 34,
+          "title": "创建/销毁子面板",
+          "downEffect": 2,
+          "downEffectValue": 0.95,
+          "opaque": true,
+          "elements": [
+            {
+              "id": "n10",
+              "type": "graph",
+              "name": "bg",
+              "width": 130,
+              "height": 34,
+              "shape": "rect",
+              "fillColor": "#059669",
+              "lineSize": 1,
+              "lineColor": "#10b981",
+              "cornerRadius": 8
+            },
+            {
+              "id": "n11",
+              "type": "text",
+              "name": "title",
+              "width": 130,
+              "height": 34,
+              "align": "center",
+              "valign": "middle",
+              "fontSize": 12,
+              "bold": true,
+              "color": "#ffffff"
+            }
+          ]
+        },
+        {
+          "id": "n12",
+          "type": "text",
+          "name": "listStatusText",
+          "x": 28,
+          "y": 100,
+          "width": 402,
+          "height": 42,
+          "fontSize": 11,
+          "color": "#94a3b8",
+          "leading": 4,
+          "text": "模式: 普通(12项) | 渲染次数: 0\n点击列表项可触发 @OnListItem"
+        },
+        {
+          "id": "n13",
+          "type": "list",
+          "name": "demoCardList",
+          "x": 28,
+          "y": 148,
+          "width": 402,
+          "height": 170,
+          "overflow": "scroll",
+          "scrollType": 1,
+          "scrollBarDisplay": "auto",
+          "scrollBarFloating": true,
+          "vtScrollBar": "res/layout/scrollBarVt.json",
+          "listLayout": "SingleColumn",
+          "lineGap": 6,
+          "defaultItem": "res/layout/listCardItem.json"
+        },
+        {
+          "id": "n14",
+          "type": "panel",
+          "name": "dynamicMountSlot",
+          "src": "res/layout/dynamicMountSlotPanel.json",
+          "x": 28,
+          "y": 326
+        }
+      ]
+    },
+    "res/layout/mainView.json": {
+      "id": "n0",
+      "type": "panel",
+      "name": "mainView",
+      "width": 460,
+      "height": 492,
+      "background": {
+        "type": "graph",
+        "shape": "rect",
+        "fillColor": "#0b0f19"
+      },
+      "controllers": [
+        {
+          "name": "tabCtrl",
+          "pages": [
+            "0",
+            "1",
+            "2",
+            "3",
+            "4",
+            "5",
+            "6",
+            "7"
+          ],
+          "selectedIndex": 0
+        }
+      ],
+      "elements": [
+        {
+          "id": "n1",
+          "type": "panel",
+          "name": "tab0",
+          "src": "res/layout/onStateDemoPanel.json",
+          "x": 0,
+          "y": 0,
+          "gearDisplay": {
+            "controller": "tabCtrl",
+            "pages": [
+              "0"
+            ]
+          }
+        },
+        {
+          "id": "n2",
+          "type": "panel",
+          "name": "tab1",
+          "src": "res/layout/listDemoPanel.json",
+          "x": 0,
+          "y": 0,
+          "gearDisplay": {
+            "controller": "tabCtrl",
+            "pages": [
+              "1"
+            ]
+          }
+        },
+        {
+          "id": "n3",
+          "type": "panel",
+          "name": "tab2",
+          "src": "res/layout/eventDemoPanel.json",
+          "x": 0,
+          "y": 0,
+          "gearDisplay": {
+            "controller": "tabCtrl",
+            "pages": [
+              "2"
+            ]
+          }
+        },
+        {
+          "id": "n4",
+          "type": "panel",
+          "name": "tab3",
+          "src": "res/layout/bootLifecyclePanel.json",
+          "x": 0,
+          "y": 0,
+          "gearDisplay": {
+            "controller": "tabCtrl",
+            "pages": [
+              "3"
+            ]
+          }
+        },
+        {
+          "id": "n5",
+          "type": "panel",
+          "name": "tab4",
+          "src": "res/layout/diContainerPanel.json",
+          "x": 0,
+          "y": 0,
+          "gearDisplay": {
+            "controller": "tabCtrl",
+            "pages": [
+              "4"
+            ]
+          }
+        },
+        {
+          "id": "n6",
+          "type": "panel",
+          "name": "tab5",
+          "src": "res/layout/propertyMethodPanel.json",
+          "x": 0,
+          "y": 0,
+          "gearDisplay": {
+            "controller": "tabCtrl",
+            "pages": [
+              "5"
+            ]
+          }
+        },
+        {
+          "id": "n7",
+          "type": "panel",
+          "name": "tab6",
+          "src": "res/layout/timerDelayPanel.json",
+          "x": 0,
+          "y": 0,
+          "gearDisplay": {
+            "controller": "tabCtrl",
+            "pages": [
+              "6"
+            ]
+          }
+        },
+        {
+          "id": "n8",
+          "type": "panel",
+          "name": "tab7",
+          "src": "res/layout/actionsResizePanel.json",
+          "x": 0,
+          "y": 0,
+          "gearDisplay": {
+            "controller": "tabCtrl",
+            "pages": [
+              "7"
+            ]
+          }
+        }
+      ]
+    },
+    "res/layout/nestedBoxPanel.json": {
+      "id": "n0",
+      "type": "panel",
+      "name": "nestedBoxPanel",
+      "width": 402,
+      "height": 92,
+      "controllers": [
+        {
+          "name": "subCtrl",
+          "pages": [
+            "0",
+            "1"
+          ],
+          "selectedIndex": 0
+        }
+      ],
+      "elements": [
+        {
+          "id": "n1",
+          "type": "graph",
+          "name": "nestedBg",
+          "x": 0,
+          "y": 0,
+          "width": 402,
+          "height": 92,
+          "shape": "rect",
+          "fillColor": "#1e293b",
+          "lineSize": 1,
+          "lineColor": "#475569",
+          "cornerRadius": 8
+        },
+        {
+          "id": "n2",
+          "type": "text",
+          "name": "subLabel",
+          "x": 12,
+          "y": 8,
+          "width": 378,
+          "height": 22,
+          "fontSize": 12,
+          "color": "#e2e8f0",
+          "valign": "middle",
+          "text": "嵌套容器 nestedBox (@OnState('nestedBox.subCtrl'))"
+        },
+        {
+          "id": "n3",
+          "type": "button",
+          "name": "subToggle",
+          "x": 12,
+          "y": 40,
+          "width": 168,
+          "height": 36,
+          "mode": "Check",
+          "selected": false,
+          "relatedController": "subCtrl",
+          "pageId": "1",
+          "title": "切换 subCtrl (OFF)",
+          "selectedTitle": "切换 subCtrl (ON)",
+          "downEffect": 2,
+          "downEffectValue": 0.95,
+          "opaque": true,
+          "elements": [
+            {
+              "id": "n4",
+              "type": "graph",
+              "name": "bg",
+              "width": 168,
+              "height": 36,
+              "shape": "rect",
+              "fillColor": "#0f172a",
+              "lineSize": 1,
+              "lineColor": "#475569",
+              "cornerRadius": 8,
+              "gearColor": {
+                "controller": "button",
+                "pages": {
+                  "up": {
+                    "color": "#0f172a",
+                    "strokeColor": "#475569"
+                  },
+                  "down": {
+                    "color": "#065f46",
+                    "strokeColor": "#10b981"
+                  },
+                  "over": {
+                    "color": "#334155",
+                    "strokeColor": "#64748b"
+                  },
+                  "selectedOver": {
+                    "color": "#047857",
+                    "strokeColor": "#34d399"
+                  }
+                }
+              }
+            },
+            {
+              "id": "n5",
+              "type": "text",
+              "name": "title",
+              "width": 168,
+              "height": 36,
+              "align": "center",
+              "valign": "middle",
+              "fontSize": 12,
+              "bold": true,
+              "color": "#e2e8f0"
+            }
+          ]
+        },
+        {
+          "id": "n6",
+          "type": "button",
+          "name": "nestedBtn",
+          "x": 188,
+          "y": 40,
+          "width": 202,
+          "height": 36,
+          "title": "@ClickOn('nestedBox.nestedBtn')",
+          "downEffect": 2,
+          "downEffectValue": 0.95,
+          "opaque": true,
+          "elements": [
+            {
+              "id": "n7",
+              "type": "graph",
+              "name": "bg",
+              "width": 202,
+              "height": 36,
+              "shape": "rect",
+              "fillColor": "#0284c7",
+              "lineSize": 1,
+              "lineColor": "#38bdf8",
+              "cornerRadius": 8
+            },
+            {
+              "id": "n8",
+              "type": "text",
+              "name": "title",
+              "width": 202,
+              "height": 36,
+              "align": "center",
+              "valign": "middle",
+              "singleLine": true,
+              "fontSize": 11,
+              "bold": true,
+              "color": "#ffffff"
+            }
+          ]
+        }
+      ]
+    },
+    "res/layout/onStateDemoPanel.json": {
+      "id": "n0",
+      "type": "panel",
+      "name": "onStateDemoPanel",
+      "width": 460,
+      "height": 492,
+      "background": {
+        "type": "graph",
+        "shape": "rect",
+        "fillColor": "#0f172a",
+        "lineSize": 1,
+        "lineColor": "#334155",
+        "cornerRadius": 12
+      },
+      "controllers": [
+        {
+          "name": "modeCtrl",
+          "pages": [
+            "0",
+            "1",
+            "2"
+          ],
+          "selectedIndex": 0
+        },
+        {
+          "name": "autoFilterCtrl",
+          "pages": [
+            "0",
+            "1"
+          ],
+          "selectedIndex": 0
+        }
+      ],
+      "elements": [
+        {
+          "id": "n1",
+          "type": "text",
+          "name": "panelTitle",
+          "x": 16,
+          "y": 12,
+          "width": 428,
+          "height": 24,
+          "text": "1. @OnState 状态监听与谓词过滤",
+          "fontSize": 15,
+          "bold": true,
+          "color": "#38bdf8",
+          "valign": "middle"
+        },
+        {
+          "id": "n2",
+          "type": "graph",
+          "name": "demoCardBg",
+          "x": 14,
+          "y": 44,
+          "width": 430,
+          "height": 436,
+          "shape": "rect",
+          "fillColor": "#131b2e",
+          "lineSize": 1,
+          "lineColor": "#334155",
+          "cornerRadius": 10
+        },
+        {
+          "id": "n3",
+          "type": "button",
+          "name": "btnMode0",
+          "x": 28,
+          "y": 58,
+          "width": 128,
+          "height": 34,
+          "mode": "Radio",
+          "selected": true,
+          "relatedController": "modeCtrl",
+          "pageId": "0",
+          "title": "模式0(常规)",
+          "downEffect": 2,
+          "downEffectValue": 0.95,
+          "opaque": true,
+          "elements": [
+            {
+              "id": "n4",
+              "type": "graph",
+              "name": "bg",
+              "width": 128,
+              "height": 34,
+              "shape": "rect",
+              "fillColor": "#1e293b",
+              "lineSize": 1,
+              "lineColor": "#334155",
+              "cornerRadius": 8,
+              "gearColor": {
+                "controller": "button",
+                "pages": {
+                  "up": {
+                    "color": "#1e293b",
+                    "strokeColor": "#334155"
+                  },
+                  "down": {
+                    "color": "#0284c7",
+                    "strokeColor": "#38bdf8"
+                  },
+                  "over": {
+                    "color": "#334155",
+                    "strokeColor": "#64748b"
+                  },
+                  "selectedOver": {
+                    "color": "#0284c7",
+                    "strokeColor": "#7dd3fc"
+                  }
+                }
+              }
+            },
+            {
+              "id": "n5",
+              "type": "text",
+              "name": "title",
+              "width": 128,
+              "height": 34,
+              "align": "center",
+              "valign": "middle",
+              "fontSize": 12,
+              "bold": true,
+              "color": "#f1f5f9"
+            }
+          ]
+        },
+        {
+          "id": "n6",
+          "type": "button",
+          "name": "btnMode1",
+          "x": 165,
+          "y": 58,
+          "width": 128,
+          "height": 34,
+          "mode": "Radio",
+          "relatedController": "modeCtrl",
+          "pageId": "1",
+          "title": "模式1(精选)",
+          "downEffect": 2,
+          "downEffectValue": 0.95,
+          "opaque": true,
+          "elements": [
+            {
+              "id": "n7",
+              "type": "graph",
+              "name": "bg",
+              "width": 128,
+              "height": 34,
+              "shape": "rect",
+              "fillColor": "#1e293b",
+              "lineSize": 1,
+              "lineColor": "#334155",
+              "cornerRadius": 8,
+              "gearColor": {
+                "controller": "button",
+                "pages": {
+                  "up": {
+                    "color": "#1e293b",
+                    "strokeColor": "#334155"
+                  },
+                  "down": {
+                    "color": "#0284c7",
+                    "strokeColor": "#38bdf8"
+                  },
+                  "over": {
+                    "color": "#334155",
+                    "strokeColor": "#64748b"
+                  },
+                  "selectedOver": {
+                    "color": "#0284c7",
+                    "strokeColor": "#7dd3fc"
+                  }
+                }
+              }
+            },
+            {
+              "id": "n8",
+              "type": "text",
+              "name": "title",
+              "width": 128,
+              "height": 34,
+              "align": "center",
+              "valign": "middle",
+              "fontSize": 12,
+              "bold": true,
+              "color": "#f1f5f9"
+            }
+          ]
+        },
+        {
+          "id": "n9",
+          "type": "button",
+          "name": "btnMode2",
+          "x": 302,
+          "y": 58,
+          "width": 128,
+          "height": 34,
+          "mode": "Radio",
+          "relatedController": "modeCtrl",
+          "pageId": "2",
+          "title": "模式2(调试)",
+          "downEffect": 2,
+          "downEffectValue": 0.95,
+          "opaque": true,
+          "elements": [
+            {
+              "id": "n10",
+              "type": "graph",
+              "name": "bg",
+              "width": 128,
+              "height": 34,
+              "shape": "rect",
+              "fillColor": "#1e293b",
+              "lineSize": 1,
+              "lineColor": "#334155",
+              "cornerRadius": 8,
+              "gearColor": {
+                "controller": "button",
+                "pages": {
+                  "up": {
+                    "color": "#1e293b",
+                    "strokeColor": "#334155"
+                  },
+                  "down": {
+                    "color": "#0284c7",
+                    "strokeColor": "#38bdf8"
+                  },
+                  "over": {
+                    "color": "#334155",
+                    "strokeColor": "#64748b"
+                  },
+                  "selectedOver": {
+                    "color": "#0284c7",
+                    "strokeColor": "#7dd3fc"
+                  }
+                }
+              }
+            },
+            {
+              "id": "n11",
+              "type": "text",
+              "name": "title",
+              "width": 128,
+              "height": 34,
+              "align": "center",
+              "valign": "middle",
+              "fontSize": 12,
+              "bold": true,
+              "color": "#f1f5f9"
+            }
+          ]
+        },
+        {
+          "id": "n12",
+          "type": "button",
+          "name": "chkAutoFilter",
+          "x": 28,
+          "y": 104,
+          "width": 402,
+          "height": 34,
+          "mode": "Check",
+          "selected": false,
+          "relatedController": "autoFilterCtrl",
+          "pageId": "1",
+          "title": "自动过滤开关 (@OnState chkAutoFilter: OFF)",
+          "selectedTitle": "自动过滤开关 (@OnState chkAutoFilter: ON)",
+          "downEffect": 2,
+          "downEffectValue": 0.95,
+          "opaque": true,
+          "elements": [
+            {
+              "id": "n13",
+              "type": "graph",
+              "name": "bg",
+              "width": 402,
+              "height": 34,
+              "shape": "rect",
+              "fillColor": "#1e293b",
+              "lineSize": 1,
+              "lineColor": "#475569",
+              "cornerRadius": 8,
+              "gearColor": {
+                "controller": "button",
+                "pages": {
+                  "up": {
+                    "color": "#1e293b",
+                    "strokeColor": "#475569"
+                  },
+                  "down": {
+                    "color": "#065f46",
+                    "strokeColor": "#10b981"
+                  },
+                  "over": {
+                    "color": "#334155",
+                    "strokeColor": "#64748b"
+                  },
+                  "selectedOver": {
+                    "color": "#047857",
+                    "strokeColor": "#34d399"
+                  }
+                }
+              }
+            },
+            {
+              "id": "n14",
+              "type": "text",
+              "name": "title",
+              "width": 402,
+              "height": 34,
+              "align": "center",
+              "valign": "middle",
+              "fontSize": 12,
+              "bold": true,
+              "color": "#e2e8f0"
+            }
+          ]
+        },
+        {
+          "id": "n15",
+          "type": "panel",
+          "name": "nestedBox",
+          "src": "res/layout/nestedBoxPanel.json",
+          "x": 28,
+          "y": 152
+        },
+        {
+          "id": "n16",
+          "type": "text",
+          "name": "stateStatusText",
+          "x": 28,
+          "y": 258,
+          "width": 402,
+          "height": 204,
+          "fontSize": 12,
+          "color": "#cbd5e1",
+          "leading": 6,
+          "text": "等待 @OnState 触发，可点击上方按钮或嵌套开关..."
+        }
+      ]
+    },
+    "res/layout/propertyMethodPanel.json": {
+      "id": "n0",
+      "type": "panel",
+      "name": "propertyMethodPanel",
+      "width": 460,
+      "height": 492,
+      "background": {
+        "type": "graph",
+        "shape": "rect",
+        "fillColor": "#0f172a",
+        "lineSize": 1,
+        "lineColor": "#334155",
+        "cornerRadius": 12
+      },
+      "elements": [
+        {
+          "id": "n1",
+          "type": "text",
+          "name": "panelTitle",
+          "x": 16,
+          "y": 12,
+          "width": 428,
+          "height": 24,
+          "fontSize": 15,
+          "bold": true,
+          "color": "#38bdf8",
+          "valign": "middle",
+          "text": "6. @Lazy 惰性求值 & @BindThis 上下文锁定"
+        },
+        {
+          "id": "n2",
+          "type": "graph",
+          "name": "demoCardBg",
+          "x": 14,
+          "y": 44,
+          "width": 430,
+          "height": 436,
+          "shape": "rect",
+          "fillColor": "#131b2e",
+          "lineSize": 1,
+          "lineColor": "#334155",
+          "cornerRadius": 10
+        },
+        {
+          "id": "n3",
+          "type": "button",
+          "name": "btnVerifyLazy",
+          "x": 28,
+          "y": 60,
+          "width": 196,
+          "height": 36,
+          "title": "连续读取 @Lazy 5 次",
+          "downEffect": 2,
+          "downEffectValue": 0.95,
+          "opaque": true,
+          "elements": [
+            {
+              "id": "n4",
+              "type": "graph",
+              "name": "bg",
+              "width": 196,
+              "height": 36,
+              "shape": "rect",
+              "fillColor": "#059669",
+              "lineSize": 1,
+              "lineColor": "#10b981",
+              "cornerRadius": 8
+            },
+            {
+              "id": "n5",
+              "type": "text",
+              "name": "title",
+              "width": 196,
+              "height": 36,
+              "align": "center",
+              "valign": "middle",
+              "fontSize": 12,
+              "bold": true,
+              "color": "#ffffff"
+            }
+          ]
+        },
+        {
+          "id": "n6",
+          "type": "button",
+          "name": "btnVerifyBindThis",
+          "x": 234,
+          "y": 60,
+          "width": 196,
+          "height": 36,
+          "title": "解构裸调 @BindThis",
+          "downEffect": 2,
+          "downEffectValue": 0.95,
+          "opaque": true,
+          "elements": [
+            {
+              "id": "n7",
+              "type": "graph",
+              "name": "bg",
+              "width": 196,
+              "height": 36,
+              "shape": "rect",
+              "fillColor": "#0284c7",
+              "lineSize": 1,
+              "lineColor": "#38bdf8",
+              "cornerRadius": 8
+            },
+            {
+              "id": "n8",
+              "type": "text",
+              "name": "title",
+              "width": 196,
+              "height": 36,
+              "align": "center",
+              "valign": "middle",
+              "fontSize": 12,
+              "bold": true,
+              "color": "#ffffff"
+            }
+          ]
+        },
+        {
+          "id": "n9",
+          "type": "text",
+          "name": "lazyStatusText",
+          "x": 28,
+          "y": 110,
+          "width": 402,
+          "height": 170,
+          "fontSize": 12,
+          "color": "#10b981",
+          "leading": 5,
+          "text": "[@Lazy 惰性求值]\n点击左侧按钮连续读取 5 次 lazyToken，验证首次访问求值并固化结果。"
+        },
+        {
+          "id": "n10",
+          "type": "text",
+          "name": "bindStatusText",
+          "x": 28,
+          "y": 290,
+          "width": 402,
+          "height": 170,
+          "fontSize": 12,
+          "color": "#38bdf8",
+          "leading": 5,
+          "text": "[@BindThis 上下文锁定]\n点击右侧按钮解构裸调 readBoundIdentity，验证 this 仍指向当前面板实例。"
+        }
+      ]
+    },
+    "res/layout/scrollBarVt.json": {
+      "id": "n0",
+      "type": "scrollbar",
+      "name": "scrollBarVt",
+      "width": 14,
+      "height": 100,
+      "fixedGripSize": false,
+      "elements": [
+        {
+          "id": "n1",
+          "type": "graph",
+          "name": "bar",
+          "x": 0,
+          "y": 0,
+          "width": 14,
+          "height": 100,
+          "shape": "rect",
+          "fillColor": "#1e293b",
+          "cornerRadius": 7,
+          "relations": [
+            {
+              "target": "",
+              "type": "Size"
+            }
+          ]
+        },
+        {
+          "id": "n2",
+          "type": "graph",
+          "name": "grip",
+          "x": 2,
+          "y": 0,
+          "width": 10,
+          "height": 32,
+          "shape": "rect",
+          "fillColor": "#38bdf8",
+          "cornerRadius": 5
+        }
+      ]
+    },
+    "res/layout/timerDelayPanel.json": {
+      "id": "n0",
+      "type": "panel",
+      "name": "timerDelayPanel",
+      "width": 460,
+      "height": 492,
+      "background": {
+        "type": "graph",
+        "shape": "rect",
+        "fillColor": "#0f172a",
+        "lineSize": 1,
+        "lineColor": "#334155",
+        "cornerRadius": 12
+      },
+      "controllers": [
+        {
+          "name": "boostCtrl",
+          "pages": [
+            "0",
+            "1"
+          ],
+          "selectedIndex": 0
+        }
+      ],
+      "elements": [
+        {
+          "id": "n1",
+          "type": "text",
+          "name": "panelTitle",
+          "x": 16,
+          "y": 12,
+          "width": 428,
+          "height": 24,
+          "text": "7. @TimerLoop / @TimerFrameLoop & 延迟调度",
+          "fontSize": 15,
+          "bold": true,
+          "color": "#38bdf8",
+          "valign": "middle"
+        },
+        {
+          "id": "n2",
+          "type": "graph",
+          "name": "demoCardBg",
+          "x": 14,
+          "y": 44,
+          "width": 430,
+          "height": 436,
+          "shape": "rect",
+          "fillColor": "#131b2e",
+          "lineSize": 1,
+          "lineColor": "#334155",
+          "cornerRadius": 10
+        },
+        {
+          "id": "n3",
+          "type": "button",
+          "name": "btnToggleBoost",
+          "x": 28,
+          "y": 60,
+          "width": 402,
+          "height": 34,
+          "mode": "Check",
+          "selected": false,
+          "relatedController": "boostCtrl",
+          "pageId": "1",
+          "title": "启动 @TimerFrameLoop 30帧/次 (当前: 暂停)",
+          "selectedTitle": "暂停 @TimerFrameLoop (当前: 运行中)",
+          "downEffect": 2,
+          "downEffectValue": 0.96,
+          "opaque": true,
+          "elements": [
+            {
+              "id": "n4",
+              "type": "graph",
+              "name": "bg",
+              "width": 402,
+              "height": 34,
+              "shape": "rect",
+              "fillColor": "#1e293b",
+              "lineSize": 1,
+              "lineColor": "#475569",
+              "cornerRadius": 8,
+              "relations": [
+                {
+                  "target": "",
+                  "type": "Size"
+                }
+              ],
+              "gearColor": {
+                "controller": "button",
+                "pages": {
+                  "up": {
+                    "color": "#1e293b",
+                    "strokeColor": "#475569"
+                  },
+                  "down": {
+                    "color": "#0284c7",
+                    "strokeColor": "#38bdf8"
+                  },
+                  "over": {
+                    "color": "#334155",
+                    "strokeColor": "#64748b"
+                  },
+                  "selectedOver": {
+                    "color": "#0284c7",
+                    "strokeColor": "#7dd3fc"
+                  }
+                }
+              }
+            },
+            {
+              "id": "n5",
+              "type": "text",
+              "name": "title",
+              "width": 402,
+              "height": 34,
+              "align": "center",
+              "valign": "middle",
+              "fontSize": 12,
+              "bold": true,
+              "color": "#e2e8f0",
+              "relations": [
+                {
+                  "target": "bg",
+                  "type": "Size"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "n6",
+          "type": "text",
+          "name": "timerStatusText",
+          "x": 28,
+          "y": 102,
+          "width": 402,
+          "height": 112,
+          "fontSize": 12,
+          "color": "#cbd5e1",
+          "leading": 5,
+          "text": "等待定时器 Tick 输出..."
+        },
+        {
+          "id": "n7",
+          "type": "button",
+          "name": "btnCallLater",
+          "x": 28,
+          "y": 224,
+          "width": 128,
+          "height": 34,
+          "title": "@CallLater×5",
+          "downEffect": 2,
+          "downEffectValue": 0.95,
+          "opaque": true,
+          "elements": [
+            {
+              "id": "n8",
+              "type": "graph",
+              "name": "bg",
+              "width": 128,
+              "height": 34,
+              "shape": "rect",
+              "fillColor": "#0284c7",
+              "lineSize": 1,
+              "lineColor": "#38bdf8",
+              "cornerRadius": 8,
+              "relations": [
+                {
+                  "target": "",
+                  "type": "Size"
+                }
+              ]
+            },
+            {
+              "id": "n9",
+              "type": "text",
+              "name": "title",
+              "width": 128,
+              "height": 34,
+              "align": "center",
+              "valign": "middle",
+              "fontSize": 12,
+              "bold": true,
+              "color": "#ffffff",
+              "relations": [
+                {
+                  "target": "bg",
+                  "type": "Size"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "n10",
+          "type": "button",
+          "name": "btnCallDelay",
+          "x": 162,
+          "y": 224,
+          "width": 132,
+          "height": 34,
+          "title": "@CallDelay(600)",
+          "downEffect": 2,
+          "downEffectValue": 0.95,
+          "opaque": true,
+          "elements": [
+            {
+              "id": "n11",
+              "type": "graph",
+              "name": "bg",
+              "width": 132,
+              "height": 34,
+              "shape": "rect",
+              "fillColor": "#059669",
+              "lineSize": 1,
+              "lineColor": "#10b981",
+              "cornerRadius": 8,
+              "relations": [
+                {
+                  "target": "",
+                  "type": "Size"
+                }
+              ]
+            },
+            {
+              "id": "n12",
+              "type": "text",
+              "name": "title",
+              "width": 132,
+              "height": 34,
+              "align": "center",
+              "valign": "middle",
+              "fontSize": 12,
+              "bold": true,
+              "color": "#ffffff",
+              "relations": [
+                {
+                  "target": "bg",
+                  "type": "Size"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "n13",
+          "type": "button",
+          "name": "btnCallFrame",
+          "x": 300,
+          "y": 224,
+          "width": 130,
+          "height": 34,
+          "title": "@CallDelayFrame",
+          "downEffect": 2,
+          "downEffectValue": 0.95,
+          "opaque": true,
+          "elements": [
+            {
+              "id": "n14",
+              "type": "graph",
+              "name": "bg",
+              "width": 130,
+              "height": 34,
+              "shape": "rect",
+              "fillColor": "#1e293b",
+              "lineSize": 1,
+              "lineColor": "#38bdf8",
+              "cornerRadius": 8,
+              "relations": [
+                {
+                  "target": "",
+                  "type": "Size"
+                }
+              ]
+            },
+            {
+              "id": "n15",
+              "type": "text",
+              "name": "title",
+              "width": 130,
+              "height": 34,
+              "align": "center",
+              "valign": "middle",
+              "fontSize": 12,
+              "bold": true,
+              "color": "#38bdf8",
+              "relations": [
+                {
+                  "target": "bg",
+                  "type": "Size"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "n16",
+          "type": "text",
+          "name": "delayStatusText",
+          "x": 28,
+          "y": 268,
+          "width": 402,
+          "height": 196,
+          "fontSize": 12,
+          "color": "#10b981",
+          "leading": 5,
+          "text": "点击上方按钮测试帧末合并与毫秒/帧数延迟调度..."
+        }
+      ]
+    }
+  }
+}

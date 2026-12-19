@@ -1,0 +1,200 @@
+{
+  "id": "n0",
+  "type": "panel",
+  "name": "listDemoPanel",
+  "width": 460,
+  "height": 492,
+  "background": {
+    "type": "graph",
+    "shape": "rect",
+    "fillColor": "#0f172a",
+    "lineSize": 1,
+    "lineColor": "#334155",
+    "cornerRadius": 12
+  },
+  "elements": [
+    {
+      "id": "n1",
+      "type": "text",
+      "name": "panelTitle",
+      "x": 16,
+      "y": 12,
+      "width": 428,
+      "height": 24,
+      "text": "2. @ListRenderer & @OnListItem 列表渲染与销毁回收",
+      "fontSize": 15,
+      "bold": true,
+      "color": "#38bdf8",
+      "valign": "middle"
+    },
+    {
+      "id": "n2",
+      "type": "graph",
+      "name": "demoCardBg",
+      "x": 14,
+      "y": 44,
+      "width": 430,
+      "height": 436,
+      "shape": "rect",
+      "fillColor": "#131b2e",
+      "lineSize": 1,
+      "lineColor": "#334155",
+      "cornerRadius": 10
+    },
+    {
+      "id": "n3",
+      "type": "button",
+      "name": "btnSwitchListMode",
+      "x": 28,
+      "y": 58,
+      "width": 130,
+      "height": 34,
+      "title": "切换虚拟(200)",
+      "downEffect": 2,
+      "downEffectValue": 0.95,
+      "opaque": true,
+      "elements": [
+        {
+          "id": "n4",
+          "type": "graph",
+          "name": "bg",
+          "width": 130,
+          "height": 34,
+          "shape": "rect",
+          "fillColor": "#0284c7",
+          "lineSize": 1,
+          "lineColor": "#38bdf8",
+          "cornerRadius": 8
+        },
+        {
+          "id": "n5",
+          "type": "text",
+          "name": "title",
+          "width": 130,
+          "height": 34,
+          "align": "center",
+          "valign": "middle",
+          "fontSize": 12,
+          "bold": true,
+          "color": "#ffffff"
+        }
+      ]
+    },
+    {
+      "id": "n6",
+      "type": "button",
+      "name": "btnRefreshList",
+      "x": 165,
+      "y": 58,
+      "width": 128,
+      "height": 34,
+      "title": "刷新数据",
+      "downEffect": 2,
+      "downEffectValue": 0.95,
+      "opaque": true,
+      "elements": [
+        {
+          "id": "n7",
+          "type": "graph",
+          "name": "bg",
+          "width": 128,
+          "height": 34,
+          "shape": "rect",
+          "fillColor": "#1e293b",
+          "lineSize": 1,
+          "lineColor": "#38bdf8",
+          "cornerRadius": 8
+        },
+        {
+          "id": "n8",
+          "type": "text",
+          "name": "title",
+          "width": 128,
+          "height": 34,
+          "align": "center",
+          "valign": "middle",
+          "fontSize": 12,
+          "bold": true,
+          "color": "#38bdf8"
+        }
+      ]
+    },
+    {
+      "id": "n9",
+      "type": "button",
+      "name": "btnToggleDynamicSub",
+      "x": 300,
+      "y": 58,
+      "width": 130,
+      "height": 34,
+      "title": "创建/销毁子面板",
+      "downEffect": 2,
+      "downEffectValue": 0.95,
+      "opaque": true,
+      "elements": [
+        {
+          "id": "n10",
+          "type": "graph",
+          "name": "bg",
+          "width": 130,
+          "height": 34,
+          "shape": "rect",
+          "fillColor": "#059669",
+          "lineSize": 1,
+          "lineColor": "#10b981",
+          "cornerRadius": 8
+        },
+        {
+          "id": "n11",
+          "type": "text",
+          "name": "title",
+          "width": 130,
+          "height": 34,
+          "align": "center",
+          "valign": "middle",
+          "fontSize": 12,
+          "bold": true,
+          "color": "#ffffff"
+        }
+      ]
+    },
+    {
+      "id": "n12",
+      "type": "text",
+      "name": "listStatusText",
+      "x": 28,
+      "y": 100,
+      "width": 402,
+      "height": 42,
+      "fontSize": 11,
+      "color": "#94a3b8",
+      "leading": 4,
+      "text": "模式: 普通(12项) | 渲染次数: 0\n点击列表项可触发 @OnListItem"
+    },
+    {
+      "id": "n13",
+      "type": "list",
+      "name": "demoCardList",
+      "x": 28,
+      "y": 148,
+      "width": 402,
+      "height": 170,
+      "overflow": "scroll",
+      "scrollType": 1,
+      "scrollBarDisplay": "auto",
+      "scrollBarFloating": true,
+      "vtScrollBar": "res/layout/scrollBarVt.json",
+      "listLayout": "SingleColumn",
+      "lineGap": 6,
+      "defaultItem": "res/layout/listCardItem.json"
+    },
+    {
+      "id": "n14",
+      "type": "panel",
+      "name": "dynamicMountSlot",
+      "src": "res/layout/dynamicMountSlotPanel.json",
+      "x": 28,
+      "y": 326
+    }
+  ]
+}

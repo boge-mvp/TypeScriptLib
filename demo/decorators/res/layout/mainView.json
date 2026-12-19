@@ -1,0 +1,93 @@
+{
+  "id": "n0",
+  "type": "panel",
+  "name": "mainView",
+  "width": 460,
+  "height": 492,
+  "background": {
+    "type": "graph",
+    "shape": "rect",
+    "fillColor": "#0b0f19"
+  },
+  "controllers": [
+    {
+      "name": "tabCtrl",
+      "pages": ["0", "1", "2", "3", "4", "5", "6", "7"],
+      "selectedIndex": 0
+    }
+  ],
+  "elements": [
+    {
+      "id": "n1",
+      "type": "panel",
+      "name": "tab0",
+      "src": "res/layout/onStateDemoPanel.json",
+      "x": 0,
+      "y": 0,
+      "gearDisplay": { "controller": "tabCtrl", "pages": ["0"] }
+    },
+    {
+      "id": "n2",
+      "type": "panel",
+      "name": "tab1",
+      "src": "res/layout/listDemoPanel.json",
+      "x": 0,
+      "y": 0,
+      "gearDisplay": { "controller": "tabCtrl", "pages": ["1"] }
+    },
+    {
+      "id": "n3",
+      "type": "panel",
+      "name": "tab2",
+      "src": "res/layout/eventDemoPanel.json",
+      "x": 0,
+      "y": 0,
+      "gearDisplay": { "controller": "tabCtrl", "pages": ["2"] }
+    },
+    {
+      "id": "n4",
+      "type": "panel",
+      "name": "tab3",
+      "src": "res/layout/bootLifecyclePanel.json",
+      "x": 0,
+      "y": 0,
+      "gearDisplay": { "controller": "tabCtrl", "pages": ["3"] }
+    },
+    {
+      "id": "n5",
+      "type": "panel",
+      "name": "tab4",
+      "src": "res/layout/diContainerPanel.json",
+      "x": 0,
+      "y": 0,
+      "gearDisplay": { "controller": "tabCtrl", "pages": ["4"] }
+    },
+    {
+      "id": "n6",
+      "type": "panel",
+      "name": "tab5",
+      "src": "res/layout/propertyMethodPanel.json",
+      "x": 0,
+      "y": 0,
+      "gearDisplay": { "controller": "tabCtrl", "pages": ["5"] }
+    },
+    {
+      "id": "n7",
+      "type": "panel",
+      "name": "tab6",
+      "src": "res/layout/timerDelayPanel.json",
+      "x": 0,
+      "y": 0,
+      "gearDisplay": { "controller": "tabCtrl", "pages": ["6"] }
+    },
+    {
+      "id": "n8",
+      "type": "panel",
+      "name": "tab7",
+      "src": "res/layout/actionsResizePanel.json",
+      "x": 0,
+      "y": 0,
+      "gearDisplay": { "controller": "tabCtrl", "pages": ["7"] }
+    }
+  ]
+}

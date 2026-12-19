@@ -4,6 +4,7 @@ import { IIconConfig } from "./IIconConfig";
 import { IListConfig } from "./IListConfig";
 import { IPanelConfig } from "./IPanelConfig";
 import { ITextConfig } from "./ITextConfig";
+import { IInputConfig } from "./IInputConfig";
 import { ISliderConfig } from "./ISliderConfig";
 import { IProgressBarConfig } from "./IProgressBarConfig";
 import { IGroupConfig } from "./IGroupConfig";
@@ -22,6 +23,7 @@ import { IShaderGraphConfig } from "./IShaderGraphConfig";
  */
 export type IElementConfig =
     | ITextConfig
+    | IInputConfig
     | IIconConfig
     | IGraphConfig
     | IShaderGraphConfig

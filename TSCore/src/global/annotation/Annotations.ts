@@ -379,6 +379,33 @@ let beanEventIndexedCount = 0
  */
 const boundEventProtos = new WeakMap<fgui.GObject, Set<object>>()
 /**
+ * 列表渲染器处理方法列表
+ * @internal
+ */
+let beanListRendererFunction: ListRendererData[] = []
+/**
+ * 按原型分组的列表渲染器索引表（增量维护）
+ * @internal
+ */
+const beanListRendererMap = new Map<object, ListRendererData[]>()
+/** @internal */
+let beanListRendererIndexedCount = 0
+/**
+ * 记录每个 GObject 实例已绑定过列表渲染器的原型集合，防止重复绑定
+ * @internal
+ */
+const boundListRendererProtos = new WeakMap<fgui.GObject, Set<object>>()
+/**
+ * 实例级销毁清理回调集合（如 @ListRenderer 的 Laya.Handler 回收）
+ * @internal
+ */
+const instanceDisposeCleanups = new WeakMap<object, (() => void)[]>()
+/**
+ * 已挂载 dispose 清理包装的原型集合
+ * @internal
+ */
+const disposeHookedProtos = new WeakSet<object>()
+/**
  * 绑定监听resize事件处理方法
  * - `className`: 规范类名（用于和 `@Component` 解析出的类名匹配）
  * - `targetClass`: 原始类构造函数（用于在 `initBean` 阶段精确解析类名与匹配）
@@ -589,17 +616,16 @@ function EventOn(eventName: string, childName?: string, args?: any[]): any {
 /**
  * @internal
  */
-function _eventOn(targetPrototype: any, propertyKey: string, descriptor: PropertyDescriptor, eventName: string, childName?: string, args?: any[]) {
+function _eventOn(targetPrototype: any, propertyKey: string, descriptor: PropertyDescriptor, eventName: string, childName?: string, args?: any[], filter?: StateFilter) {
     if (!descriptor || (typeof descriptor.value !== 'function')) {
         throw new TypeError(`Only methods can be decorated with @EventOn. <${propertyKey}> is not a method!`);
     }
     // 确保目标是一个FGUI的GObject实例
     if (targetPrototype instanceof fgui.GObject) {
         const className = getMetaClassName(targetPrototype.constructor)
-        const paramtypes: any[] = Reflect.getMetadata("design:paramtypes", targetPrototype, propertyKey)
         const fun = descriptor.value
         // 将事件处理信息推送到全局列表中
-        beanEventFunction.push({target: targetPrototype, className, fun, eventName, childName, args})
+        beanEventFunction.push({target: targetPrototype, className, fun, eventName, childName, args, filter})
         // 兼容未显式调用 runApplication() 的 UIFactory 独立使用场景
         // @ts-ignore
         if (typeof tsCore !== "undefined" && tsCore.UIFactory && !tsCore.UIFactory.onNodeConstructed) {
@@ -715,18 +741,134 @@ function bindPrototypeEvents(proto: object, target: fgui.GObject, events: EventD
 }
 
 /**
- * 为 UIFactory 构建完成的 GObject 沿原型链向上逐层绑定 @ClickOn / @EventOn 事件
+ * 增量构建按原型分组的列表渲染器映射表
+ * @internal
+ */
+function getBeanListRendererMap(): Map<object, ListRendererData[]> {
+    while (beanListRendererIndexedCount < beanListRendererFunction.length) {
+        const data = beanListRendererFunction[beanListRendererIndexedCount++]
+        if (!data.target) continue
+        let list = beanListRendererMap.get(data.target)
+        if (!list) {
+            list = []
+            beanListRendererMap.set(data.target, list)
+        }
+        list.push(data)
+    }
+    return beanListRendererMap
+}
+
+/**
+ * 执行并清空指定实例登记的销毁清理回调
+ * @internal
+ */
+function runInstanceDisposeCleanups(instance: object): void {
+    const cleanups = instanceDisposeCleanups.get(instance)
+    if (!cleanups || cleanups.length === 0) return
+    instanceDisposeCleanups.delete(instance)
+    for (const cleanup of cleanups) {
+        cleanup()
+    }
+}
+
+/**
+ * 确保给定原型链上幂等挂载了 dispose 清理钩子（覆盖未标注 @Component 的 View/GComponent 实例）
+ * @internal
+ */
+function ensureProtoDisposeCleanupHook(proto: Nullable<object>): void {
+    if (!proto || proto === Object.prototype) return
+    let cursor: Nullable<object> = proto
+    while (cursor && cursor !== Object.prototype) {
+        if (disposeHookedProtos.has(cursor)) return
+        cursor = Object.getPrototypeOf(cursor)
+    }
+    const originalDispose = (proto as Record<string, unknown>)["dispose"]
+    Object.defineProperty(proto, "dispose", {
+        configurable: true,
+        writable: true,
+        value: function (this: object, ...args: unknown[]): unknown {
+            runInstanceDisposeCleanups(this)
+            if (typeof originalDispose === "function") {
+                return (originalDispose as (...a: unknown[]) => unknown).apply(this, args)
+            }
+            return undefined
+        }
+    })
+    disposeHookedProtos.add(proto)
+}
+
+/**
+ * 登记实例级销毁清理回调并确保原型链 dispose 已挂钩
+ * @internal
+ */
+function registerInstanceDisposeCleanup(instance: object, cleanup: () => void): void {
+    let cleanups = instanceDisposeCleanups.get(instance)
+    if (!cleanups) {
+        cleanups = []
+        instanceDisposeCleanups.set(instance, cleanups)
+    }
+    cleanups.push(cleanup)
+    ensureProtoDisposeCleanupHook(Object.getPrototypeOf(instance))
+}
+
+/**
+ * 实例级幂等绑定指定原型层级的 @ListRenderer 渲染器
+ * @internal
+ */
+function bindPrototypeListRenderers(proto: object, target: fgui.GObject, renderers: ListRendererData[]): void {
+    let boundSet = boundListRendererProtos.get(target)
+    if (boundSet && boundSet.has(proto)) return
+    if (!boundSet) {
+        boundSet = new Set<object>()
+        boundListRendererProtos.set(target, boundSet)
+    }
+    boundSet.add(proto)
+    for (const data of renderers) {
+        const resolved = data.listPath
+            ? (target instanceof fgui.GComponent ? findEventTarget(target, data.listPath) : null)
+            : target
+        if (!(resolved instanceof fgui.GList)) {
+            // @ts-ignore
+            tsCore.Log.warn(`[@ListRenderer] Target "${data.listPath || "self"}" is missing or not a fgui.GList on "${getMetaClassName(target.constructor)}"`)
+            continue
+        }
+        const list = resolved
+        const handler = Laya.Handler.create(target, data.fun as (...a: unknown[]) => unknown, undefined, false)
+        list.itemRenderer = handler
+        if (list.numItems > 0) {
+            if (list.virtual) {
+                list.refreshVirtualList()
+            } else {
+                list.numItems = list.numItems
+            }
+        }
+        registerInstanceDisposeCleanup(target, () => {
+            if (list.itemRenderer === handler) {
+                (list as { itemRenderer: Nullable<Laya.Handler> }).itemRenderer = null
+            }
+            handler.recover()
+        })
+    }
+}
+
+/**
+ * 为 UIFactory 构建完成的 GObject 沿原型链向上逐层绑定 @ClickOn / @EventOn / @OnState / @OnListItem / @ListRenderer
  * @internal
  */
 function bindUIFactoryNodeEvents(node: fgui.GObject): void {
     flushDeferredUIActions(node)
     const eventMap = getBeanEventMap()
-    if (eventMap.size === 0) return
+    const rendererMap = getBeanListRendererMap()
+    if (eventMap.size === 0 && rendererMap.size === 0) return
     let proto: Nullable<object> = Object.getPrototypeOf(node)
     while (proto && proto !== fgui.GObject.prototype && proto !== Object.prototype) {
         const events = eventMap.get(proto)
         if (events) {
             bindPrototypeEvents(proto, node, events)
+        }
+        const renderers = rendererMap.get(proto)
+        if (renderers) {
+            bindPrototypeListRenderers(proto, node, renderers)
         }
         proto = Object.getPrototypeOf(proto)
     }
@@ -751,6 +893,29 @@ function findEventTarget(root: fgui.GComponent, path: string): Nullable<fgui.GOb
 }
 
 /**
+ * 为指定事件目标绑定事件监听，按需应用 @OnState 过滤谓词
+ * @internal
+ */
+function bindTargetEvent(eventTarget: fgui.GObject | fgui.Controller, target: fgui.GObject, data: EventData): void {
+    const filter = data.filter
+    if (filter === undefined) {
+        eventTarget.on(data.eventName, target, data.fun, data.args)
+        return
+    }
+    const wrapped = function (this: fgui.GObject, ...evtArgs: unknown[]): void {
+        if (typeof filter === "number") {
+            if ((eventTarget as { selectedIndex?: number }).selectedIndex !== filter) return
+        } else if (typeof filter === "boolean") {
+            if ((eventTarget as { selected?: boolean }).selected !== filter) return
+        } else if (typeof filter === "function") {
+            if (!filter.call(this, eventTarget, ...evtArgs)) return
+        }
+        data.fun.apply(this, evtArgs)
+    }
+    eventTarget.on(data.eventName, target, wrapped, data.args)
+}
+
+/**
  * 代理组件事件
  *
  * 此函数用于遍历事件数据数组，并为每个事件数据绑定相应的事件处理函数
@@ -768,7 +933,7 @@ function proxyComponentEvent(events: EventData[], target: fgui.GObject) {
             const eventTarget = target instanceof fgui.GComponent
                 ? findEventTarget(target, data.childName)
                 : null
-            if (eventTarget) eventTarget.on(data.eventName, target, data.fun, data.args)
+            if (eventTarget) bindTargetEvent(eventTarget, target, data)
             else {
                 // 如果未找到目标子节点或控制器，则输出调试日志
                 // @ts-ignore
@@ -776,7 +941,7 @@ function proxyComponentEvent(events: EventData[], target: fgui.GObject) {
             }
         } else {
             // 如果事件数据中不包含子组件名称，则直接为当前组件绑定事件处理函数
-            target.on(data.eventName, target, data.fun, data.args)
+            bindTargetEvent(target, target, data)
         }
     })
 }
@@ -824,6 +989,7 @@ registerProxyEnhancer({
                 writable: true,
                 value: function (this: object, ...args: unknown[]): unknown {
                     pendingUIActions.delete(this)
+                    runInstanceDisposeCleanups(this)
                     // @ts-ignore
                     if (typeof tsCore !== "undefined" && tsCore.App && tsCore.App.inst) {
                         // @ts-ignore
@@ -944,7 +1110,11 @@ function runApplication<T>(classTarget?: { new(...args: any[]): T }): T {
     appRunListeners.forEach(listener => listener.onStartInitialize?.());
 
     const eventMap = getBeanEventMap()
-    eventMap.forEach((value, key) => {
+    const rendererMap = getBeanListRendererMap()
+    const uiProtos = new Set<object>([...eventMap.keys(), ...rendererMap.keys()])
+    uiProtos.forEach((key) => {
+        const events = eventMap.get(key)
+        const renderers = rendererMap.get(key)
         const proto = key as { onInit?: Function; constructFromResource?: Function }
         if (fgui.Window.prototype.isPrototypeOf(proto)) { // 特殊处理window 因为他不走 constructFromResource
             const onInit = proto.onInit
@@ -953,19 +1123,21 @@ function runApplication<T>(classTarget?: { new(...args: any[]): T }): T {
                 writable: true,
                 value: function (this: fgui.GObject, ...args: any[]) {
                     const res = onInit?.apply(this, args)
-                    bindPrototypeEvents(proto, this, value)
+                    if (events) bindPrototypeEvents(proto, this, events)
+                    if (renderers) bindPrototypeListRenderers(proto, this, renderers)
                     return res
                 }
             })
         } else {
-            // 劫持constructFromResource方法以确保在构造GObject时注册事件
+            // 劫持constructFromResource方法以确保在构造GObject时注册事件与列表渲染器
             const constructFromResource = proto.constructFromResource
             Object.defineProperty(proto, "constructFromResource", {
                 configurable: true,
                 writable: true,
                 value: function (this: fgui.GObject, ...args: any[]) {
                     const res = constructFromResource?.apply(this, args)
-                    bindPrototypeEvents(proto, this, value)
+                    if (events) bindPrototypeEvents(proto, this, events)
+                    if (renderers) bindPrototypeListRenderers(proto, this, renderers)
                     return res
                 }
             })

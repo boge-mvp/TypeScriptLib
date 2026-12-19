@@ -1,0 +1,285 @@
+{
+  "id": "n0",
+  "type": "panel",
+  "name": "onStateDemoPanel",
+  "width": 460,
+  "height": 492,
+  "background": {
+    "type": "graph",
+    "shape": "rect",
+    "fillColor": "#0f172a",
+    "lineSize": 1,
+    "lineColor": "#334155",
+    "cornerRadius": 12
+  },
+  "controllers": [
+    {
+      "name": "modeCtrl",
+      "pages": ["0", "1", "2"],
+      "selectedIndex": 0
+    },
+    {
+      "name": "autoFilterCtrl",
+      "pages": ["0", "1"],
+      "selectedIndex": 0
+    }
+  ],
+  "elements": [
+    {
+      "id": "n1",
+      "type": "text",
+      "name": "panelTitle",
+      "x": 16,
+      "y": 12,
+      "width": 428,
+      "height": 24,
+      "text": "1. @OnState 状态监听与谓词过滤",
+      "fontSize": 15,
+      "bold": true,
+      "color": "#38bdf8",
+      "valign": "middle"
+    },
+    {
+      "id": "n2",
+      "type": "graph",
+      "name": "demoCardBg",
+      "x": 14,
+      "y": 44,
+      "width": 430,
+      "height": 436,
+      "shape": "rect",
+      "fillColor": "#131b2e",
+      "lineSize": 1,
+      "lineColor": "#334155",
+      "cornerRadius": 10
+    },
+    {
+      "id": "n3",
+      "type": "button",
+      "name": "btnMode0",
+      "x": 28,
+      "y": 58,
+      "width": 128,
+      "height": 34,
+      "mode": "Radio",
+      "selected": true,
+      "relatedController": "modeCtrl",
+      "pageId": "0",
+      "title": "模式0(常规)",
+      "downEffect": 2,
+      "downEffectValue": 0.95,
+      "opaque": true,
+      "elements": [
+        {
+          "id": "n4",
+          "type": "graph",
+          "name": "bg",
+          "width": 128,
+          "height": 34,
+          "shape": "rect",
+          "fillColor": "#1e293b",
+          "lineSize": 1,
+          "lineColor": "#334155",
+          "cornerRadius": 8,
+          "gearColor": {
+            "controller": "button",
+            "pages": {
+              "up": { "color": "#1e293b", "strokeColor": "#334155" },
+              "down": { "color": "#0284c7", "strokeColor": "#38bdf8" },
+              "over": { "color": "#334155", "strokeColor": "#64748b" },
+              "selectedOver": { "color": "#0284c7", "strokeColor": "#7dd3fc" }
+            }
+          }
+        },
+        {
+          "id": "n5",
+          "type": "text",
+          "name": "title",
+          "width": 128,
+          "height": 34,
+          "align": "center",
+          "valign": "middle",
+          "fontSize": 12,
+          "bold": true,
+          "color": "#f1f5f9"
+        }
+      ]
+    },
+    {
+      "id": "n6",
+      "type": "button",
+      "name": "btnMode1",
+      "x": 165,
+      "y": 58,
+      "width": 128,
+      "height": 34,
+      "mode": "Radio",
+      "relatedController": "modeCtrl",
+      "pageId": "1",
+      "title": "模式1(精选)",
+      "downEffect": 2,
+      "downEffectValue": 0.95,
+      "opaque": true,
+      "elements": [
+        {
+          "id": "n7",
+          "type": "graph",
+          "name": "bg",
+          "width": 128,
+          "height": 34,
+          "shape": "rect",
+          "fillColor": "#1e293b",
+          "lineSize": 1,
+          "lineColor": "#334155",
+          "cornerRadius": 8,
+          "gearColor": {
+            "controller": "button",
+            "pages": {
+              "up": { "color": "#1e293b", "strokeColor": "#334155" },
+              "down": { "color": "#0284c7", "strokeColor": "#38bdf8" },
+              "over": { "color": "#334155", "strokeColor": "#64748b" },
+              "selectedOver": { "color": "#0284c7", "strokeColor": "#7dd3fc" }
+            }
+          }
+        },
+        {
+          "id": "n8",
+          "type": "text",
+          "name": "title",
+          "width": 128,
+          "height": 34,
+          "align": "center",
+          "valign": "middle",
+          "fontSize": 12,
+          "bold": true,
+          "color": "#f1f5f9"
+        }
+      ]
+    },
+    {
+      "id": "n9",
+      "type": "button",
+      "name": "btnMode2",
+      "x": 302,
+      "y": 58,
+      "width": 128,
+      "height": 34,
+      "mode": "Radio",
+      "relatedController": "modeCtrl",
+      "pageId": "2",
+      "title": "模式2(调试)",
+      "downEffect": 2,
+      "downEffectValue": 0.95,
+      "opaque": true,
+      "elements": [
+        {
+          "id": "n10",
+          "type": "graph",
+          "name": "bg",
+          "width": 128,
+          "height": 34,
+          "shape": "rect",
+          "fillColor": "#1e293b",
+          "lineSize": 1,
+          "lineColor": "#334155",
+          "cornerRadius": 8,
+          "gearColor": {
+            "controller": "button",
+            "pages": {
+              "up": { "color": "#1e293b", "strokeColor": "#334155" },
+              "down": { "color": "#0284c7", "strokeColor": "#38bdf8" },
+              "over": { "color": "#334155", "strokeColor": "#64748b" },
+              "selectedOver": { "color": "#0284c7", "strokeColor": "#7dd3fc" }
+            }
+          }
+        },
+        {
+          "id": "n11",
+          "type": "text",
+          "name": "title",
+          "width": 128,
+          "height": 34,
+          "align": "center",
+          "valign": "middle",
+          "fontSize": 12,
+          "bold": true,
+          "color": "#f1f5f9"
+        }
+      ]
+    },
+    {
+      "id": "n12",
+      "type": "button",
+      "name": "chkAutoFilter",
+      "x": 28,
+      "y": 104,
+      "width": 402,
+      "height": 34,
+      "mode": "Check",
+      "selected": false,
+      "relatedController": "autoFilterCtrl",
+      "pageId": "1",
+      "title": "自动过滤开关 (@OnState chkAutoFilter: OFF)",
+      "selectedTitle": "自动过滤开关 (@OnState chkAutoFilter: ON)",
+      "downEffect": 2,
+      "downEffectValue": 0.95,
+      "opaque": true,
+      "elements": [
+        {
+          "id": "n13",
+          "type": "graph",
+          "name": "bg",
+          "width": 402,
+          "height": 34,
+          "shape": "rect",
+          "fillColor": "#1e293b",
+          "lineSize": 1,
+          "lineColor": "#475569",
+          "cornerRadius": 8,
+          "gearColor": {
+            "controller": "button",
+            "pages": {
+              "up": { "color": "#1e293b", "strokeColor": "#475569" },
+              "down": { "color": "#065f46", "strokeColor": "#10b981" },
+              "over": { "color": "#334155", "strokeColor": "#64748b" },
+              "selectedOver": { "color": "#047857", "strokeColor": "#34d399" }
+            }
+          }
+        },
+        {
+          "id": "n14",
+          "type": "text",
+          "name": "title",
+          "width": 402,
+          "height": 34,
+          "align": "center",
+          "valign": "middle",
+          "fontSize": 12,
+          "bold": true,
+          "color": "#e2e8f0"
+        }
+      ]
+    },
+    {
+      "id": "n15",
+      "type": "panel",
+      "name": "nestedBox",
+      "src": "res/layout/nestedBoxPanel.json",
+      "x": 28,
+      "y": 152
+    },
+    {
+      "id": "n16",
+      "type": "text",
+      "name": "stateStatusText",
+      "x": 28,
+      "y": 258,
+      "width": 402,
+      "height": 204,
+      "fontSize": 12,
+      "color": "#cbd5e1",
+      "leading": 6,
+      "text": "等待 @OnState 触发，可点击上方按钮或嵌套开关..."
+    }
+  ]
+}

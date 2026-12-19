@@ -1,0 +1,37 @@
+{
+  "id": "n0",
+  "type": "panel",
+  "name": "dynamicMountSlotPanel",
+  "width": 402,
+  "height": 140,
+  "elements": [
+    {
+      "id": "n1",
+      "type": "graph",
+      "name": "slotBg",
+      "x": 0,
+      "y": 0,
+      "width": 402,
+      "height": 140,
+      "shape": "rect",
+      "fillColor": "#131b2e",
+      "lineSize": 1,
+      "lineColor": "#334155",
+      "cornerRadius": 8
+    },
+    {
+      "id": "n2",
+      "type": "text",
+      "name": "slotHint",
+      "x": 12,
+      "y": 54,
+      "width": 378,
+      "height": 32,
+      "align": "center",
+      "valign": "middle",
+      "fontSize": 12,
+      "color": "#64748b",
+      "text": "点击「创建/销毁子面板」验证动态挂载与回收"
+    }
+  ]
+}

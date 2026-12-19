@@ -45,7 +45,7 @@ export class UIFactoryExtensions {
             // 对齐 GButton.constructExtension：装配 _mode、_downEffect、_sound
             const bConf = elData as IButtonConfig;
             let parsedMode = fgui.ButtonMode.Common;
-            if (bConf.mode !== undefined) {
+            if (bConf.mode != null) {
                 if (typeof bConf.mode === "string") {
                     const l = bConf.mode.toLowerCase();
                     if (l === "check") parsedMode = fgui.ButtonMode.Check;
@@ -55,9 +55,9 @@ export class UIFactoryExtensions {
                 }
             }
             btn["_mode"] = parsedMode;
-            if (bConf.downEffect !== undefined) {
+            if (bConf.downEffect != null) {
                 btn["_downEffect"] = bConf.downEffect;
-                if (bConf.downEffectValue !== undefined) {
+                if (bConf.downEffectValue != null) {
                     btn["_downEffectValue"] = bConf.downEffectValue;
                 }
                 if (bConf.downEffect === 2) {
@@ -65,7 +65,7 @@ export class UIFactoryExtensions {
                 }
             }
             if (bConf.sound) btn["_sound"] = bConf.sound;
-            if (bConf.soundVolumeScale !== undefined) btn["_soundVolumeScale"] = bConf.soundVolumeScale;
+            if (bConf.soundVolumeScale != null) btn["_soundVolumeScale"] = bConf.soundVolumeScale;
 
             // 确保 buttonController 存在并设置初始状态 UP
             if (!btn["_buttonController"]) {
@@ -113,7 +113,7 @@ export class UIFactoryExtensions {
                 const slider = panelNode;
                 const sConf = elData as ISliderConfig;
 
-                if (sConf.reverse !== undefined) slider["_reverse"] = sConf.reverse;
+                if (sConf.reverse != null) slider["_reverse"] = sConf.reverse;
                 const isReversed = !!slider["_reverse"];
 
                 // 必须先在 bar 处于初始满宽 (_barMaxWidth) 时绑定 grip 的关联！
@@ -139,22 +139,22 @@ export class UIFactoryExtensions {
                 }
                 slider.displayObject.on(Laya.Event.MOUSE_DOWN, slider, slider["__barMouseDown"]);
 
-                if (sConf.titleType !== undefined) slider["_titleType"] = sConf.titleType;
-                if (sConf.wholeNumbers !== undefined) slider["_wholeNumbers"] = sConf.wholeNumbers;
-                if (sConf.changeOnClick !== undefined) slider.changeOnClick = sConf.changeOnClick;
-                if (sConf.min !== undefined) slider["_min"] = sConf.min;
-                if (sConf.max !== undefined) slider["_max"] = sConf.max;
+                if (sConf.titleType != null) slider["_titleType"] = sConf.titleType;
+                if (sConf.wholeNumbers != null) slider["_wholeNumbers"] = sConf.wholeNumbers;
+                if (sConf.changeOnClick != null) slider.changeOnClick = sConf.changeOnClick;
+                if (sConf.min != null) slider["_min"] = sConf.min;
+                if (sConf.max != null) slider["_max"] = sConf.max;
 
-                slider["_value"] = sConf.value !== undefined ? sConf.value : 50;
+                slider["_value"] = sConf.value != null ? sConf.value : 50;
                 slider.update();
             } else if (panelNode instanceof fgui.GProgressBar) {
                 const pBar = panelNode;
                 const pConf = elData as IProgressBarConfig;
-                if (pConf.min !== undefined) pBar.min = pConf.min;
-                if (pConf.max !== undefined) pBar.max = pConf.max;
-                if (pConf.titleType !== undefined) pBar.titleType = pConf.titleType;
-                if (pConf.reverse !== undefined) pBar["_reverse"] = pConf.reverse;
-                if (pConf.value !== undefined) pBar.value = pConf.value;
+                if (pConf.min != null) pBar.min = pConf.min;
+                if (pConf.max != null) pBar.max = pConf.max;
+                if (pConf.titleType != null) pBar.titleType = pConf.titleType;
+                if (pConf.reverse != null) pBar["_reverse"] = pConf.reverse;
+                if (pConf.value != null) pBar.value = pConf.value;
                 // 100% 对齐官方 GProgressBar.setup_afterAdd 第 8375 行：
                 // 无论 setter 是否因数值与默认值相同被拦截，属性装配终态必须无条件强制执行一次 update 刷新条宽度与标题！
                 pBar.update(pBar.value);
@@ -211,9 +211,9 @@ export class UIFactoryExtensions {
             // 回填顶层属性（确保 _titleObject/_iconObject 映射后立即生效）
             if (cbConf.items) cb.items = cbConf.items;
             if (cbConf.values) cb.values = cbConf.values;
-            if (cbConf.icons) cb.icons = cbConf.icons.map(u => UIFactory.formatResUrl(u));
-            if (cbConf.selectedIndex !== undefined) cb.selectedIndex = cbConf.selectedIndex;
-            if (cbConf.value !== undefined) cb.value = cbConf.value;
+            if (Array.isArray(cbConf.icons)) cb.icons = cbConf.icons.map(u => (u != null ? UIFactory.formatResUrl(u) : ""));
+            if (cbConf.selectedIndex != null) cb.selectedIndex = cbConf.selectedIndex;
+            if (cbConf.value != null) cb.value = cbConf.value;
             if (cbConf.titleColor) cb.titleColor = cbConf.titleColor;
             if (cbConf.titleFontSize) cb.titleFontSize = cbConf.titleFontSize;
         }
@@ -229,18 +229,18 @@ export class UIFactoryExtensions {
                 const iconChild = lbl.getChild("icon");
                 if (iconChild) lbl["_iconObject"] = iconChild;
             }
-            if (lConf.title !== undefined) lbl.title = lConf.title;
+            if (lConf.title != null) lbl.title = lConf.title;
             if (lConf.icon) lbl.icon = UIFactory.formatResUrl(lConf.icon);
             if (lConf.titleColor) lbl.titleColor = lConf.titleColor;
             if (lConf.titleFontSize) lbl.titleFontSize = lConf.titleFontSize;
             if (lConf.color) lbl.color = lConf.color;
-            if (lConf.editable !== undefined) lbl.editable = lConf.editable;
+            if (lConf.editable != null) lbl.editable = lConf.editable;
         }
         // 5. GScrollBar 扩展类装配
         else if (fgui.GScrollBar && panelNode instanceof fgui.GScrollBar) {
             const sb = panelNode;
             const sbConf = elData as IScrollBarConfig;
-            if (sbConf.fixedGripSize !== undefined) {
+            if (sbConf.fixedGripSize != null) {
                 sb["_fixedGripSize"] = sbConf.fixedGripSize;
             }
             sb["_grip"] = sb.getChild("grip");
@@ -328,14 +328,14 @@ export class UIFactoryExtensions {
 
         if (!tree.treeNodeRender) {
             tree.treeNodeRender = Laya.Handler.create(null, (node: fgui.GTreeNode, obj: fgui.GComponent) => {
-                const d = node.data as ITreeNodeConfig | undefined;
+                const d = node.data as Nullable<ITreeNodeConfig>;
                 if (!d) return;
-                if (d.text !== undefined) {
+                if (d.text != null) {
                     obj.text = d.text;
                     const titleObj = obj.getChild("title");
                     if (titleObj) titleObj.text = d.text;
                 }
-                if (d.icon !== undefined) {
+                if (d.icon != null) {
                     const formatted = UIFactory.formatResUrl(d.icon);
                     obj.icon = formatted;
                     const iconObj = obj.getChild("icon");
@@ -345,12 +345,13 @@ export class UIFactoryExtensions {
         }
 
         for (const item of nodes) {
+            if (!item) continue;
             const hasChildren = Array.isArray(item.children) && item.children.length > 0;
-            const isFolder = item.isFolder !== undefined ? item.isFolder : hasChildren;
-            const gNode = new fgui.GTreeNode(isFolder, item.resURL);
+            const isFolder = item.isFolder != null ? item.isFolder : hasChildren;
+            const gNode = new fgui.GTreeNode(isFolder, item.resURL != null ? item.resURL : undefined);
             gNode.data = item;
             parentNode.addChild(gNode);
-            if (item.expanded !== undefined) {
+            if (item.expanded != null) {
                 gNode.expanded = item.expanded;
             }
             if (hasChildren) {
