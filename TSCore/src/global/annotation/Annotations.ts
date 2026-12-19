@@ -86,6 +86,22 @@ function CallLater(targetPrototype: any, propertyKey: string, descriptor: Proper
 }
 
 /**
+ * 检查目标对象是否仍然存活（未销毁）
+ * @internal
+ */
+function isTargetAlive(target: unknown): boolean {
+    if (!target || typeof target !== "object") return false
+    if (typeof fgui !== "undefined" && target instanceof fgui.GObject) {
+        return !target.isDisposed
+    }
+    if (typeof Laya !== "undefined" && target instanceof Laya.Node) {
+        return !target.destroyed
+    }
+    const state = target as { isDisposed?: boolean; destroyed?: boolean }
+    return state.isDisposed !== true && state.destroyed !== true
+}
+
+/**
  * CallDelay 方法装饰器工厂
  * 延迟执行被装饰的方法，使其在指定的毫秒数后执行（复用 Laya.timer.once）
  *
@@ -93,18 +109,23 @@ function CallLater(targetPrototype: any, propertyKey: string, descriptor: Proper
  * - 被装饰的必须是方法，不能是属性或其他类型
  *
  * @param num 延迟的毫秒数；传入 RandomTimer 实例则每次执行时在 [min,max] 区间取随机延迟
+ * @param clearBeforeCall 是否在调度前清除当前实例上该方法的未执行延迟回调（防重），默认 false
  * @returns 返回一个装饰器，用于装饰方法
  */
-function CallDelay(num: number | RandomTimer) {
-    return function (targetPrototype: any, propertyKey: string, descriptor: PropertyDescriptor) {
-        const originalMethod = descriptor.value;
-        let delay: number
-        descriptor.value = function (...args: any[]) {
-            if (typeof num !== "number") {
-                delay = num.getNumber()
-            } else delay = num
-            Laya.timer.once(delay, this, originalMethod, args)
-        }
+function CallDelay(num: number | RandomTimer, clearBeforeCall: boolean = false) {
+    return function (_targetPrototype: unknown, _propertyKey: string, descriptor: PropertyDescriptor) {
+        const originalMethod = descriptor.value as Function;
+        const guardedMethod = function (this: unknown, ...args: unknown[]) {
+            if (!isTargetAlive(this)) return;
+            return originalMethod.apply(this, args);
+        };
+        descriptor.value = function (this: unknown, ...args: unknown[]) {
+            const delay = typeof num !== "number" ? num.getNumber() : num;
+            if (clearBeforeCall) {
+                Laya.timer.clear(this, guardedMethod);
+            }
+            Laya.timer.once(delay, this, guardedMethod, args);
+        };
         return descriptor;
     }
 }
@@ -117,18 +138,23 @@ function CallDelay(num: number | RandomTimer) {
  * - 被装饰的必须是方法，不能是属性或其他类型
  *
  * @param num 延迟的帧数；传入 RandomTimer 实例则每次执行时在 [min,max] 区间取随机帧数
+ * @param clearBeforeCall 是否在调度前清除当前实例上该方法的未执行延迟回调（防重），默认 false
  * @returns 返回一个装饰器，用于装饰方法
  */
-function CallDelayByFrame(num: number | RandomTimer) {
-    return function (targetPrototype: any, propertyKey: string, descriptor: PropertyDescriptor) {
-        const originalMethod = descriptor.value;
-        let delay: number
-        descriptor.value = function (...args: any[]) {
-            if (typeof num !== "number") {
-                delay = num.getNumber()
-            } else delay = num
-            Laya.timer.frameOnce(delay, this, originalMethod, args)
-        }
+function CallDelayByFrame(num: number | RandomTimer, clearBeforeCall: boolean = false) {
+    return function (_targetPrototype: unknown, _propertyKey: string, descriptor: PropertyDescriptor) {
+        const originalMethod = descriptor.value as Function;
+        const guardedMethod = function (this: unknown, ...args: unknown[]) {
+            if (!isTargetAlive(this)) return;
+            return originalMethod.apply(this, args);
+        };
+        descriptor.value = function (this: unknown, ...args: unknown[]) {
+            const delay = typeof num !== "number" ? num.getNumber() : num;
+            if (clearBeforeCall) {
+                Laya.timer.clear(this, guardedMethod);
+            }
+            Laya.timer.frameOnce(delay, this, guardedMethod, args);
+        };
         return descriptor;
     }
 }
@@ -341,16 +367,34 @@ function BindThis<T extends Function>(targetPrototype: any, propertyKey: string,
  */
 let beanClassComponent: ComponentData[] = []
 /**
- * 绑定的方法
- * 类名 -> 生成方法
+ * `@Bean` 工厂方法注册条目
  * @internal
  */
-let beanClassFunction = new Map<string, Function>()
+interface BeanFactoryEntry {
+    key: string
+    fun: Function
+    keyIgnoreCase: boolean
+    order: number
+}
+
+/**
+ * 绑定的方法
+ * 类名 -> 工厂方法注册条目
+ * @internal
+ */
+let beanClassFunction = new Map<string, BeanFactoryEntry>()
 /**
  * 绑定事件处理方法
  * @internal
  */
 let beanActionsFunction: ActionsData[] = []
+/**
+ * 按原型分组的 @Actions 索引表（增量维护）
+ * @internal
+ */
+const beanActionsProtoMap = new Map<object, ActionsData[]>()
+/** @internal */
+let beanActionsIndexedCount = 0
 /**
  * 暂存延迟至 UI 构建完成后再注册的 @Actions 绑定数据（按实例索引）
  * @internal
@@ -407,12 +451,29 @@ const instanceDisposeCleanups = new WeakMap<object, (() => void)[]>()
 const disposeHookedProtos = new WeakSet<object>()
 /**
  * 绑定监听resize事件处理方法
- * - `className`: 规范类名（用于和 `@Component` 解析出的类名匹配）
- * - `targetClass`: 原始类构造函数（用于在 `initBean` 阶段精确解析类名与匹配）
- * - `fun`: 被 `@OnResize` 装饰的屏幕尺寸变化回调函数
  * @internal
  */
-let beanResizeFunction: { className: string, targetClass?: Function, fun: Function }[] = []
+let beanResizeFunction: ResizeData[] = []
+/**
+ * 按原型分组的 @OnResize 索引表（增量维护）
+ * @internal
+ */
+const beanResizeProtoMap = new Map<object, ResizeData[]>()
+/** @internal */
+let beanResizeIndexedCount = 0
+/**
+ * 按原型分组的 @TimerLoop / @TimerFrameLoop 任务索引表（增量维护）
+ * @internal
+ */
+// @ts-ignore
+const regTaskProtoMap = new Map<object, tsCore.TaskHandler[]>()
+/** @internal */
+let regTaskIndexedCount = 0
+/**
+ * 记录每个 Bean 实例已完成 initBean 绑定的原型集合，防止多层构造或重复调用重复绑定
+ * @internal
+ */
+const initializedBeanProtos = new WeakMap<object, Set<object>>()
 /**
  * 监听依赖注入整个生命周期
  * @internal
@@ -444,28 +505,72 @@ function Ready(target: any, propertyKey: string, descriptor: PropertyDescriptor)
 }
 
 /**
- * Bean 方法装饰器
- * 标记类方法为返回 Bean 实例的方法
- * 应用启动（runApplication）时方法被调用一次，返回值以【方法名】为 key 注册进全局 Bean 池，
+ * Bean 方法装饰器（支持无参、自定义名称或 BeanOptions 配置）
+ * 标记类方法为返回 Bean 实例的工厂方法
+ * 应用启动（runApplication）时按 `order` 升序调用一次，返回值以指定 key 注册进全局 Bean 池，
  * 可通过 getBean("方法名") 或 @Resource 获取
+ *
+ * ### 支持以下写法：
+ * - `@Bean`                                    // 按方法名注册，keyIgnoreCase: false，order: 0
+ * - `@Bean()`                                  // 与无参 @Bean 等效
+ * - `@Bean("customName")`                      // 使用自定义 Bean 名称注册
+ * - `@Bean({ name, keyIgnoreCase, order })`    // 完整配置选项
  *
  * ### 生效前提：
  * - 被装饰的必须是方法，不能是属性或其他类型
  * - 方法必须声明**显式的返回类型**（依赖编译期 returntype 元数据，需启用 emitDecoratorMetadata），
- *   否则抛出 Error: "class type null"
- *
- * @param target - 类的原型。
- * @param propertyKey - 属性键名。
- * @param descriptor - 属性描述符。
+ *   否则抛出 Error
  */
-function Bean(target: any, propertyKey: string, descriptor: PropertyDescriptor) {
-    if (!descriptor || (typeof descriptor.value !== 'function')) {
-        throw new TypeError(`Only methods can be decorated with @Bean. <${propertyKey}> is not a method!`);
+function Bean(target: any, propertyKey: string, descriptor: PropertyDescriptor): void;
+function Bean(nameOrOptions?: string | BeanOptions): MethodDecorator;
+function Bean(targetOrOptions?: unknown, propertyKey?: string, descriptor?: PropertyDescriptor): MethodDecorator | void {
+    const registerFactory = (
+        target: object,
+        propKey: string | symbol,
+        desc: PropertyDescriptor,
+        customKey: string,
+        keyIgnoreCase: boolean,
+        order: number
+    ): void => {
+        const keyStr = String(propKey)
+        if (!desc || (typeof desc.value !== 'function')) {
+            throw new TypeError(`Only methods can be decorated with @Bean. <${keyStr}> is not a method!`);
+        }
+        const returnTarget = Reflect.getMetadata("design:returntype", target, propKey)
+        if (returnTarget) {
+            beanClassFunction.set(customKey, {
+                key: customKey,
+                fun: desc.value,
+                keyIgnoreCase,
+                order
+            })
+        } else {
+            throw Error(`[@Bean] Method "${keyStr}" on class "${getMetaClassName((target as { constructor?: unknown })?.constructor)}" is missing return type metadata (design:returntype). Declare an explicit return type for the method and make sure emitDecoratorMetadata is enabled in tsconfig.json`)
+        }
     }
-    const returnTarget = Reflect.getMetadata("design:returntype", target, propertyKey)
-    if (returnTarget) {
-            beanClassFunction.set(propertyKey, descriptor.value)
-        } else throw Error(`[@Bean] Method "${propertyKey}" on class "${getMetaClassName(target?.constructor)}" is missing return type metadata (design:returntype). Declare an explicit return type for the method and make sure emitDecoratorMetadata is enabled in tsconfig.json`)
+
+    if (typeof propertyKey === "string" && descriptor !== undefined) {
+        registerFactory(targetOrOptions as object, propertyKey, descriptor, propertyKey, false, 0)
+        return
+    }
+
+    return function (target: object, propKey: string | symbol, desc: PropertyDescriptor): void {
+        const propName = String(propKey)
+        let customKey = propName
+        let keyIgnoreCase = false
+        let order = 0
+        if (typeof targetOrOptions === "string") {
+            if (targetOrOptions.length > 0) {
+                customKey = targetOrOptions
+            }
+        } else if (targetOrOptions && typeof targetOrOptions === "object") {
+            const opts = targetOrOptions as BeanOptions
+            customKey = opts.name || propName
+            keyIgnoreCase = Boolean(opts.keyIgnoreCase)
+            order = opts.order ?? 0
+        }
+        registerFactory(target, propKey, desc, customKey, keyIgnoreCase, order)
+    }
 }
 
 /**
@@ -534,9 +639,8 @@ function Actions(action: number | string, groupOrOptions?: string | ActionsOptio
         }
         const targetClass = targetPrototype.constructor
         const className = getMetaClassName(targetClass)
-        const paramtypes: any[] = Reflect.getMetadata("design:paramtypes", targetPrototype, propertyKey)
         const fun = descriptor.value
-        beanActionsFunction.push({className, targetClass, fun, action, group, order: finalOrder, defer: finalDefer})
+        beanActionsFunction.push({className, targetClass, targetProto: targetPrototype, fun, action, group, order: finalOrder, defer: finalDefer})
     }
 }
 
@@ -554,7 +658,7 @@ function OnResize(targetPrototype: any, propertyKey: string, descriptor: Propert
     }
     const targetClass = targetPrototype.constructor
     const className = getMetaClassName(targetClass)
-    beanResizeFunction.push({className, targetClass, fun: descriptor.value})
+    beanResizeFunction.push({className, targetClass, targetProto: targetPrototype, fun: descriptor.value})
 }
 
 /**
@@ -657,53 +761,130 @@ function flushDeferredUIActions(target: object): void {
 }
 
 /**
+ * 增量构建按原型分组的 @Actions 索引表
  * @internal
  */
-function initBean(target: any, name: string) {
+function getBeanActionsProtoMap(): Map<object, ActionsData[]> {
+    while (beanActionsIndexedCount < beanActionsFunction.length) {
+        const data = beanActionsFunction[beanActionsIndexedCount++]
+        const proto = data.targetProto ?? data.targetClass?.prototype
+        if (!proto) continue
+        let list = beanActionsProtoMap.get(proto)
+        if (!list) {
+            list = []
+            beanActionsProtoMap.set(proto, list)
+        }
+        list.push(data)
+    }
+    return beanActionsProtoMap
+}
+
+/**
+ * 增量构建按原型分组的 @OnResize 索引表
+ * @internal
+ */
+function getBeanResizeProtoMap(): Map<object, ResizeData[]> {
+    while (beanResizeIndexedCount < beanResizeFunction.length) {
+        const data = beanResizeFunction[beanResizeIndexedCount++]
+        const proto = data.targetProto ?? data.targetClass?.prototype
+        if (!proto) continue
+        let list = beanResizeProtoMap.get(proto)
+        if (!list) {
+            list = []
+            beanResizeProtoMap.set(proto, list)
+        }
+        list.push(data)
+    }
+    return beanResizeProtoMap
+}
+
+/**
+ * 增量构建按原型分组的 @TimerLoop / @TimerFrameLoop 任务索引表
+ * @internal
+ */
+// @ts-ignore
+function getRegTaskProtoMap(): Map<object, tsCore.TaskHandler[]> {
+    // @ts-ignore
+    const tasks = tsCore.TimerKit.REG_TASK
+    while (regTaskIndexedCount < tasks.length) {
+        const task = tasks[regTaskIndexedCount++]
+        const proto = task?.targetClassProperty as Nullable<object>
+        if (!proto || task.target != null) continue
+        let list = regTaskProtoMap.get(proto)
+        if (!list) {
+            list = []
+            regTaskProtoMap.set(proto, list)
+        }
+        list.push(task)
+    }
+    return regTaskProtoMap
+}
+
+/**
+ * @internal
+ */
+function initBean(target: any, _name: string) {
+    if (!target || typeof target !== "object") return
+    let boundProtos = initializedBeanProtos.get(target)
+    if (!boundProtos) {
+        boundProtos = new Set<object>()
+        initializedBeanProtos.set(target, boundProtos)
+    }
+
+    const gObjectProto = typeof fgui !== "undefined" ? fgui.GObject.prototype : null
+    const protos: object[] = []
+    let proto: Nullable<object> = Object.getPrototypeOf(target)
+    while (proto && proto !== gObjectProto && proto !== Object.prototype) {
+        protos.push(proto)
+        proto = Object.getPrototypeOf(proto)
+    }
+    protos.reverse()
+
     const isGObject = typeof fgui !== "undefined" && target instanceof fgui.GObject
     const alreadyFlushed = flushedUIActionInstances.has(target)
-    beanActionsFunction
-        .filter((actionData: ActionsData) => (actionData.targetClass ? getMetaClassName(actionData.targetClass) : actionData.className) == name)
-        .forEach((actionData: ActionsData) => {
-            if (actionData.defer === true && isGObject && !alreadyFlushed) {
-                let list = pendingUIActions.get(target)
-                if (!list) {
-                    list = []
-                    pendingUIActions.set(target, list)
+    const actionsMap = getBeanActionsProtoMap()
+    const resizeMap = getBeanResizeProtoMap()
+    const taskMap = getRegTaskProtoMap()
+
+    for (const p of protos) {
+        if (boundProtos.has(p)) continue
+        boundProtos.add(p)
+
+        const actions = actionsMap.get(p)
+        if (actions) {
+            for (const actionData of actions) {
+                if (actionData.defer === true && isGObject && !alreadyFlushed) {
+                    let list = pendingUIActions.get(target)
+                    if (!list) {
+                        list = []
+                        pendingUIActions.set(target, list)
+                    }
+                    list.push(actionData)
+                } else {
+                    // @ts-ignore
+                    tsCore.App.inst.regAction(actionData.action, target, actionData.fun, actionData.group || tsCore.App.GAME_GROUP, actionData.order)
                 }
-                list.push(actionData)
-            } else {
+            }
+        }
+
+        const resizes = resizeMap.get(p)
+        if (resizes) {
+            for (const data of resizes) {
                 // @ts-ignore
-                tsCore.App.inst.regAction(actionData.action, target, actionData.fun, actionData.group || tsCore.App.GAME_GROUP, actionData.order)
+                tsCore.App.inst.regOnResize(target, data.fun)
             }
-        })
+        }
 
-    beanResizeFunction
-        .filter(data => (data.targetClass ? getMetaClassName(data.targetClass) : data.className) == name)
-        .forEach(data => {
-            // @ts-ignore
-            tsCore.App.inst.regOnResize(target, data.fun)
-        })
-
-
-    // @ts-ignore
-    tsCore.TimerKit.REG_TASK.groupBy(value => value.handler)
-        ?.values()
-        ?.forEach((value: any[]) => {
-                const task = value.filter(value =>
-                    getMetaClassName(value.targetClassProperty.constructor) == name && value.target == null
-                )
-                if (task.length > 0) {
-                    task.forEach(t => {
-                        const ta = t.copy()
-                        ta.target = target
-                        // @ts-ignore
-                        tsCore.TimerKit.addTask(ta)
-                    })
-                }
+        const tasks = taskMap.get(p)
+        if (tasks) {
+            for (const t of tasks) {
+                const ta = t.copy()
+                ta.target = target
+                // @ts-ignore
+                tsCore.TimerKit.addTask(ta)
             }
-        )
-
+        }
+    }
 }
 
 
@@ -1206,14 +1387,20 @@ function runApplication<T>(classTarget?: { new(...args: any[]): T }): T {
 
     appRunListeners.forEach(listener => listener.onBeanFuncInitializing?.());
 
-    beanClassFunction.forEach((value, key) => {
-        // @ts-ignore
-        if (!tsCore.App.inst.hasBean(key)) {
-            const target = value()
+    Array.from(beanClassFunction.values())
+        .sort((a, b) => a.order - b.order)
+        .forEach((entry) => {
             // @ts-ignore
-            tsCore.App.inst.addBean(key, target, false)
-        }
-    })
+            if (!tsCore.App.inst.hasBean(entry.key)) {
+                const target = entry.fun()
+                if (entry.keyIgnoreCase) {
+                    addBeanIgnoreCase(entry.key, target)
+                } else {
+                    // @ts-ignore
+                    tsCore.App.inst.addBean(entry.key, target, false)
+                }
+            }
+        })
 
     appRunListeners.forEach(listener => listener.onComponentInitializing?.());
 

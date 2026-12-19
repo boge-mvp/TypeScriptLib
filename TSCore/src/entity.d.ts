@@ -180,6 +180,8 @@ declare type ActionsData = {
     className: string
     /** 原始类构造函数，用于在 initBean 阶段精确解析类名与匹配 */
     targetClass?: Function
+    /** 所属类原型（用于原型链索引与子类继承） */
+    targetProto?: object
     /** 被 `@Actions` 装饰的事件处理回调函数 */
     fun: Function
     /** 监听的事件名称或事件码 */
@@ -202,6 +204,29 @@ declare type ActionsOptions = {
     order?: number
     /** 是否延后至 UI 构建完成后再注册（仅对 fgui.GObject 子类生效，默认 false，保持与原绑定时机一致） */
     defer?: boolean
+}
+
+/**
+ * `@OnResize` 回调元数据
+ * @internal
+ */
+declare type ResizeData = {
+    className: string
+    targetClass?: Function
+    targetProto?: object
+    fun: Function
+}
+
+/**
+ * `@Bean` 工厂方法装饰器配置选项
+ */
+declare type BeanOptions = {
+    /** 自定义注册 Bean 名称；省略时使用方法名 */
+    name?: string
+    /** 是否同时注册首字母大小写别名（默认 false，仅按精确 key 注册） */
+    keyIgnoreCase?: boolean
+    /** 装配执行顺序，数值越小越先执行，默认 0 */
+    order?: number
 }
 
 /**

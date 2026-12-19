@@ -103,11 +103,13 @@ function buildDependencyGraph(files, baseDir) {
 function checkForDecorators(files) {
     const filesWithDecorators = [];
     for (const file of files) {
-        // 使用正则表达式检测装饰器
-        // 匹配 @ 开头的装饰器语法，排除注释中的 @ 符号
-        const decoratorRegex = /(?<!\/\/.*|\/\*.*?\*\/.*)@\w+/g;
-
-        if (decoratorRegex.test(file.code)) {
+        // 先安全剥离单行 //... 与多行 /* ... */ 注释（同时保留字符串字面量，避免误删字符串中的 // 或 /*）
+        const strippedCode = file.code.replace(
+            /("(?:\\.|[^"\\])*"|'(?:\\.|[^'\\])*'|`(?:\\.|[^`\\])*`)|\/\*[\s\S]*?\*\/|\/\/[^\r\n]*/g,
+            (match, strLiteral) => (strLiteral ? strLiteral : " ")
+        );
+        const decoratorRegex = /(?:^|[\s;{}(),])@[A-Za-z_$][\w$]*/m;
+        if (decoratorRegex.test(strippedCode)) {
             filesWithDecorators.push(file);
         }
     }

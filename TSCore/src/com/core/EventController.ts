@@ -186,6 +186,9 @@ export class EventController implements IController {
         if (StringUtil.isEmpty(key)) return
         this.cacheTarget.delete(key)
         this.cacheClassTarget.delete(key.charAt(0).toUpperCase() + key.slice(1))
+        const lowerKey = key.charAt(0).toLowerCase() + key.slice(1)
+        this.cacheTarget.delete(lowerKey)
+        this.cacheClassTarget.delete(lowerKey)
     }
 
     getBean<T>(key?: string | { new(): T } | Nullish): Nullable<T> {
@@ -275,6 +278,10 @@ export class EventController implements IController {
      * @returns 类标识字符串
      */
     private _getClassSign<T>(cla: { new(): T }, create = true): string {
+        if (Object.prototype.hasOwnProperty.call(cla, CLASS_NAME_SYMBOL)) {
+            const symName = (cla as unknown as Record<symbol, unknown>)[CLASS_NAME_SYMBOL]
+            if (typeof symName === "string" && symName.length > 0) return symName
+        }
         let className = cla.__className || cla._cacheId || cla.name
         if (!className && create) {
             cla._cacheId = className = `${App.DEFAULT_CACHE_HEAD}_${EventController._CLSID}`
