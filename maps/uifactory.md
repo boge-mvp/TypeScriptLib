@@ -33,7 +33,7 @@ status: active
 ### 运行时组件（`components/`）与 Shader 渲染（`shader/`）
 - `TSCore/src/com/uifactory/components/EPanel.ts :: EPanel` — 声明式面板视图基类
 - `TSCore/src/com/uifactory/components/EFlexBox.ts :: EFlexBox` — 声明式弹性布局容器视图
-- `TSCore/src/com/uifactory/components/PureList.ts :: PureCodeItemPool, PureList, PureTree` — 纯代码对象池、虚拟列表与树形列表
+- `TSCore/src/com/uifactory/components/PureList.ts :: PureCodeItemPool, PureList, PureTree` — 纯代码对象池、虚拟列表与树形列表（`PureList.itemProvider` setter 将纯 JSON 路径透明编码为 `pure://` 以绕过 `UIPackage.normalizeURL` 置空，`PureCodeItemPool` 解码还原并注入 `resourceURL` getter 支持虚拟列表异构模板分桶复用）
 - `TSCore/src/com/uifactory/components/ShaderGraph.ts :: ShaderGraph` — 自定义着色器图形节点
 - `TSCore/src/com/uifactory/shader/ShaderSprite2D.ts :: ShaderSprite2D, IVectorLayer` — 2D Shader 渲染精灵与矢量图层承载
 - `TSCore/src/com/uifactory/shader/ShaderPass.ts :: ShaderPass, IShaderPassOptions` — 多 Pass 着色器管线封装

@@ -668,14 +668,27 @@ spineAnim.y = holder.height;
    - 首次访问时通过 `Object.defineProperty(..., { writable: false })` 缓存只读引用；因此仅用于生命周期内固定存在的静态节点。遵循 3.2.6 节在运行期 `dispose()` 并重建的动态节点（如反转重构的滑块、进度条、动态流式容器），直接通过成员字段与 `getChild` 维护引用。
 2. **`@ClickOn` / `@EventOn` 事件代理**：
    - `UIFactory.onNodeConstructed` 在组件构建收尾后自动触发原型链事件绑定，支持宿主自身（省略路径）、直属子节点/控制器及 `"."` 分隔嵌套子节点/控制器路径（如 `@EventOn(fgui.Events.STATE_CHANGED, "tabCtrl")`、`@ClickOn("controlToolbar.btnToggleWrap")`），允许多个事件装饰器叠加到同一处理方法。
-3. **`@TimerLoop` / `@TimerFrameLoop` 可见性自动门控**：
+3. **`@OnState(targetPath?, filter?)` 状态切换监听与过滤**：
+   - 底层订阅 `fgui.Events.STATE_CHANGED`，支持 `Controller`（单选/Tab/齿轮切换）与 `GButton`（`Check`/`Radio` 开关）两种目标，可选第二参数 `filter` 进行前置过滤：
+     - `number`：仅当目标（`GController` / 控件）`selectedIndex === filter` 时触发；
+     - `boolean`：仅当 `GButton.selected === filter` 时触发；
+     - `(target, ...eventArgs) => boolean`：自定义谓词函数（以当前视图实例为 `this` 执行）。
+   - **参数差异与冒泡注意**：FairyGUI 对 `Controller` 派发 `STATE_CHANGED` 时回调参数为 `(controller)`，对 `GButton` 派发时仅传 `(event)`（不含按钮引用本身）。若列表子项内部按钮（如 `btnSwitch`）使用 `@OnState` 或 `@ClickOn`，需在 `@ClickOn` 中调用 `evt?.stopPropagation()` 防止点击穿透触发列表的 `@OnListItemClick`。
+4. **`@ListProvider` / `@ListRenderer` / `@OnListItemClick` 列表装饰器与虚拟列表实现逻辑**：
+   - **`@ListProvider(listPath?)`（可选，多模板异构路由）**：绑定至 `GList.itemProvider`，按索引返回对应子项布局路径（如 `"res/layout/listCardItem.json"`）；若列表全为同构模板，可省略此装饰器并在布局 JSON 中直接配置 `defaultItem`。
+   - **`@ListRenderer(listPath?)`（项渲染器）**：绑定至 `GList.itemRenderer`，回调签名 `(index: number, item: fgui.GObject) => void`。
+   - **`@OnListItemClick(listPath?)`（列表项点击）**：订阅 `fgui.Events.CLICK_ITEM`，回调签名 `(item: fgui.GObject, evt?: Laya.Event) => void`。
+   - **底层绑定顺序与生命周期清理**：`onNodeConstructed` 阶段按原型链顺序绑定，框架保证 **`@ListProvider` 永远先于 `@ListRenderer` 挂载**；若非虚拟列表且当前 `numItems > 0`，框架会自动执行先归零再还原 `numItems` 触发重新构建；当宿主组件 `dispose()` 时，自动置空 `itemProvider` / `itemRenderer` 并 `recover()` 对应 `Laya.Handler`，防止悬空回调泄漏。
+   - **虚拟列表 `setVirtual()` 调用时机红线**：由于 `@ListRenderer` 是在 `onConstruct()` **之后**的 `onNodeConstructed` 阶段才完成挂载，**严禁在 `onConstruct()` 内直接调用 `list.setVirtual()`**（会触发 FairyGUI `Error: set itemRenderer first!`）。必须在组件构建挂载完成后（例如外部调用 `initVirtualData()` 或 `@CallLater` 下一帧中确认 `list.itemRenderer` 已就绪后）再调用 `list.setVirtual()` 并设置 `list.numItems`。
+   - **`PureList` 纯 JSON 路径异构虚拟复用原理**：`PureList` 替换了原生 `_pool` 为 `PureCodeItemPool`。因原生 `fgui.UIPackage.normalizeURL()` 会将无 `"//"` 的纯 JSON 路径（如 `"res/layout/listCardItem.json"`）抹为 `null`，且纯 JSON 实例缺少 `packageItem` 导致 `resourceURL` 默认返回 `null`；`PureList.itemProvider` setter 会透明将纯路径编码为 `"pure://" + encodeURIComponent(raw)`，再由 `PureCodeItemPool.getObject()` 解码调用 `UIFactory.createFromConfig()` 并为实例定义 `resourceURL` getter 返回池键，从而 100% 兼容 FairyGUI 虚拟列表的同构复用与异构分桶回收。
+5. **`@TimerLoop` / `@TimerFrameLoop` 可见性自动门控**：
    - 调度器自动依据组件是否位于显示树且 `alpha > 0`、`internalVisible2 === true` 决定是否执行（`gearDisplay` 切页隐藏时自动休眠）；条件分支判断在方法体内通过 `this` 实例属性完成，不依赖装饰器参数闭包传递 `this`。
-4. **`@Actions` 广播事件与 UI 延迟注册边界**：
+6. **`@Actions` 广播事件与 UI 延迟注册边界**：
    - 依赖所在类被 `@Component`（含 `@Component(false)`）或 `@AppMain` 管理；默认在 `initBean` 时（自动实例化后或代理类 `constructor` 内）立即注册到 `App.inst`。
    - 对继承自 `fgui.GObject` 的 UI 组件，若回调内需访问子节点/控制器等 UI 数据，应显式传入 `{ defer: true }`（如 `@Actions("eventName", { defer: true })` 或第 4 参数 `true`），将注册延后至 UI 构建完成（`constructFromResource` / `Window.onInit` / `UIFactory.onNodeConstructed`）后幂等执行，并在 `destroy()` / `dispose()` 时自动注销。
-5. **`@OnResize` 屏幕自适应回调**：
+7. **`@OnResize` 屏幕自适应回调**：
    - 依赖所在类被 `@Component`（含 `@Component(false)`）或 `@AppMain` 管理；在实例销毁（`destroy()` / `dispose()`）时由代理层自动从 `App.inst` 注销。
-6. **`@Ready`、`@Resource` 与 `@BindThis` 作用域边界**：
+8. **`@Ready`、`@Resource` 与 `@BindThis` 作用域边界**：
    - **`@Ready`**：仅在框架自动实例化的 `@Component` 单例或 `@AppMain` 主类上生效，于 `runApplication()` 完成所有 Bean 装配后统一调用一次；`@Component(false)` 手动实例化组件不会触发 `@Ready`。
    - **`@Resource`**：依赖编译期 `design:type` 元数据，首次访问属性时从全局 Bean 池惰性解析并固化到当前实例。
    - **`@BindThis`**：首次访问方法时将 `this` 绑定到当前实例并固化，适合作为回调直接传递而不丢失上下文。

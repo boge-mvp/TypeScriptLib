@@ -49,7 +49,9 @@ status: active
   - `demo/slot/build.js :: buildSlot` — Slot 示例打包
   - `demo/loader/build.js :: buildLoader` — Loader 示例打包
   - `demo/uifactory/build.js :: buildUIFactory` — UIFactory 示例布局打包（`ui_bundle.bin` / `ui_bundle.json`）与代码编译
-  - `demo/uifactory/validate-layouts.js` — UIFactory Demo 布局 CLI 校验脚本（支持 `--file`、`--dir`、`--schema`、`--no-typo` 等参数）
+  - `demo/uifactory/validate-layouts.js` — UIFactory Demo 布局 CLI 校验脚本（支持 `--file`、`--dir`、`--schema`、`--no-typo`、`--strict-int` 等参数）
+  - `demo/decorators/build.js :: buildDecorators` — 装饰器全量实验台打包（生成轻量 `res/source_manifest.json` 工程清单、布局打包与 Prism.js 工作台组装）
 - `demo/loader/src/LoaderTestApp.ts :: LoaderTestApp` — 资源加载器测试台入口
 - `demo/slot/src/SlotTestApp.ts :: SlotTestApp` — 老虎机滚动策略与连线测试台入口
 - `demo/uifactory/src/UIFactoryTestApp.ts :: UIFactoryTestApp` — UIFactory 全功能交互检视测试台入口（开发与实机测试规范见 `demo/uifactory/README.md`）
+- `demo/decorators/src/DecoratorTestApp.ts :: DecoratorTestApp` — TSCore 装饰器全量实验台入口（HTML5 工作台外壳 + `460×492` Laya/FGUI 沙盒 + Prism.js 源码跳转 + 3 模板 50 条虚拟异构列表演示）

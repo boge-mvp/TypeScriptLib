@@ -4,12 +4,14 @@ import UIFactory = tsCore.UIFactory;
 
 import { WorkbenchBridge } from "./bridge/WorkbenchBridge";
 import { AppConfigBean } from "./services/AppConfigBean";
+import { ISourceFileManifestEntry } from "./services/ISourceFileEntry";
 import { KeyedCacheService } from "./services/KeyedCacheService";
 import { SingletonCounterService } from "./services/SingletonCounterService";
 import { SourceCodeService } from "./services/SourceCodeService";
 import { MainView } from "./views/MainView";
 
 const STAGE_HOST_ID = "laya-stage-host";
+let pendingManifest: ISourceFileManifestEntry[] = [];
 
 interface IStageResizeHook {
     _changeCanvasSize?: () => void;
@@ -116,6 +118,7 @@ export class DecoratorTestApp implements IRunApplication {
         }
 
         if (this.singletonCounterService && this.sourceCodeService) {
+            this.sourceCodeService.initManifest(pendingManifest);
             this._bridge = WorkbenchBridge.mount(
                 this.singletonCounterService,
                 this.sourceCodeService,
@@ -154,12 +157,15 @@ tsCore.App.run({
 
         await UIFactory.loadBundle("res/ui_bundle.bin");
         try {
-            const res = await fetch("res/source_bundle.json");
+            const res = await fetch("res/source_manifest.json");
             if (res.ok) {
-                SourceCodeService.setRawBundle(await res.json());
+                const raw: unknown = await res.json();
+                if (Array.isArray(raw)) {
+                    pendingManifest = raw as ISourceFileManifestEntry[];
+                }
             }
         } catch {
-            // 忽略受限环境的源码加载异常
+            // 忽略受限环境的源码清单加载异常
         }
         syncCanvasHostRect(STAGE_HOST_ID);
     },

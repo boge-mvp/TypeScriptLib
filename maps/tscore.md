@@ -10,11 +10,11 @@ status: active
 > **UIFactory 专项指针**：`TSCore/src/com/uifactory/`（含 `UIFactory.ts :: UIFactory`、`EPanel.ts`、`EFlexBox.ts`、`ShaderGraph.ts`、`I*Config.ts` 及 `shader/`）完整索引见 `maps/uifactory.md`。
 
 ## 1. 全局类型、扩展与注解 (`TSCore/src/global/` & `TSCore/src/*.d.ts`)
-- **全局声明**：`TSCore/src/define.d.ts`、`TSCore/src/entity.d.ts :: ComponentData, ActionsData, ClickOnData, EventOnData, EventData`（构建时注入全局 `.d.ts`）
+- **全局声明**：`TSCore/src/define.d.ts`、`TSCore/src/entity.d.ts :: ComponentData, ActionsData, ClickOnData, EventOnData, EventData, StateFilter, ListRendererData`（构建时注入全局 `.d.ts`）
 - **类型与基础原型增强**：`TSCore/src/global/Types.ts :: Nullable, runFun, createUI`、`TSCore/src/global/Strings.ts`、`TSCore/src/global/Arrays.ts`、`TSCore/src/global/Maps.ts`、`TSCore/src/global/Numbers.ts`
 - **IOC / 事件 / 定时器注解**：
-  - `TSCore/src/global/annotation/Annotations.ts :: getMetaClassName, getBean, Lazy, CallLater, CallDelay, CallDelayByFrame, AppMain, Component, Resource, BindThis, Ready, Bean, Actions, OnResize, ClickOn, EventOn, runApplication`
-  - `TSCore/src/global/annotation/FGUIAnnotations.ts :: Fgui, TimerLoop, TimerFrameLoop, RandomTimer, RandomTimerSingle, UIBindView`
+  - `TSCore/src/global/annotation/Annotations.ts :: getMetaClassName, getBean, Lazy, CallLater, CallDelay, CallDelayByFrame, AppMain, Component, Resource, BindThis, Ready, Bean, Actions, OnResize, ClickOn, EventOn, runApplication`（含 `bindUIFactoryNodeEvents`、`bindPrototypeListRenderers` 与 `registerInstanceDisposeCleanup`：`@ListProvider` 先于 `@ListRenderer` 绑定，`dispose()` 自动置空并回收 `Laya.Handler`）
+  - `TSCore/src/global/annotation/FGUIAnnotations.ts :: Fgui, TimerLoop, TimerFrameLoop, RandomTimer, RandomTimerSingle, UIBindView, OnState, ListProvider, ListRenderer, OnListItemClick`
 
 ## 2. 应用入口与内核 (`TSCore/src/com/` & `TSCore/src/com/core/`)
 - **核心入口**：`TSCore/src/com/App.ts :: App`、`TSCore/src/com/Log.ts :: Log`、`TSCore/src/com/Path.ts :: Path`、`TSCore/src/com/DefineConfig.ts :: DefineConfig`

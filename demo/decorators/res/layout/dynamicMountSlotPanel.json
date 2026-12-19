@@ -3,7 +3,7 @@
   "type": "panel",
   "name": "dynamicMountSlotPanel",
   "width": 402,
-  "height": 140,
+  "height": 314,
   "elements": [
     {
       "id": "n1",
@@ -12,7 +12,7 @@
       "x": 0,
       "y": 0,
       "width": 402,
-      "height": 140,
+      "height": 314,
       "shape": "rect",
       "fillColor": "#131b2e",
       "lineSize": 1,
@@ -24,14 +24,14 @@
       "type": "text",
       "name": "slotHint",
       "x": 12,
-      "y": 54,
+      "y": 138,
       "width": 378,
-      "height": 32,
+      "height": 36,
       "align": "center",
       "valign": "middle",
-      "fontSize": 12,
+      "fontSize": 14,
       "color": "#64748b",
-      "text": "点击「创建/销毁子面板」验证动态挂载与回收"
+      "text": "点击上方「创建子面板」演示 @ListProvider 异构模板与回收"
     }
   ]
 }

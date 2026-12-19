@@ -12,6 +12,13 @@
     "lineColor": "#334155",
     "cornerRadius": 12
   },
+  "controllers": [
+    {
+      "name": "subTabCtrl",
+      "pages": ["basic", "provider"],
+      "selectedIndex": 0
+    }
+  ],
   "elements": [
     {
       "id": "n1",
@@ -21,9 +28,10 @@
       "y": 12,
       "width": 428,
       "height": 24,
-      "text": "2. @ListRenderer & @OnListItem 列表渲染与销毁回收",
-      "fontSize": 15,
+      "text": "2. @ListRenderer / @ListProvider 列表",
+      "fontSize": 16,
       "bold": true,
+      "singleLine": true,
       "color": "#38bdf8",
       "valign": "middle"
     },
@@ -44,22 +52,143 @@
     {
       "id": "n3",
       "type": "button",
-      "name": "btnSwitchListMode",
-      "x": 28,
-      "y": 58,
-      "width": 130,
-      "height": 34,
-      "title": "切换虚拟(200)",
+      "name": "tabBtnBasic",
+      "x": 24,
+      "y": 50,
+      "width": 196,
+      "height": 32,
+      "mode": "Radio",
+      "selected": true,
+      "relatedController": "subTabCtrl",
+      "pageId": "basic",
+      "title": "基础 / 虚拟列表",
       "downEffect": 2,
       "downEffectValue": 0.95,
       "opaque": true,
+      "controllers": [
+        {
+          "name": "button",
+          "pages": ["up", "down", "over", "selectedOver"]
+        }
+      ],
       "elements": [
         {
           "id": "n4",
           "type": "graph",
           "name": "bg",
-          "width": 130,
-          "height": 34,
+          "width": 196,
+          "height": 32,
+          "shape": "rect",
+          "fillColor": "#1e293b",
+          "lineSize": 1,
+          "lineColor": "#334155",
+          "cornerRadius": 8,
+          "gearColor": {
+            "controller": "button",
+            "pages": {
+              "up": { "color": "#1e293b", "strokeColor": "#334155" },
+              "down": { "color": "#0284c7", "strokeColor": "#38bdf8" },
+              "over": { "color": "#334155", "strokeColor": "#64748b" },
+              "selectedOver": { "color": "#0284c7", "strokeColor": "#7dd3fc" }
+            }
+          }
+        },
+        {
+          "id": "n5",
+          "type": "text",
+          "name": "title",
+          "width": 196,
+          "height": 32,
+          "align": "center",
+          "valign": "middle",
+          "fontSize": 13,
+          "bold": true,
+          "singleLine": true,
+          "color": "#f1f5f9"
+        }
+      ]
+    },
+    {
+      "id": "n6",
+      "type": "button",
+      "name": "tabBtnProvider",
+      "x": 228,
+      "y": 50,
+      "width": 204,
+      "height": 32,
+      "mode": "Radio",
+      "relatedController": "subTabCtrl",
+      "pageId": "provider",
+      "title": "@ListProvider 异构 & 回收",
+      "downEffect": 2,
+      "downEffectValue": 0.95,
+      "opaque": true,
+      "controllers": [
+        {
+          "name": "button",
+          "pages": ["up", "down", "over", "selectedOver"]
+        }
+      ],
+      "elements": [
+        {
+          "id": "n7",
+          "type": "graph",
+          "name": "bg",
+          "width": 204,
+          "height": 32,
+          "shape": "rect",
+          "fillColor": "#1e293b",
+          "lineSize": 1,
+          "lineColor": "#334155",
+          "cornerRadius": 8,
+          "gearColor": {
+            "controller": "button",
+            "pages": {
+              "up": { "color": "#1e293b", "strokeColor": "#334155" },
+              "down": { "color": "#0284c7", "strokeColor": "#38bdf8" },
+              "over": { "color": "#334155", "strokeColor": "#64748b" },
+              "selectedOver": { "color": "#0284c7", "strokeColor": "#7dd3fc" }
+            }
+          }
+        },
+        {
+          "id": "n8",
+          "type": "text",
+          "name": "title",
+          "width": 204,
+          "height": 32,
+          "align": "center",
+          "valign": "middle",
+          "fontSize": 13,
+          "bold": true,
+          "singleLine": true,
+          "color": "#f1f5f9"
+        }
+      ]
+    },
+    {
+      "id": "n9",
+      "type": "button",
+      "name": "btnSwitchListMode",
+      "x": 28,
+      "y": 92,
+      "width": 194,
+      "height": 36,
+      "title": "切换虚拟(200)",
+      "downEffect": 2,
+      "downEffectValue": 0.95,
+      "opaque": true,
+      "gearDisplay": {
+        "controller": "subTabCtrl",
+        "pages": ["basic"]
+      },
+      "elements": [
+        {
+          "id": "n10",
+          "type": "graph",
+          "name": "bg",
+          "width": 194,
+          "height": 36,
           "shape": "rect",
           "fillColor": "#0284c7",
           "lineSize": 1,
@@ -67,92 +196,14 @@
           "cornerRadius": 8
         },
         {
-          "id": "n5",
-          "type": "text",
-          "name": "title",
-          "width": 130,
-          "height": 34,
-          "align": "center",
-          "valign": "middle",
-          "fontSize": 12,
-          "bold": true,
-          "color": "#ffffff"
-        }
-      ]
-    },
-    {
-      "id": "n6",
-      "type": "button",
-      "name": "btnRefreshList",
-      "x": 165,
-      "y": 58,
-      "width": 128,
-      "height": 34,
-      "title": "刷新数据",
-      "downEffect": 2,
-      "downEffectValue": 0.95,
-      "opaque": true,
-      "elements": [
-        {
-          "id": "n7",
-          "type": "graph",
-          "name": "bg",
-          "width": 128,
-          "height": 34,
-          "shape": "rect",
-          "fillColor": "#1e293b",
-          "lineSize": 1,
-          "lineColor": "#38bdf8",
-          "cornerRadius": 8
-        },
-        {
-          "id": "n8",
-          "type": "text",
-          "name": "title",
-          "width": 128,
-          "height": 34,
-          "align": "center",
-          "valign": "middle",
-          "fontSize": 12,
-          "bold": true,
-          "color": "#38bdf8"
-        }
-      ]
-    },
-    {
-      "id": "n9",
-      "type": "button",
-      "name": "btnToggleDynamicSub",
-      "x": 300,
-      "y": 58,
-      "width": 130,
-      "height": 34,
-      "title": "创建/销毁子面板",
-      "downEffect": 2,
-      "downEffectValue": 0.95,
-      "opaque": true,
-      "elements": [
-        {
-          "id": "n10",
-          "type": "graph",
-          "name": "bg",
-          "width": 130,
-          "height": 34,
-          "shape": "rect",
-          "fillColor": "#059669",
-          "lineSize": 1,
-          "lineColor": "#10b981",
-          "cornerRadius": 8
-        },
-        {
           "id": "n11",
           "type": "text",
           "name": "title",
-          "width": 130,
-          "height": 34,
+          "width": 194,
+          "height": 36,
           "align": "center",
           "valign": "middle",
-          "fontSize": 12,
+          "fontSize": 13,
           "bold": true,
           "color": "#ffffff"
         }
@@ -160,25 +211,72 @@
     },
     {
       "id": "n12",
+      "type": "button",
+      "name": "btnRefreshList",
+      "x": 234,
+      "y": 92,
+      "width": 194,
+      "height": 36,
+      "title": "刷新数据",
+      "downEffect": 2,
+      "downEffectValue": 0.95,
+      "opaque": true,
+      "gearDisplay": {
+        "controller": "subTabCtrl",
+        "pages": ["basic"]
+      },
+      "elements": [
+        {
+          "id": "n13",
+          "type": "graph",
+          "name": "bg",
+          "width": 194,
+          "height": 36,
+          "shape": "rect",
+          "fillColor": "#1e293b",
+          "lineSize": 1,
+          "lineColor": "#38bdf8",
+          "cornerRadius": 8
+        },
+        {
+          "id": "n14",
+          "type": "text",
+          "name": "title",
+          "width": 194,
+          "height": 36,
+          "align": "center",
+          "valign": "middle",
+          "fontSize": 13,
+          "bold": true,
+          "color": "#38bdf8"
+        }
+      ]
+    },
+    {
+      "id": "n15",
       "type": "text",
       "name": "listStatusText",
       "x": 28,
-      "y": 100,
+      "y": 134,
       "width": 402,
       "height": 42,
-      "fontSize": 11,
+      "fontSize": 13,
       "color": "#94a3b8",
-      "leading": 4,
-      "text": "模式: 普通(12项) | 渲染次数: 0\n点击列表项可触发 @OnListItem"
+      "leading": 5,
+      "text": "模式: 普通(12项) | 渲染次数: 0\n点击列表项可触发 @OnListItemClick",
+      "gearDisplay": {
+        "controller": "subTabCtrl",
+        "pages": ["basic"]
+      }
     },
     {
-      "id": "n13",
+      "id": "n16",
       "type": "list",
       "name": "demoCardList",
       "x": 28,
-      "y": 148,
+      "y": 182,
       "width": 402,
-      "height": 170,
+      "height": 286,
       "overflow": "scroll",
       "scrollType": 1,
       "scrollBarDisplay": "auto",
@@ -186,15 +284,99 @@
       "vtScrollBar": "res/layout/scrollBarVt.json",
       "listLayout": "SingleColumn",
       "lineGap": 6,
-      "defaultItem": "res/layout/listCardItem.json"
+      "defaultItem": "res/layout/listCardItem.json",
+      "gearDisplay": {
+        "controller": "subTabCtrl",
+        "pages": ["basic"]
+      }
     },
     {
-      "id": "n14",
+      "id": "n17",
+      "type": "button",
+      "name": "btnToggleDynamicSub",
+      "x": 28,
+      "y": 92,
+      "width": 194,
+      "height": 36,
+      "title": "创建子面板",
+      "downEffect": 2,
+      "downEffectValue": 0.95,
+      "opaque": true,
+      "gearDisplay": {
+        "controller": "subTabCtrl",
+        "pages": ["provider"]
+      },
+      "elements": [
+        {
+          "id": "n18",
+          "type": "graph",
+          "name": "bg",
+          "width": 194,
+          "height": 36,
+          "shape": "rect",
+          "fillColor": "#059669",
+          "lineSize": 1,
+          "lineColor": "#10b981",
+          "cornerRadius": 8
+        },
+        {
+          "id": "n19",
+          "type": "text",
+          "name": "title",
+          "width": 194,
+          "height": 36,
+          "align": "center",
+          "valign": "middle",
+          "fontSize": 13,
+          "bold": true,
+          "color": "#ffffff"
+        }
+      ]
+    },
+    {
+      "id": "n20",
+      "type": "text",
+      "name": "providerStatusText",
+      "x": 232,
+      "y": 92,
+      "width": 198,
+      "height": 36,
+      "fontSize": 12,
+      "valign": "middle",
+      "color": "#94a3b8",
+      "text": "偶数=卡片 · 奇数=横幅",
+      "gearDisplay": {
+        "controller": "subTabCtrl",
+        "pages": ["provider"]
+      }
+    },
+    {
+      "id": "n21",
+      "type": "text",
+      "name": "providerTipText",
+      "x": 28,
+      "y": 132,
+      "width": 402,
+      "height": 22,
+      "fontSize": 12,
+      "color": "#38bdf8",
+      "text": "@ListProvider(可选) 先于 @ListRenderer 挂载，dispose 自动置空",
+      "gearDisplay": {
+        "controller": "subTabCtrl",
+        "pages": ["provider"]
+      }
+    },
+    {
+      "id": "n22",
       "type": "panel",
       "name": "dynamicMountSlot",
       "src": "res/layout/dynamicMountSlotPanel.json",
       "x": 28,
-      "y": 326
+      "y": 158,
+      "gearDisplay": {
+        "controller": "subTabCtrl",
+        "pages": ["provider"]
+      }
     }
   ]
 }

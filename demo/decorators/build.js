@@ -65,45 +65,107 @@ async function buildDecorators() {
     const binResDir = path.join(binDir, "res")
     const srcDir = path.join(demoDir, "src")
 
-    const collectSourceFiles = (dir) => {
+    const collectProjectManifest = (baseDir) => {
         const entries = []
-        if (!fs.existsSync(dir)) return entries
-        for (const entry of fs.readdirSync(dir, {withFileTypes: true})) {
-            const fullPath = path.join(dir, entry.name)
-            if (entry.isDirectory()) {
-                entries.push(...collectSourceFiles(fullPath))
-            } else if (entry.isFile() && entry.name.endsWith(".ts")) {
-                const relPath = path.relative(demoDir, fullPath).replace(/\\/g, "/")
-                const content = fs.readFileSync(fullPath, "utf8")
-                const lines = content.replace(/\r\n/g, "\n").split("\n")
-                const decos = Array.from(new Set(content.match(/@[A-Za-z_]\w*/g) || []))
-                const category = relPath.indexOf("/services/") >= 0
-                    ? "服务与 Bean"
-                    : relPath.indexOf("/views/") >= 0
-                        ? "视图与面板"
-                        : relPath.indexOf("/bridge/") >= 0
-                            ? "工作台桥接"
-                            : "应用入口"
+
+        const extractLayoutRef = (content) => {
+            const fguiMatch = /@(?:Fgui|UIBindView)\s*\(\s*["']([^"']+\.json)["']/.exec(content)
+            if (fguiMatch) {
+                const raw = fguiMatch[1]
+                if (raw.startsWith("res/layout/")) return raw
+                if (raw.startsWith("./")) return `res/layout/${raw.slice(2)}`
+                return raw
+            }
+            const pathMatch = /(res\/layout\/[A-Za-z0-9_.-]+\.json)/.exec(content)
+            return pathMatch ? pathMatch[1] : undefined
+        }
+
+        const scanTsDir = (dir) => {
+            if (!fs.existsSync(dir)) return
+            for (const entry of fs.readdirSync(dir, {withFileTypes: true})) {
+                const fullPath = path.join(dir, entry.name)
+                if (entry.isDirectory()) {
+                    scanTsDir(fullPath)
+                } else if (entry.isFile() && entry.name.endsWith(".ts")) {
+                    const relPath = path.relative(baseDir, fullPath).replace(/\\/g, "/")
+                    const content = fs.readFileSync(fullPath, "utf8")
+                    const category = relPath.indexOf("/services/") >= 0
+                        ? "服务与 Bean"
+                        : relPath.indexOf("/views/") >= 0
+                            ? "视图与面板"
+                            : relPath.indexOf("/bridge/") >= 0
+                                ? "工作台桥接"
+                                : "应用入口"
+                    const layoutRef = extractLayoutRef(content)
+                    const item = {
+                        path: relPath,
+                        title: entry.name,
+                        category,
+                        language: "typescript"
+                    }
+                    if (layoutRef) {
+                        item.layoutRef = layoutRef
+                    }
+                    entries.push(item)
+                }
+            }
+        }
+
+        scanTsDir(path.join(baseDir, "src"))
+
+        const layoutDirPath = path.join(baseDir, "res", "layout")
+        if (fs.existsSync(layoutDirPath)) {
+            const excludedJson = new Set(["ui_bundle.json", "source_bundle.json", "source_manifest.json"])
+            for (const entry of fs.readdirSync(layoutDirPath, {withFileTypes: true})) {
+                if (!entry.isFile() || !entry.name.endsWith(".json") || excludedJson.has(entry.name)) {
+                    continue
+                }
+                const fullPath = path.join(layoutDirPath, entry.name)
+                const relPath = path.relative(baseDir, fullPath).replace(/\\/g, "/")
                 entries.push({
                     path: relPath,
-                    name: entry.name,
-                    category,
-                    decorators: decos,
-                    lineCount: lines.length,
-                    content
+                    title: entry.name,
+                    category: "res/layout 布局",
+                    language: "json"
                 })
             }
         }
-        return entries
+
+        const configFiles = [
+            {relPath: "build.js", language: "javascript"},
+            {relPath: "tsconfig.json", language: "json"},
+            {relPath: "html/workbench.css", language: "css"}
+        ]
+        for (const cfg of configFiles) {
+            const fullPath = path.join(baseDir, cfg.relPath)
+            if (!fs.existsSync(fullPath)) continue
+            entries.push({
+                path: cfg.relPath,
+                title: path.posix.basename(cfg.relPath),
+                category: "工程与样式",
+                language: cfg.language
+            })
+        }
+
+        return entries.sort((a, b) => a.category.localeCompare(b.category) || a.path.localeCompare(b.path))
     }
 
-    const sourceFiles = collectSourceFiles(srcDir).sort((a, b) => a.path.localeCompare(b.path))
+    const oldSourceBundle = path.join(resDir, "source_bundle.json")
+    if (fs.existsSync(oldSourceBundle)) {
+        fs.rmSync(oldSourceBundle, {force: true})
+    }
+    const oldBinSourceBundle = path.join(binResDir, "source_bundle.json")
+    if (fs.existsSync(oldBinSourceBundle)) {
+        fs.rmSync(oldBinSourceBundle, {force: true})
+    }
+
+    const sourceManifest = collectProjectManifest(demoDir)
     fs.writeFileSync(
-        path.join(resDir, "source_bundle.json"),
-        JSON.stringify({generatedAt: new Date().toISOString(), files: sourceFiles}, null, 2),
+        path.join(resDir, "source_manifest.json"),
+        JSON.stringify(sourceManifest, null, 2),
         "utf8"
     )
-    log.info(`[Decorators] 成功采集真实源码清单: ${sourceFiles.length} 个 TS 文件 -> res/source_bundle.json`)
+    log.info(`[Decorators] 成功生成轻量工程清单: ${sourceManifest.length} 个文件 -> res/source_manifest.json`)
 
     const {bundleLayouts} = require("../../lib/bundle-layouts")
     const layoutDir = path.join(resDir, "layout")
@@ -198,19 +260,34 @@ async function buildDecorators() {
 
             <div id="wb-splitter" class="wb-splitter" role="separator" aria-orientation="vertical" title="拖动调节中央画布与代码检查器宽度"></div>
 
-            <section class="wb-code-panel" aria-label="TypeScript 源码检查器">
+            <section class="wb-code-panel" aria-label="工程源码与跳转检查器">
                 <div class="wb-code-toolbar">
-                    <div id="wb-file-tabs" class="wb-file-tabs"></div>
+                    <div class="wb-code-tabs-wrap">
+                        <button id="wb-btn-toggle-tree" type="button" class="wb-btn wb-btn-xs" aria-expanded="false" aria-controls="wb-tree-drawer" title="展开/收起工程文件树">工程树</button>
+                        <div id="wb-file-tabs" class="wb-file-tabs"></div>
+                    </div>
                     <div class="wb-code-actions">
-                        <button id="wb-btn-all-files" type="button" class="wb-btn wb-btn-xs">全部源码</button>
                         <button id="wb-btn-font-dec" type="button" class="wb-btn wb-btn-xs" title="减小字号">A-</button>
                         <button id="wb-btn-font-inc" type="button" class="wb-btn wb-btn-xs" title="增大字号">A+</button>
                         <button id="wb-btn-copy-code" type="button" class="wb-btn wb-btn-xs">复制源码</button>
                     </div>
                 </div>
-                <div id="wb-code-meta" class="wb-code-meta">src/views/OnStateDemoPanel.ts</div>
-                <div class="wb-code-scroll">
-                    <pre id="wb-code-pre" class="language-typescript line-numbers"><code id="wb-code-el" class="language-typescript"></code></pre>
+                <div class="wb-code-body">
+                    <aside id="wb-tree-drawer" class="wb-tree-drawer tree-collapsed" aria-label="完整工程文件列表">
+                        <div class="wb-tree-head">
+                            <input id="wb-tree-search" type="search" class="wb-tree-search" placeholder="筛选文件..." aria-label="筛选工程文件" />
+                            <button id="wb-tree-filter" type="button" class="wb-btn wb-btn-xs" title="切换全部工程或仅当前专题">全部</button>
+                        </div>
+                        <div id="wb-tree-list" class="wb-tree-list"></div>
+                    </aside>
+                    <div class="wb-editor-pane">
+                        <div id="wb-code-meta" class="wb-code-meta">src/views/OnStateDemoPanel.ts · 按住 Ctrl + 点击符号或路径可跳转</div>
+                        <div id="wb-code-scroll" class="wb-code-scroll">
+                            <div id="wb-line-highlight" class="wb-line-highlight is-hidden" aria-hidden="true"></div>
+                            <div id="wb-jump-underline" class="code-jump-underline is-hidden" aria-hidden="true"></div>
+                            <div id="wb-code-lines" class="wb-code-lines language-typescript"></div>
+                        </div>
+                    </div>
                 </div>
             </section>
         </main>

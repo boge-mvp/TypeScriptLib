@@ -1,0 +1,287 @@
+[
+  {
+    "path": "src/services/AppConfigBean.ts",
+    "title": "AppConfigBean.ts",
+    "category": "服务与 Bean",
+    "language": "typescript"
+  },
+  {
+    "path": "src/services/CodeNavigationService.ts",
+    "title": "CodeNavigationService.ts",
+    "category": "服务与 Bean",
+    "language": "typescript",
+    "layoutRef": "res/layout/xxx.json"
+  },
+  {
+    "path": "src/services/ICodeJumpTarget.ts",
+    "title": "ICodeJumpTarget.ts",
+    "category": "服务与 Bean",
+    "language": "typescript"
+  },
+  {
+    "path": "src/services/ISourceFileEntry.ts",
+    "title": "ISourceFileEntry.ts",
+    "category": "服务与 Bean",
+    "language": "typescript"
+  },
+  {
+    "path": "src/services/KeyedCacheService.ts",
+    "title": "KeyedCacheService.ts",
+    "category": "服务与 Bean",
+    "language": "typescript"
+  },
+  {
+    "path": "src/services/ManualWidgetService.ts",
+    "title": "ManualWidgetService.ts",
+    "category": "服务与 Bean",
+    "language": "typescript"
+  },
+  {
+    "path": "src/services/SingletonCounterService.ts",
+    "title": "SingletonCounterService.ts",
+    "category": "服务与 Bean",
+    "language": "typescript"
+  },
+  {
+    "path": "src/services/SourceCodeService.ts",
+    "title": "SourceCodeService.ts",
+    "category": "服务与 Bean",
+    "language": "typescript"
+  },
+  {
+    "path": "build.js",
+    "title": "build.js",
+    "category": "工程与样式",
+    "language": "javascript"
+  },
+  {
+    "path": "html/workbench.css",
+    "title": "workbench.css",
+    "category": "工程与样式",
+    "language": "css"
+  },
+  {
+    "path": "tsconfig.json",
+    "title": "tsconfig.json",
+    "category": "工程与样式",
+    "language": "json"
+  },
+  {
+    "path": "src/bridge/IDecoratorTabMeta.ts",
+    "title": "IDecoratorTabMeta.ts",
+    "category": "工作台桥接",
+    "language": "typescript"
+  },
+  {
+    "path": "src/bridge/ILogRecord.ts",
+    "title": "ILogRecord.ts",
+    "category": "工作台桥接",
+    "language": "typescript"
+  },
+  {
+    "path": "src/bridge/WorkbenchBridge.ts",
+    "title": "WorkbenchBridge.ts",
+    "category": "工作台桥接",
+    "language": "typescript",
+    "layoutRef": "res/layout/onStateDemoPanel.json"
+  },
+  {
+    "path": "src/views/ActionsResizePanel.ts",
+    "title": "ActionsResizePanel.ts",
+    "category": "视图与面板",
+    "language": "typescript",
+    "layoutRef": "res/layout/actionsResizePanel.json"
+  },
+  {
+    "path": "src/views/BootLifecyclePanel.ts",
+    "title": "BootLifecyclePanel.ts",
+    "category": "视图与面板",
+    "language": "typescript",
+    "layoutRef": "res/layout/bootLifecyclePanel.json"
+  },
+  {
+    "path": "src/views/DiContainerPanel.ts",
+    "title": "DiContainerPanel.ts",
+    "category": "视图与面板",
+    "language": "typescript",
+    "layoutRef": "res/layout/diContainerPanel.json"
+  },
+  {
+    "path": "src/views/DynamicSubPanel.ts",
+    "title": "DynamicSubPanel.ts",
+    "category": "视图与面板",
+    "language": "typescript",
+    "layoutRef": "res/layout/dynamicSubPanel.json"
+  },
+  {
+    "path": "src/views/EventDemoPanel.ts",
+    "title": "EventDemoPanel.ts",
+    "category": "视图与面板",
+    "language": "typescript",
+    "layoutRef": "res/layout/eventDemoPanel.json"
+  },
+  {
+    "path": "src/views/ListBannerItemView.ts",
+    "title": "ListBannerItemView.ts",
+    "category": "视图与面板",
+    "language": "typescript",
+    "layoutRef": "res/layout/listBannerItem.json"
+  },
+  {
+    "path": "src/views/ListCardItemView.ts",
+    "title": "ListCardItemView.ts",
+    "category": "视图与面板",
+    "language": "typescript",
+    "layoutRef": "res/layout/listCardItem.json"
+  },
+  {
+    "path": "src/views/ListDemoPanel.ts",
+    "title": "ListDemoPanel.ts",
+    "category": "视图与面板",
+    "language": "typescript",
+    "layoutRef": "res/layout/listDemoPanel.json"
+  },
+  {
+    "path": "src/views/ListHeroItemView.ts",
+    "title": "ListHeroItemView.ts",
+    "category": "视图与面板",
+    "language": "typescript",
+    "layoutRef": "res/layout/listHeroItem.json"
+  },
+  {
+    "path": "src/views/MainView.ts",
+    "title": "MainView.ts",
+    "category": "视图与面板",
+    "language": "typescript",
+    "layoutRef": "res/layout/mainView.json"
+  },
+  {
+    "path": "src/views/OnStateDemoPanel.ts",
+    "title": "OnStateDemoPanel.ts",
+    "category": "视图与面板",
+    "language": "typescript",
+    "layoutRef": "res/layout/onStateDemoPanel.json"
+  },
+  {
+    "path": "src/views/PropertyMethodPanel.ts",
+    "title": "PropertyMethodPanel.ts",
+    "category": "视图与面板",
+    "language": "typescript",
+    "layoutRef": "res/layout/propertyMethodPanel.json"
+  },
+  {
+    "path": "src/views/TimerDelayPanel.ts",
+    "title": "TimerDelayPanel.ts",
+    "category": "视图与面板",
+    "language": "typescript",
+    "layoutRef": "res/layout/timerDelayPanel.json"
+  },
+  {
+    "path": "src/DecoratorTestApp.ts",
+    "title": "DecoratorTestApp.ts",
+    "category": "应用入口",
+    "language": "typescript"
+  },
+  {
+    "path": "res/layout/actionsResizePanel.json",
+    "title": "actionsResizePanel.json",
+    "category": "res/layout 布局",
+    "language": "json"
+  },
+  {
+    "path": "res/layout/bootLifecyclePanel.json",
+    "title": "bootLifecyclePanel.json",
+    "category": "res/layout 布局",
+    "language": "json"
+  },
+  {
+    "path": "res/layout/diContainerPanel.json",
+    "title": "diContainerPanel.json",
+    "category": "res/layout 布局",
+    "language": "json"
+  },
+  {
+    "path": "res/layout/dynamicMountSlotPanel.json",
+    "title": "dynamicMountSlotPanel.json",
+    "category": "res/layout 布局",
+    "language": "json"
+  },
+  {
+    "path": "res/layout/dynamicSubPanel.json",
+    "title": "dynamicSubPanel.json",
+    "category": "res/layout 布局",
+    "language": "json"
+  },
+  {
+    "path": "res/layout/eventDemoPanel.json",
+    "title": "eventDemoPanel.json",
+    "category": "res/layout 布局",
+    "language": "json"
+  },
+  {
+    "path": "res/layout/hoverCardPanel.json",
+    "title": "hoverCardPanel.json",
+    "category": "res/layout 布局",
+    "language": "json"
+  },
+  {
+    "path": "res/layout/listBannerItem.json",
+    "title": "listBannerItem.json",
+    "category": "res/layout 布局",
+    "language": "json"
+  },
+  {
+    "path": "res/layout/listCardItem.json",
+    "title": "listCardItem.json",
+    "category": "res/layout 布局",
+    "language": "json"
+  },
+  {
+    "path": "res/layout/listDemoPanel.json",
+    "title": "listDemoPanel.json",
+    "category": "res/layout 布局",
+    "language": "json"
+  },
+  {
+    "path": "res/layout/listHeroItem.json",
+    "title": "listHeroItem.json",
+    "category": "res/layout 布局",
+    "language": "json"
+  },
+  {
+    "path": "res/layout/mainView.json",
+    "title": "mainView.json",
+    "category": "res/layout 布局",
+    "language": "json"
+  },
+  {
+    "path": "res/layout/nestedBoxPanel.json",
+    "title": "nestedBoxPanel.json",
+    "category": "res/layout 布局",
+    "language": "json"
+  },
+  {
+    "path": "res/layout/onStateDemoPanel.json",
+    "title": "onStateDemoPanel.json",
+    "category": "res/layout 布局",
+    "language": "json"
+  },
+  {
+    "path": "res/layout/propertyMethodPanel.json",
+    "title": "propertyMethodPanel.json",
+    "category": "res/layout 布局",
+    "language": "json"
+  },
+  {
+    "path": "res/layout/scrollBarVt.json",
+    "title": "scrollBarVt.json",
+    "category": "res/layout 布局",
+    "language": "json"
+  },
+  {
+    "path": "res/layout/timerDelayPanel.json",
+    "title": "timerDelayPanel.json",
+    "category": "res/layout 布局",
+    "language": "json"
+  }
+]

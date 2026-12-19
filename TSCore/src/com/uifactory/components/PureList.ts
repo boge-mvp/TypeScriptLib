@@ -21,14 +21,22 @@ export class PureCodeItemPool extends fgui.GObjectPool {
      * @returns 实例化的 GObject 显示对象
      */
     override getObject(url?: string): fgui.GObject {
-        if (url && UIFactory.getConfig(url)) {
-            const bucket = this._urlBuckets[url];
+        const resolvedUrl = url && url.startsWith("pure://")
+            ? decodeURIComponent(url.slice(7))
+            : url;
+        if (resolvedUrl && UIFactory.getConfig(resolvedUrl)) {
+            const bucketKey = url as string;
+            const bucket = this._urlBuckets[bucketKey];
             if (bucket && bucket.length > 0) {
                 return bucket.pop()!;
             }
-            const created = UIFactory.createFromConfig(url);
+            const created = UIFactory.createFromConfig(resolvedUrl);
             if (created) {
-                created["_purePoolUrl"] = url;
+                created["_purePoolUrl"] = bucketKey;
+                Object.defineProperty(created, "resourceURL", {
+                    get: () => bucketKey,
+                    configurable: true
+                });
                 return created;
             }
         }
@@ -74,12 +82,45 @@ export class PureCodeItemPool extends fgui.GObjectPool {
  */
 export class PureList extends fgui.GList {
 
+    private _wrappedProvider: Nullable<Laya.Handler> = null;
+
     /**
      * 构造纯代码列表，自动替换内部 _pool 为纯代码专用的对象池
      */
     constructor() {
         super();
         this["_pool"] = new PureCodeItemPool();
+    }
+
+    override get itemProvider(): Nullable<Laya.Handler> {
+        return super.itemProvider;
+    }
+
+    override set itemProvider(value: Nullable<Laya.Handler>) {
+        if (this._wrappedProvider && this._wrappedProvider !== value) {
+            delete (this._wrappedProvider as unknown as { runWith?: unknown }).runWith;
+            this._wrappedProvider = null;
+        }
+        if (value) {
+            const protoRunWith = Laya.Handler.prototype.runWith;
+            (value as unknown as { runWith: (data?: unknown) => unknown }).runWith = function (
+                this: Laya.Handler,
+                data?: unknown
+            ): unknown {
+                const raw = protoRunWith.call(this, data);
+                if (
+                    typeof raw === "string" &&
+                    raw.length > 0 &&
+                    !raw.startsWith("ui://") &&
+                    !raw.startsWith("pure://")
+                ) {
+                    return "pure://" + encodeURIComponent(raw);
+                }
+                return raw;
+            };
+            this._wrappedProvider = value;
+        }
+        super.itemProvider = value;
     }
 
 }

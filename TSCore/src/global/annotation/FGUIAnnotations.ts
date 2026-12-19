@@ -320,7 +320,8 @@ function UIBindView<T extends { new(...args: any[]): fgui.GComponent }>(target?:
  */
 function _UIBindView<T extends { new(...args: any[]): fgui.GComponent }>(classTarget: T, url?: string): void {
     if (typeof fgui !== "undefined" && fgui.GComponent) {
-        if (typeof classTarget !== "function" || !classTarget.prototype || (classTarget !== fgui.GComponent && !(classTarget.prototype instanceof fgui.GComponent))) {
+        const ctor: unknown = classTarget;
+        if (typeof classTarget !== "function" || !classTarget.prototype || (ctor !== fgui.GComponent && !(classTarget.prototype instanceof fgui.GComponent))) {
             throw new Error(`[@UIBindView] 类 "${getMetaClassName(classTarget)}" 必须继承自 fgui.GComponent 或其子类`);
         }
     }
@@ -396,9 +397,13 @@ function OnState(
 }
 
 /**
- * ListRenderer 方法装饰器（实验性 · 支持直接装饰或传入列表路径）
+ * ListRenderer 方法装饰器（支持直接装饰或传入列表路径）
  * 为指定 `fgui.GList` / `tsCore.PureList` 自动绑定可复用 `Laya.Handler` 渲染器，
  * 并在宿主组件 `dispose()` 时自动置空 `itemRenderer` 与调用 `handler.recover()` 回收
+ *
+ * 注意：因 `@ListRenderer` 在 `onConstruct()` 之后的 `onNodeConstructed` 阶段才完成挂载，
+ * 切勿在 `onConstruct()` 内直接调用 `list.setVirtual()`（会抛出 `"set itemRenderer first!"`），
+ * 应在组件挂载完成后或 `@CallLater` 中再调用 `setVirtual()`。
  *
  * @param listPath 目标列表节点名称或点号嵌套路径；省略时要求宿主类自身继承自 `fgui.GList`
  */
@@ -452,16 +457,69 @@ function ListRenderer(
 }
 
 /**
- * OnListItem 方法装饰器（实验性 · 语义化封装 `fgui.Events.CLICK_ITEM`）
+ * ListProvider 可选方法装饰器（语义化封装 `fgui.GList.itemProvider`）
+ * 仅在需要多模板/异构子项动态路由时按需使用；未标注时列表按默认 `defaultItem` 渲染
+ * 若与 `@ListRenderer` 共存于同一列表，挂载时自动保证先绑定 `itemProvider` 再绑定 `itemRenderer`，并在宿主 `dispose()` 时一并回收
+ * 若目标为 `tsCore.PureList`，支持直接返回纯 JSON 布局路径（如 `"res/layout/card.json"`），底层将透明编码为 `pure://` 并注入 `resourceURL` 以支持虚拟异构复用
+ * 被装饰方法默认接收 `(index: number) => string`
+ *
+ * @param listPath 目标列表名称或点号嵌套路径；省略时绑定宿主自身（如继承自 `fgui.GList` 的扩展类）
+ */
+function ListProvider(): MethodDecorator;
+function ListProvider(listPath: string): MethodDecorator;
+function ListProvider(targetPrototype: Object, propertyKey: string | symbol, descriptor: PropertyDescriptor): void;
+function ListProvider(
+    arg0?: string | Object,
+    arg1?: string | symbol,
+    arg2?: PropertyDescriptor
+): any {
+    const register = (targetPrototype: Object, propertyKey: string, descriptor: PropertyDescriptor, listPath?: string) => {
+        if (typeof descriptor.value !== "function") {
+            throw new TypeError(`Only methods can be decorated with @ListProvider. <${propertyKey}> is not a method!`);
+        }
+        if (typeof fgui === "undefined" || !fgui.GObject || (targetPrototype instanceof fgui.GObject)) {
+            beanListRendererFunction.push({
+                target: targetPrototype,
+                className: getMetaClassName(targetPrototype.constructor),
+                fun: descriptor.value,
+                listPath,
+                kind: "provider"
+            });
+            return;
+        }
+        // @ts-ignore
+        tsCore.Log.debug("[@ListProvider] Can only be used in fgui.GObject = " + String(targetPrototype));
+    };
+
+    if (arguments.length === 0 || (arguments.length === 1 && arg0 === undefined)) {
+        return function (targetPrototype: Object, propertyKey: string, descriptor: PropertyDescriptor) {
+            register(targetPrototype, propertyKey, descriptor);
+        };
+    }
+    if (typeof arg0 === "string") {
+        const listPath = arg0;
+        return function (targetPrototype: Object, propertyKey: string, descriptor: PropertyDescriptor) {
+            register(targetPrototype, propertyKey, descriptor, listPath);
+        };
+    }
+    if (arguments.length >= 3 && typeof arg0 === "object" && arg0 !== null && typeof arg1 === "string") {
+        register(arg0, arg1, arg2 as PropertyDescriptor);
+        return;
+    }
+    throw new TypeError("[@ListProvider] Invalid decorator arguments: expected @ListProvider, @ListProvider(), or @ListProvider(listPath)");
+}
+
+/**
+ * OnListItemClick 方法装饰器（实验性 · 语义化封装 `fgui.Events.CLICK_ITEM`）
  * 响应列表子项点击事件，被装饰方法默认接收 `(item: fgui.GObject, evt?: Laya.Event)`
  *
  * @param listPath 目标列表名称或点号嵌套路径；省略时监听宿主自身
  * @param args 附加回调参数
  */
-function OnListItem(): MethodDecorator;
-function OnListItem(listPath: string, args?: unknown[]): MethodDecorator;
-function OnListItem(targetPrototype: Object, propertyKey: string | symbol, descriptor: PropertyDescriptor): void;
-function OnListItem(
+function OnListItemClick(): MethodDecorator;
+function OnListItemClick(listPath: string, args?: unknown[]): MethodDecorator;
+function OnListItemClick(targetPrototype: Object, propertyKey: string | symbol, descriptor: PropertyDescriptor): void;
+function OnListItemClick(
     arg0?: string | Object,
     arg1?: unknown[] | string | symbol,
     arg2?: PropertyDescriptor
@@ -482,5 +540,5 @@ function OnListItem(
         _eventOn(arg0, arg1, arg2 as PropertyDescriptor, fgui.Events.CLICK_ITEM);
         return;
     }
-    throw new TypeError("[@OnListItem] Invalid decorator arguments: expected @OnListItem, @OnListItem(), or @OnListItem(listPath, args?)");
+    throw new TypeError("[@OnListItemClick] Invalid decorator arguments: expected @OnListItemClick, @OnListItemClick(), or @OnListItemClick(listPath, args?)");
 }

@@ -812,7 +812,8 @@ function registerInstanceDisposeCleanup(instance: object, cleanup: () => void): 
 }
 
 /**
- * 实例级幂等绑定指定原型层级的 @ListRenderer 渲染器
+ * 实例级幂等绑定指定原型层级的 @ListProvider（可选）与 @ListRenderer 列表钩子
+ * 绑定顺序：先挂载 itemProvider，再挂载 itemRenderer，最后当 numItems > 0 时触发一次补刷
  * @internal
  */
 function bindPrototypeListRenderers(proto: object, target: fgui.GObject, renderers: ListRendererData[]): void {
@@ -823,36 +824,65 @@ function bindPrototypeListRenderers(proto: object, target: fgui.GObject, rendere
         boundListRendererProtos.set(target, boundSet)
     }
     boundSet.add(proto)
-    for (const data of renderers) {
+
+    const ordered = [
+        ...renderers.filter(item => item.kind === "provider"),
+        ...renderers.filter(item => item.kind !== "provider")
+    ]
+    const listsToRefresh = new Set<fgui.GList>()
+    const providerBoundLists = new Set<fgui.GList>()
+
+    for (const data of ordered) {
+        const isProvider = data.kind === "provider"
+        const decoName = isProvider ? "@ListProvider" : "@ListRenderer"
         const resolved = data.listPath
             ? (target instanceof fgui.GComponent ? findEventTarget(target, data.listPath) : null)
             : target
         if (!(resolved instanceof fgui.GList)) {
             // @ts-ignore
-            tsCore.Log.warn(`[@ListRenderer] Target "${data.listPath || "self"}" is missing or not a fgui.GList on "${getMetaClassName(target.constructor)}"`)
+            tsCore.Log.warn(`[${decoName}] Target "${data.listPath || "self"}" is missing or not a fgui.GList on "${getMetaClassName(target.constructor)}"`)
             continue
         }
         const list = resolved
-        const handler = Laya.Handler.create(target, data.fun as (...a: unknown[]) => unknown, undefined, false)
-        list.itemRenderer = handler
+        const handler = Laya.Handler.create(target, data.fun, undefined, false)
+        if (isProvider) {
+            list.itemProvider = handler
+            providerBoundLists.add(list)
+        } else {
+            list.itemRenderer = handler
+        }
         if (list.numItems > 0) {
-            if (list.virtual) {
-                list.refreshVirtualList()
-            } else {
-                list.numItems = list.numItems
-            }
+            listsToRefresh.add(list)
         }
         registerInstanceDisposeCleanup(target, () => {
-            if (list.itemRenderer === handler) {
+            if (isProvider) {
+                if (list.itemProvider === handler) {
+                    (list as { itemProvider: Nullable<Laya.Handler> }).itemProvider = null
+                }
+            } else if (list.itemRenderer === handler) {
                 (list as { itemRenderer: Nullable<Laya.Handler> }).itemRenderer = null
             }
             handler.recover()
         })
     }
+
+    listsToRefresh.forEach(list => {
+        const len = list.numItems
+        if (len > 0) {
+            if (list.virtual) {
+                list.refreshVirtualList()
+            } else {
+                if (providerBoundLists.has(list)) {
+                    list.numItems = 0
+                }
+                list.numItems = len
+            }
+        }
+    })
 }
 
 /**
- * 为 UIFactory 构建完成的 GObject 沿原型链向上逐层绑定 @ClickOn / @EventOn / @OnState / @OnListItem / @ListRenderer
+ * 为 UIFactory 构建完成的 GObject 沿原型链向上逐层绑定 @ClickOn / @EventOn / @OnState / @OnListItemClick / @ListProvider / @ListRenderer
  * @internal
  */
 function bindUIFactoryNodeEvents(node: fgui.GObject): void {

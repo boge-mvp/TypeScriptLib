@@ -244,7 +244,7 @@ declare type EventData = {
 declare type StateFilter = number | boolean | ((target: fgui.Controller | fgui.GObject, ...eventArgs: unknown[]) => boolean)
 
 /**
- * `@ListRenderer` 列表渲染器绑定元数据
+ * `@ListRenderer` / `@ListProvider` 列表绑定元数据
  * @internal
  */
 declare type ListRendererData = {
@@ -252,6 +252,7 @@ declare type ListRendererData = {
     className: string
     fun: Function
     listPath?: string
+    kind?: "renderer" | "provider"
 }
 
 /**

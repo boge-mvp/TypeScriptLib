@@ -1,0 +1,147 @@
+{
+  "id": "n0",
+  "type": "panel",
+  "name": "listBannerItem",
+  "width": 388,
+  "height": 58,
+  "opaque": true,
+  "elements": [
+    {
+      "id": "n1",
+      "type": "graph",
+      "name": "bg",
+      "x": 0,
+      "y": 0,
+      "width": 388,
+      "height": 58,
+      "shape": "rect",
+      "fillColor": "#2d1b4e",
+      "lineSize": 1,
+      "lineColor": "#f59e0b",
+      "cornerRadius": 8
+    },
+    {
+      "id": "n2",
+      "type": "graph",
+      "name": "polyDeco",
+      "x": 10,
+      "y": 7,
+      "width": 44,
+      "height": 44,
+      "shape": "polygon",
+      "points": [22, 0, 44, 22, 22, 44, 0, 22],
+      "fillColor": "#4c1d95",
+      "lineSize": 2,
+      "lineColor": "#fbbf24"
+    },
+    {
+      "id": "n3",
+      "type": "icon",
+      "name": "itemIcon",
+      "x": 18,
+      "y": 15,
+      "width": 28,
+      "height": 28,
+      "url": "res/symbols/item_2.png",
+      "fill": "scale"
+    },
+    {
+      "id": "n4",
+      "type": "text",
+      "name": "title",
+      "x": 62,
+      "y": 8,
+      "width": 222,
+      "height": 22,
+      "fontSize": 14,
+      "bold": true,
+      "color": "#fef3c7",
+      "valign": "middle",
+      "singleLine": true
+    },
+    {
+      "id": "n5",
+      "type": "graph",
+      "name": "statusDot",
+      "x": 64,
+      "y": 36,
+      "width": 10,
+      "height": 10,
+      "shape": "ellipse",
+      "fillColor": "#22c55e"
+    },
+    {
+      "id": "n6",
+      "type": "text",
+      "name": "tag",
+      "x": 80,
+      "y": 31,
+      "width": 204,
+      "height": 20,
+      "fontSize": 12,
+      "bold": true,
+      "color": "#fbbf24",
+      "valign": "middle",
+      "singleLine": true,
+      "text": "PROVIDER"
+    },
+    {
+      "id": "n7",
+      "type": "button",
+      "name": "btnSwitch",
+      "x": 292,
+      "y": 13,
+      "width": 86,
+      "height": 32,
+      "mode": "Check",
+      "selected": true,
+      "title": "已启用",
+      "selectedTitle": "已启用",
+      "downEffect": 2,
+      "downEffectValue": 0.94,
+      "opaque": true,
+      "controllers": [
+        {
+          "name": "button",
+          "pages": ["up", "down", "over", "selectedOver"]
+        }
+      ],
+      "elements": [
+        {
+          "id": "n8",
+          "type": "graph",
+          "name": "bg",
+          "width": 86,
+          "height": 32,
+          "shape": "rect",
+          "fillColor": "#475569",
+          "lineSize": 1,
+          "lineColor": "#94a3b8",
+          "cornerRadius": 16,
+          "gearColor": {
+            "controller": "button",
+            "pages": {
+              "up": { "color": "#475569", "strokeColor": "#94a3b8" },
+              "down": { "color": "#059669", "strokeColor": "#34d399" },
+              "over": { "color": "#64748b", "strokeColor": "#cbd5e1" },
+              "selectedOver": { "color": "#10b981", "strokeColor": "#6ee7b7" }
+            }
+          }
+        },
+        {
+          "id": "n9",
+          "type": "text",
+          "name": "title",
+          "width": 86,
+          "height": 32,
+          "fontSize": 12,
+          "bold": true,
+          "color": "#ffffff",
+          "align": "center",
+          "valign": "middle",
+          "singleLine": true
+        }
+      ]
+    }
+  ]
+}

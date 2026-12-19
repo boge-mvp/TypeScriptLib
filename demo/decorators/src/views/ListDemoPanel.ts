@@ -3,10 +3,12 @@ import UIFactory = tsCore.UIFactory;
 import View = tsCore.View;
 
 import { DynamicSubPanel } from "./DynamicSubPanel";
+import { ListBannerItemView } from "./ListBannerItemView";
 import { ListCardItemView } from "./ListCardItemView";
+import { ListHeroItemView } from "./ListHeroItemView";
 
 /**
- * Tab 2：@ListRenderer & @OnListItem 列表渲染与销毁回收面板
+ * Tab 2：@ListRenderer / @ListProvider（可选）& @OnListItemClick 列表渲染与销毁回收面板
  */
 @UIBindView("res/layout/listDemoPanel.json")
 export class ListDemoPanel extends View {
@@ -20,6 +22,9 @@ export class ListDemoPanel extends View {
     @Fgui("listStatusText")
     private listStatusText!: fgui.GTextField;
 
+    @Fgui("providerStatusText")
+    private providerStatusText!: fgui.GTextField;
+
     @Fgui("demoCardList")
     private demoCardList!: fgui.GList;
 
@@ -29,15 +34,29 @@ export class ListDemoPanel extends View {
     private _isVirtualMode: boolean = false;
     private _renderCount: number = 0;
     private _dataVersion: number = 1;
-    private _lastClick: string = "点击列表项触发 @OnListItem";
+    private _lastClick: string = "点击列表项触发 @OnListItemClick";
     private _subPanel: Nullable<DynamicSubPanel> = null;
 
     protected override onConstruct(): void {
         super.onConstruct();
+        void ListBannerItemView;
+        void ListHeroItemView;
         if (this.demoCardList) {
             this.demoCardList.numItems = 12;
         }
         this.refreshListStatus();
+    }
+
+    @OnState("subTabCtrl")
+    protected onSubTabChanged(ctrl: fgui.Controller): void {
+        const idx = ctrl ? ctrl.selectedIndex : 0;
+        const pageName = idx === 1 ? "@ListProvider 异构 & 回收" : "基础 / 虚拟列表";
+        App.inst.sendAction(
+            "DEMO_LOG",
+            "@OnState",
+            `subTabCtrl 切页 -> index=${idx} (${pageName})`,
+            "info"
+        );
     }
 
     @ListRenderer("demoCardList")
@@ -56,7 +75,7 @@ export class ListDemoPanel extends View {
         this.refreshListStatus();
     }
 
-    @OnListItem("demoCardList")
+    @OnListItemClick("demoCardList")
     protected onCardItemClick(item: fgui.GObject): void {
         let detail = item.name || "item";
         if (item instanceof ListCardItemView) {
@@ -68,7 +87,7 @@ export class ListDemoPanel extends View {
         this.refreshListStatus();
         App.inst.sendAction(
             "DEMO_LOG",
-            "@OnListItem",
+            "@OnListItemClick",
             `demoCardList 点击 ${detail}`,
             "info"
         );
@@ -153,30 +172,43 @@ export class ListDemoPanel extends View {
         }
         sub.setXY(0, 0);
         this.dynamicMountSlot.addChild(sub);
+        sub.initVirtualData(50);
         this._subPanel = sub;
         if (this.btnToggleDynamicSub) {
             this.btnToggleDynamicSub.title = "销毁并断言回收";
         }
         const subList = sub.getSubList();
+        const hasProv = Boolean(
+            subList && subList.itemProvider !== null
+        );
         const hasRnd = Boolean(
             subList && subList.itemRenderer !== null
         );
+        if (this.providerStatusText) {
+            this.providerStatusText.text = `已挂载: provider=${hasProv} | renderer=${hasRnd}`;
+        }
         App.inst.sendAction(
             "DEMO_LOG",
             "@UIBindView",
-            `已挂载 DynamicSubPanel (renderer!=null: ${hasRnd})`,
-            "ok"
+            `已挂载 DynamicSubPanel (provider!=null: ${hasProv}, renderer!=null: ${hasRnd})`,
+            hasProv && hasRnd ? "ok" : "warn"
         );
     }
 
     private disposeDynamicSub(): void {
         if (!this._subPanel || this._subPanel.isDisposed) return;
         const subList = this._subPanel.getSubList();
-        const before = Boolean(
+        const beforeProv = Boolean(
+            subList && subList.itemProvider !== null
+        );
+        const beforeRnd = Boolean(
             subList && subList.itemRenderer !== null
         );
         this._subPanel.dispose();
-        const after = Boolean(
+        const afterProv = Boolean(
+            subList && subList.itemProvider === null
+        );
+        const afterRnd = Boolean(
             subList && subList.itemRenderer === null
         );
         this._subPanel = null;
@@ -184,16 +216,19 @@ export class ListDemoPanel extends View {
         const hint = slot ? slot.getChild("slotHint") : null;
         if (hint) {
             hint.visible = true;
-            hint.text = `已 dispose()：itemRenderer===null (${after})`;
+            hint.text = `已 dispose()：provider===null (${afterProv}) | renderer===null (${afterRnd})`;
+        }
+        if (this.providerStatusText) {
+            this.providerStatusText.text = `已回收: provider===null(${afterProv}) renderer===null(${afterRnd})`;
         }
         if (this.btnToggleDynamicSub) {
-            this.btnToggleDynamicSub.title = "创建/销毁子面板";
+            this.btnToggleDynamicSub.title = "创建子面板";
         }
-        const ok = before && after;
+        const ok = beforeProv && beforeRnd && afterProv && afterRnd;
         App.inst.sendAction(
             "DEMO_LOG",
             "dispose断言",
-            `子面板销毁回收 itemRenderer===null: ${after}`,
+            `子面板销毁回收 itemProvider===null: ${afterProv}, itemRenderer===null: ${afterRnd}`,
             ok ? "ok" : "warn"
         );
     }
