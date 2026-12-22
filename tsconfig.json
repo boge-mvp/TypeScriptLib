@@ -6,6 +6,7 @@
     "declaration": true,
     // 去除注释
     "removeComments": false,
+    "ignoreDeprecations": "6.0",
     // 不在输出文件中生成帮助
     "noEmitHelpers": true,
     "sourceMap": true,

@@ -26,12 +26,18 @@ importers:
       '@rollup/plugin-typescript':
         specifier: ^12.1.4
         version: 12.3.0(rollup@4.60.3)(tslib@2.8.1)(typescript@6.0.3)
+      '@types/fs-extra':
+        specifier: ^11.0.4
+        version: 11.0.4
       chalk:
         specifier: ^4.1.2
         version: 4.1.2
       core-js:
         specifier: ^3.50.0
         version: 3.50.0
+      fs-extra:
+        specifier: ^11.3.2
+        version: 11.3.4
       rollup:
         specifier: ^4.46.2
         version: 4.60.3
@@ -48,15 +54,9 @@ importers:
         specifier: ^6.0.3
         version: 6.0.3
     devDependencies:
-      '@types/fs-extra':
-        specifier: ^11.0.4
-        version: 11.0.4
       '@types/node':
         specifier: ^14.18.63
         version: 14.18.63
-      fs-extra:
-        specifier: ^11.3.2
-        version: 11.3.4
 
   GameLib: {}
 
