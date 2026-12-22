@@ -42,6 +42,7 @@ interface IWorkbenchWindow extends Window {
 
 const DIR_ORDER: readonly string[] = [
     "src/views",
+    "src/experimental",
     "src/services",
     "src/bridge",
     "src",
@@ -146,6 +147,21 @@ const TAB_DEFINITIONS: readonly IDecoratorTabMeta[] = [
             "res/layout/actionsResizePanel.json",
             "src/views/MainView.ts",
             "res/layout/mainView.json"
+        ]
+    },
+    {
+        index: 8,
+        shortTitle: "9. @HttpClient & @Store",
+        subtitle: "声明式配置、网络请求与持久化缓存",
+        decorators: ["@Config", "@HttpClient", "@Get", "@Post", "@Cache", "@Store", "@Persist"],
+        sourceFiles: [
+            "src/views/NetworkStoragePanel.ts",
+            "res/layout/networkStoragePanel.json",
+            "src/services/DemoNetworkConfig.ts",
+            "src/services/UserApiService.ts",
+            "src/services/PlayerStore.ts",
+            "src/experimental/NetworkAnnotations.ts",
+            "src/experimental/StorageAnnotations.ts"
         ]
     }
 ];

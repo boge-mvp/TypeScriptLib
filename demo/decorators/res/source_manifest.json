@@ -13,6 +13,12 @@
     "layoutRef": "res/layout/xxx.json"
   },
   {
+    "path": "src/services/DemoNetworkConfig.ts",
+    "title": "DemoNetworkConfig.ts",
+    "category": "服务与 Bean",
+    "language": "typescript"
+  },
+  {
     "path": "src/services/ICodeJumpTarget.ts",
     "title": "ICodeJumpTarget.ts",
     "category": "服务与 Bean",
@@ -37,6 +43,12 @@
     "language": "typescript"
   },
   {
+    "path": "src/services/PlayerStore.ts",
+    "title": "PlayerStore.ts",
+    "category": "服务与 Bean",
+    "language": "typescript"
+  },
+  {
     "path": "src/services/SingletonCounterService.ts",
     "title": "SingletonCounterService.ts",
     "category": "服务与 Bean",
@@ -45,6 +57,12 @@
   {
     "path": "src/services/SourceCodeService.ts",
     "title": "SourceCodeService.ts",
+    "category": "服务与 Bean",
+    "language": "typescript"
+  },
+  {
+    "path": "src/services/UserApiService.ts",
+    "title": "UserApiService.ts",
     "category": "服务与 Bean",
     "language": "typescript"
   },
@@ -156,6 +174,13 @@
     "layoutRef": "res/layout/mainView.json"
   },
   {
+    "path": "src/views/NetworkStoragePanel.ts",
+    "title": "NetworkStoragePanel.ts",
+    "category": "视图与面板",
+    "language": "typescript",
+    "layoutRef": "res/layout/networkStoragePanel.json"
+  },
+  {
     "path": "src/views/OnStateDemoPanel.ts",
     "title": "OnStateDemoPanel.ts",
     "category": "视图与面板",
@@ -179,6 +204,36 @@
   {
     "path": "src/DecoratorTestApp.ts",
     "title": "DecoratorTestApp.ts",
+    "category": "应用入口",
+    "language": "typescript"
+  },
+  {
+    "path": "src/experimental/ConfigAnnotations.ts",
+    "title": "ConfigAnnotations.ts",
+    "category": "应用入口",
+    "language": "typescript"
+  },
+  {
+    "path": "src/experimental/DecoratorTypes.ts",
+    "title": "DecoratorTypes.ts",
+    "category": "应用入口",
+    "language": "typescript"
+  },
+  {
+    "path": "src/experimental/NetworkAnnotations.ts",
+    "title": "NetworkAnnotations.ts",
+    "category": "应用入口",
+    "language": "typescript"
+  },
+  {
+    "path": "src/experimental/StorageAnnotations.ts",
+    "title": "StorageAnnotations.ts",
+    "category": "应用入口",
+    "language": "typescript"
+  },
+  {
+    "path": "src/experimental/StorageKit.ts",
+    "title": "StorageKit.ts",
     "category": "应用入口",
     "language": "typescript"
   },
@@ -257,6 +312,12 @@
   {
     "path": "res/layout/nestedBoxPanel.json",
     "title": "nestedBoxPanel.json",
+    "category": "res/layout 布局",
+    "language": "json"
+  },
+  {
+    "path": "res/layout/networkStoragePanel.json",
+    "title": "networkStoragePanel.json",
     "category": "res/layout 布局",
     "language": "json"
   },

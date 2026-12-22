@@ -1,0 +1,253 @@
+{
+  "id": "n0",
+  "type": "panel",
+  "name": "networkStoragePanel",
+  "width": 460,
+  "height": 492,
+  "background": {
+    "type": "graph",
+    "shape": "rect",
+    "fillColor": "#0f172a",
+    "lineSize": 1,
+    "lineColor": "#334155",
+    "cornerRadius": 12
+  },
+  "elements": [
+    {
+      "id": "n1",
+      "type": "text",
+      "name": "panelTitle",
+      "x": 16,
+      "y": 12,
+      "width": 428,
+      "height": 24,
+      "text": "9. @Config / @HttpClient & @Store",
+      "fontSize": 15,
+      "bold": true,
+      "color": "#38bdf8",
+      "valign": "middle"
+    },
+    {
+      "id": "n2",
+      "type": "graph",
+      "name": "demoCardBg",
+      "x": 14,
+      "y": 44,
+      "width": 430,
+      "height": 436,
+      "shape": "rect",
+      "fillColor": "#131b2e",
+      "lineSize": 1,
+      "lineColor": "#334155",
+      "cornerRadius": 10
+    },
+    {
+      "id": "n3",
+      "type": "button",
+      "name": "btnGetUser",
+      "x": 28,
+      "y": 58,
+      "width": 196,
+      "height": 36,
+      "title": "GET 用户(@Cache)",
+      "downEffect": 2,
+      "downEffectValue": 0.95,
+      "opaque": true,
+      "elements": [
+        {
+          "id": "n4",
+          "type": "graph",
+          "name": "bg",
+          "width": 196,
+          "height": 36,
+          "shape": "rect",
+          "fillColor": "#0284c7",
+          "lineSize": 1,
+          "lineColor": "#38bdf8",
+          "cornerRadius": 8
+        },
+        {
+          "id": "n5",
+          "type": "text",
+          "name": "title",
+          "width": 196,
+          "height": 36,
+          "align": "center",
+          "valign": "middle",
+          "fontSize": 12,
+          "bold": true,
+          "color": "#ffffff"
+        }
+      ]
+    },
+    {
+      "id": "n6",
+      "type": "button",
+      "name": "btnPostRename",
+      "x": 234,
+      "y": 58,
+      "width": 196,
+      "height": 36,
+      "title": "POST 改名(@CacheClear)",
+      "downEffect": 2,
+      "downEffectValue": 0.95,
+      "opaque": true,
+      "elements": [
+        {
+          "id": "n7",
+          "type": "graph",
+          "name": "bg",
+          "width": 196,
+          "height": 36,
+          "shape": "rect",
+          "fillColor": "#1e293b",
+          "lineSize": 1,
+          "lineColor": "#38bdf8",
+          "cornerRadius": 8
+        },
+        {
+          "id": "n8",
+          "type": "text",
+          "name": "title",
+          "width": 196,
+          "height": 36,
+          "align": "center",
+          "valign": "middle",
+          "fontSize": 12,
+          "bold": true,
+          "color": "#f1f5f9"
+        }
+      ]
+    },
+    {
+      "id": "n9",
+      "type": "button",
+      "name": "btnPutLevel",
+      "x": 28,
+      "y": 102,
+      "width": 196,
+      "height": 36,
+      "title": "PUT 升级(@CacheRefresh)",
+      "downEffect": 2,
+      "downEffectValue": 0.95,
+      "opaque": true,
+      "elements": [
+        {
+          "id": "n10",
+          "type": "graph",
+          "name": "bg",
+          "width": 196,
+          "height": 36,
+          "shape": "rect",
+          "fillColor": "#1e293b",
+          "lineSize": 1,
+          "lineColor": "#38bdf8",
+          "cornerRadius": 8
+        },
+        {
+          "id": "n11",
+          "type": "text",
+          "name": "title",
+          "width": 196,
+          "height": 36,
+          "align": "center",
+          "valign": "middle",
+          "fontSize": 12,
+          "bold": true,
+          "color": "#f1f5f9"
+        }
+      ]
+    },
+    {
+      "id": "n12",
+      "type": "button",
+      "name": "btnAddGold",
+      "x": 234,
+      "y": 102,
+      "width": 196,
+      "height": 36,
+      "title": "金币+10(@Persist)",
+      "downEffect": 2,
+      "downEffectValue": 0.95,
+      "opaque": true,
+      "elements": [
+        {
+          "id": "n13",
+          "type": "graph",
+          "name": "bg",
+          "width": 196,
+          "height": 36,
+          "shape": "rect",
+          "fillColor": "#059669",
+          "lineSize": 1,
+          "lineColor": "#10b981",
+          "cornerRadius": 8
+        },
+        {
+          "id": "n14",
+          "type": "text",
+          "name": "title",
+          "width": 196,
+          "height": 36,
+          "align": "center",
+          "valign": "middle",
+          "fontSize": 12,
+          "bold": true,
+          "color": "#ffffff"
+        }
+      ]
+    },
+    {
+      "id": "n15",
+      "type": "button",
+      "name": "btnResetStorage",
+      "x": 28,
+      "y": 146,
+      "width": 402,
+      "height": 36,
+      "title": "清空存储并重置",
+      "downEffect": 2,
+      "downEffectValue": 0.95,
+      "opaque": true,
+      "elements": [
+        {
+          "id": "n16",
+          "type": "graph",
+          "name": "bg",
+          "width": 402,
+          "height": 36,
+          "shape": "rect",
+          "fillColor": "#1e293b",
+          "lineSize": 1,
+          "lineColor": "#ef4444",
+          "cornerRadius": 8
+        },
+        {
+          "id": "n17",
+          "type": "text",
+          "name": "title",
+          "width": 402,
+          "height": 36,
+          "align": "center",
+          "valign": "middle",
+          "fontSize": 12,
+          "bold": true,
+          "color": "#fca5a5"
+        }
+      ]
+    },
+    {
+      "id": "n18",
+      "type": "text",
+      "name": "statusText",
+      "x": 28,
+      "y": 196,
+      "width": 402,
+      "height": 268,
+      "fontSize": 12,
+      "color": "#cbd5e1",
+      "leading": 6,
+      "text": "正在初始化 @Config / @HttpClient & @Store 状态..."
+    }
+  ]
+}

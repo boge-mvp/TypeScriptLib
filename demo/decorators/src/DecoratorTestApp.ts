@@ -3,11 +3,15 @@ import GRoot = fgui.GRoot;
 import UIFactory = tsCore.UIFactory;
 
 import { WorkbenchBridge } from "./bridge/WorkbenchBridge";
+import { applyConfigDecorators } from "./experimental/ConfigAnnotations";
 import { AppConfigBean } from "./services/AppConfigBean";
+import { DemoNetworkConfig } from "./services/DemoNetworkConfig";
 import { ISourceFileManifestEntry } from "./services/ISourceFileEntry";
 import { KeyedCacheService } from "./services/KeyedCacheService";
+import { PlayerStore } from "./services/PlayerStore";
 import { SingletonCounterService } from "./services/SingletonCounterService";
 import { SourceCodeService } from "./services/SourceCodeService";
+import { UserApiService } from "./services/UserApiService";
 import { MainView } from "./views/MainView";
 
 const STAGE_HOST_ID = "laya-stage-host";
@@ -170,6 +174,10 @@ tsCore.App.run({
         syncCanvasHostRect(STAGE_HOST_ID);
     },
     onEnd: () => {
+        applyConfigDecorators();
+        void DemoNetworkConfig;
+        void PlayerStore;
+        void UserApiService;
         runApplication();
     }
 }, {
