@@ -25,7 +25,7 @@ export class ConfigKit {
      */
     static useWebp() {
         let isWebp = false
-        if (!Render.isConchApp && window.location.protocol != "http:") {
+        if (!Render.isConchApp && Environment.active != EnvType.TEST) {
             isWebp = window.document.createElement('canvas')?.toDataURL('image/webp')?.indexOf('data:image/webp') == 0
         }
         if (isWebp || Utils.getQueryString("webp")) {
@@ -44,17 +44,73 @@ export class ConfigKit {
         let value = Utils.getQueryString("env")
         if (StringUtil.isNotEmpty(value)) {
             const valueEnv = Environment.findEnv(value)
-            if (valueEnv) {
+            if (valueEnv !== null) {
                 Environment.active = valueEnv
                 return valueEnv
             }
         }
         let checkUrl = url ?? window.location.host
+        if (ConfigKit.isLocalHost(checkUrl)) {
+            Environment.active = EnvType.TEST
+            return EnvType.TEST
+        }
         Environment.active = Environment.DEFAULT_ENV
         if(!ConfigKit._check(checkUrl) && !url && isPathName) {
             ConfigKit._check(window.location.pathname)
         }
         return Environment.active
+    }
+
+    /**
+     * 判断指定地址或当前页面域名是否为本地地址（localhost / 本地 IP / 内网 IP）
+     * @param url 可选，支持完整 URL、host:port 或纯 hostname；缺省取 window.location.hostname
+     */
+    static isLocalHost(url?: string): boolean {
+        const raw = (url ?? (typeof window !== "undefined" ? window.location.hostname : "")).trim()
+        if (StringUtil.isEmpty(raw)) return false
+
+        const hostname = ConfigKit._extractHostname(raw).toLowerCase()
+        if (!hostname) return false
+
+        if (
+            hostname === "localhost" ||
+            hostname.endsWith(".localhost") ||
+            hostname.endsWith(".local") ||
+            hostname === "0.0.0.0" ||
+            hostname === "::1" ||
+            hostname.startsWith("fe80:") ||
+            /^f[cd][0-9a-f]{2}:/.test(hostname)
+        ) {
+            return true
+        }
+
+        const ipv4 = hostname.match(/^(\d{1,3})\.(\d{1,3})\.(\d{1,3})\.(\d{1,3})$/)
+        if (!ipv4) return false
+        const a = Number(ipv4[1])
+        const b = Number(ipv4[2])
+        const c = Number(ipv4[3])
+        const d = Number(ipv4[4])
+        if (a > 255 || b > 255 || c > 255 || d > 255) return false
+
+        return (
+            a === 127 ||
+            a === 10 ||
+            (a === 172 && b >= 16 && b <= 31) ||
+            (a === 192 && b === 168) ||
+            (a === 169 && b === 254)
+        )
+    }
+
+    private static _extractHostname(raw: string): string {
+        const withoutScheme = raw.replace(/^[a-zA-Z][a-zA-Z\d+\-.]*:\/\//, "")
+        const hostPort = withoutScheme.split(/[/?#]/)[0]
+        if (hostPort.startsWith("[")) {
+            const end = hostPort.indexOf("]")
+            return end !== -1 ? hostPort.slice(1, end) : hostPort.slice(1)
+        }
+        const colonCount = (hostPort.match(/:/g) || []).length
+        if (colonCount > 1) return hostPort
+        return hostPort.split(":")[0]
     }
 
     /**

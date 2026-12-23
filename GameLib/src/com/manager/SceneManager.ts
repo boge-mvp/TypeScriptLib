@@ -259,11 +259,12 @@ export class SceneManager extends EProxy {
         if (obj) { // 缓存中已经有了
             onComplete()
         } else {
-            let gameResJS = `${GameConfigKit.gameNameCanonical()?.firstLowerCase()}/res${AssetsLoader.inst.httpProtocol ? "" : ".min"}.js`
+            const minSuffix = tsCore.ConfigKit.isLocalHost() ? "" : ".min"
+            let gameResJS = `${GameConfigKit.gameNameCanonical()?.firstLowerCase()}/res${minSuffix}.js`
             this.loadRes(gameResJS, (content) => {
                 if (!content) {// 加载失败
                     // 游戏脚本加载
-                    gameResJS = "configs/gameRes" + (AssetsLoader.inst.httpProtocol ? "" : ".min") + ".js"
+                    gameResJS = `configs/gameRes${minSuffix}.js`
                     this.loadRes(gameResJS, onLoadComplete)
                 } else onLoadComplete?.(content)
             })

@@ -89,8 +89,6 @@ export class AssetsLoader implements IFormatPath {
     private errorHandler?: ParamHandler
     /** 加载对象 */
     private loadObj?: ResConfig
-    /** 是否是http  */
-    readonly httpProtocol = Browser.window.location.protocol == "http:"
     private runLoads: LoadRes[] = []
 
     /**

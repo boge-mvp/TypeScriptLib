@@ -1,5 +1,7 @@
 import Browser = Laya.Browser;
 import Log = tsCore.Log;
+import Environment = tsCore.Environment;
+import EnvType = tsCore.EnvType;
 import {AppManager} from "../manager/AppManager"
 import {SceneManager} from "../manager/SceneManager"
 import {Player} from "../Player";
@@ -55,8 +57,8 @@ export class JSUtils {
             data: data
         }) ? SceneManager.inst.closeGame() : Browser.window.APP?.gameClose?.(type, data)
             || Browser.window.parent?.GameToHall?.gameClose?.(type, data)
-            // 如果不是加速器 并且不是在非https下  那么直接返回大厅
-            || (!Browser.onLayaRuntime && window.location.protocol == "https:") && (window.location.href = document.referrer || `//${window.location.host}`)
+            // 如果不是加速器 且非测试环境 那么直接返回大厅
+            || (!Browser.onLayaRuntime && Environment.active != EnvType.TEST) && (window.location.href = document.referrer || `//${window.location.host}`)
         AppManager.showWeb({javascript: `window.GameToHall.gameClose(${type}, ${data})`})
         SceneManager.inst.closeGame()
     }
