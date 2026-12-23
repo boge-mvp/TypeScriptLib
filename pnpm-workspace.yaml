@@ -2,3 +2,5 @@ packages:
   - '.'
   - 'TSCore'
   - 'GameLib'
+allowBuilds:
+  core-js: false

@@ -50,6 +50,7 @@ export class SocketManager extends ESocket {
         this.isConnect = true
         if (StringUtil.isEmpty(url)) url = Browser.window.socketUrl
 
+        if (!url) return
         this.customUrl && (url = runFun(this.customUrl, url))
 
         this._roomId = roomId
