@@ -9,7 +9,7 @@ import IViewConfig = tsCore.IViewConfig;
  * - 支持手拖目标图片右边缘 / 下边缘 / 右下角手柄及本体自由调整宽高
  * - 支持通过 scale9ModeCtrl 控制器切换「开启九宫格 / 隐藏九宫格(直接拉伸)」及「边心平铺 tileGridIndice」与一键重置
  */
-@UIBindView("res/layout/imageScale9Sandbox.json")
+@UIBindView("res/layout/imageScale9Sandbox")
 export class Scale9SandboxView extends View {
     private static readonly TEX_SIZE: number = 96;
     private static readonly SRC_ORIGIN_X: number = 56;
@@ -269,7 +269,7 @@ export class Scale9SandboxView extends View {
      */
     private rebuildTargetFromConfig(): void {
         if (!this._targetImg) return;
-        const rootConf = UIFactory.getConfig("res/layout/imageScale9Sandbox.json") as Nullable<IViewConfig>;
+        const rootConf = UIFactory.getConfig("res/layout/imageScale9Sandbox") as Nullable<IViewConfig>;
         if (!rootConf || !rootConf.elements) return;
 
         let rawImgConf: Nullable<IImageConfig> = null;

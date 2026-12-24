@@ -5,6 +5,34 @@ const fs = require('fs')
 const {rollupPack} = require("../../index")
 const {log} = require("../../lib/util")
 
+const UI_PACK_CONFIG = {
+    mode: "single",          // "bundle" = 单个合包 | "single" = 每个界面各自生成独立文件
+    compress: true,          // 是否启用 deflate-raw 压缩
+    encrypt: true,           // 是否启用 AES-256-ECB 加密
+    extension: "bin",        // 输出文件后缀（如 "bin"）
+    outputJson: false,       // bundle 模式是否输出 ui_bundle.json；single 模式是否拷贝/输出散装 .json 到 bin/res/layout
+    bundleName: "ui_bundle", // bundle 模式下的合包名
+    // key: "TypeScriptLib_UIFactory_2026_Key", // 如需自定义密钥可取消注释
+};
+
+function copyDirFiltered(src, dest, filterFn) {
+    if (!fs.existsSync(dest)) {
+        fs.mkdirSync(dest, {recursive: true})
+    }
+    for (const item of fs.readdirSync(src)) {
+        const s = path.join(src, item)
+        const d = path.join(dest, item)
+        if (filterFn && !filterFn(s, d)) {
+            continue
+        }
+        if (fs.statSync(s).isDirectory()) {
+            copyDirFiltered(s, d, filterFn)
+        } else {
+            fs.copyFileSync(s, d)
+        }
+    }
+}
+
 async function buildUIFactory() {
     log.info("========== 开始构建 UIFactory 全功能检视测试台 Demo (单页 TabBar 架构) ==========")
 
@@ -47,37 +75,85 @@ async function buildUIFactory() {
     const resDir = path.join(demoDir, "res")
     const binResDir = path.join(binDir, "res")
 
-    // 路径直驱：传入一个路径，程序自动扫描递归合并为统一合包，并选择性编译为压缩加密的二进制包
+    // 路径直驱：根据 UI_PACK_CONFIG.mode 分支处理合包或单文件打包，并拷贝静态资源到 bin/res/
     const { bundleLayouts } = require("../../lib/bundle-layouts");
     const layoutDir = path.join(resDir, "layout");
-    if (fs.existsSync(layoutDir)) {
-        const bundleRes = bundleLayouts({
-            inputDir: layoutDir,
-            outputDir: resDir,
-            baseDir: demoDir, // 生成如 "res/layout/header.json" 的标准相对路径
-            bundleName: "ui_bundle",
-            extension: "bin", // 自定义后缀，也可使用 fgui.UIConfig.packageFileExtension
-            outputBinary: true,
-            outputJson: true
-        });
-        log.info(`[UIFactory] 成功打包集中式布局数据包: ${bundleRes.count} 个页面 | 原始: ${(bundleRes.rawSize/1024).toFixed(1)}KB -> 二进制: ${(bundleRes.binarySize/1024).toFixed(1)}KB (压缩率 ${bundleRes.compressionRatio})`);
-    }
+    const binLayoutDir = path.join(binResDir, "layout");
+    const packMode = UI_PACK_CONFIG.mode || "bundle";
+    const packExt = (UI_PACK_CONFIG.extension || "bin").replace(/^\./, "");
+    const packBundleName = UI_PACK_CONFIG.bundleName || "ui_bundle";
 
-    if (fs.existsSync(resDir)) {
-        if (typeof fs.cpSync === "function") {
-            fs.cpSync(resDir, binResDir, {recursive: true})
-        } else {
-            const copyDir = (src, dest) => {
-                if (!fs.existsSync(dest)) fs.mkdirSync(dest, {recursive: true})
-                for (const item of fs.readdirSync(src)) {
-                    const s = path.join(src, item)
-                    const d = path.join(dest, item)
-                    if (fs.statSync(s).isDirectory()) copyDir(s, d)
-                    else fs.copyFileSync(s, d)
+    if (packMode === "bundle") {
+        if (fs.existsSync(layoutDir)) {
+            const bundleRes = bundleLayouts({
+                inputDir: layoutDir,
+                outputDir: resDir,
+                baseDir: demoDir, // 生成如 "res/layout/header.json" 的标准相对路径
+                ...UI_PACK_CONFIG
+            });
+            const rawKB = ((bundleRes.rawSize || 0) / 1024).toFixed(1);
+            const binKB = ((bundleRes.binarySize || 0) / 1024).toFixed(1);
+            log.info(`[UIFactory] 成功打包集中式布局数据包: ${bundleRes.count} 个页面 | 原始: ${rawKB}KB -> 二进制: ${binKB}KB (压缩率 ${bundleRes.compressionRatio || "0%"})`);
+        }
+
+        if (fs.existsSync(resDir)) {
+            copyDirFiltered(resDir, binResDir);
+        }
+    } else if (packMode === "single") {
+        // 1. 清理旧合包产物 (res/ 与 bin/res/)
+        const staleBundleNames = new Set([
+            "ui_bundle.bin",
+            "ui_bundle.json",
+            `${packBundleName}.${packExt}`,
+            `${packBundleName}.json`
+        ]);
+        for (const dir of [resDir, binResDir]) {
+            for (const fileName of staleBundleNames) {
+                const target = path.join(dir, fileName);
+                if (fs.existsSync(target)) {
+                    fs.rmSync(target, { force: true });
                 }
             }
-            copyDir(resDir, binResDir)
         }
+
+        // 2. 先清理 bin/res/layout/（避免残留旧 .json 或旧后缀文件）
+        if (fs.existsSync(binLayoutDir)) {
+            fs.rmSync(binLayoutDir, { recursive: true, force: true });
+        }
+
+        // 3. 拷贝 res/ 到 bin/res/，跳过 ui_bundle.* 以及（当 !outputJson 时）layout/ 下的 .json 源文件
+        if (fs.existsSync(resDir)) {
+            copyDirFiltered(resDir, binResDir, (srcPath) => {
+                const relFromRes = path.relative(resDir, srcPath).replace(/\\/g, "/");
+                const baseName = path.basename(srcPath);
+                if (!relFromRes.includes("/") && (baseName.startsWith("ui_bundle.") || baseName.startsWith(`${packBundleName}.`))) {
+                    return false;
+                }
+                if (!UI_PACK_CONFIG.outputJson && (relFromRes === "layout" || relFromRes.startsWith("layout/")) && baseName.endsWith(".json") && fs.statSync(srcPath).isFile()) {
+                    return false;
+                }
+                return true;
+            });
+        }
+
+        // 4. 将每个界面生成独立的 .<extension> 文件到 bin/res/layout/
+        if (fs.existsSync(layoutDir)) {
+            const singleRes = bundleLayouts({
+                inputDir: layoutDir,
+                outputDir: binLayoutDir,
+                baseDir: demoDir,
+                outputBinary: true,
+                ...UI_PACK_CONFIG
+            });
+            const rawSize = singleRes.rawSize || 0;
+            const outSize = singleRes.outSize || 0;
+            const rawKB = (rawSize / 1024).toFixed(1);
+            const outKB = (outSize / 1024).toFixed(1);
+            const ratio = rawSize > 0 ? ((1 - outSize / rawSize) * 100).toFixed(1) + "%" : "0%";
+            log.info(`[UIFactory] 成功打包独立界面布局 (.${packExt}): ${singleRes.count} 个页面 | 原始: ${rawKB}KB -> 二进制: ${outKB}KB (压缩率 ${ratio})`);
+        }
+    } else {
+        throw new Error(`[buildUIFactory] 未知的 UI_PACK_CONFIG.mode: ${packMode}`);
     }
 
     process.chdir(demoDir)

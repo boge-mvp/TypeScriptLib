@@ -90,6 +90,18 @@ export class UIFactoryLoader {
         }
     }
 
+    private static _loadingMap: Map<string, Promise<Nullable<IUILayoutBundle | IPanelConfig>>> = new Map();
+    private static _loadedBundles: Map<string, IUILayoutBundle | IPanelConfig> = new Map();
+
+    private static readonly DEPENDENCY_KEYS: ReadonlyArray<string> = [
+        "src",
+        "vtScrollBar",
+        "hzScrollBar",
+        "scrollBar",
+        "dropdown",
+        "defaultItem"
+    ];
+
     /**
      * 依托 TSCore ELoader 发起异步数据请求
      */
@@ -117,164 +129,282 @@ export class UIFactoryLoader {
     }
 
     /**
+     * 按实际字节内容自动识别并解析布局负载：
+     * 1. 明文 JSON（跳过可选 UTF-8 BOM 与前导 ASCII 空白，首字节为 '{' 或 '['）
+     * 2. 仅 deflate-raw 压缩
+     * 3. AES-256-ECB + deflate-raw 压缩加密
+     * 4. 仅 AES-256-ECB 加密
+     */
+    public static async parsePayload(buffer: ArrayBuffer, secretKey: string, url: string): Promise<any> {
+        const bytes = new Uint8Array(buffer);
+
+        // 1. 跳过可选 UTF-8 BOM (0xEF 0xBB 0xBF) 与前导 ASCII 空白 (0x20, 0x09, 0x0A, 0x0D)
+        let offset = 0;
+        if (bytes.length >= 3 && bytes[0] === 0xef && bytes[1] === 0xbb && bytes[2] === 0xbf) {
+            offset = 3;
+        }
+        while (offset < bytes.length) {
+            const b = bytes[offset];
+            if (b === 0x20 || b === 0x09 || b === 0x0a || b === 0x0d) {
+                offset++;
+            } else {
+                break;
+            }
+        }
+        if (offset < bytes.length && (bytes[offset] === 0x7b || bytes[offset] === 0x5b)) {
+            const text = UIFactoryLoader.decodeUtf8(offset === 0 ? bytes : bytes.subarray(offset));
+            const parsed = UIFactoryLoader.tryParseJson(text);
+            if (parsed !== null) {
+                return parsed;
+            }
+        }
+
+        // 2. 尝试 deflate-raw 解压 -> UTF-8 解码 + JSON.parse（仅压缩未加密）
+        try {
+            const inflated = await UIFactoryLoader.inflateRaw(bytes);
+            const text = UIFactoryLoader.decodeUtf8(inflated);
+            const parsed = UIFactoryLoader.tryParseJson(text);
+            if (parsed !== null) {
+                return parsed;
+            }
+        } catch {
+            // 非仅压缩格式，继续尝试 AES-256-ECB 解密路径
+        }
+
+        // 3. AES-256-ECB + PKCS7 解密
+        try {
+            const decryptedBytes = UIFactoryLoader.decryptAesEcb(bytes, secretKey);
+
+            // 3a. 先尝试对解密字节执行 deflate-raw 解压 -> UTF-8 解码 + JSON.parse（压缩 + 加密）
+            try {
+                const inflated = await UIFactoryLoader.inflateRaw(decryptedBytes);
+                const text = UIFactoryLoader.decodeUtf8(inflated);
+                const parsed = UIFactoryLoader.tryParseJson(text);
+                if (parsed !== null) {
+                    return parsed;
+                }
+            } catch {
+                // 解密后非 deflate-raw 数据，继续尝试直接明文 JSON 解码
+            }
+
+            // 3b. 再尝试直接对解密字节 UTF-8 解码 + JSON.parse（仅加密未压缩）
+            const plainText = UIFactoryLoader.decodeUtf8(decryptedBytes);
+            const plainParsed = UIFactoryLoader.tryParseJson(plainText);
+            if (plainParsed !== null) {
+                return plainParsed;
+            }
+        } catch {
+            // AES 解密失败，落入统一错误抛出
+        }
+
+        throw new Error(
+            `[UIFactory] Failed to parse payload for "${url}" (${buffer.byteLength} bytes): ` +
+            `unrecognized or corrupted format (tried plain JSON, deflate-raw, AES-256-ECB+deflate-raw, AES-256-ECB).`
+        );
+    }
+
+    /**
      * 一次性异步加载 UI 布局文件或加密合包并自动注入内存注册表
      */
     public static async loadBundle(
         bundleUrl: string,
         options?: { key?: string; extension?: string; onProgress?: (ratio: number) => void }
     ): Promise<Nullable<IUILayoutBundle | IPanelConfig>> {
-        let finalUrl = bundleUrl;
-        const hasDotExt = finalUrl.lastIndexOf(".") > finalUrl.lastIndexOf("/");
-        if (!hasDotExt) {
-            const ext = options?.extension || (fgui.UIConfig && fgui.UIConfig.packageFileExtension) || "bin";
-            finalUrl = `${finalUrl}.${ext.replace(/^\./, "")}`;
+        if (!bundleUrl) return null;
+
+        const normalizedInput = bundleUrl.replace(/\\/g, "/");
+        const inputFileName = normalizedInput.contains("/") ? normalizedInput.substringAfterLast("/") : normalizedInput;
+        const hasDotExt = inputFileName.contains(".");
+        const defaultExt = (options?.extension || "bin").replace(/^\./, "");
+        const finalUrl = hasDotExt ? normalizedInput : `${normalizedInput}.${defaultExt}`;
+
+        const finalFileName = finalUrl.contains("/") ? finalUrl.substringAfterLast("/") : finalUrl;
+        const selfExt = finalFileName.contains(".") ? finalFileName.substringAfterLast(".") : "";
+        const targetExt = (
+            options?.extension ||
+            selfExt ||
+            "bin"
+        ).replace(/^\./, "");
+
+        const cacheKey = UIFactory.normalizeConfigKey(finalUrl);
+        const cached = UIFactoryLoader._loadedBundles.get(cacheKey);
+        if (cached) {
+            return cached;
+        }
+        const pending = UIFactoryLoader._loadingMap.get(cacheKey);
+        if (pending) {
+            return pending;
         }
 
-        const fullUrl = UIFactory.formatResUrl(finalUrl);
-        const isBinary = !finalUrl.endsWith(".json");
-        let resultData: any = null;
+        const task = (async (): Promise<Nullable<IUILayoutBundle | IPanelConfig>> => {
+            const fullUrl = UIFactory.formatResUrl(finalUrl);
+            let resultData: any = null;
 
-        try {
-            if (isBinary) {
+            try {
                 const arrayBuf = await UIFactoryLoader.requestData<ArrayBuffer>(fullUrl, "arraybuffer", options?.onProgress);
-                if (!arrayBuf || arrayBuf.byteLength < 16) {
-                    console.warn(`[UIFactory] Binary bundle file is missing, empty or corrupted (< 16 bytes): ${fullUrl}`);
+                if (!arrayBuf || arrayBuf.byteLength === 0) {
+                    console.warn(`[UIFactory] Bundle file is missing or empty: ${fullUrl}`);
                     return null;
                 }
-                const uint8 = new Uint8Array(arrayBuf);
-
-                if (typeof CryptoJS === "undefined" || !CryptoJS.AES || !CryptoJS.mode?.ECB) {
-                    console.warn(`[UIFactory] CryptoJS.AES and CryptoJS.mode.ECB are required to decrypt binary bundle: ${fullUrl}`);
-                    return null;
-                }
-
                 const secret = options?.key || UIFactory.bundleKey;
-                const rawKeyBytes = UIFactoryLoader.wordArrayToBytes(CryptoJS.enc.Utf8.parse(secret));
-                const keyBytes = new Uint8Array(32);
-                for (let i = 0; i < 32; i++) {
-                    keyBytes[i] = rawKeyBytes.length > 0 ? (rawKeyBytes[i % rawKeyBytes.length] ^ ((i * 17) & 0xff)) : ((i * 17) & 0xff);
-                }
-                const keyWordArray = UIFactoryLoader.bytesToWordArray(keyBytes);
-                const cipherWordArray = UIFactoryLoader.bytesToWordArray(uint8);
-
-                let decryptedBytes: Uint8Array;
-                try {
-                    const decryptedWA = CryptoJS.AES.decrypt(
-                        { ciphertext: cipherWordArray } as any,
-                        keyWordArray as any,
-                        {
-                            mode: CryptoJS.mode.ECB,
-                            padding: CryptoJS.pad.Pkcs7
-                        }
-                    );
-                    if (!decryptedWA || decryptedWA.sigBytes <= 0) {
-                        throw new Error("Empty decrypted payload (invalid key or corrupted data)");
-                    }
-                    decryptedBytes = UIFactoryLoader.wordArrayToBytes(decryptedWA);
-                } catch (decryptErr: any) {
-                    console.warn(`[UIFactory] Failed to decrypt bundle via AES-256-ECB, invalid key or corrupted payload: ${fullUrl}`, decryptErr);
-                    return null;
-                }
-
-                let jsonStr = "";
-                try {
-                    if (typeof DecompressionStream !== "undefined") {
-                        const ds = new DecompressionStream("deflate-raw");
-                        const copyBuf = new Uint8Array(decryptedBytes).buffer;
-                        const decompressedStream = new Response(copyBuf).body!.pipeThrough(ds);
-                        jsonStr = await new Response(decompressedStream).text();
-                    } else if (typeof Zlib !== "undefined" && Zlib.RawInflate) {
-                        const inflater = new Zlib.RawInflate(decryptedBytes);
-                        const decompressedBytes = inflater.decompress();
-                        if (typeof TextDecoder !== "undefined") {
-                            jsonStr = new TextDecoder().decode(decompressedBytes);
-                        } else if (typeof Laya !== "undefined" && Laya.Byte) {
-                            const lb = new Laya.Byte(decompressedBytes.buffer);
-                            jsonStr = lb.readUTFBytes();
-                        }
-                    } else if (typeof TextDecoder !== "undefined") {
-                        jsonStr = new TextDecoder().decode(decryptedBytes);
-                    } else if (typeof Laya !== "undefined" && Laya.Byte) {
-                        const copyBuf = new Uint8Array(decryptedBytes).buffer;
-                        const lb = new Laya.Byte(copyBuf);
-                        jsonStr = lb.readUTFBytes();
-                    }
-                } catch (decompressErr: any) {
-                    console.warn(`[UIFactory] Failed to decompress Deflate payload: ${fullUrl}`, decompressErr);
-                    return null;
-                }
-
-                try {
-                    resultData = JSON.parse(jsonStr);
-                } catch (jsonErr: any) {
-                    console.warn(`[UIFactory] Failed to parse JSON content from decrypted bundle: ${fullUrl}`, jsonErr);
-                    return null;
-                }
-            } else {
-                const jsonOrData = await UIFactoryLoader.requestData(fullUrl, "json", options?.onProgress);
-                if (!jsonOrData) {
-                    console.warn(`[UIFactory] Layout JSON file is missing or empty: ${fullUrl}`);
-                    return null;
-                }
-                resultData = typeof jsonOrData === "string" ? JSON.parse(jsonOrData) : jsonOrData;
+                resultData = await UIFactoryLoader.parsePayload(arrayBuf, secret, fullUrl);
+            } catch (err: any) {
+                console.warn(`[UIFactory] loadBundle encountered an error: ${fullUrl}`, err);
+                return null;
             }
-        } catch (err: any) {
-            console.warn(`[UIFactory] loadBundle encountered an error: ${fullUrl}`, err);
-            return null;
-        }
 
-        Laya.Loader.clearRes(finalUrl);
-        Laya.Loader.cacheRes(finalUrl, resultData);
-        if (finalUrl !== bundleUrl && Laya.URL.formatURL(finalUrl) !== Laya.URL.formatURL(bundleUrl)) {
-            Laya.Loader.clearRes(bundleUrl);
-            Laya.Loader.cacheRes(bundleUrl, resultData);
-        }
+            Laya.Loader.clearRes(finalUrl);
+            Laya.Loader.cacheRes(finalUrl, resultData);
+            if (finalUrl !== bundleUrl && Laya.URL.formatURL(finalUrl) !== Laya.URL.formatURL(bundleUrl)) {
+                Laya.Loader.clearRes(bundleUrl);
+                Laya.Loader.cacheRes(bundleUrl, resultData);
+            }
 
-        if (resultData && typeof resultData === "object") {
-            if ("layouts" in resultData && typeof resultData.layouts === "object") {
-                UIFactory.registerBundle(resultData as IUILayoutBundle);
-            } else {
-                const normalizedFinal = finalUrl.replace(/\\/g, "/");
-                const normalizedOrigin = bundleUrl.replace(/\\/g, "/");
+            if (resultData && typeof resultData === "object") {
+                UIFactoryLoader._loadedBundles.set(cacheKey, resultData);
 
-                UIFactory.registerConfig(normalizedFinal, resultData as IElementConfig);
-                if (normalizedOrigin !== normalizedFinal) {
-                    UIFactory.registeredConfigs[normalizedOrigin] = resultData as IElementConfig;
-                }
-                if (resultData.name && !UIFactory.registeredConfigs[resultData.name]) {
-                    UIFactory.registeredConfigs[resultData.name] = resultData as IElementConfig;
-                }
+                if ("layouts" in resultData && typeof resultData.layouts === "object") {
+                    UIFactory.registerBundle(resultData as IUILayoutBundle);
+                } else {
+                    UIFactory.registerConfig(finalUrl, resultData as IElementConfig);
+                    if (resultData.name && !UIFactory.registeredConfigs[resultData.name]) {
+                        UIFactory.registeredConfigs[resultData.name] = resultData as IElementConfig;
+                    }
 
-                const missingDeps = UIFactoryLoader.extractMissingDependencies(resultData as IElementConfig);
-                if (missingDeps.length > 0) {
-                    await Promise.all(missingDeps.map(depUrl => UIFactoryLoader.loadBundle(depUrl, options)));
+                    const missingDeps = UIFactoryLoader.extractMissingDependencies(resultData as IElementConfig)
+                        .filter(depUrl => !depUrl.startsWith("ui://"));
+                    if (missingDeps.length > 0) {
+                        const depOptions = {
+                            key: options?.key,
+                            extension: targetExt
+                        };
+                        await Promise.all(
+                            missingDeps.map(depUrl =>
+                                UIFactoryLoader.loadBundle(`${UIFactory.normalizeConfigKey(depUrl)}.${targetExt}`, depOptions)
+                            )
+                        );
+                    }
                 }
             }
-        }
 
-        return resultData;
+            return resultData;
+        })();
+
+        UIFactoryLoader._loadingMap.set(cacheKey, task);
+        try {
+            return await task;
+        } finally {
+            UIFactoryLoader._loadingMap.delete(cacheKey);
+        }
     }
 
     /**
-     * 递归收集声明式配置中所有尚未载入内存的外部 src 组件依赖
+     * 递归收集声明式配置中所有尚未载入内存的外部组件依赖
      */
     public static extractMissingDependencies(
         config: IElementConfig,
-        gathered: Set<string> = new Set<string>()
+        gathered: Set<string> = new Set<string>(),
+        visited: Set<object> = new Set<object>()
     ): string[] {
-        if (!config || typeof config !== "object") return Array.from(gathered);
-
-        if (config.src && !UIFactory.getConfig(config.src)) {
-            gathered.add(config.src);
+        if (!config || typeof config !== "object" || visited.has(config)) {
+            return Array.from(gathered);
         }
+        visited.add(config);
 
         const anyConfig = config as Record<string, any>;
-        if (Array.isArray(anyConfig.elements)) {
-            for (const child of anyConfig.elements) {
-                UIFactoryLoader.extractMissingDependencies(child, gathered);
+        for (const key of UIFactoryLoader.DEPENDENCY_KEYS) {
+            const dep = anyConfig[key];
+            if (typeof dep === "string" && dep.trim().length > 0 && !dep.startsWith("ui://") && !dep.contains("://")) {
+                const normalized = UIFactory.normalizeConfigKey(dep);
+                if (!UIFactory.getConfig(normalized)) {
+                    gathered.add(dep);
+                }
             }
         }
+
+        for (const key of Object.keys(anyConfig)) {
+            const val = anyConfig[key];
+            if (val && typeof val === "object") {
+                if (Array.isArray(val)) {
+                    for (const item of val) {
+                        if (item && typeof item === "object") {
+                            UIFactoryLoader.extractMissingDependencies(item as IElementConfig, gathered, visited);
+                        }
+                    }
+                } else {
+                    UIFactoryLoader.extractMissingDependencies(val as IElementConfig, gathered, visited);
+                }
+            }
+        }
+
         return Array.from(gathered);
+    }
+
+    private static decodeUtf8(bytes: Uint8Array): string {
+        if (typeof TextDecoder !== "undefined") {
+            return new TextDecoder().decode(bytes);
+        }
+        if (typeof Laya !== "undefined" && Laya.Byte) {
+            const copyBuf = new Uint8Array(bytes).buffer;
+            const lb = new Laya.Byte(copyBuf);
+            return lb.readUTFBytes();
+        }
+        throw new Error("No UTF-8 decoder available (TextDecoder or Laya.Byte required)");
+    }
+
+    private static async inflateRaw(bytes: Uint8Array): Promise<Uint8Array> {
+        if (typeof DecompressionStream !== "undefined") {
+            const ds = new DecompressionStream("deflate-raw");
+            const copyBuf = new Uint8Array(bytes).buffer;
+            const decompressedStream = new Response(copyBuf).body!.pipeThrough(ds);
+            const ab = await new Response(decompressedStream).arrayBuffer();
+            return new Uint8Array(ab);
+        }
+        if (typeof Zlib !== "undefined" && Zlib.RawInflate) {
+            const inflater = new Zlib.RawInflate(bytes);
+            const decompressedBytes = inflater.decompress();
+            return decompressedBytes instanceof Uint8Array ? decompressedBytes : new Uint8Array(decompressedBytes);
+        }
+        throw new Error("No deflate-raw decompressor available (DecompressionStream or Zlib.RawInflate required)");
+    }
+
+    private static decryptAesEcb(cipherBytes: Uint8Array, secretKey: string): Uint8Array {
+        if (cipherBytes.byteLength < 16) {
+            throw new Error(`Encrypted payload too short (< 16 bytes): ${cipherBytes.byteLength}`);
+        }
+        if (typeof CryptoJS === "undefined" || !CryptoJS.AES || !CryptoJS.mode?.ECB) {
+            throw new Error("CryptoJS.AES and CryptoJS.mode.ECB are required to decrypt bundle");
+        }
+
+        const rawKeyBytes = UIFactoryLoader.wordArrayToBytes(CryptoJS.enc.Utf8.parse(secretKey));
+        const keyBytes = new Uint8Array(32);
+        for (let i = 0; i < 32; i++) {
+            keyBytes[i] = rawKeyBytes.length > 0 ? (rawKeyBytes[i % rawKeyBytes.length] ^ ((i * 17) & 0xff)) : ((i * 17) & 0xff);
+        }
+        const keyWordArray = UIFactoryLoader.bytesToWordArray(keyBytes);
+        const cipherWordArray = UIFactoryLoader.bytesToWordArray(cipherBytes);
+
+        const decryptedWA = CryptoJS.AES.decrypt(
+            { ciphertext: cipherWordArray } as any,
+            keyWordArray as any,
+            {
+                mode: CryptoJS.mode.ECB,
+                padding: CryptoJS.pad.Pkcs7
+            }
+        );
+        if (!decryptedWA || decryptedWA.sigBytes <= 0) {
+            throw new Error("Empty decrypted payload (invalid key or corrupted data)");
+        }
+        return UIFactoryLoader.wordArrayToBytes(decryptedWA);
+    }
+
+    private static tryParseJson(text: string): Nullable<any> {
+        try {
+            const parsed = JSON.parse(text);
+            return parsed !== undefined ? parsed : null;
+        } catch {
+            return null;
+        }
     }
 
     private static bytesToWordArray(bytes: Uint8Array): { words: number[]; sigBytes: number } {

@@ -59,7 +59,8 @@ tsCore.App.run({
         Laya.stage.alignV = Laya.Stage.ALIGN_MIDDLE;
         Laya.stage.bgColor = "#0f172a";
         fgui.UIConfig.defaultFont = "Microsoft YaHei, PingFang SC, sans-serif";
-        await UIFactory.loadBundle("res/ui_bundle.bin");
+        // 当 demo/uifactory/build.js 的 UI_PACK_CONFIG.mode 设为 "bundle" 时使用 "res/ui_bundle.bin"；设为 "single" 时使用单页入口 "res/layout/mainView"
+        await UIFactory.loadBundle("res/layout/mainView");
     },
     onEnd: () => {
         runApplication();

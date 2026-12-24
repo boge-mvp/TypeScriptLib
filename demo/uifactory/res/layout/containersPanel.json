@@ -21,7 +21,7 @@
       "y": 16,
       "width": 1004,
       "height": 28,
-      "text": "Tab 7 · 复合导航与滚动容器 (PureList / PureTree / ScrollPane + GScrollBar)",
+      "text": "Tab 8 · 复合导航与滚动容器 (PureList / PureTree / ScrollPane + GScrollBar)",
       "fontSize": 18,
       "bold": true,
       "color": "#f8fafc"
@@ -60,7 +60,7 @@
       "y": 94,
       "width": 306,
       "height": 24,
-      "text": "7.1 PureList 虚拟化滚动列表 (40 项对象池复用)",
+      "text": "8.1 PureList 虚拟化滚动列表 (40 项对象池复用)",
       "fontSize": 14,
       "bold": true,
       "color": "#38bdf8"
@@ -116,7 +116,7 @@
       "y": 94,
       "width": 306,
       "height": 24,
-      "text": "7.2 PureTree 声明式多级目录树 (单击箭头或双击展开)",
+      "text": "8.2 PureTree 声明式多级目录树 (单击箭头或双击展开)",
       "fontSize": 14,
       "bold": true,
       "color": "#34d399"
@@ -220,7 +220,7 @@
       "y": 94,
       "width": 311,
       "height": 24,
-      "text": "7.3 滚动条显示规则测试台 (visible / auto / hidden / floating / left)",
+      "text": "8.3 滚动条显示规则测试台 (visible / auto / hidden / floating / left)",
       "fontSize": 14,
       "bold": true,
       "color": "#38bdf8"

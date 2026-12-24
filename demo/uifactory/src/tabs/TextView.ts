@@ -7,7 +7,7 @@ import GTextField = fgui.GTextField;
  * 对应布局文件: res/layout/textPanel.json
  * 展示 GBasicTextField / GRichTextField / GTextInput 全套排版与交互能力。
  */
-@UIBindView("res/layout/textPanel.json")
+@UIBindView("res/layout/textPanel")
 export class TextView extends View {
 
     @Fgui("richLinkStatus")

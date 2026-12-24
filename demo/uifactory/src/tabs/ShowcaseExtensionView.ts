@@ -9,10 +9,10 @@ import { CustomBadgeExtension } from "./CustomBadgeExtension";
 /**
  * Tab 9 · 实战老虎机转轴与 UIFactory 18 个静态创建 API + 扩展机制测试面板
  */
-@UIBindView("res/layout/showcaseExtensionPanel.json")
+@UIBindView("res/layout/showcaseExtensionPanel")
 export class ShowcaseExtensionView extends View {
 
-    private static readonly EXT_CONFIG_URL = "res/layout/runtimeExtBadge.json";
+    private static readonly EXT_CONFIG_URL = "res/layout/runtimeExtBadge";
 
     @Fgui("reel0")
     private reel0!: GList;
@@ -54,6 +54,7 @@ export class ShowcaseExtensionView extends View {
 
         // 9.3 注册动态运行时配置与自定义 creator（CustomBadgeExtension 已由 @UIBindView 自动完成扩展注册）
         UIFactory.registerConfig(ShowcaseExtensionView.EXT_CONFIG_URL, {
+            id: "runtimeExtBadge",
             type: "panel",
             name: "runtimeExtBadge",
             width: 204,
@@ -69,6 +70,7 @@ export class ShowcaseExtensionView extends View {
             },
             elements: [
                 {
+                    id: "badgeLabel",
                     type: "text",
                     name: "badgeLabel",
                     x: 12,

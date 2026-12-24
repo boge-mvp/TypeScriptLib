@@ -8,7 +8,7 @@ import GTextField = fgui.GTextField;
  *
  * 遵循官方规范：继承 tsCore.View，通过 `@UIBindView` + `@Fgui` + `@ClickOn` / `@EventOn` 自闭环完成所有逻辑绑定。
  */
-@UIBindView("res/layout/relationsWorkbench.json")
+@UIBindView("res/layout/relationsWorkbench")
 export class RelationsWorkbench extends View {
 
     @Fgui("sandboxStage")

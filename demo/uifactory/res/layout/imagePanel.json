@@ -32,7 +32,7 @@
       "y": 12,
       "width": 680,
       "height": 24,
-      "text": "Tab 2 · 原生图片全属性工作台 (fgui.GImage Full Spec)",
+      "text": "Tab 3 · 原生图片全属性工作台 (fgui.GImage Full Spec)",
       "fontSize": 18,
       "bold": true,
       "color": "#f8fafc"
@@ -81,7 +81,7 @@
       "y": 348,
       "width": 472,
       "height": 20,
-      "text": "2.2 4 态镜像、颜色滤镜 (colorFilter) 与全向裁剪矩阵",
+      "text": "3.2 4 态镜像、颜色滤镜 (colorFilter) 与全向裁剪矩阵",
       "fontSize": 14,
       "bold": true,
       "color": "#f8fafc"
@@ -801,7 +801,7 @@
       "y": 348,
       "width": 472,
       "height": 20,
-      "text": "2.3 遮罩裁剪、发光混合、默认锚点自旋与控制器联动",
+      "text": "3.3 遮罩裁剪、发光混合、默认锚点自旋与控制器联动",
       "fontSize": 14,
       "bold": true,
       "color": "#f8fafc"

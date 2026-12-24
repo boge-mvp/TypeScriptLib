@@ -31,7 +31,7 @@
       "y": 12,
       "width": 532,
       "height": 20,
-      "text": "2.1 交互式九宫格沙盒、无缝平铺与原尺寸 (scale9Grid / scaleByTile / sourceSize)",
+      "text": "3.1 交互式九宫格沙盒与平铺 (scale9Grid / scaleByTile)",
       "fontSize": 14,
       "bold": true,
       "color": "#f8fafc"

@@ -10,7 +10,7 @@ import View = tsCore.View;
  *
  * 遵循官方规范：继承 tsCore.View，通过 `@UIBindView` + `@Fgui` + `@ClickOn` 自闭环完成所有逻辑绑定。
  */
-@UIBindView("res/layout/flexboxWorkbench.json")
+@UIBindView("res/layout/flexboxWorkbench")
 export class FlexboxWorkbench extends View {
 
     private static readonly JUSTIFY_LIST: ("flex-start" | "center" | "flex-end" | "space-between" | "space-around")[] = [
@@ -58,7 +58,7 @@ export class FlexboxWorkbench extends View {
         this._dynamicFlex = this._flexPreviewBox.getChild("dynamicFlex") as GComponent;
 
         // 1. 精确定位 dynamicFlex 的原始配置结构模板（源自独立子布局 flexPreviewBox.json）
-        const previewBoxConf = UIFactory.getConfig<IPanelConfig>("res/layout/flexPreviewBox.json");
+        const previewBoxConf = UIFactory.getConfig<IPanelConfig>("res/layout/flexPreviewBox");
         if (previewBoxConf && previewBoxConf.elements) {
             const found = previewBoxConf.elements.find(e => e.name === "dynamicFlex") as IFlexBoxConfig;
             if (found) {

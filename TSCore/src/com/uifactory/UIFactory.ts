@@ -104,6 +104,22 @@ export class UIFactory {
     public static bundleKey: string = "TypeScriptLib_UIFactory_2026_Key";
 
     /**
+     * 归一化 UI 布局寻址键：统一正斜杠并忽略末尾文件扩展名（保留 ui:// 协议前缀）
+     */
+    public static normalizeConfigKey(pathKey: string): string {
+        if (!pathKey) return "";
+        const normalized = pathKey.replace(/\\/g, "/");
+        if (normalized.startsWith("ui://")) return normalized;
+        const fileName = normalized.contains("/") ? normalized.substringAfterLast("/") : normalized;
+        if (fileName.contains(".")) {
+            const dirPrefix = normalized.contains("/") ? normalized.substringBeforeLast("/") + "/" : "";
+            const baseName = fileName.substringBeforeLast(".");
+            return baseName ? dirPrefix + baseName : normalized;
+        }
+        return normalized;
+    }
+
+    /**
      * 注册页面/组件布局的自定义 UI 扩展类 (对齐官方 fgui.UIObjectFactory.setExtension)
      * 仅支持继承自 `fgui.GComponent` 及子类的自定义扩展类（如 `View`、`EView`、`GButton`、`GList` 等）
      *
@@ -117,7 +133,7 @@ export class UIFactory {
         if (!UIFactory.isValidGComponentExtension(extensionClass)) {
             throw new Error(`[UIFactory] setExtension("${pathKey}") 仅支持继承自 fgui.GComponent 的自定义扩展类`);
         }
-        const normalized = pathKey.replace(/\\/g, "/");
+        const normalized = UIFactory.normalizeConfigKey(pathKey);
         UIFactory.extensions[normalized] = extensionClass;
     }
 
@@ -141,7 +157,7 @@ export class UIFactory {
      * @param config 声明式组件配置
      */
     public static registerConfig(pathKey: string, config: IElementConfig): void {
-        const normalized = pathKey.replace(/\\/g, "/");
+        const normalized = UIFactory.normalizeConfigKey(pathKey);
         if (config.type === "panel" || config.type === "flexbox" || !config.type || ("elements" in config && Array.isArray(config.elements))) {
             UIFactory.validateLayoutConfig(config as IPanelConfig | IFlexBoxConfig, normalized);
         }
@@ -163,7 +179,7 @@ export class UIFactory {
         const entries: [string, IElementConfig][] = [];
         for (const [key, conf] of Object.entries(dict)) {
             if (!conf) continue;
-            const normalized = key.replace(/\\/g, "/");
+            const normalized = UIFactory.normalizeConfigKey(key);
             UIFactory.registeredConfigs[normalized] = conf;
             entries.push([normalized, conf]);
         }
@@ -248,7 +264,7 @@ export class UIFactory {
             return null;
         }
         const finalConfig: IElementConfig = (overrides ? {...template, ...overrides} : template) as IElementConfig;
-        const normalized = nameOrUrl.replace(/\\/g, "/");
+        const normalized = UIFactory.normalizeConfigKey(nameOrUrl);
         const customClass = userClass || UIFactory.extensions[normalized];
 
         if (finalConfig.type === "panel" || finalConfig.type === "flexbox" || !finalConfig.type || ("elements" in finalConfig && Array.isArray(finalConfig.elements))) {
@@ -282,12 +298,13 @@ export class UIFactory {
         if (UIFactory.registeredConfigs[urlOrName]) {
             return UIFactory.registeredConfigs[urlOrName] as T;
         }
-        const normalized = urlOrName.replace(/\\/g, "/");
+        const normalized = UIFactory.normalizeConfigKey(urlOrName);
         if (UIFactory.registeredConfigs[normalized]) {
             return UIFactory.registeredConfigs[normalized] as T;
         }
         if (typeof Laya !== "undefined" && Laya.loader && typeof Laya.loader.getRes === "function") {
-            const res = Laya.loader.getRes(urlOrName) || Laya.loader.getRes(normalized) || Laya.loader.getRes(UIFactory.formatResUrl(urlOrName)) || Laya.loader.getRes(UIFactory.formatResUrl(normalized));
+            const slashNormalized = urlOrName.replace(/\\/g, "/");
+            const res = Laya.loader.getRes(urlOrName) || Laya.loader.getRes(slashNormalized) || Laya.loader.getRes(UIFactory.formatResUrl(urlOrName)) || Laya.loader.getRes(UIFactory.formatResUrl(slashNormalized));
             if (res && typeof res === "object") {
                 return res as T;
             }
@@ -434,7 +451,7 @@ export class UIFactory {
             extClass = userClass;
         } else {
             if (elData.src) {
-                const normalizedSrc = elData.src.replace(/\\/g, "/");
+                const normalizedSrc = UIFactory.normalizeConfigKey(elData.src);
                 const srcExt = UIFactory.extensions[normalizedSrc];
                 if (srcExt) {
                     if (!canExtend) {
@@ -444,8 +461,11 @@ export class UIFactory {
                 }
             }
             // 普通配置节点的自定义类匹配（仅对支持扩展的 GComponent 系节点依据 name 匹配，避免同名 text/image 等原子节点误匹配）
-            if (!extClass && canExtend && elData.name && UIFactory.extensions[elData.name]) {
-                extClass = UIFactory.extensions[elData.name];
+            if (!extClass && canExtend && elData.name) {
+                const normalizedName = UIFactory.normalizeConfigKey(elData.name);
+                if (UIFactory.extensions[normalizedName]) {
+                    extClass = UIFactory.extensions[normalizedName];
+                }
             }
             if (extClass && !UIFactory.isValidGComponentExtension(extClass)) {
                 throw new Error(`[UIFactory] 自定义扩展类必须继承自 fgui.GComponent (当前元素 type="${resolvedType}")`);

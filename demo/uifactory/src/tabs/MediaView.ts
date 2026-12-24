@@ -6,7 +6,7 @@ import GSpineSkeleton = tsCore.GSpineSkeleton;
 /**
  * Tab 2 · 序列帧动画 (GMovieClip) & Spine 骨骼动画 (GSpineSkeleton) 控制器
  */
-@UIBindView("res/layout/mediaPanel.json")
+@UIBindView("res/layout/mediaPanel")
 export class MediaView extends View {
 
     private static readonly ANIM_PRESETS: Array<{ label: string; play: string | (string | PlaySkeletonFrame)[] }> = [

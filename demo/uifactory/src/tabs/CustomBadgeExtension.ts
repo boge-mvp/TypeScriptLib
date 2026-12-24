@@ -4,7 +4,7 @@ import GTextField = fgui.GTextField;
 /**
  * 9.3 示例自定义扩展类：通过 `@UIBindView` 自动绑定到动态注册的布局配置
  */
-@UIBindView("res/layout/runtimeExtBadge.json")
+@UIBindView("res/layout/runtimeExtBadge")
 export class CustomBadgeExtension extends View {
 
     @Fgui("badgeLabel")

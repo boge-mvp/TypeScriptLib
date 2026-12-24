@@ -7,7 +7,7 @@ import GButton = fgui.GButton;
  * 2. 原生图片全属性工作台交互控制器 (fgui.GImage Full Spec)
  * 包含：2.2 全向裁剪矩阵交互 + 2.3 轴心自转对比（进入页面即默认启动自动旋转）
  */
-@UIBindView("res/layout/imagePanel.json")
+@UIBindView("res/layout/imagePanel")
 @Component(false)
 export class ImagePropsView extends View {
 

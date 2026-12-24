@@ -28,7 +28,7 @@ interface ILayerItem {
  * 2.2 ShaderGraph 着色器复合图元（单节点物理合一：自绘矢量+准星+文字、动态增删 Pass、原生拖拽调序与独立显隐）；
  * 2.3 ShaderGraph 2D 渐变展厅（全声明式 type="shadergraph" 零纹理着色器实现 6 大高保真渐变）。
  */
-@UIBindView("res/layout/graphPanel.json")
+@UIBindView("res/layout/graphPanel")
 export class GraphView extends View {
 
     // ---------- 2.2 ShaderGraph 核心多 Pass 着色器控件 ----------

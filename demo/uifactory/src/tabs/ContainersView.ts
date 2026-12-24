@@ -9,7 +9,7 @@ import View = tsCore.View;
 /**
  * Tab 7 · 复合导航与容器控制器 (PureList / PureTree / ScrollPane + GScrollBar)
  */
-@UIBindView("res/layout/containersPanel.json")
+@UIBindView("res/layout/containersPanel")
 export class ContainersView extends View {
 
     private static readonly SB_MODES: Array<"visible" | "auto" | "hidden"> = ["visible", "auto", "hidden"];
@@ -117,7 +117,7 @@ export class ContainersView extends View {
     }
 
     private rebuildViewport(): void {
-        const pageConf = UIFactory.getConfig("res/layout/containersPanel.json") as Nullable<tsCore.IPanelConfig>;
+        const pageConf = UIFactory.getConfig("res/layout/containersPanel") as Nullable<tsCore.IPanelConfig>;
         const baseConf = pageConf?.elements?.find((e) => e.name === "scrollViewport") as Nullable<tsCore.IListConfig>;
         if (!this._viewport || !baseConf) return;
         const childIdx = this.getChildIndex(this._viewport);

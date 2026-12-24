@@ -10,7 +10,7 @@ import UIFactory = tsCore.UIFactory;
 /**
  * Tab 3 · 表单与基础交互控制器 (Button / Input / Label / Slider / ProgressBar / ComboBox)
  */
-@UIBindView("res/layout/formPanel.json")
+@UIBindView("res/layout/formPanel")
 export class FormView extends View {
 
     private static readonly TITLE_TYPE_NAMES = ["Percent(0)", "ValueAndMax(1)", "Value(2)", "Max(3)"];
@@ -82,7 +82,7 @@ export class FormView extends View {
     }
 
     private findElementConf<T extends tsCore.IElementConfig>(name: string): Nullable<T> {
-        const panelConfig = UIFactory.getConfig("res/layout/formPanel.json") as Nullable<tsCore.IPanelConfig>;
+        const panelConfig = UIFactory.getConfig("res/layout/formPanel") as Nullable<tsCore.IPanelConfig>;
         const list = panelConfig?.elements;
         if (!list) return null;
         for (let i = 0; i < list.length; i++) {

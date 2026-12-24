@@ -6,7 +6,7 @@ import GButton = fgui.GButton;
 /**
  * 3. 装载器与填充对齐工作台交互控制器 (fgui.GLoader Full Spec)
  */
-@UIBindView("res/layout/loaderImagePanel.json")
+@UIBindView("res/layout/loaderImagePanel")
 export class LoaderImageView extends View {
 
     private static readonly H_MAP: ReadonlyArray<string> = ["left", "center", "right"];

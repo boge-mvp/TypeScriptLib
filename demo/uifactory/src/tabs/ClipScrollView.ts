@@ -1,6 +1,6 @@
 import View = tsCore.View;
 
-@UIBindView("res/layout/clipScrollPanel.json")
+@UIBindView("res/layout/clipScrollPanel")
 export class ClipScrollView extends View {
 
     protected override onConstruct(): void {
