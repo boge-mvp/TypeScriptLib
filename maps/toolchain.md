@@ -26,7 +26,7 @@ status: active
 - `lib/build-library.js :: buildLibrary` — 库自举构建主编排（TS 编译 → 依赖排序 → 拼接 → 命名空间包裹 → Polyfill/tslib → 压缩）
 - `lib/rollup-pack.js :: rollupPack, defaults, outSource` — 基于 Rollup 的应用/模块打包入口
 - `lib/ts-compile.js :: compile` — TypeScript 编译封装（输出内存 JS / `.d.ts`）
-- `lib/bundle-layouts.js :: bundleLayouts, validateLayout` — UIFactory JSON 布局扫描、结构校验与二进制资源打包
+- `lib/bundle-layouts.js :: bundleLayouts, encodePayload, deriveKey, validateLayout` — UIFactory JSON 布局扫描、结构校验与二进制资源打包（支持 `mode: "bundle" | "single"`、`compress`、`encrypt`、`extension`、`key`、`outputJson`、`outputBinary` 配置，默认 `{ mode: "bundle", compress: true, encrypt: true }`）
 - `lib/layout-validator.js :: LayoutValidator, createValidator, parseJsonWithLoc` — UIFactory 布局多维静态语义校验器（行列号定位、Typo/编辑距离提示、ID唯一性、层级拓扑与生命周期校验）
 - `lib/polyfill-plugin.js :: buildPolyfillBundle, babelPolyfillInject, corejsResolve` — Babel 语法降级与 core-js Polyfill 注入
 - `lib/tslib-plugin.js :: buildTslibHelpers` — tslib 运行时辅助函数提取与内联
@@ -48,7 +48,7 @@ status: active
 - `demo/build.js :: main` — 示例工程总构建入口，依次串联以下子构建：
   - `demo/slot/build.js :: buildSlot` — Slot 示例打包
   - `demo/loader/build.js :: buildLoader` — Loader 示例打包
-  - `demo/uifactory/build.js :: buildUIFactory` — UIFactory 示例布局打包（`ui_bundle.bin` / `ui_bundle.json`）与代码编译
+  - `demo/uifactory/build.js :: buildUIFactory` — UIFactory 示例布局打包与代码编译（通过顶部 `UI_PACK_CONFIG` 集中配置打包与加密模式，当前默认 `mode: "single"` 产出独立 `.bin`，无散装 `.json`）
   - `demo/uifactory/validate-layouts.js` — UIFactory Demo 布局 CLI 校验脚本（支持 `--file`、`--dir`、`--schema`、`--no-typo`、`--strict-int` 等参数）
   - `demo/decorators/build.js :: buildDecorators` — 装饰器全量实验台打包（生成轻量 `res/source_manifest.json` 工程清单、布局打包与 Prism.js 工作台组装）
 - `demo/loader/src/LoaderTestApp.ts :: LoaderTestApp` — 资源加载器测试台入口

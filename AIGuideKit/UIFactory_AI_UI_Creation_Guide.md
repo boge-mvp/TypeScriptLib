@@ -102,7 +102,7 @@ status: active
      - 底层机理：由 `ShaderSprite2D` 彻底接管全部光栅化管线，外部引擎不插手默认绘制，渲染队列由 `renderQueue` 全权自主驱动；
      - 容错机制：UIFactory 管线统一执行 `toLowerCase()`，无论配置 `shadergraph`、`shaderGraph` 还是 `ShaderGraph` 均无缝兼容解析。
 2. **同页面功能区域划分 ➔ `type: "group"` (`GGroup`)**：同一界面内划分卡片区、检视器区、按钮组时，所有子元件平铺挂载在 Root 根节点下并声明 `"group": "groupName"`，保持单页面层级深度为 `1`。
-3. **独立容器与组件解耦边界**：需要视口裁剪（`ScrollPane`）或独立显示矩阵变换（旋转、缩放）时，使用子 `panel` 承载；若子模块需要独立控制器或动效，将其抽离为独立 JSON 文件并通过 `"src": "res/layout/xxx.json"` 外部引用（遵守第五章 5.1 节 Root-Only 作用域契约）。
+3. **独立容器与组件解耦边界**：需要视口裁剪（`ScrollPane`）或独立显示矩阵变换（旋转、缩放）时，使用子 `panel` 承载；若子模块需要独立控制器或动效，将其抽离为独立 JSON 文件（磁盘源文件 `res/layout/*.json`）并通过 `"src": "res/layout/xxx"` 外部引用（遵守第五章 5.1 节 Root-Only 作用域契约）。
 
 ### 2.4 FGUI `GGroup` 特性与选型决策
 
@@ -334,7 +334,7 @@ status: active
 ### 5.1 Root-Only 作用域契约
 
 1. **单页面根节点唯一性**：在单个 JSON 页面配置文件中，`controllers` 仅在 Root 根节点声明（根节点支持任意业务命名，如 `"tab1Panel"`、`"settingDialog"`）。
-2. **独立子状态机解耦**：子模块需要拥有独立控制器（如独立单选组或子状态机）时，抽离为独立 JSON 文件并在父页面通过 `"src": "res/layout/xxx.json"` 外部引用；页面内部的子节点（子 `panel`、流式容器、`group`）作为纯排版容器挂载，不内联声明 `controllers`。
+2. **独立子状态机解耦**：子模块需要拥有独立控制器（如独立单选组或子状态机）时，抽离为独立 JSON 文件（磁盘源文件 `res/layout/*.json`）并在父页面通过 `"src": "res/layout/xxx"` 外部引用；页面内部的子节点（子 `panel`、流式容器、`group`）作为纯排版容器挂载，不内联声明 `controllers`。
 3. **单层派发原则**：控制器切页通过 `parent.applyController(c) -> child.handleControllerChanged(c)` 仅向下派发一层，齿轮通过 `controller` 名称绑定直属父容器控制器。
 
 ### 5.2 控制器属性与联动动作 (`actions`)
@@ -622,11 +622,11 @@ spineAnim.y = holder.height;
    }
 
    const btn = UIFactory.createButton(btnConfig, HeroButton);
-   const view = UIFactory.createFromConfig("res/layout/mainView.json", undefined, 0, 0, MainView);
-   const panel = UIFactory.createFromConfig("res/layout/tabPanel.json", undefined, 0, 0, TabPanel);
+   const view = UIFactory.createFromConfig("res/layout/mainView", undefined, 0, 0, MainView);
+   const panel = UIFactory.createFromConfig("res/layout/tabPanel", undefined, 0, 0, TabPanel);
    const list = UIFactory.createList(listConfig, 0, 0, CustomList);
    ```
-2. **全局映射注册 `UIFactory.setExtension(pathKeyOrName, ExtensionClass)`**（或类装饰器 `@UIBindView(pathKeyOrName)`）：同样仅作用于 `fgui.GComponent` 及其子类，按 `src` 相对路径（如 `"res/layout/header.json"`）或元素 `name` 自动匹配；优先级为 `显式 userClass` > `UIFactory.setExtension` > `UIFactory.registerCreator` > `内置默认实例化`。
+2. **全局映射注册 `UIFactory.setExtension(pathKeyOrName, ExtensionClass)`**（或类装饰器 `@UIBindView(pathKeyOrName)`）：同样仅作用于 `fgui.GComponent` 及其子类，按 `src` 相对路径（如 `"res/layout/header"`）或元素 `name` 自动匹配；优先级为 `显式 userClass` > `UIFactory.setExtension` > `UIFactory.registerCreator` > `内置默认实例化`。磁盘源文件仍为 `res/layout/*.json`，`UIFactory.normalizeConfigKey` 会自动归一化键名，因此 `loadBundle`、`@Component({ createUi })`、`@UIBindView`、`getConfig`、`registerConfig` 等统一推荐无后缀写法（如 `"res/layout/mainView"`）。
 3. **继承与生命周期约束（三级视图基类选型契约）**：
    - **普通页面与复合容器扩展类**：统一根据职责与包依赖选用框架二次封装的三级视图基类（不使用裸 `fgui.GComponent`）：
      - **`tsCore.View`**：局部子视图、Tab 面板、列表项组件及复合扩展组件（混入 `ActionEvent`、`ViewBlock`、`StringBlock`、`IKey`，`dispose()` 自动移除视图引用并解绑全部事件）；
@@ -649,7 +649,7 @@ spineAnim.y = holder.height;
 ### 8.1 运行期前置条件与构建管线契约
 
 1. **元数据与编译器前提**：宿主工程的 `tsconfig.json` 启用 `experimentalDecorators: true` 与 `emitDecoratorMetadata: true`，并在 `index.html` 中按顺序先加载 `reflect.min.js`（提供全局 `Reflect.getMetadata`），再加载框架库与业务脚本。同时，构建插件（`typescript-parse.js`）会在编译期为 `@Component` / `@UIBindView` / `@FguiBindView` / `@AppMain` 自动注入静态唯一属性 `[Symbol.for("tsCore:className")]`，确保 `@Actions`、`@OnResize` 与 Bean 注册在代码混淆压缩后仍保持类隔离与精确匹配（不依赖易碰撞的 `Function.name`）。
-2. **异步预加载与启动时序**：`App.run` 遵循 `onRun` ➔ `Laya.init` ➔ `onEngine`（执行 `await UIFactory.loadBundle(...)` 或预注册配置）➔ `onEnd`（执行 `runApplication()`）的启动序列。确保所有 `@Component({ createUi })` 声明的布局资源在 `onEngine` 阶段就绪后再进入 Bean 装配。
+2. **异步预加载与启动时序**：`App.run` 遵循 `onRun` ➔ `Laya.init` ➔ `onEngine`（执行 `await UIFactory.loadBundle("res/ui_bundle")` 或通过 `UIFactory.registerConfig("res/layout/mainView", cfg)` 预注册配置）➔ `onEnd`（执行 `runApplication()`）的启动序列。确保所有 `@Component({ createUi: "res/layout/mainView" })` 声明的布局资源在 `onEngine` 阶段就绪后再进入 Bean 装配。注意：`UIFactoryLoader` 通过 `parsePayload` 按字节内容自动识别 4 种格式（明文 JSON / 仅 deflate-raw / AES+deflate-raw / 仅 AES），默认扩展名为 `"bin"`；`extractMissingDependencies` 会按 `DEPENDENCY_KEYS`（`src`、`vtScrollBar`、`hzScrollBar`、`scrollBar`、`dropdown`、`defaultItem`）递归扫描嵌套子树并自动补载依赖。`UIFactory.normalizeConfigKey` 会自动归一化键名，推荐无后缀写法（如 `res/layout/mainView`）。
 
 ### 8.2 视图类与入口生命周期选型矩阵
 
@@ -675,12 +675,12 @@ spineAnim.y = holder.height;
      - `(target, ...eventArgs) => boolean`：自定义谓词函数（以当前视图实例为 `this` 执行）。
    - **参数差异与冒泡注意**：FairyGUI 对 `Controller` 派发 `STATE_CHANGED` 时回调参数为 `(controller)`，对 `GButton` 派发时仅传 `(event)`（不含按钮引用本身）。若列表子项内部按钮（如 `btnSwitch`）使用 `@OnState` 或 `@ClickOn`，需在 `@ClickOn` 中调用 `evt?.stopPropagation()` 防止点击穿透触发列表的 `@OnListItemClick`。
 4. **`@ListProvider` / `@ListRenderer` / `@OnListItemClick` 列表装饰器与虚拟列表实现逻辑**：
-   - **`@ListProvider(listPath?)`（可选，多模板异构路由）**：绑定至 `GList.itemProvider`，按索引返回对应子项布局路径（如 `"res/layout/listCardItem.json"`）；若列表全为同构模板，可省略此装饰器并在布局 JSON 中直接配置 `defaultItem`。
+   - **`@ListProvider(listPath?)`（可选，多模板异构路由）**：绑定至 `GList.itemProvider`，按索引返回对应子项布局路径（如 `"res/layout/listCardItem"`）；若列表全为同构模板，可省略此装饰器并在布局 JSON 中直接配置 `defaultItem`。
    - **`@ListRenderer(listPath?)`（项渲染器）**：绑定至 `GList.itemRenderer`，回调签名 `(index: number, item: fgui.GObject) => void`。
    - **`@OnListItemClick(listPath?)`（列表项点击）**：订阅 `fgui.Events.CLICK_ITEM`，回调签名 `(item: fgui.GObject, evt?: Laya.Event) => void`。
    - **底层绑定顺序与生命周期清理**：`onNodeConstructed` 阶段按原型链顺序绑定，框架保证 **`@ListProvider` 永远先于 `@ListRenderer` 挂载**；若非虚拟列表且当前 `numItems > 0`，框架会自动执行先归零再还原 `numItems` 触发重新构建；当宿主组件 `dispose()` 时，自动置空 `itemProvider` / `itemRenderer` 并 `recover()` 对应 `Laya.Handler`，防止悬空回调泄漏。
    - **虚拟列表 `setVirtual()` 调用时机红线**：由于 `@ListRenderer` 是在 `onConstruct()` **之后**的 `onNodeConstructed` 阶段才完成挂载，**严禁在 `onConstruct()` 内直接调用 `list.setVirtual()`**（会触发 FairyGUI `Error: set itemRenderer first!`）。必须在组件构建挂载完成后（例如外部调用 `initVirtualData()` 或 `@CallLater` 下一帧中确认 `list.itemRenderer` 已就绪后）再调用 `list.setVirtual()` 并设置 `list.numItems`。
-   - **`PureList` 纯 JSON 路径异构虚拟复用原理**：`PureList` 替换了原生 `_pool` 为 `PureCodeItemPool`。因原生 `fgui.UIPackage.normalizeURL()` 会将无 `"//"` 的纯 JSON 路径（如 `"res/layout/listCardItem.json"`）抹为 `null`，且纯 JSON 实例缺少 `packageItem` 导致 `resourceURL` 默认返回 `null`；`PureList.itemProvider` setter 会透明将纯路径编码为 `"pure://" + encodeURIComponent(raw)`，再由 `PureCodeItemPool.getObject()` 解码调用 `UIFactory.createFromConfig()` 并为实例定义 `resourceURL` getter 返回池键，从而 100% 兼容 FairyGUI 虚拟列表的同构复用与异构分桶回收。
+   - **`PureList` 纯 JSON 路径异构虚拟复用原理**：`PureList` 替换了原生 `_pool` 为 `PureCodeItemPool`。因原生 `fgui.UIPackage.normalizeURL()` 会将无 `"//"` 的纯 JSON 路径（如 `"res/layout/listCardItem"`）抹为 `null`，且纯 JSON 实例缺少 `packageItem` 导致 `resourceURL` 默认返回 `null`；`PureList.itemProvider` setter 会透明将纯路径编码为 `"pure://" + encodeURIComponent(raw)`，再由 `PureCodeItemPool.getObject()` 解码调用 `UIFactory.createFromConfig()` 并为实例定义 `resourceURL` getter 返回池键，从而 100% 兼容 FairyGUI 虚拟列表的同构复用与异构分桶回收。
 5. **`@TimerLoop` / `@TimerFrameLoop` 可见性自动门控**：
    - 调度器自动依据组件是否位于显示树且 `alpha > 0`、`internalVisible2 === true` 决定是否执行（`gearDisplay` 切页隐藏时自动休眠）；条件分支判断在方法体内通过 `this` 实例属性完成，不依赖装饰器参数闭包传递 `this`。
 6. **`@Actions` 广播事件与 UI 延迟注册边界**：

@@ -20,10 +20,10 @@ status: active
 ## 2. 引擎核心管线（`TSCore/src/com/uifactory/`）
 
 ### 门面入口与构建管线（`pipeline/`）
-- `TSCore/src/com/uifactory/UIFactory.ts :: UIFactory, ElementCreator` — 工厂总入口与元素创建器注册协议
+- `TSCore/src/com/uifactory/UIFactory.ts :: UIFactory, ElementCreator, normalizeConfigKey` — 工厂总入口与元素创建器注册协议（`normalizeConfigKey` 基于 `Strings.ts` 归一化键名，保留 `ui://` 前缀，推荐业务与配置使用无后缀路径如 `res/layout/mainView`）
 - `TSCore/src/com/uifactory/pipeline/UIFactoryPipeline.ts :: UIFactoryPipeline` — 6 阶段构建管线调度核心
 - `TSCore/src/com/uifactory/pipeline/UIFactoryLayout.ts :: UIFactoryLayout` — 布局解析、关联关系（Relations）与排版计算
-- `TSCore/src/com/uifactory/pipeline/UIFactoryLoader.ts :: UIFactoryLoader` — 布局包（`IUILayoutBundle`）与资源异步加载
+- `TSCore/src/com/uifactory/pipeline/UIFactoryLoader.ts :: UIFactoryLoader, parsePayload, DEPENDENCY_KEYS, extractMissingDependencies` — 布局包（`IUILayoutBundle`）与资源异步加载（`parsePayload` 按实际字节内容自动识别明文 JSON / 仅 deflate-raw / AES+deflate-raw / 仅 AES 共 4 种格式，默认扩展名 `"bin"`，已移除 `fgui.UIConfig.packageFileExtension` 回退；含无后缀去重缓存 `_loadedBundles` / `_loadingMap`、`DEPENDENCY_KEYS`（`src`、`vtScrollBar`、`hzScrollBar`、`scrollBar`、`dropdown`、`defaultItem`）及通用递归 `extractMissingDependencies`）
 - `TSCore/src/com/uifactory/pipeline/UIFactoryPanelBuilder.ts :: UIFactoryPanelBuilder` — 面板容器构建与视图装配
 - `TSCore/src/com/uifactory/pipeline/UIFactoryFlexBoxBuilder.ts :: UIFactoryFlexBoxBuilder` — 弹性盒容器构建与流式排布
 - `TSCore/src/com/uifactory/pipeline/UIFactoryGears.ts :: UIFactoryGears` — 控制器联动齿轮（`Gear*`）装配

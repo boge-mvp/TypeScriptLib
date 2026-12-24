@@ -129,25 +129,27 @@ FairyGUI 作为优秀的 2D UI 解决方案，其传统的“桌面编辑器客�
    - **编译加密后二进制产物**：仅 `11.1 KB`
    - **综合压缩率**：**95.6%**（体积缩小为原来的不到 1/20，网络传输性能显著优于散装 JSON）！
 
-### 3. FGUI 官方扩展名规范无缝联动
-- 编译产物自动联动 FGUI 官方 `fgui.UIConfig.packageFileExtension` 配置；
-- 若官方设置为 `"bin"` 等自定义后缀，构建工具自动产出对应后缀的 `ui_bundle.bin` 等产物；
-- 在业务代码中调用时，可完全省略扩展名（如 `UIFactory.loadBundle("res/ui_bundle")`），引擎自动根据当前全局环境后缀智能匹配加载，与官方规范保持 100% 体验一致。
+### 3. 独立默认扩展名与多模式打包切换 (`bundleLayouts`)
+- `UIFactory` 独立采用默认 `"bin"` 扩展名（不再回退 `fgui.UIConfig.packageFileExtension`，该字段仅保留给原生 `.fui` 包加载）；
+- 构建工具 `bundleLayouts` 支持 `mode: "bundle" | "single"`、`compress`、`encrypt`、`extension`、`outputJson`、`outputBinary` 自由切换打包与加密方式，按需产出合包或单页产物；
+- 在业务代码中调用时，可完全省略扩展名（如 `UIFactory.loadBundle("res/ui_bundle")`），未显式传入后缀时默认按 `"bin"` 扩展名拼接加载。
 
 ### 4. 全平台跨端加载器与硬件解密运行时 (`UIFactory.loadBundle`)
 为了在所有终端环境下实现极致的加载性能与兼容性，客户端加载内核采用了多层级防御与硬件加速：
 
 1. **TSCore ELoader 统一资产加载与多 CDN 容灾**：
-   - 100% 接入框架内置的 `ELoader.loader.load` 统一资产管线，彻底消除外部私起请求导致的链路失联；
+   - 100% 接入框架内置的 `ELoader.loader.load` 统一资产管线，使用 `arraybuffer` 拉取二进制载荷，彻底消除外部私起请求导致的链路失联；
    - 自动享受多域名（BaseURL）备用与断线重试机制，无缝融入 FGUI 统一资产代理（`fgui.AssetProxy`）与进程缓存管理；
    - 完整支持 `onProgress` 进度透传回调，实现对大体积加密包加载进度的精确捕获与展现；
+   - 由 `UIFactoryLoader.parsePayload` 按实际字节内容自动识别 4 种格式（明文 JSON / 仅 deflate-raw / AES+deflate-raw / 仅 AES），无需依赖文件扩展名猜解；
 2. **全端无差别 AES-256-ECB 解密**：
    - 在浏览器、非 HTTPS 调试环境以及 LayaNative / App 原生加速器环境中，统一采用 `CryptoJS.AES.decrypt`（AES-256-ECB + PKCS7，仅依赖 `aes` 与 `mode-ecb` 两个精简库）完成全端无差别的二进制解包，零手搓密码学算法、彻底摆脱 `crypto.subtle` 与 `TextEncoder` 宿主 API 限制；
 3. **多重安全解码与解压降级保障**：
    - 解压链路优先使用原生的 `DecompressionStream("deflate-raw")`；在老旧内嵌环境或移动原生微端中，自动降级至内置的纯 JS `Zlib.RawInflate`；
    - 解码链路支持 `TextDecoder`，若极端安卓环境缺失，自动调用 Laya 自带的 `Laya.Byte.readUTFBytes()` 原生字节流转码，确保中文字符集 100% 无损还原；
-4. **零碎片请求与内存瞬时命中**：
-   - 一次解密还原后，自动通过 `UIFactory.registerBundle` 将所有页面配置毫秒级注册至内存字典；
+4. **零碎片请求、键名归一化与递归依赖补齐**：
+   - 一次解密还原后，自动通过 `UIFactory.registerBundle` 将所有页面配置毫秒级注册至内存字典；`UIFactory.normalizeConfigKey` 自动剥离扩展名，支持无后缀统一注册与查询（如 `res/layout/mainView`）；
+   - 单页按需加载时，自动扫描 `DEPENDENCY_KEYS`（`src`、`vtScrollBar`、`hzScrollBar`、`scrollBar`、`dropdown`、`defaultItem`）执行递归依赖补齐；
    - 游戏全生命周期后续打开任何弹窗、主界面或子面板，**网络请求数均为 0，磁盘 IO 为 0**，真正实现如同单机游戏般丝滑的秒开体验。
 
 ---

@@ -32,6 +32,7 @@ status: active
 
 ## 4. 构建与实机验证基线
 
-1. 若修改了 `TSCore/src/com/uifactory/`，必须先在仓库根目录执行 `npm run build:tscore`（确认 `127 js / 127 dts` 零报错）。
-2. 执行 `node demo/uifactory/build.js` 打包 `ui_bundle.bin` 并编译 `bin/uifactoryTestApp.js`（确认 0 报错）。
-3. 通过 IntelliJ IDEA 内置 Web 服务访问 `http://localhost:63342/TypeScriptLib/demo/uifactory/bin/index.html` 进行实机交互与截图验证（严禁私起外部 HTTP 服务）。
+1. 若修改了 `TSCore/src/com/uifactory/`，必须先在仓库根目录执行 `npm run build:tscore`（确认 `128 js / 128 dts` 零报错）。
+2. 执行 `node demo/uifactory/build.js`：通过 `demo/uifactory/build.js` 顶部 `UI_PACK_CONFIG` 可配置打包/加密方式（默认 `mode: "single"` 产出独立 `.bin`，无散装 `.json`），并编译 `bin/uifactoryTestApp.js`（确认 0 报错）。
+3. **运行期约定**：`UIFactoryTestApp` / `@Component({ createUi })` 等业务代码统一推荐无后缀路径（如 `res/layout/mainView`），`UIFactoryLoader` 默认扩展名 `"bin"` 并按字节自动识别 4 种格式。
+4. 通过 IntelliJ IDEA 内置 Web 服务访问 `http://localhost:63342/TypeScriptLib/demo/uifactory/bin/index.html` 进行实机交互与截图验证（严禁私起外部 HTTP 服务）。

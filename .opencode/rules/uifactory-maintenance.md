@@ -27,3 +27,9 @@ globs: ["TSCore/src/com/uifactory/**", "AIGuideKit/**", "scripts/gen-uifactory-s
 
 - **双向同步与闭环验证要求**：
   1. 规范双向同步：代码变更或实战避坑约束沉淀必须同步更新到 `AIGuideKit/` 对应规范文档；
+
+- **`v2.7.3` 运行时与打包工具维护检查要点**：
+  1. **键名归一化**：涉及布局注册、查询或扩展时统一走 `UIFactory.normalizeConfigKey`（业务与示例推荐无后缀路径，保留 `ui://` 前缀）；
+  2. **加载器格式与扩展名**：`UIFactoryLoader.parsePayload` 按字节内容识别 4 种格式（明文 JSON / 仅 deflate-raw / AES+deflate-raw / 仅 AES），默认扩展名 `"bin"`，严禁回退至 `fgui.UIConfig.packageFileExtension`；
+  3. **依赖递归键**：若新增可引用外部子布局的配置字段，同步更新 `UIFactoryLoader.DEPENDENCY_KEYS`（当前含 `src`、`vtScrollBar`、`hzScrollBar`、`scrollBar`、`dropdown`、`defaultItem`）；
+  4. **打包工具向后兼容**：修改 `lib/bundle-layouts.js` 时保留 `bundleLayouts` 默认 `{ mode: "bundle", compress: true, encrypt: true }` 契约及 `encodePayload` / `deriveKey` 导出。
