@@ -2,8 +2,9 @@ import { ELoader } from "../../extends/ELoader";
 import { IElementConfig } from "../config/IElementConfig";
 import { IFlexBoxConfig } from "../config/IFlexBoxConfig";
 import { IPanelConfig } from "../config/IPanelConfig";
-import { IUILayoutBundle } from "../config/IUILayoutBundle";
+import { IAtlasMap, IUILayoutBundle } from "../config/IUILayoutBundle";
 import { UIFactory } from "../UIFactory";
+import { UIFactoryAtlas } from "./UIFactoryAtlas";
 import { UIFactoryLayout } from "./UIFactoryLayout";
 
 /**
@@ -263,9 +264,19 @@ export class UIFactoryLoader {
             if (resultData && typeof resultData === "object") {
                 UIFactoryLoader._loadedBundles.set(cacheKey, resultData);
 
+                const normalizedFinal = finalUrl.replace(/\\/g, "/");
+                const slashIdx = normalizedFinal.lastIndexOf("/");
+                const baseDir = slashIdx >= 0 ? normalizedFinal.slice(0, slashIdx) : "";
+                const resolvedBaseDir = baseDir ? UIFactory.formatResUrl(baseDir) : UIFactory.resBasePath;
+
                 if ("layouts" in resultData && typeof resultData.layouts === "object") {
-                    UIFactory.registerBundle(resultData as IUILayoutBundle);
+                    UIFactory.registerBundle(resultData as IUILayoutBundle, resolvedBaseDir);
                 } else {
+                    const rootAtlas = (resultData as { atlas?: IAtlasMap }).atlas;
+                    if (rootAtlas && typeof rootAtlas === "object" && !Array.isArray(rootAtlas)) {
+                        UIFactoryAtlas.registerAtlas(rootAtlas, resolvedBaseDir);
+                    }
+
                     UIFactory.registerConfig(finalUrl, resultData as IElementConfig);
                     if (resultData.name && !UIFactory.registeredConfigs[resultData.name]) {
                         UIFactory.registeredConfigs[resultData.name] = resultData as IElementConfig;

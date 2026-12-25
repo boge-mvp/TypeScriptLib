@@ -651,6 +651,30 @@ spineAnim.y = holder.height;
 1. **元数据与编译器前提**：宿主工程的 `tsconfig.json` 启用 `experimentalDecorators: true` 与 `emitDecoratorMetadata: true`，并在 `index.html` 中按顺序先加载 `reflect.min.js`（提供全局 `Reflect.getMetadata`），再加载框架库与业务脚本。同时，构建插件（`typescript-parse.js`）会在编译期为 `@Component` / `@UIBindView` / `@FguiBindView` / `@AppMain` 自动注入静态唯一属性 `[Symbol.for("tsCore:className")]`，确保 `@Actions`、`@OnResize` 与 Bean 注册在代码混淆压缩后仍保持类隔离与精确匹配（不依赖易碰撞的 `Function.name`）。
 2. **异步预加载与启动时序**：`App.run` 遵循 `onRun` ➔ `Laya.init` ➔ `onEngine`（执行 `await UIFactory.loadBundle("res/ui_bundle")` 或通过 `UIFactory.registerConfig("res/layout/mainView", cfg)` 预注册配置）➔ `onEnd`（执行 `runApplication()`）的启动序列。确保所有 `@Component({ createUi: "res/layout/mainView" })` 声明的布局资源在 `onEngine` 阶段就绪后再进入 Bean 装配。注意：`UIFactoryLoader` 通过 `parsePayload` 按字节内容自动识别 4 种格式（明文 JSON / 仅 deflate-raw / AES+deflate-raw / 仅 AES），默认扩展名为 `"bin"`；`extractMissingDependencies` 会按 `DEPENDENCY_KEYS`（`src`、`vtScrollBar`、`hzScrollBar`、`scrollBar`、`dropdown`、`defaultItem`）递归扫描嵌套子树并自动补载依赖。`UIFactory.normalizeConfigKey` 会自动归一化键名，推荐无后缀写法（如 `res/layout/mainView`）。
 
+#### 内嵌图集（`atlas`）唯一格式与运行时加载契约
+
+- **声明与自动注册**：在合包 `IUILayoutBundle` 或单页布局配置根节点添加可选 `atlas?: IAtlasMap` 字段；只要根节点存在 `atlas`，`UIFactoryLoader` / `UIFactory` 在加载或注册配置时即自动解析并注册图集映射。
+- **唯一数据格式**：采用「大图文件名 → 子图名 → 标准帧对象」三层映射 `Record<string, Record<string, IAtlasFrame>>`，完整保留 `frame`（`{ x, y, w, h }`）、`rotated?`、`trimmed?`、`spriteSourceSize?`（`{ x, y, w, h }`）、`sourceSize?`（`{ w, h }`）标准属性；未裁切时可省略 `spriteSourceSize` 与 `sourceSize` 以节省体积：
+  ```json
+  {
+    "atlas": {
+      "res/atlas/ui_common.png": {
+        "res/icon/coin.png": {
+          "frame": { "x": 2, "y": 2, "w": 40, "h": 40 },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": { "x": 4, "y": 4, "w": 40, "h": 40 },
+          "sourceSize": { "w": 48, "h": 48 }
+        },
+        "res/icon/bg_btn.png": {
+          "frame": { "x": 46, "y": 2, "w": 120, "h": 44 }
+        }
+      }
+    }
+  }
+  ```
+- **运行时切片与回退契约**：对齐 FairyGUI 官方 `.fui` 机制，切片统一通过 `Laya.Texture.create(baseTex, frame.x, frame.y, frame.w, frame.h, ox, oy, sw, sh)` 还原 `trimmed` 偏移（`ox`、`oy`）与原始尺寸 `sourceSize`（`sw`、`sh`）；`rotated` 属性在格式中保留但运行时暂不执行旋转变换；资源路径未命中已注册图集时无缝回退散图加载。
+
 ### 8.2 视图类与入口生命周期选型矩阵
 
 | 角色定位 | 推荐视图基类 | 必需类装饰器组合 | 实例化与生命周期归属 |

@@ -19,6 +19,7 @@ import { EPanel } from "../components/EPanel";
 import { EFlexBox } from "../components/EFlexBox";
 import { PureList, PureTree } from "../components/PureList";
 import { UIFactoryExtensions } from "./UIFactoryExtensions";
+import { UIFactoryAtlas } from "./UIFactoryAtlas";
 import { UIFactory } from "../UIFactory";
 import {GSpineSkeleton} from "../../view/GSpineSkeleton";
 
@@ -485,17 +486,28 @@ export class UIFactoryPipeline {
                 if (tex && node.image) {
                     UIFactoryPipeline.applyImageTexture(node, tex, imgConf);
                 } else {
-                    const formattedUrl = UIFactory.formatResUrl(imgConf.url);
-                    const cached = (fgui.AssetProxy.inst.getRes(formattedUrl) || Laya.loader.getRes(Laya.URL.formatURL(formattedUrl))) as Nullable<Laya.Texture>;
-                    if (cached && node.image) {
-                        UIFactoryPipeline.applyImageTexture(node, cached, imgConf);
-                    } else {
-                        fgui.AssetProxy.inst.load(formattedUrl, Laya.Handler.create(null, (loadedTex: Nullable<Laya.Texture>) => {
-                            const finalTex = loadedTex || (fgui.AssetProxy.inst.getRes(formattedUrl) as Nullable<Laya.Texture>);
-                            if (finalTex && node.image && !node.isDisposed) {
-                                UIFactoryPipeline.applyImageTexture(node, finalTex, imgConf);
+                    const atlasReady = UIFactoryAtlas.getTexture(imgConf.url);
+                    if (atlasReady && node.image) {
+                        UIFactoryPipeline.applyImageTexture(node, atlasReady, imgConf);
+                    } else if (UIFactoryAtlas.hasFrame(imgConf.url)) {
+                        UIFactoryAtlas.loadTexture(imgConf.url).then((atlasTex) => {
+                            if (atlasTex && !node.isDisposed && node.image) {
+                                UIFactoryPipeline.applyImageTexture(node, atlasTex, imgConf);
                             }
-                        }), undefined, Laya.Loader.IMAGE);
+                        });
+                    } else {
+                        const formattedUrl = UIFactory.formatResUrl(imgConf.url);
+                        const cached = (fgui.AssetProxy.inst.getRes(formattedUrl) || Laya.loader.getRes(Laya.URL.formatURL(formattedUrl))) as Nullable<Laya.Texture>;
+                        if (cached && node.image) {
+                            UIFactoryPipeline.applyImageTexture(node, cached, imgConf);
+                        } else {
+                            fgui.AssetProxy.inst.load(formattedUrl, Laya.Handler.create(null, (loadedTex: Nullable<Laya.Texture>) => {
+                                const finalTex = loadedTex || (fgui.AssetProxy.inst.getRes(formattedUrl) as Nullable<Laya.Texture>);
+                                if (finalTex && node.image && !node.isDisposed) {
+                                    UIFactoryPipeline.applyImageTexture(node, finalTex, imgConf);
+                                }
+                            }), undefined, Laya.Loader.IMAGE);
+                        }
                     }
                 }
             }
@@ -714,41 +726,104 @@ export class UIFactoryPipeline {
             if (mcConf.url) {
                 node.url = UIFactory.formatResUrl(mcConf.url);
             } else if (mcConf.frames && mcConf.frames.length > 0) {
-                const frameUrls = mcConf.frames.map(f => UIFactory.formatResUrl(f));
+                const rawFrames = mcConf.frames;
+                const atlasFrames: string[] = [];
+                const looseUrls: string[] = [];
+                const frameEntries: { raw: string; isAtlas: boolean; formattedUrl: string }[] = [];
+                for (let i = 0; i < rawFrames.length; i++) {
+                    const f = rawFrames[i];
+                    if (UIFactoryAtlas.hasFrame(f)) {
+                        atlasFrames.push(f);
+                        frameEntries.push({ raw: f, isAtlas: true, formattedUrl: "" });
+                    } else {
+                        const formatted = UIFactory.formatResUrl(f);
+                        looseUrls.push(formatted);
+                        frameEntries.push({ raw: f, isAtlas: false, formattedUrl: formatted });
+                    }
+                }
                 const targetW = mcConf.width;
                 const targetH = mcConf.height;
-                fgui.AssetProxy.inst.load(frameUrls, Laya.Handler.create(null, () => {
-                    if (node.isDisposed) return;
-                    const innerMc = node["_movieClip"] as fgui.MovieClip;
-                    if (!innerMc) return;
-                    const fguiFrames: fgui.Frame[] = [];
-                    let maxW = 0;
-                    let maxH = 0;
-                    for (const u of frameUrls) {
-                        const tex = (fgui.AssetProxy.inst.getRes(u) || Laya.loader.getRes(Laya.URL.formatURL(u))) as Nullable<Laya.Texture>;
-                        if (tex) {
-                            const frame = { addDelay: 0, texture: tex } as fgui.Frame;
-                            fguiFrames.push(frame);
-                            if (tex.sourceWidth > maxW) maxW = tex.sourceWidth;
-                            if (tex.sourceHeight > maxH) maxH = tex.sourceHeight;
+                if (atlasFrames.length === 0) {
+                    const frameUrls = looseUrls;
+                    fgui.AssetProxy.inst.load(frameUrls, Laya.Handler.create(null, () => {
+                        if (node.isDisposed) return;
+                        const innerMc = node["_movieClip"] as fgui.MovieClip;
+                        if (!innerMc) return;
+                        const fguiFrames: fgui.Frame[] = [];
+                        let maxW = 0;
+                        let maxH = 0;
+                        for (const u of frameUrls) {
+                            const tex = (fgui.AssetProxy.inst.getRes(u) || Laya.loader.getRes(Laya.URL.formatURL(u))) as Nullable<Laya.Texture>;
+                            if (tex) {
+                                const frame = { addDelay: 0, texture: tex } as fgui.Frame;
+                                fguiFrames.push(frame);
+                                if (tex.sourceWidth > maxW) maxW = tex.sourceWidth;
+                                if (tex.sourceHeight > maxH) maxH = tex.sourceHeight;
+                            }
                         }
-                    }
-                    if (fguiFrames.length > 0) {
-                        innerMc.frames = fguiFrames;
-                        if (mcConf.interval != null) innerMc.interval = mcConf.interval;
-                        if (mcConf.swing != null) innerMc.swing = mcConf.swing;
-                        if (mcConf.repeatDelay != null) innerMc.repeatDelay = mcConf.repeatDelay;
-                        if (targetW && targetH) {
-                            node.setSize(targetW, targetH);
-                            innerMc.size(targetW, targetH);
-                        } else if (maxW > 0 && maxH > 0) {
-                            node.setSize(maxW, maxH);
-                            innerMc.size(maxW, maxH);
+                        if (fguiFrames.length > 0) {
+                            innerMc.frames = fguiFrames;
+                            if (mcConf.interval != null) innerMc.interval = mcConf.interval;
+                            if (mcConf.swing != null) innerMc.swing = mcConf.swing;
+                            if (mcConf.repeatDelay != null) innerMc.repeatDelay = mcConf.repeatDelay;
+                            if (targetW && targetH) {
+                                node.setSize(targetW, targetH);
+                                innerMc.size(targetW, targetH);
+                            } else if (maxW > 0 && maxH > 0) {
+                                node.setSize(maxW, maxH);
+                                innerMc.size(maxW, maxH);
+                            }
+                            if (mcConf.frame != null) node.frame = mcConf.frame;
+                            node.playing = mcConf.playing !== false;
                         }
-                        if (mcConf.frame != null) node.frame = mcConf.frame;
-                        node.playing = mcConf.playing !== false;
-                    }
-                }));
+                    }));
+                } else {
+                    const atlasPromise = UIFactoryAtlas.loadTextures(atlasFrames);
+                    const loosePromise = looseUrls.length > 0
+                        ? new Promise<void>((resolve) => {
+                            fgui.AssetProxy.inst.load(looseUrls, Laya.Handler.create(null, () => {
+                                resolve();
+                            }));
+                        })
+                        : Promise.resolve();
+                    Promise.all([atlasPromise, loosePromise]).then(() => {
+                        if (node.isDisposed) return;
+                        const innerMc = node["_movieClip"] as fgui.MovieClip;
+                        if (!innerMc) return;
+                        const fguiFrames: fgui.Frame[] = [];
+                        let maxW = 0;
+                        let maxH = 0;
+                        for (let i = 0; i < frameEntries.length; i++) {
+                            const entry = frameEntries[i];
+                            const tex = entry.isAtlas
+                                ? UIFactoryAtlas.getTexture(entry.raw)
+                                : ((fgui.AssetProxy.inst.getRes(entry.formattedUrl) || Laya.loader.getRes(Laya.URL.formatURL(entry.formattedUrl))) as Nullable<Laya.Texture>);
+                            if (tex) {
+                                const frame = { addDelay: 0, texture: tex } as fgui.Frame;
+                                fguiFrames.push(frame);
+                                const srcW = tex.sourceWidth || tex.width;
+                                const srcH = tex.sourceHeight || tex.height;
+                                if (srcW > maxW) maxW = srcW;
+                                if (srcH > maxH) maxH = srcH;
+                            }
+                        }
+                        if (fguiFrames.length > 0) {
+                            innerMc.frames = fguiFrames;
+                            if (mcConf.interval != null) innerMc.interval = mcConf.interval;
+                            if (mcConf.swing != null) innerMc.swing = mcConf.swing;
+                            if (mcConf.repeatDelay != null) innerMc.repeatDelay = mcConf.repeatDelay;
+                            if (targetW && targetH) {
+                                node.setSize(targetW, targetH);
+                                innerMc.size(targetW, targetH);
+                            } else if (maxW > 0 && maxH > 0) {
+                                node.setSize(maxW, maxH);
+                                innerMc.size(maxW, maxH);
+                            }
+                            if (mcConf.frame != null) node.frame = mcConf.frame;
+                            node.playing = mcConf.playing !== false;
+                        }
+                    });
+                }
             }
         }
         // 8. GSpineSkeleton 骨骼资源与多态播放注入
@@ -827,12 +902,14 @@ export class UIFactoryPipeline {
     }
 
     private static applyImageTexture(node: fgui.GImage, tex: Laya.Texture, imgConf: IImageConfig): void {
-        node.sourceWidth = tex.width;
-        node.sourceHeight = tex.height;
+        const srcW = tex.sourceWidth || tex.width;
+        const srcH = tex.sourceHeight || tex.height;
+        node.sourceWidth = srcW;
+        node.sourceHeight = srcH;
         node.image.texture = tex;
         if (imgConf.width == null || imgConf.height == null) {
-            const targetW = imgConf.width ?? tex.width;
-            const targetH = imgConf.height ?? tex.height;
+            const targetW = imgConf.width ?? srcW;
+            const targetH = imgConf.height ?? srcH;
             if (imgConf.width == null) node.initWidth = targetW;
             if (imgConf.height == null) node.initHeight = targetH;
             node.setSize(targetW, targetH, true);

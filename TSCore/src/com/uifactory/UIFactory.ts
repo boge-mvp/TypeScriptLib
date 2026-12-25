@@ -32,10 +32,11 @@ import {GSpineSkeleton} from "../view/GSpineSkeleton";
 import {ShaderGraph} from "./components/ShaderGraph";
 import {IShaderGraphConfig} from "./config/IShaderGraphConfig";
 import {IImageConfig} from "./config/IImageConfig";
-import {IUILayoutBundle} from "./config/IUILayoutBundle";
+import {IUILayoutBundle, IAtlasMap} from "./config/IUILayoutBundle";
 import {UIFactoryLoader} from "./pipeline/UIFactoryLoader";
 import {UIFactoryPanelBuilder} from "./pipeline/UIFactoryPanelBuilder";
 import {UIFactoryFlexBoxBuilder} from "./pipeline/UIFactoryFlexBoxBuilder";
+import {UIFactoryAtlas} from "./pipeline/UIFactoryAtlas";
 
 /**
  * 自定义组件创建器函数类型
@@ -172,10 +173,15 @@ export class UIFactory {
      * 组件内部引用统一写精确路径 (如 src: "res/layout/header.json")，做到路径唯一确定。
      *
      * @param bundle 包含 layouts 字典的合集包对象，或直接传入页面映射字典
+     * @param baseDir 可选的图集基础路径前缀（未传时回退使用 UIFactory.resBasePath）
      */
-    public static registerBundle(bundle: IUILayoutBundle | Record<string, IElementConfig>): void {
+    public static registerBundle(bundle: IUILayoutBundle | Record<string, IElementConfig>, baseDir: string = ""): void {
         if (!bundle) return;
-        const dict = ("layouts" in bundle && typeof bundle.layouts === "object") ? bundle.layouts : (bundle as Record<string, IElementConfig>);
+        const isBundle = "layouts" in bundle && typeof bundle.layouts === "object";
+        if (isBundle && "atlas" in bundle && bundle.atlas && typeof bundle.atlas === "object") {
+            UIFactoryAtlas.registerAtlas(bundle.atlas as IAtlasMap, baseDir || UIFactory.resBasePath);
+        }
+        const dict = isBundle ? (bundle as IUILayoutBundle).layouts : (bundle as Record<string, IElementConfig>);
         const entries: [string, IElementConfig][] = [];
         for (const [key, conf] of Object.entries(dict)) {
             if (!conf) continue;
@@ -348,10 +354,49 @@ export class UIFactory {
      * @returns 拼接了 resBasePath 后的规范化绝对或相对路径
      */
     public static formatResUrl(url: string): string {
-        if (url && UIFactory.resBasePath && !url.startsWith("http://") && !url.startsWith("https://") && !url.startsWith(UIFactory.resBasePath)) {
+        if (url && UIFactory.resBasePath && !url.startsWith("http://") && !url.startsWith("https://") && !url.startsWith("ui://") && !url.startsWith(UIFactory.resBasePath)) {
             return UIFactory.resBasePath + url;
         }
         return url;
+    }
+
+    /**
+     * 注册自定义图集映射表（支持 `ui://` 协议纹理寻址）
+     *
+     * @param atlas 图集映射字典 (IAtlasMap)
+     * @param baseDir 图集所在基础目录，默认为空
+     */
+    public static registerAtlas(atlas: IAtlasMap, baseDir: string = ""): void {
+        UIFactoryAtlas.registerAtlas(atlas, baseDir);
+    }
+
+    /**
+     * 从已注册的自定义图集中获取 Laya.Texture 纹理对象
+     *
+     * @param url 纹理资源地址（支持 `ui://` 协议地址）
+     * @returns 匹配的 Laya.Texture，未命中则返回 null
+     */
+    public static getAtlasTexture(url?: string): Nullable<Laya.Texture> {
+        return UIFactoryAtlas.getAtlasTexture(url);
+    }
+
+    /**
+     * 卸载指定图集页及其关联纹理缓存
+     *
+     * @param pageUrl 图集页标识或路径
+     * @param disposeBitmap 是否同时销毁底层位图纹理资源，默认为 false
+     */
+    public static unloadAtlas(pageUrl: string, disposeBitmap: boolean = false): void {
+        UIFactoryAtlas.unloadAtlas(pageUrl, disposeBitmap);
+    }
+
+    /**
+     * 清空所有已注册的自定义图集及纹理缓存
+     *
+     * @param disposeBitmap 是否同时销毁底层位图纹理资源，默认为 false
+     */
+    public static clearAllAtlases(disposeBitmap: boolean = false): void {
+        UIFactoryAtlas.clearAllAtlases(disposeBitmap);
     }
 
     /**

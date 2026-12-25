@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="utf-8" />
+    <title>Atlas Demo — UIFactory 图集加载与裁剪还原测试页</title>
+    <meta name="renderer" content="webkit" />
+    <meta name="viewport" content="width=device-width,initial-scale=1.0,minimum-scale=1.0,maximum-scale=1.0,user-scalable=no" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="full-screen" content="true" />
+    <meta name="x5-fullscreen" content="true" />
+    <meta name="360-fullscreen" content="true" />
+    <meta name="laya" screenorientation="landscape" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1" />
+    <style>
+        html, body {
+            margin: 0;
+            padding: 0;
+            width: 100%;
+            height: 100%;
+            background: #090d16;
+            overflow: hidden;
+            font-family: "Microsoft YaHei", "PingFang SC", sans-serif;
+        }
+        #atlas-status-bar {
+            position: fixed;
+            right: 12px;
+            bottom: 12px;
+            z-index: 9999;
+            max-width: 460px;
+            padding: 8px 12px;
+            border-radius: 8px;
+            background: rgba(15, 23, 42, 0.88);
+            border: 1px solid rgba(148, 163, 184, 0.32);
+            color: #e2e8f0;
+            font-size: 12px;
+            line-height: 1.5;
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.45);
+            pointer-events: none;
+            white-space: pre-wrap;
+        }
+        #atlas-status-bar[data-status="pass"] {
+            border-color: rgba(34, 197, 94, 0.65);
+            color: #dcfce7;
+        }
+        #atlas-status-bar[data-status="fail"] {
+            border-color: rgba(239, 68, 68, 0.75);
+            color: #fee2e2;
+        }
+    </style>
+</head>
+<body>
+    <div id="atlas-status-bar" data-status="loading">Atlas Demo: 正在初始化...</div>
+
+    <!-- 运行时脚本引用：与 demo/uifactory/bin/index.html 保持完全一致顺序 -->
+    <script src="../uifactory/bin/libs/laya.core.js"></script>
+    <script src="../uifactory/bin/libs/laya.ani.js"></script>
+    <script src="../uifactory/bin/libs/spine-core-3.8.js"></script>
+    <script src="../uifactory/bin/libs/laya.spine.js"></script>
+    <script src="../uifactory/bin/libs/laya.html.js"></script>
+    <script src="../uifactory/bin/libs/laya.debugtool.js"></script>
+    <script src="../uifactory/bin/libs/rawinflate.js"></script>
+    <script src="../uifactory/bin/libs/aes.js"></script>
+    <script src="../uifactory/bin/libs/mode-ecb.js"></script>
+    <script src="../uifactory/bin/libs/fairygui.js"></script>
+    <script src="../uifactory/bin/libs/reflect.min.js"></script>
+    <script src="../uifactory/bin/libs/tsCore.js"></script>
+    <script src="../uifactory/bin/libs/gameLib.js"></script>
+
+    <script>
+        (function () {
+            "use strict";
+
+            var statusBar = document.getElementById("atlas-status-bar");
+
+            function setStatus(status, text) {
+                if (!statusBar) return;
+                statusBar.setAttribute("data-status", status);
+                statusBar.textContent = text;
+            }
+
+            /**
+             * 递归查找节点（兼容 getChild 与递归遍历 GComponent）
+             */
+            function findChildRecursive(root, targetName) {
+                if (!root) return null;
+                if (root.name === targetName) return root;
+
+                if (typeof root.getChild === "function") {
+                    var direct = root.getChild(targetName);
+                    if (direct) return direct;
+                }
+
+                if (typeof root.numChildren === "number" && typeof root.getChildAt === "function") {
+                    for (var i = 0; i < root.numChildren; i++) {
+                        var child = root.getChildAt(i);
+                        var found = findChildRecursive(child, targetName);
+                        if (found) return found;
+                    }
+                }
+                return null;
+            }
+
+            function inspectIconLoaded(btnNode) {
+                if (!btnNode) {
+                    return { loaded: false, reason: "node_missing" };
+                }
+                var iconUrl = typeof btnNode.icon === "string" ? btnNode.icon : "";
+                var iconChild = typeof btnNode.getChild === "function" ? btnNode.getChild("icon") : null;
+                var hasChildTex = Boolean(
+                    iconChild && (
+                        iconChild.texture ||
+                        (iconChild.content && iconChild.content.texture) ||
+                        (iconChild.displayObject && iconChild.displayObject.texture)
+                    )
+                );
+                var loaded = Boolean(iconUrl) && (iconChild ? hasChildTex : true);
+                return {
+                    loaded: loaded,
+                    icon: iconUrl,
+                    hasIconChild: Boolean(iconChild),
+                    hasChildTexture: hasChildTex
+                };
+            }
+
+            function runAssertions(phase, panel) {
+                var imgBtnBlue = findChildRecursive(panel, "imgBtnBlue");
+                var imgBadgeTrimmed = findChildRecursive(panel, "imgBadgeTrimmed");
+                var btnAtlasIcon = findChildRecursive(panel, "btnAtlasIcon");
+
+                var btnBlueOk = Boolean(
+                    imgBtnBlue &&
+                    imgBtnBlue.width === 160 &&
+                    imgBtnBlue.height === 80
+                );
+
+                var badgeTrimmedOk = Boolean(
+                    imgBadgeTrimmed &&
+                    imgBadgeTrimmed.sourceWidth === 120 &&
+                    imgBadgeTrimmed.sourceHeight === 120 &&
+                    imgBadgeTrimmed.width === 120 &&
+                    imgBadgeTrimmed.height === 120
+                );
+
+                var iconInfo = inspectIconLoaded(btnAtlasIcon);
+                var btnIconOk = Boolean(btnAtlasIcon && iconInfo.loaded);
+
+                var passed = btnBlueOk && badgeTrimmedOk && btnIconOk;
+
+                var report = {
+                    phase: phase,
+                    passed: passed,
+                    checks: {
+                        imgBtnBlue: imgBtnBlue ? {
+                            ok: btnBlueOk,
+                            width: imgBtnBlue.width,
+                            height: imgBtnBlue.height,
+                            expected: { width: 160, height: 80 }
+                        } : { ok: false, missing: true },
+                        imgBadgeTrimmed: imgBadgeTrimmed ? {
+                            ok: badgeTrimmedOk,
+                            sourceWidth: imgBadgeTrimmed.sourceWidth,
+                            sourceHeight: imgBadgeTrimmed.sourceHeight,
+                            width: imgBadgeTrimmed.width,
+                            height: imgBadgeTrimmed.height,
+                            expected: { sourceWidth: 120, sourceHeight: 120, width: 120, height: 120 }
+                        } : { ok: false, missing: true },
+                        btnAtlasIcon: btnAtlasIcon ? {
+                            ok: btnIconOk,
+                            icon: iconInfo.icon,
+                            hasIconChild: iconInfo.hasIconChild,
+                            hasChildTexture: iconInfo.hasChildTexture
+                        } : { ok: false, missing: true }
+                    }
+                };
+
+                console.log("[ATLAS_DEMO_CHECK]", phase, JSON.stringify(report));
+
+                var summary = [
+                    "Atlas Demo [" + phase + "] " + (passed ? "PASS" : "FAIL"),
+                    "imgBtnBlue: " + (imgBtnBlue ? (imgBtnBlue.width + "x" + imgBtnBlue.height) : "missing") + " (" + (btnBlueOk ? "OK" : "FAIL") + ")",
+                    "imgBadgeTrimmed: " + (imgBadgeTrimmed ? ("src=" + imgBadgeTrimmed.sourceWidth + "x" + imgBadgeTrimmed.sourceHeight + ", size=" + imgBadgeTrimmed.width + "x" + imgBadgeTrimmed.height) : "missing") + " (" + (badgeTrimmedOk ? "OK" : "FAIL") + ")",
+                    "btnAtlasIcon: " + (btnAtlasIcon ? (iconInfo.loaded ? "loaded" : "not_loaded") : "missing") + " (" + (btnIconOk ? "OK" : "FAIL") + ")"
+                ].join("\n");
+
+                setStatus(passed ? "pass" : "fail", summary);
+                return report;
+            }
+
+            async function bootstrap() {
+                try {
+                    Laya.init(960, 540, Laya.WebGL);
+                    Laya.stage.scaleMode = Laya.Stage.SCALE_SHOWALL;
+                    Laya.stage.alignH = Laya.Stage.ALIGN_CENTER;
+                    Laya.stage.alignV = Laya.Stage.ALIGN_MIDDLE;
+                    Laya.stage.bgColor = "#0f172a";
+
+                    if (typeof tsCore !== "undefined" && tsCore.DefineConfig && typeof tsCore.DefineConfig.init === "function") {
+                        tsCore.DefineConfig.init();
+                    }
+
+                    fgui.UIConfig.defaultFont = "Microsoft YaHei, PingFang SC, sans-serif";
+                    fgui.AssetProxy.inst.setAsset(Laya.loader);
+                    Laya.stage.addChild(fgui.GRoot.inst.displayObject);
+
+                    setStatus("loading", "Atlas Demo: 正在加载 res/atlas_demo.json ...");
+                    await tsCore.UIFactory.loadBundle("res/atlas_demo.json", { extension: "json" });
+
+                    var panel = tsCore.UIFactory.createFromConfig("AtlasDemoPanel");
+                    if (!panel) {
+                        throw new Error('createFromConfig("AtlasDemoPanel") 返回 null');
+                    }
+
+                    fgui.GRoot.inst.addChild(panel);
+
+                    runAssertions("immediate", panel);
+                    setTimeout(function () {
+                        runAssertions("after_500ms", panel);
+                    }, 500);
+                } catch (err) {
+                    console.error("[ATLAS_DEMO_CHECK] bootstrap error:", err);
+                    setStatus("fail", "Atlas Demo ERROR: " + (err && err.message ? err.message : String(err)));
+                }
+            }
+
+            bootstrap();
+        })();
+    </script>
+</body>
+</html>

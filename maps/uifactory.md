@@ -29,6 +29,7 @@ status: active
 - `TSCore/src/com/uifactory/pipeline/UIFactoryGears.ts :: UIFactoryGears` — 控制器联动齿轮（`Gear*`）装配
 - `TSCore/src/com/uifactory/pipeline/UIFactoryTransitions.ts :: UIFactoryTransitions` — 动效时间轴（Transition）装配
 - `TSCore/src/com/uifactory/pipeline/UIFactoryExtensions.ts :: UIFactoryExtensions` — 自定义扩展组件注册与桥接
+- `TSCore/src/com/uifactory/pipeline/UIFactoryAtlas.ts :: UIFactoryAtlas` — 内嵌图集（`atlas`）解析注册与子图纹理切片还原
 
 ### 运行时组件（`components/`）与 Shader 渲染（`shader/`）
 - `TSCore/src/com/uifactory/components/EPanel.ts :: EPanel` — 声明式面板视图基类
@@ -65,4 +66,4 @@ status: active
   - `IControllerConfig.ts :: IControllerConfig, IControllerPageDef, IControllerActionConfig`
   - `ITransitionConfig.ts :: ITransitionConfig, ITransitionItemConfig, ITransitionPathPointConfig, TransitionActionType`
   - `ITransitionTargetValue.ts :: ITransitionTargetValue, IFguiTransitionItem, IFguiTransitionTweenConfig`
-  - `IUILayoutBundle.ts :: IUILayoutBundle`
+  - `IUILayoutBundle.ts :: IUILayoutBundle, IAtlasRect, IAtlasSize, IAtlasFrame, IAtlasMap`
