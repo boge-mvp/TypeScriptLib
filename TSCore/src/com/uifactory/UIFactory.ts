@@ -354,10 +354,14 @@ export class UIFactory {
      * @returns 拼接了 resBasePath 后的规范化绝对或相对路径
      */
     public static formatResUrl(url: string): string {
-        if (url && UIFactory.resBasePath && !url.startsWith("http://") && !url.startsWith("https://") && !url.startsWith("ui://") && !url.startsWith(UIFactory.resBasePath)) {
-            return UIFactory.resBasePath + url;
+        if (!url || !UIFactory.resBasePath || url.startsWith("http://") || url.startsWith("https://") || url.startsWith("ui://")) {
+            return url;
         }
-        return url;
+        const baseNoSlash = UIFactory.resBasePath.replace(/\/+$/, "");
+        if (url === baseNoSlash || url.startsWith(UIFactory.resBasePath)) {
+            return url === baseNoSlash ? UIFactory.resBasePath : url;
+        }
+        return UIFactory.resBasePath + url;
     }
 
     /**

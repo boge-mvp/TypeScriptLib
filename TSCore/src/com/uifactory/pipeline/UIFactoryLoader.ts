@@ -266,7 +266,7 @@ export class UIFactoryLoader {
 
                 const normalizedFinal = finalUrl.replace(/\\/g, "/");
                 const slashIdx = normalizedFinal.lastIndexOf("/");
-                const baseDir = slashIdx >= 0 ? normalizedFinal.slice(0, slashIdx) : "";
+                const baseDir = slashIdx >= 0 ? normalizedFinal.slice(0, slashIdx + 1) : "";
                 const resolvedBaseDir = baseDir ? UIFactory.formatResUrl(baseDir) : UIFactory.resBasePath;
 
                 if ("layouts" in resultData && typeof resultData.layouts === "object") {
