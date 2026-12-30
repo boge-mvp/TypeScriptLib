@@ -23,18 +23,20 @@ export class UIFactoryLoader {
             "gearDisplay", "gearXY", "gearSize", "gearLook", "gearColor",
             "gearAnimation", "gearText", "gearIcon", "gearDisplay2", "gearFontSize"
         ];
+        const isListOrTree = (type?: string): boolean => type === "list" || type === "tree";
 
-        const checkChild = (node: IElementConfig, pathTrace: string, parentControllers: Set<string>) => {
+        const checkChild = (node: IElementConfig, pathTrace: string, parentControllers: Set<string>, isTemplateItem: boolean = false) => {
             if (!node) return;
             if (node.src) return;
 
             const anyNode = node as Record<string, any>;
+            const hasItemTemplate = isListOrTree(node.type) && typeof anyNode.defaultItem === "string" && anyNode.defaultItem.trim().length > 0;
 
             const currentScopeControllers = (node.type === "button")
                 ? new Set<string>([...Array.from(parentControllers), "button"])
                 : new Set<string>([...(anyNode.controllers || []).map((c: any) => c && c.name).filter(Boolean)]);
 
-            if (node.type === "panel" && Array.isArray(anyNode.elements) && anyNode.elements.length > 0) {
+            if (!isTemplateItem && node.type === "panel" && Array.isArray(anyNode.elements) && anyNode.elements.length > 0) {
                 console.warn(
                     `[UIFactory] Invalid layout in "${pagePath}": Non-root panel "${pathTrace}" (name: "${node.name || 'unnamed'}") contains inline "elements". ` +
                     `In UIFactory clean code architecture, page-level functional partitioning must use "type: 'group'" (GGroup) to keep depth strictly at 1. ` +
@@ -47,27 +49,28 @@ export class UIFactoryLoader {
                 anyNode.controllers.length === 1 &&
                 anyNode.controllers[0].name === "button";
 
-            if (Array.isArray(anyNode.controllers) && anyNode.controllers.length > 0 && !isButtonControllerOnly) {
+            if (!isTemplateItem && Array.isArray(anyNode.controllers) && anyNode.controllers.length > 0 && !isButtonControllerOnly) {
                 console.warn(
                     `[UIFactory] Invalid layout in "${pagePath}": "controllers" cannot be defined on non-root node "${pathTrace}" (name: "${node.name || 'unnamed'}", type: "${node.type}"). ` +
                     `Controllers must only be declared on the root node of a layout JSON. If a sub-module requires an independent controller, extract it into a separate JSON file and reference it via "src".`
                 );
             }
 
-            if (Array.isArray(anyNode.transitions) && anyNode.transitions.length > 0) {
+            if (!isTemplateItem && Array.isArray(anyNode.transitions) && anyNode.transitions.length > 0) {
                 console.warn(
                     `[UIFactory] Invalid layout in "${pagePath}": "transitions" cannot be defined on non-root node "${pathTrace}" (name: "${node.name || 'unnamed'}", type: "${node.type}"). ` +
                     `Transitions must only be declared on the root node of a layout JSON. If a sub-module requires an independent transition, extract it into a separate JSON file and reference it via "src".`
                 );
             }
 
+            const gearScopeControllers = isTemplateItem ? currentScopeControllers : parentControllers;
             for (const gk of gearKeys) {
                 if (anyNode[gk] && anyNode[gk].controller) {
                     const ctrlName = anyNode[gk].controller;
-                    if (!parentControllers.has(ctrlName)) {
+                    if (!gearScopeControllers.has(ctrlName)) {
                         console.warn(
                             `[UIFactory] Invalid gear configuration in "${pagePath}": Element "${pathTrace}" (name: "${node.name || 'unnamed'}") declares gear "${gk}" referencing non-existent controller "${ctrlName}". ` +
-                            `Declared controllers on direct parent container: [${Array.from(parentControllers).join(", ")}].`
+                            `Declared controllers on direct parent container: [${Array.from(gearScopeControllers).join(", ")}].`
                         );
                     }
                 }
@@ -76,7 +79,7 @@ export class UIFactoryLoader {
             if (anyNode.elements && Array.isArray(anyNode.elements)) {
                 for (let i = 0; i < anyNode.elements.length; i++) {
                     const child = anyNode.elements[i];
-                    checkChild(child, `${pathTrace} -> elements[${i}](${child.name || child.type})`, currentScopeControllers);
+                    checkChild(child, `${pathTrace} -> elements[${i}](${child.name || child.type})`, currentScopeControllers, hasItemTemplate);
                 }
             }
         };

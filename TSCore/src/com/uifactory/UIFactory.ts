@@ -381,7 +381,7 @@ export class UIFactory {
      * @returns 匹配的 Laya.Texture，未命中则返回 null
      */
     public static getAtlasTexture(url?: string): Nullable<Laya.Texture> {
-        return UIFactoryAtlas.getAtlasTexture(url);
+        return UIFactoryAtlas.getTexture(url);
     }
 
     /**
